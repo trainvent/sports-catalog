@@ -34,61 +34,69 @@ Sports workbook/plugin migrations are separate steps requiring an explicit reque
 
 ## Core model
 
-An exercise describes the movement. Equipment describes the apparatus. A variant
-describes the specific combination a person performs and a consumer records.
+An exercise describes the movement. Equipment describes the apparatus. Following
+the selected **option C**, a performed variant combines a movement variant
+(execution, range and grip) with a reusable setup profile (equipment and resistance
+device/effect). Consumers retain both references, plus session-specific amounts.
 
 | Entity | Example | Responsibility |
 | --- | --- | --- |
 | Exercise | Muscle-up | Shared identity, description and applicable common metadata |
 | Equipment | Straight bar; gymnastic rings | Reusable apparatus definitions |
-| Variant | Muscle-up / rings / strict | Explicit exercise reference, required equipment and technique |
+| Movement variant | Muscle-up / strict / standard range / neutral grip | Exercise reference, execution, range and grip |
+| Setup profile | Rings / no resistance device | Reusable equipment and resistance-device/effect choices |
 | Source reference | free-exercise-db / Muscle_Up | Provenance and reviewed import mapping |
 | Composite workout | Cal-Intervals | Station variant references and timing rules |
 
-Bar and ring muscle-ups share the Muscle-up exercise. Strict and kipping versions
-remain distinct variants. Equipment is not sufficient to describe technique, and
-changing equipment does not automatically produce a valid variant. Store only
-reviewed combinations; do not generate a Cartesian product.
+Bar and ring muscle-ups share the Muscle-up exercise and may reuse a movement
+variant with different setup profiles. Strict and kipping remain distinct movement
+variants. Store reviewed compatible movement/setup pairs; do not generate a
+Cartesian product or imply identical performance across equipment choices.
 
 Push-up and bench press are different base exercises even though they share a
 pushing pattern. Shared muscles, tags or movement classification alone do not
 justify merging exercise families.
 
-A variant can require multiple pieces of equipment. Bodyweight describes the
-resistance context, not a physical apparatus; a no-equipment variant can have an
+An equipment setup can require multiple pieces of apparatus. Bodyweight describes
+the resistance context, not a physical apparatus; a no-equipment setup can have an
 empty equipment list. Session-specific band placement, box height, assistance
 amount or added kilograms remain setup/load records in the consuming application.
 Merely doing fewer repetitions does not define a different variant.
 
-### Four variant groups
+### Five variant categories
 
-Represent a performed variant through four independent groups. **Resistance**
-is the proposed name for the newly requested fourth group:
+Expose exactly **five variant categories**. Their ownership follows option C:
 
-| Group | Examples | Meaning |
+| Category | Examples | Stored on |
 | --- | --- | --- |
-| Equipment | Straight bar; rings | What apparatus the movement uses |
-| Execution | Strict; kipping | How the movement is performed |
-| Range | Standard pull-up; chest-to-bar | The defined movement endpoints |
-| Resistance | None; band; weighted vest; dip belt; assisted machine | How resistance or assistance is supplied |
+| Equipment | Straight bar; rings; machine apparatus | Reusable setup profile |
+| Execution | Strict; kipping | Movement variant |
+| Range | Standard pull-up; chest-to-bar | Movement variant |
+| Grip | Underhand; neutral; overhand | Movement variant |
+| Resistance device | None; band; weighted vest; dip belt; machine counterweight | Reusable setup profile, including assisting/resisting effect |
 
 Use **Equipment**, rather than Setup, for the first group. Setup retains its
 session-specific meaning: band placement, box height, grip width where relevant
-and similar recorded conditions. A variant references reviewed group values;
-their combination is its performed identity. Not every group applies to every
-exercise. Distinguish an inapplicable dimension from one not yet classified.
+and similar recorded conditions. A reusable setup profile can supply shared
+descriptive defaults, while a session retains what was actually used. The profile's
+equipment and device/effect choices are part of comparison identity; per-session
+kilograms are not another category. Not every category applies to every exercise.
+Distinguish an inapplicable dimension from one not yet classified.
 
-Grip orientation belongs to Execution. Use the user's proposed optional 0–1
+Grip is independent of Execution. Use the user's proposed optional 0–1
 scale: 0 underhand, 0.5 neutral, 1 overhand. Start with those named positions;
 do not invent intermediate precision when the source gives no angle. Missing
 grip remains unknown or inapplicable. Do not average mixed left/right grips into
 neutral or flatten a rotating grip into a fixed position; retain the explicit
 description and review its representation before assigning a scalar.
 
-Resistance identifies the method, separately from its session-specific amount
-and whether it adds load or provides assistance. Reference reusable equipment
+Resistance device identifies the method and its assisting/resisting effect,
+separately from its session-specific amount. Effect is a property of the device
+selection, **not a sixth category**. No device means neither added resistance
+nor assistance. Reference reusable equipment
 records for a band, vest, belt or machine, rather than duplicating their definitions.
-An assisted-machine pull-up remains a Pull-up variant. A resistance band may be
+An assisted-machine pull-up remains in the Pull-up exercise family, with a
+compatible movement variant and machine setup profile. A resistance band may be
 used for assistance or added resistance; its equipment identity alone does not
 determine the direction of the adjustment.
 
@@ -115,13 +123,18 @@ can represent failure at an ordinary variant. Missing results do not imply failu
 - Exercises: stable ID, translated names/descriptions, search aliases, default
   pull/push balance, separate static classification and source references.
 - Equipment: stable ID, translated names/descriptions and source references where available.
-- Variants: stable ID, exercise ID, equipment IDs, execution/range/resistance references,
-  optional grip orientation, measurement
-  unit, instructions, optional pull/push balance override, derived force classification,
+- Movement variants: stable ID, exercise ID, execution/range references, optional
+  grip orientation, measurement unit, instructions, optional pull/push balance
+  override, derived force classification,
   level, primary/secondary muscles and source references.
-- Sports assumptions: variant ID, optional default difficulty and optional default
+- Setup profiles: stable ID, equipment references, resistance-device references
+  and assisting/resisting effect. Session-specific quantities remain outside them.
+- Compatibility records: reviewed movement-variant/setup-profile pairs. Preserve
+  source-specific metadata on the pair when it differs from shared defaults;
+  do not assume one apparatus's level or muscles describe every compatible setup.
+- Sports assumptions: movement-variant/setup references, optional default difficulty and optional default
   weight factor. Keep consumer-specific coefficients separate from upstream facts.
-- Composite workouts: stable ID and ordered stations with variant IDs, work/rest
+- Composite workouts: stable ID and ordered stations with movement-variant/setup references, work/rest
   seconds and any explicit repetition/round rules.
 
 Common instructions and muscle metadata may live on an exercise when they apply
@@ -137,7 +150,8 @@ intermediate values express a rough balance. The proposed Muscle-up base value
 is 3, representing the user's approximate 70% pull / 30% push estimate. This is
 editorial classification, not measured activation, force, work or time.
 
-Variants inherit their exercise's balance by default. A variant may optionally
+Movement variants and their reviewed setup combinations inherit their exercise's
+balance by default. A variant or reviewed combination may optionally
 store a different balance when a meaningful difference is reviewed; no variant
 overrides are required for the initial releases. Do not duplicate the base value
 onto every variant or create artificial differences to populate a field. Omission
@@ -160,14 +174,18 @@ stored values or IDs.
 
 ### Identity and comparison
 
-Use separate IDs for exercises, equipment, variants and composite workouts.
+Use separate IDs for exercises, equipment, movement variants, reusable setup
+profiles and composite workouts. A performed combination is identified by its
+movement-variant ID plus setup-profile ID, rather than a new ID for every pairing.
 Proposed new IDs are readable lowercase hyphenated strings, such as `muscle-up`,
-`gymnastic-rings` and `muscle-up-rings-strict`. Once published, IDs remain stable
+`gymnastic-rings`, `muscle-up-strict-standard-neutral` and `rings-unassisted`.
+Once published, IDs remain stable
 when names, translations or descriptive metadata change. Finalise the ID and
 schema conventions before the first published data release.
 
-Consumers record the **variant ID** for performed movements and may group related
-variants by exercise ID. Shared exercise identity does not make bar/rings,
+Consumers record **movement-variant ID plus setup-profile ID** and may group
+related combinations by exercise ID. Progress comparison also retains the actual
+session setup and signed load. Shared exercise identity does not make bar/rings,
 strict/kipping, different assistance setups or different measurement protocols
 interchangeable for progress calculations. Preserve continuous-set versus cluster
 protocol context in consumer results.
@@ -234,7 +252,7 @@ Time and distance retain their own units; a side convention does not multiply th
 ## Tags and related exercises
 
 Use a controlled vocabulary of stable tag IDs with translated labels. Derive
-equipment, execution, range, resistance, force and muscle facets from their authoritative
+equipment, execution, range, grip, resistance-device/effect, force and muscle facets from their authoritative
 fields rather than storing independently editable duplicates. Curated movement
 tags may add meaningful groupings not represented by those fields.
 
@@ -296,7 +314,7 @@ apply an extra loaded-exercise multiplier to the whole composite.
 
 Keep human-reviewable source records in JSON, validated against versioned schemas.
 Proposed directories are `data/exercises/`, `data/equipment/`, `data/variants/`,
-`data/composites/`, `data/sources/` and `data/sports-assumptions/`.
+`data/setups/`, `data/composites/`, `data/sources/` and `data/sports-assumptions/`.
 Keep controlled facet/tag vocabularies and muscle-region mappings as reviewed
 data alongside these records, with stable references and validation.
 Use `schemas/` for schemas, `scripts/` for import/validation/export commands and
@@ -326,7 +344,7 @@ translated. Preserve original-language source text separately for reference and
 curation. Translation completeness must not block importing the whole dataset.
 
 - Browse and search exercises by translated name and aliases.
-- Filter by equipment, execution, range, resistance, force, level and muscles.
+- Filter by equipment, execution, range, grip, resistance-device/effect, force, level and muscles.
 - Open an exercise page showing its shared description and available variants.
 - Select a variant to see equipment, technique, muscles, instructions and source.
 - Browse equipment and its related variants; expose downloadable versioned JSON.
@@ -376,7 +394,8 @@ Hosting and custom-domain configuration are not part of this specification task.
 
 Do not change the existing Sports plugin, XLSX/ODS files or recorded training as
 part of creating this repository. Later integration needs an explicit mapping
-from current exact upstream IDs and `local:` IDs to catalogue variant IDs.
+from current exact upstream IDs and `local:` IDs to catalogue movement-variant
+and setup-profile references.
 
 Preview and audit ambiguous, one-to-many and many-to-one migrations. Preserve
 session identity, raw result associations, signed loads, setup and protocols.
@@ -398,7 +417,8 @@ deployment queue until separately requested.
    duplicate IDs and invalid references.
 3. Add the Astro catalogue using the same export; review rough layouts before
    building the selected design. Include the original interactive muscle diagram,
-   generated related groups and four variant facets. Verify search, filters,
+   generated related groups and five variant categories with reusable setups.
+   Verify search, filters,
    translations and accessibility.
 4. Document release/hosting steps and consumer pinning. Publish only when requested.
 5. Plan Sports integration separately, including a reviewed historical ID migration.

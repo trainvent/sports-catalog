@@ -13,11 +13,19 @@ The apparatus used to perform a movement, such as gymnastic rings or a straight 
 _Avoid_: Tool, exercise.
 
 **Variant**:
-A defined way to perform an exercise with specified equipment, execution, range
-and resistance method,
-such as a strict muscle-up on rings. Variants can differ in difficulty and the
-results that are meaningfully comparable.
+A defined performance of an exercise combining a movement variant with an
+equipment/resistance setup, such as a strict muscle-up on unassisted rings.
 _Avoid_: A separate base exercise for every apparatus, arbitrary combinations.
+
+**Movement variant**:
+An exercise with defined execution, range and grip. Different equipment/resistance
+setups can be compatible without producing equivalent performances.
+_Avoid_: A session weight, a complete equipment setup.
+
+**Setup profile**:
+A reusable choice of apparatus and resistance device with its assisting or
+resisting effect, independent of the amount used in a session.
+_Avoid_: A sixth variant category, a new exercise family.
 
 **Execution**:
 The defined movement technique, such as strict or kipping.
@@ -28,9 +36,10 @@ The hand orientation during a movement: underhand, neutral or overhand. Width,
 left/right asymmetry and rotation are distinct details.
 _Avoid_: Pull/push balance, averaged mixed grips.
 
-**Resistance**:
-The method supplying added resistance or assistance, such as a band, weighted
-vest, belt or assisted machine. The amount belongs to the recorded session.
+**Resistance device**:
+Equipment supplying added resistance or assistance, such as a band, weighted
+vest, belt or machine counterweight. Its selected effect is separate from the
+amount recorded during a session.
 _Avoid_: A separate exercise family for every assistance method, equipment rating as measured assistance.
 
 **Range**:
