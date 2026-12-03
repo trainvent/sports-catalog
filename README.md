@@ -4,15 +4,16 @@ A curated, open exercise catalogue that separates exercises, equipment and the
 variants people actually perform. Structured data is the product; an Astro
 website makes it searchable and browsable.
 
-Planned address: **https://catalog.sports.trainvent.com**.
+Planned address: **https://trnvnt.com**.
 
 The catalogue and its website belong in this repository. The Sports Obsidian
 plugin and other applications consume versioned, offline-capable exports.
 JSON records in Git are the source of truth for one shared catalogue.
 
-Start with the [implementation spec](tasks/spec.md) and [glossary](GLOSSARY.md).
-The [implementation plan](tasks/implementation-plan.md) sets out the build sequence
-and verification gates.
+Start with the [implementation plan](tasks/implementation-plan.md), which is ready
+to execute locally. The [spec](tasks/spec.md) defines the agreed behaviour and the
+[glossary](GLOSSARY.md) defines the shared terms. [Tasks](tasks/README.md) tracks
+the entry point and scope.
 This repository currently contains the specification only; implementation,
 upstream import, hosting and consumer migrations have not started.
 

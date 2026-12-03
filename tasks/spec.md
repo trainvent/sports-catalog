@@ -1,13 +1,17 @@
 # Sports Catalog specification
 
-Status: agreed direction; proposed data contract to validate during implementation.
+Status: agreed scope; ready for implementation through [the task plan](implementation-plan.md).
+Concrete schemas are validated in the first implementation step before publication.
 Created: 2026-12-03.
 
 ## Purpose
 
 Create an independent exercise catalogue and browsing website in one repository,
 `sports-catalog`. Use Astro for the frontend and publish it at
-`catalog.sports.trainvent.com`, linked from `sports.trainvent.com`.
+`https://trnvnt.com`, linked from the existing `sports.trainvent.com` site.
+The canonical catalogue host is the apex domain, not a catalogue subdomain.
+Use one shared site-origin configuration for canonical URLs, API documentation,
+cross-links and request endpoints. Local/preview origins are configured separately.
 
 Keep the catalogue useful outside the Sports Obsidian plugin. Applications must
 be able to consume a versioned JSON export offline without using the website,
@@ -364,7 +368,7 @@ reviewed source records; the website and consumers use the same release data.
 ## Read API
 
 Provide a documented, read-only JSON API under
-`https://catalog.sports.trainvent.com/api/v1/`. The public website and API describe
+`https://trnvnt.com/api/v1/`. The public website and API describe
 the same validated catalogue release. **Catalogue API reads are public**, without
 accounts, API tokens or CAPTCHA. Reconsider access restrictions only if observed
 load, cost or abuse makes them necessary; token issuance is not initial work.
