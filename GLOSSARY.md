@@ -13,7 +13,8 @@ The apparatus used to perform a movement, such as gymnastic rings or a straight 
 _Avoid_: Tool, exercise.
 
 **Variant**:
-A defined way to perform an exercise with specified equipment, execution and range,
+A defined way to perform an exercise with specified equipment, execution, range
+and resistance method,
 such as a strict muscle-up on rings. Variants can differ in difficulty and the
 results that are meaningfully comparable.
 _Avoid_: A separate base exercise for every apparatus, arbitrary combinations.
@@ -21,6 +22,16 @@ _Avoid_: A separate base exercise for every apparatus, arbitrary combinations.
 **Execution**:
 The defined movement technique, such as strict or kipping.
 _Avoid_: Session effort, weight or repetition count.
+
+**Grip orientation**:
+The hand orientation during a movement: underhand, neutral or overhand. Width,
+left/right asymmetry and rotation are distinct details.
+_Avoid_: Pull/push balance, averaged mixed grips.
+
+**Resistance**:
+The method supplying added resistance or assistance, such as a band, weighted
+vest, belt or assisted machine. The amount belongs to the recorded session.
+_Avoid_: A separate exercise family for every assistance method, equipment rating as measured assistance.
 
 **Range**:
 The defined endpoints of a movement, such as a standard pull-up or chest-to-bar.
@@ -73,3 +84,8 @@ _Avoid_: A physiological measurement or a band-to-kilogram conversion.
 **Composite workout**:
 A sequence of defined movements and timing rules, such as Cal-Intervals.
 _Avoid_: A single exercise or an exercise variant.
+
+**Archived plan**:
+A frozen training snapshot whose recorded results, catalogue assumptions and
+scores retain their meaning at archival, independently of later catalogue updates.
+_Avoid_: An active plan containing completed sessions.

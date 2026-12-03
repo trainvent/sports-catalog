@@ -50,27 +50,54 @@ remain distinct variants. Equipment is not sufficient to describe technique, and
 changing equipment does not automatically produce a valid variant. Store only
 reviewed combinations; do not generate a Cartesian product.
 
+Push-up and bench press are different base exercises even though they share a
+pushing pattern. Shared muscles, tags or movement classification alone do not
+justify merging exercise families.
+
 A variant can require multiple pieces of equipment. Bodyweight describes the
 resistance context, not a physical apparatus; a no-equipment variant can have an
-empty equipment list. Session-specific band placement, box height, assistance or
-added kilograms remain setup/load records in the consuming application.
+empty equipment list. Session-specific band placement, box height, assistance
+amount or added kilograms remain setup/load records in the consuming application.
 Merely doing fewer repetitions does not define a different variant.
 
-### Three variant groups
+### Four variant groups
 
-Represent a performed variant through three independent groups:
+Represent a performed variant through four independent groups. **Resistance**
+is the proposed name for the newly requested fourth group:
 
 | Group | Examples | Meaning |
 | --- | --- | --- |
 | Equipment | Straight bar; rings | What apparatus the movement uses |
 | Execution | Strict; kipping | How the movement is performed |
 | Range | Standard pull-up; chest-to-bar | The defined movement endpoints |
+| Resistance | None; band; weighted vest; dip belt; assisted machine | How resistance or assistance is supplied |
 
 Use **Equipment**, rather than Setup, for the first group. Setup retains its
-session-specific meaning: band placement, box height, grip details where relevant
+session-specific meaning: band placement, box height, grip width where relevant
 and similar recorded conditions. A variant references reviewed group values;
 their combination is its performed identity. Not every group applies to every
 exercise. Distinguish an inapplicable dimension from one not yet classified.
+
+Grip orientation belongs to Execution. Use the user's proposed optional 0–1
+scale: 0 underhand, 0.5 neutral, 1 overhand. Start with those named positions;
+do not invent intermediate precision when the source gives no angle. Missing
+grip remains unknown or inapplicable. Do not average mixed left/right grips into
+neutral or flatten a rotating grip into a fixed position; retain the explicit
+description and review its representation before assigning a scalar.
+
+Resistance identifies the method, separately from its session-specific amount
+and whether it adds load or provides assistance. Reference reusable equipment
+records for a band, vest, belt or machine, rather than duplicating their definitions.
+An assisted-machine pull-up remains a Pull-up variant. A resistance band may be
+used for assistance or added resistance; its equipment identity alone does not
+determine the direction of the adjustment.
+
+Keep the resistance method and setup available for comparison and calculations.
+Do not treat a machine's displayed counterweight as interchangeable with a band's
+nominal rating or assign either an invented equivalent assistance in kilograms.
+The initial load adjustment is a planning convention; method-specific modelling
+must be specified and reviewed before applying different calculations. The catalogue
+can describe both methods without pretending their adjustment models are settled.
 
 Describe range through concrete endpoints appropriate to the exercise. A normal
 pull-up and chest-to-bar pull-up can share a base exercise while differing in
@@ -88,7 +115,8 @@ can represent failure at an ordinary variant. Missing results do not imply failu
 - Exercises: stable ID, translated names/descriptions, search aliases, default
   pull/push balance, separate static classification and source references.
 - Equipment: stable ID, translated names/descriptions and source references where available.
-- Variants: stable ID, exercise ID, equipment IDs, execution/range references, measurement
+- Variants: stable ID, exercise ID, equipment IDs, execution/range/resistance references,
+  optional grip orientation, measurement
   unit, instructions, optional pull/push balance override, derived force classification,
   level, primary/secondary muscles and source references.
 - Sports assumptions: variant ID, optional default difficulty and optional default
@@ -155,11 +183,25 @@ expert **9**, on its existing 0–10 planning scale. Variant-specific local defa
 are allowed when reviewed; an unrated movement remains unrated. Equipment alone
 does not determine difficulty.
 
-The workbook must allow users to adjust difficulty and weight factor for the
-selected variant while retaining its catalogue reference and muscle metadata.
-Do not reintroduce the removed personal-override/effective column pairs. The
-catalogue supplies defaults; the workbook owns its chosen assumptions. A future
-consumer update must not overwrite those choices on catalogue refresh.
+The earlier Sports workbook allows editing difficulty and weight factor while
+retaining catalogue references. The new catalogue direction is uniform updates
+to metadata and coefficients, without a per-user acceptance or opt-in workflow.
+Do not reintroduce personal-override/effective column pairs. Define the treatment
+of earlier workbook-edited values during the separately scoped consumer integration,
+rather than promising they are permanently shielded from catalogue updates.
+During consumer integration, **recalculate completed-session scores in active,
+non-archived plans too**, using updated catalogue coefficients. This supersedes
+the earlier score-freezing requirement for active plans. Keep raw recorded
+results, session loads, times, dates and protocols unchanged. Retain the
+catalogue/calculation version used so recalculated outputs can be traced.
+Apply one current policy uniformly rather than per-user acceptance.
+
+**Archived plans remain frozen snapshots**, including the metadata, coefficients
+and scores captured at archival. Merely viewing or exporting an archive must not
+resolve its records against newer catalogue defaults. Archive snapshots must be
+self-contained enough to retain that meaning when catalogue entries change.
+Restoring an archive to active training must make its return to the current
+calculation policy explicit.
 
 Represent the weight factor as a nonnegative fractional coefficient per kilogram:
 `0.04` means 4% per kg. Retain the existing Sports adjustment:
@@ -179,10 +221,20 @@ setup may have unknown kilograms. Do not invent band conversions or treat blank
 load/difficulty as measured zero. Signed load and setup belong to session records,
 not to a new catalogue entry for each weight or band.
 
+### Measurement convention
+
+For unilateral and alternating exercises, repetitions are **always per side**.
+Label prescriptions/results accordingly; an alternating total must be converted
+only when its source convention is explicit. Do not guess left/right values from
+an ambiguous total or double bilateral repetitions. Ordinary bilateral movements
+retain their normal repetition count. Preserve an explicit source count convention
+in import mappings and keep ambiguous legacy records unresolved for migration.
+Time and distance retain their own units; a side convention does not multiply them.
+
 ## Tags and related exercises
 
 Use a controlled vocabulary of stable tag IDs with translated labels. Derive
-equipment, execution, range, force and muscle facets from their authoritative
+equipment, execution, range, resistance, force and muscle facets from their authoritative
 fields rather than storing independently editable duplicates. Curated movement
 tags may add meaningful groupings not represented by those fields.
 
@@ -247,8 +299,14 @@ reviewed source records; the website and consumers use the same release data.
 The primary experience is a searchable catalogue, with documentation alongside it.
 Provide English and German names and interface text from the start.
 
+When a selected-language name or description is missing, display a concise,
+localized missing-translation label in the corresponding place. Keep the entry
+available and its ID stable; do not silently substitute English and make it appear
+translated. Preserve original-language source text separately for reference and
+curation. Translation completeness must not block importing the whole dataset.
+
 - Browse and search exercises by translated name and aliases.
-- Filter by equipment, execution, range, force, level and muscles.
+- Filter by equipment, execution, range, resistance, force, level and muscles.
 - Open an exercise page showing its shared description and available variants.
 - Select a variant to see equipment, technique, muscles, instructions and source.
 - Browse equipment and its related variants; expose downloadable versioned JSON.
@@ -261,6 +319,11 @@ Provide English and German names and interface text from the start.
 Create an original front/back body diagram as SVG with independently selectable
 muscle regions. The supplied Strava screenshot is a reference for the interaction
 idea, not artwork to copy. Do not extract its silhouettes, shapes, styling or assets.
+
+Start with recognisable regions: chest, shoulders, biceps, triceps, forearms,
+upper back, lats, lower back, abs, glutes, quads, hamstrings and calves. Retain
+finer source muscle detail underneath without requiring individual muscle-head
+regions in the first release.
 
 On an exercise/variant page, highlight primary and secondary muscles distinctly.
 On the browse page, selecting a region filters the catalogue to exercises using
@@ -296,9 +359,13 @@ part of creating this repository. Later integration needs an explicit mapping
 from current exact upstream IDs and `local:` IDs to catalogue variant IDs.
 
 Preview and audit ambiguous, one-to-many and many-to-one migrations. Preserve
-session identity, result associations, signed loads, setup, protocols, selected
-assumptions and historical scores. Never substitute newly computed defaults for
-the coefficients used to score completed sessions. ODS work remains in the Sports
+session identity, raw result associations, signed loads, setup and protocols.
+The new uniform-update direction supersedes the earlier requirement to keep
+all active-plan coefficients fixed. Catalogue updates recalculate derived scores
+for completed sessions in non-archived plans while preserving raw recordings.
+Archived plans retain their snapshot coefficients and scores. Actual adoption
+remains a separately requested integration; this spec task does not modify any
+existing workbook, active plan or archive. ODS work remains in the Sports
 deployment queue until separately requested.
 
 ## Implementation sequence and acceptance
@@ -311,7 +378,7 @@ deployment queue until separately requested.
    duplicate IDs and invalid references.
 3. Add the Astro catalogue using the same export; review rough layouts before
    building the selected design. Include the original interactive muscle diagram,
-   generated related groups and three variant facets. Verify search, filters,
+   generated related groups and four variant facets. Verify search, filters,
    translations and accessibility.
 4. Document release/hosting steps and consumer pinning. Publish only when requested.
 5. Plan Sports integration separately, including a reviewed historical ID migration.
