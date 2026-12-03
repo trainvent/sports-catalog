@@ -1,0 +1,31 @@
+---
+import type { SourceRef } from '../../../lib/model/types.ts';
+import { t, type Locale } from '../lib/i18n.ts';
+import { siteData } from '../lib/catalog.ts';
+
+interface Props {
+  locale: Locale;
+  sources: SourceRef[];
+}
+const { locale, sources } = Astro.props;
+const data = await siteData();
+const upstream = data.catalog.upstream.source;
+const relation = { exact: 'source.exact', related: 'source.related', 'local-definition': 'source.local' } as const;
+const visible = sources.filter((s) => s.source === 'free-exercise-db');
+const sports = sources.filter((s) => s.source === 'sports').length;
+---
+{(visible.length > 0 || sports > 0) && (
+  <>
+    <h2>{t(locale, 'variant.sources')}</h2>
+    <ul>
+      {visible.map((s) => (
+        <li>
+          <a href={upstream.recordUrlTemplate.replace('{sourceId}', s.sourceId)}>{upstream.name}: {s.sourceId}</a>
+          <span class="muted"> · {t(locale, relation[s.relation])}</span>
+          {s.note && <span class="muted" lang="en"> · {s.note}</span>}
+        </li>
+      ))}
+      {sports > 0 && <li>{t(locale, 'source.sports')}</li>}
+    </ul>
+  </>
+)}

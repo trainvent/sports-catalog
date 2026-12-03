@@ -1,0 +1,110 @@
+---
+import Base from '../../layouts/Base.astro';
+import MuscleMap from '../../components/MuscleMap.astro';
+import Text from '../../components/Text.astro';
+import { siteData } from '../../lib/catalog.ts';
+import { cardAttributes, filterGroups, searchText } from '../../lib/browse.ts';
+import { equipmentLabel, regionNames } from '../../lib/format.ts';
+import { localePaths, path, t, type Locale } from '../../lib/i18n.ts';
+
+export const getStaticPaths = localePaths;
+const locale = Astro.params.lang as Locale;
+const data = await siteData();
+const groups = filterGroups(locale, data);
+const names = regionNames(locale, data);
+const regionOptions = data.catalog.vocabulary.regions
+  .map((r) => ({ value: r.id, label: names.get(r.id)! }))
+  .sort((a, b) => a.label.localeCompare(b.label, locale));
+const entries = data.index
+  .filter((e) => e.status === 'active')
+  .sort((a, b) =>
+    Number(a.reviewStatus !== 'reviewed') - Number(b.reviewStatus !== 'reviewed') ||
+    (a.name[locale] ?? a.name.en).localeCompare(b.name[locale] ?? b.name.en, locale),
+  );
+const composites = data.catalog.composites.filter((c) => c.status === 'active');
+const labels = Object.fromEntries([
+  ...groups.flatMap((g) => g.options.map((o) => [`${g.key}:${o.value}`, `${g.label}: ${o.label}`])),
+  ...regionOptions.map((o) => [`muscle:${o.value}`, `${t(locale, 'muscles.title')}: ${o.label}`]),
+]);
+---
+<Base locale={locale} title={t(locale, 'site.name')} description={t(locale, 'site.tagline')} section="catalogue">
+  <h1>{t(locale, 'browse.title')}</h1>
+  <div class="browse" id="browse" data-count-template={t(locale, 'browse.count')} data-count-one={t(locale, 'browse.countOne')} data-remove-template={t(locale, 'muscles.remove')}>
+    <script type="application/json" id="filter-labels" set:html={JSON.stringify(labels)} />
+    <aside class="sidebar" data-collapsed="true" aria-label={t(locale, 'browse.filters')}>
+      <div class="search">
+        <label for="q" class="visually-hidden">{t(locale, 'browse.search')}</label>
+        <input id="q" type="search" name="q" placeholder={t(locale, 'browse.searchPlaceholder')} autocomplete="off" />
+      </div>
+      <button type="button" class="button secondary filters-toggle" aria-expanded="false" aria-controls="filter-panel">{t(locale, 'browse.filters')}</button>
+      <div class="collapsible" id="filter-panel">
+        <details open>
+          <summary>{t(locale, 'muscles.title')}</summary>
+          <MuscleMap locale={locale} interactive regionNames={names} />
+          <fieldset>
+            <legend class="visually-hidden">{t(locale, 'muscles.involvement')}</legend>
+            <label><input type="radio" name="involvement" value="primary" checked /> {t(locale, 'muscles.primaryOnly')}</label>
+            <label><input type="radio" name="involvement" value="all" /> {t(locale, 'muscles.primaryAndSecondary')}</label>
+          </fieldset>
+          <fieldset class="muscle-list">
+            <legend class="visually-hidden">{t(locale, 'muscles.title')}</legend>
+            {regionOptions.map((o) => <label><input type="checkbox" name="muscle" value={o.value} /> {o.label}</label>)}
+          </fieldset>
+        </details>
+        {groups.map((g) => (
+          <details open={g.open}>
+            <summary>{g.label}</summary>
+            <fieldset>
+              <legend class="visually-hidden">{g.label}</legend>
+              {g.options.map((o) => <label><input type="checkbox" name={g.key} value={o.value} /> {o.label}</label>)}
+            </fieldset>
+          </details>
+        ))}
+      </div>
+    </aside>
+    <section aria-labelledby="result-count">
+      <div class="results-head">
+        <strong id="result-count" aria-live="polite">{t(locale, 'browse.count', { count: entries.length })}</strong>
+        <div class="chips" id="chips"></div>
+        <button type="button" class="chip" id="clear" hidden>{t(locale, 'browse.clear')}</button>
+      </div>
+      {locale !== 'en' && <p class="hint">{t(locale, 'browse.untranslatedNote')}</p>}
+      <ul class="results" id="results">
+        {entries.map((entry) => {
+          const equipment = entry.facets.equipment.filter((e) => e !== 'unknown').map((e) => equipmentLabel(locale, data, e));
+          const variants = entry.variantIds.length;
+          return (
+            <li data-search={searchText(entry)} {...cardAttributes(data, entry)}>
+              <a class="card result" href={path(locale, 'exercises', entry.id)}>
+                <Text locale={locale} value={entry.name} as="h3" />
+                <div class="meta">
+                  {variants === 1 ? t(locale, 'browse.variant') : t(locale, 'browse.variants', { count: variants })}
+                  {equipment.length > 0 && ` · ${equipment.join(', ')}`}
+                  {entry.reviewStatus === 'unreviewed' && <> <span class="badge unreviewed">{t(locale, 'review.unreviewed')}</span></>}
+                </div>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+      <div id="empty" hidden class="card stack">
+        <p>{t(locale, 'browse.empty')}</p>
+        <a class="button secondary" href={path(locale, 'contribute') + '?kind=exercise'}>{t(locale, 'browse.suggest')}</a>
+      </div>
+      {composites.length > 0 && (
+        <>
+          <h2>{t(locale, 'browse.workouts')}</h2>
+          <ul class="results">
+            {composites.map((c) => (
+              <li><a class="card result" href={path(locale, 'composites', c.id)}><Text locale={locale} value={c.name} as="h3" /></a></li>
+            ))}
+          </ul>
+        </>
+      )}
+    </section>
+  </div>
+</Base>
+<script>
+  import { initBrowse } from '../../scripts/browse.ts';
+  initBrowse();
+</script>

@@ -1,0 +1,10 @@
+---
+interface Props {
+  shape: { kind: 'ellipse'; cx: number; cy: number; rx: number; ry: number } | { kind: 'rect'; x: number; y: number; w: number; h: number; r: number };
+  class?: string;
+}
+const { shape, class: className } = Astro.props;
+---
+{shape.kind === 'ellipse'
+  ? <ellipse class={className} cx={shape.cx} cy={shape.cy} rx={shape.rx} ry={shape.ry} />
+  : <rect class={className} x={shape.x} y={shape.y} width={shape.w} height={shape.h} rx={shape.r} />}

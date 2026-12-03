@@ -217,6 +217,14 @@
           "draftSource": "sports:templates/de.json#text/Cal-Intervals (kept)"
         }
       ]
+    },
+    {
+      "id": "ui-1",
+      "kind": "ui",
+      "status": "pending",
+      "requestedOn": "2026-12-03",
+      "uiDictionarySha256": "e7276b037790c593d4c4fca096b9e686fe14cd8064d6969be59e5cc4c3dc0adb",
+      "entries": []
     }
   ]
 }

@@ -1,0 +1,143 @@
+const GROUPS = ['equipment', 'force', 'level', 'execution', 'range', 'grip', 'resistance', 'review'] as const;
+
+interface State {
+  q: string;
+  involvement: 'primary' | 'all';
+  muscle: Set<string>;
+  facets: Map<string, Set<string>>;
+}
+
+function readUrl(): State {
+  const params = new URLSearchParams(location.search);
+  const set = (key: string) => new Set((params.get(key) ?? '').split(',').filter(Boolean));
+  return {
+    q: params.get('q') ?? '',
+    involvement: params.get('involvement') === 'all' ? 'all' : 'primary',
+    muscle: set('muscle'),
+    facets: new Map(GROUPS.map((g) => [g, set(g)])),
+  };
+}
+
+function writeUrl(state: State) {
+  const params = new URLSearchParams();
+  if (state.q) params.set('q', state.q);
+  if (state.muscle.size) params.set('muscle', [...state.muscle].join(','));
+  if (state.involvement === 'all') params.set('involvement', 'all');
+  for (const [key, values] of state.facets) if (values.size) params.set(key, [...values].join(','));
+  const query = params.toString();
+  history.replaceState(null, '', query ? `?${query}` : location.pathname);
+}
+
+const words = (value: string | undefined) => (value ? value.split(' ') : []);
+
+function matches(card: HTMLElement, state: State, terms: string[]): boolean {
+  const search = card.dataset.search ?? '';
+  if (!terms.every((term) => search.includes(term))) return false;
+  for (const [key, selected] of state.facets) {
+    if (selected.size && !words(card.dataset[key]).some((v) => selected.has(v))) return false;
+  }
+  if (state.muscle.size) {
+    const regions = [...words(card.dataset.primary), ...(state.involvement === 'all' ? words(card.dataset.secondary) : [])];
+    if (!regions.some((r) => state.muscle.has(r))) return false;
+  }
+  return true;
+}
+
+export function initBrowse() {
+  const root = document.getElementById('browse')!;
+  const search = document.getElementById('q') as HTMLInputElement;
+  const cards = [...document.querySelectorAll<HTMLElement>('#results > li')];
+  const count = document.getElementById('result-count')!;
+  const chips = document.getElementById('chips')!;
+  const clear = document.getElementById('clear')!;
+  const empty = document.getElementById('empty')!;
+  const labels: Record<string, string> = JSON.parse(document.getElementById('filter-labels')!.textContent!);
+  const regions = [...root.querySelectorAll<SVGGElement>('.region')];
+  const sidebar = root.querySelector<HTMLElement>('.sidebar')!;
+  const toggle = root.querySelector<HTMLButtonElement>('.filters-toggle')!;
+  const state = readUrl();
+
+  const inputs = () => [...root.querySelectorAll<HTMLInputElement>('input[type=checkbox], input[type=radio]')];
+
+  function syncInputs() {
+    search.value = state.q;
+    for (const input of inputs()) {
+      if (input.name === 'involvement') input.checked = input.value === state.involvement;
+      else if (input.name === 'muscle') input.checked = state.muscle.has(input.value);
+      else input.checked = state.facets.get(input.name)?.has(input.value) ?? false;
+    }
+  }
+
+  function chip(label: string, remove: () => void) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'chip';
+    button.textContent = `${label} ×`;
+    button.setAttribute('aria-label', root.dataset.removeTemplate!.replace('{name}', label));
+    button.addEventListener('click', () => {
+      remove();
+      syncInputs();
+      render();
+    });
+    return button;
+  }
+
+  function render() {
+    const terms = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+    let visible = 0;
+    for (const card of cards) {
+      const show = matches(card, state, terms);
+      card.hidden = !show;
+      if (show) visible++;
+    }
+    count.textContent = visible === 1 ? root.dataset.countOne! : root.dataset.countTemplate!.replace('{count}', String(visible));
+    empty.hidden = visible > 0;
+    for (const region of regions) region.setAttribute('data-state', state.muscle.has(region.dataset.region!) ? 'selected' : '');
+    chips.replaceChildren(
+      ...[...state.muscle].map((m) => chip(labels[`muscle:${m}`] ?? m, () => state.muscle.delete(m))),
+      ...[...state.facets].flatMap(([key, values]) => [...values].map((v) => chip(labels[`${key}:${v}`] ?? v, () => values.delete(v)))),
+    );
+    clear.hidden = chips.childElementCount === 0 && !state.q;
+    writeUrl(state);
+  }
+
+  root.addEventListener('change', (event) => {
+    const input = event.target as HTMLInputElement;
+    if (input.name === 'involvement') state.involvement = input.value === 'all' ? 'all' : 'primary';
+    else if (input.type === 'checkbox') {
+      const set = input.name === 'muscle' ? state.muscle : state.facets.get(input.name);
+      if (!set) return;
+      if (input.checked) set.add(input.value);
+      else set.delete(input.value);
+    }
+    render();
+  });
+  search.addEventListener('input', () => {
+    state.q = search.value.trim();
+    render();
+  });
+  for (const region of regions) {
+    region.addEventListener('click', () => {
+      const id = region.dataset.region!;
+      if (state.muscle.has(id)) state.muscle.delete(id);
+      else state.muscle.add(id);
+      syncInputs();
+      render();
+    });
+  }
+  clear.addEventListener('click', () => {
+    state.q = '';
+    state.muscle.clear();
+    for (const values of state.facets.values()) values.clear();
+    syncInputs();
+    render();
+  });
+  toggle.addEventListener('click', () => {
+    const collapsed = sidebar.dataset.collapsed === 'true';
+    sidebar.dataset.collapsed = String(!collapsed);
+    toggle.setAttribute('aria-expanded', String(collapsed));
+  });
+
+  syncInputs();
+  render();
+}

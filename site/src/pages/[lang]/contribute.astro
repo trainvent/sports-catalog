@@ -1,0 +1,66 @@
+---
+import Base from '../../layouts/Base.astro';
+import { HCAPTCHA_SCRIPT_URL, HCAPTCHA_SITEKEY, PUBLIC_ISSUES_URL, REQUESTS_PATH } from '../../../../lib/config.ts';
+import { localePaths, t, type Key, type Locale } from '../../lib/i18n.ts';
+
+export const getStaticPaths = localePaths;
+const locale = Astro.params.lang as Locale;
+const kinds = ['exercise', 'correction', 'feature'] as const;
+const messages = Object.fromEntries(
+  (['contribute.pending', 'contribute.received', 'contribute.expires', 'contribute.error.captcha', 'contribute.error.rate', 'contribute.error.conflict', 'contribute.error.invalid', 'contribute.error.network', 'contribute.sending', 'contribute.submit'] as Key[]).map((k) => [k, t(locale, k)]),
+);
+---
+<Base locale={locale} title={t(locale, 'contribute.title')} section="contribute">
+  <script slot="head" src={`${HCAPTCHA_SCRIPT_URL}?hl=${locale}`} async defer></script>
+  <div class="detail">
+    <article class="stack">
+      <h1>{t(locale, 'contribute.title')}</h1>
+      <p>{t(locale, 'contribute.intro')}</p>
+      <form id="request" class="card" data-endpoint={REQUESTS_PATH} data-locale={locale} novalidate>
+        <script type="application/json" id="messages" set:html={JSON.stringify(messages)} />
+        <fieldset class="field">
+          <legend>{t(locale, 'contribute.kind')}</legend>
+          {kinds.map((kind, i) => <label><input type="radio" name="kind" value={kind} checked={i === 0} /> {t(locale, `contribute.kind.${kind}`)}</label>)}
+        </fieldset>
+        <div class="field" id="entry-field" hidden>
+          <label for="entryId">{t(locale, 'contribute.entry')}</label>
+          <input type="text" id="entryId" name="entryId" readonly />
+        </div>
+        <div class="field">
+          <label for="text">{t(locale, 'contribute.text')}</label>
+          <p class="hint" id="text-hint">{t(locale, 'contribute.textHint')}</p>
+          <textarea id="text" name="text" required minlength="10" maxlength="4000" aria-describedby="text-hint"></textarea>
+        </div>
+        <div class="field">
+          <label for="email">{t(locale, 'contribute.email')}</label>
+          <input type="email" id="email" name="email" autocomplete="email" maxlength="254" aria-describedby="email-note" />
+          <p class="hint" id="email-note">{t(locale, 'contribute.emailNote')}</p>
+        </div>
+        <div class="field">
+          <div class="h-captcha" data-sitekey={HCAPTCHA_SITEKEY}></div>
+        </div>
+        <p class="hint">{t(locale, 'contribute.policy')}</p>
+        <p class="error" id="form-error" role="alert" hidden></p>
+        <div class="actions">
+          <button type="submit" class="button" id="submit">{t(locale, 'contribute.submit')}</button>
+          <span class="hint" id="draft-note" hidden>{t(locale, 'contribute.draftKept')}</span>
+        </div>
+      </form>
+      <div id="receipt" class="card stack" hidden aria-live="polite">
+        <p id="receipt-status"></p>
+        <p>{t(locale, 'contribute.reference')}: <code id="receipt-reference"></code></p>
+        <p class="hint" id="receipt-expiry"></p>
+        <button type="button" class="button secondary" id="another">{t(locale, 'contribute.another')}</button>
+      </div>
+    </article>
+    <aside class="stack">
+      <h2>{t(locale, 'contribute.discuss')}</h2>
+      <p class="hint">{t(locale, 'contribute.discussNote')}</p>
+      <a class="button secondary" href={PUBLIC_ISSUES_URL}>{t(locale, 'contribute.discuss')}</a>
+    </aside>
+  </div>
+</Base>
+<script>
+  import { initContribute } from '../../scripts/contribute.ts';
+  initContribute();
+</script>

@@ -1,0 +1,19 @@
+---
+import { localized, t, type Locale } from '../lib/i18n.ts';
+import type { LocalizedText } from '../../../lib/model/types.ts';
+
+interface Props {
+  locale: Locale;
+  value: LocalizedText | undefined;
+  as?: 'span' | 'h1' | 'h2' | 'h3' | 'p';
+  /** Show the missing-translation label; lists rely on the page-level note instead. */
+  flag?: boolean;
+}
+const { locale, value, as: Tag = 'span', flag = false } = Astro.props;
+const text = localized(locale, value);
+---
+{text && (
+  <Tag lang={text.lang === locale ? undefined : text.lang}>
+    {text.text}{flag && text.missing && <span class="missing" lang={locale} title={t(locale, 'missing.translationTitle')}>{t(locale, 'missing.translation')}</span>}
+  </Tag>
+)}

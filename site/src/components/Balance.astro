@@ -1,0 +1,18 @@
+---
+import type { Balance } from '../../../lib/model/types.ts';
+import { t, type Locale } from '../lib/i18n.ts';
+
+interface Props {
+  locale: Locale;
+  balance: Balance;
+}
+const { locale, balance } = Astro.props;
+---
+{balance === null
+  ? <span class="muted">{t(locale, 'exercise.balanceUnknown')}</span>
+  : <div>
+      <div class="spectrum" role="img" aria-label={`${t(locale, 'force.pull')} ${Math.round((1 - balance) * 100)} % / ${t(locale, 'force.push')} ${Math.round(balance * 100)} %`}>
+        <span style={`left: ${balance * 100}%`}></span>
+      </div>
+      <div class="spectrum-labels" aria-hidden="true"><span>{t(locale, 'force.pull')}</span><span>{t(locale, 'force.push')}</span></div>
+    </div>}

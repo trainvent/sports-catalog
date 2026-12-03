@@ -1,0 +1,63 @@
+---
+import '../styles/global.css';
+import { LOCALES, PUBLIC_REPOSITORY_URL, SPORTS_SITE_URL } from '../../../lib/config.ts';
+import { absolute, otherLocalePath, path, t, type Locale } from '../lib/i18n.ts';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description?: string;
+  section?: 'catalogue' | 'equipment' | 'api' | 'contribute';
+  noindex?: boolean;
+}
+const { locale, title, description, section, noindex } = Astro.props;
+const current = Astro.url.pathname;
+const nav = [
+  { key: 'catalogue', href: path(locale), label: t(locale, 'nav.catalogue') },
+  { key: 'equipment', href: path(locale, 'equipment'), label: t(locale, 'nav.equipment') },
+  { key: 'api', href: path(locale, 'api'), label: t(locale, 'nav.api') },
+  { key: 'contribute', href: path(locale, 'contribute'), label: t(locale, 'nav.contribute') },
+] as const;
+const siteName = t(locale, 'site.name');
+---
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title === siteName ? title : `${title} · ${siteName}`}</title>
+    {description && <meta name="description" content={description} />}
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={absolute(current)} />
+    {LOCALES.map((l) => <link rel="alternate" hreflang={l} href={absolute(otherLocalePath(current, l))} />)}
+    <link rel="alternate" hreflang="x-default" href={absolute(otherLocalePath(current, 'en'))} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#content">{t(locale, 'nav.skip')}</a>
+    <header class="site-header">
+      <div class="inner">
+        <a class="brand" href={path(locale)}>{siteName}</a>
+        <nav aria-label={siteName}>
+          {nav.map((item) => <a href={item.href} aria-current={section === item.key ? 'page' : undefined}>{item.label}</a>)}
+        </nav>
+        <div class="lang" role="group" aria-label={t(locale, 'nav.language')}>
+          {LOCALES.map((l) => (
+            <a href={otherLocalePath(current, l)} hreflang={l} lang={l} aria-current={l === locale ? 'true' : undefined}>{l.toUpperCase()}</a>
+          ))}
+        </div>
+      </div>
+    </header>
+    <main id="content"><slot /></main>
+    <footer class="site-footer">
+      <div class="inner">
+        <a href={path(locale, 'imprint')}>{t(locale, 'footer.imprint')}</a>
+        <a href={path(locale, 'privacy')}>{t(locale, 'footer.privacy')}</a>
+        <a href={SPORTS_SITE_URL}>{t(locale, 'footer.sports')}</a>
+        <a href={PUBLIC_REPOSITORY_URL}>GitHub</a>
+        <p>{t(locale, 'footer.licence')}</p>
+      </div>
+    </footer>
+  </body>
+</html>

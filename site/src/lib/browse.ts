@@ -1,0 +1,78 @@
+import type { IndexEntry } from '../../../lib/export/build.ts';
+import { t, type Key, type Locale } from './i18n.ts';
+import type { SiteData } from './catalog.ts';
+import { equipmentLabel, forceLabel, gripFacetLabel, levelLabel, regionOf, resistanceLabel, termLabel } from './format.ts';
+
+export interface FilterGroup {
+  key: string;
+  label: string;
+  open: boolean;
+  options: { value: string; label: string }[];
+}
+
+type FacetKey = keyof IndexEntry['facets'];
+const LAST = new Set(['unknown', 'inapplicable', 'none']);
+const LEVEL_ORDER = ['beginner', 'intermediate', 'expert', 'unknown'];
+const FORCE_ORDER = ['pull', 'push', 'mixed', 'static', 'unknown'];
+
+function values(index: IndexEntry[], facet: FacetKey): string[] {
+  return [...new Set(index.flatMap((e) => e.facets[facet] as string[]))];
+}
+
+function byLabel(options: { value: string; label: string }[], locale: Locale) {
+  return options.sort((a, b) => Number(LAST.has(a.value)) - Number(LAST.has(b.value)) || a.label.localeCompare(b.label, locale));
+}
+
+function ordered(list: string[], order: string[]) {
+  return list.slice().sort((a, b) => order.indexOf(a) - order.indexOf(b));
+}
+
+export function filterGroups(locale: Locale, data: SiteData): FilterGroup[] {
+  const { index } = data;
+  const group = (key: string, labelKey: Key, options: { value: string; label: string }[], open = false): FilterGroup => ({
+    key,
+    label: t(locale, labelKey),
+    open,
+    options,
+  });
+  return [
+    group('equipment', 'filter.equipment', byLabel(values(index, 'equipment').map((v) => ({ value: v, label: equipmentLabel(locale, data, v) })), locale), true),
+    group('force', 'filter.force', ordered(values(index, 'force'), FORCE_ORDER).map((v) => ({ value: v, label: forceLabel(locale, v) })), true),
+    group('level', 'filter.level', ordered(values(index, 'levels'), LEVEL_ORDER).map((v) => ({ value: v, label: levelLabel(locale, v as never) }))),
+    group('execution', 'filter.execution', byLabel(values(index, 'executions').map((v) => ({ value: v, label: termLabel(locale, data, v) })), locale)),
+    group('range', 'filter.range', byLabel(values(index, 'ranges').map((v) => ({ value: v, label: termLabel(locale, data, v) })), locale)),
+    group('grip', 'filter.grip', byLabel(values(index, 'grips').map((v) => ({ value: v, label: gripFacetLabel(locale, v) })), locale)),
+    group('resistance', 'filter.resistance', byLabel(values(index, 'resistance').map((v) => ({ value: v, label: resistanceLabel(locale, data, v) })), locale)),
+    group('review', 'filter.review', [
+      { value: 'reviewed', label: t(locale, 'review.reviewed') },
+      { value: 'unreviewed', label: t(locale, 'review.unreviewed') },
+    ]),
+  ];
+}
+
+function regions(data: SiteData, muscles: string[]): string[] {
+  return [...new Set(muscles.map((m) => regionOf(data, m)).filter((r): r is string => r !== null))];
+}
+
+/** Space-separated facet values per card, read by the browse script. */
+export function cardAttributes(data: SiteData, entry: IndexEntry): Record<string, string> {
+  const f = entry.facets;
+  const primary = regions(data, f.primaryMuscles);
+  return {
+    'data-equipment': f.equipment.join(' '),
+    'data-force': f.force.join(' '),
+    'data-level': f.levels.join(' '),
+    'data-execution': f.executions.join(' '),
+    'data-range': f.ranges.join(' '),
+    'data-grip': f.grips.join(' '),
+    'data-resistance': f.resistance.join(' '),
+    'data-review': entry.reviewStatus,
+    'data-primary': primary.join(' '),
+    'data-secondary': regions(data, f.secondaryMuscles).filter((r) => !primary.includes(r)).join(' '),
+  };
+}
+
+export function searchText(entry: IndexEntry): string {
+  const names = [...Object.values(entry.name), ...Object.values(entry.aliases ?? {}).flat()];
+  return names.join(' ').toLowerCase();
+}

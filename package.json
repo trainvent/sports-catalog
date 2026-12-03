@@ -10,7 +10,7 @@
     "build": "node scripts/build.ts",
     "build:api": "node scripts/build.ts --api-only",
     "dev": "npm run build && wrangler dev",
-    "typecheck": "tsc -p tsconfig.json && tsc -p worker/tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json && tsc -p worker/tsconfig.json && tsc -p site/tsconfig.json",
     "test": "vitest run --project node && vitest run --project worker",
     "check:routing": "node scripts/check-routing.ts",
     "check:releases": "node scripts/check-releases.ts",

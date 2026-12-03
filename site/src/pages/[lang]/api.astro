@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import { API_BASE, DATA_RELEASE, SCHEMA_VERSION, SITE_ORIGIN } from '../../../../lib/config.ts';
+import { localePaths, t, type Key, type Locale } from '../../lib/i18n.ts';
+
+export const getStaticPaths = localePaths;
+const locale = Astro.params.lang as Locale;
+const endpoints: [string, Key][] = [
+  ['manifest.json', 'api.e.manifest'],
+  ['exercises.json', 'api.e.exercises'],
+  ['exercises/{id}.json', 'api.e.exercise'],
+  ['variants.json', 'api.e.variants'],
+  ['setups.json', 'api.e.setups'],
+  ['equipment.json', 'api.e.equipment'],
+  ['composites.json', 'api.e.composites'],
+  ['sports-assumptions.json', 'api.e.assumptions'],
+  ['releases/{version}/catalog.json', 'api.e.release'],
+];
+const notes: Key[] = ['api.r.unknown', 'api.r.inherit', 'api.r.balance', 'api.r.german', 'api.r.ids'];
+---
+<Base locale={locale} title={t(locale, 'api.title')} section="api">
+  <article class="stack">
+    <h1>{t(locale, 'api.title')}</h1>
+    <p>{t(locale, 'api.intro')}</p>
+    <dl class="facts">
+      <dt>Base</dt><dd><code>{API_BASE}/</code></dd>
+      <dt>Schema</dt><dd><code>{SCHEMA_VERSION}</code></dd>
+      <dt>Release</dt><dd><code>{DATA_RELEASE}</code></dd>
+    </dl>
+    <table>
+      <thead><tr><th>{t(locale, 'api.path')}</th><th>{t(locale, 'api.contents')}</th></tr></thead>
+      <tbody>{endpoints.map(([file, key]) => <tr><td><code>{API_BASE}/{file}</code></td><td>{t(locale, key)}</td></tr>)}</tbody>
+    </table>
+    <h2>{t(locale, 'api.reading')}</h2>
+    <ul>{notes.map((key) => <li>{t(locale, key)}</li>)}</ul>
+    <h2>{t(locale, 'api.example')}</h2>
+    <pre><code>curl {SITE_ORIGIN}{API_BASE}/exercises/pull-up.json</code></pre>
+  </article>
+</Base>

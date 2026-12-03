@@ -1,0 +1,20 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Text from '../../../components/Text.astro';
+import { siteData } from '../../../lib/catalog.ts';
+import { sortByName } from '../../../lib/format.ts';
+import { localePaths, path, t, type Locale } from '../../../lib/i18n.ts';
+
+export const getStaticPaths = localePaths;
+const locale = Astro.params.lang as Locale;
+const data = await siteData();
+const equipment = sortByName(locale, data.catalog.equipment.filter((e) => e.status === 'active'));
+---
+<Base locale={locale} title={t(locale, 'equipment.title')} section="equipment">
+  <h1>{t(locale, 'equipment.title')}</h1>
+  <ul class="results">
+    {equipment.map((e) => (
+      <li><a class="card result" href={path(locale, 'equipment', e.id)}><Text locale={locale} value={e.name} as="h3" /><Text locale={locale} value={e.description} as="p" /></a></li>
+    ))}
+  </ul>
+</Base>

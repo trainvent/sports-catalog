@@ -25,3 +25,11 @@ export const CACHE_NONE = 'no-store';
 export const MAX_STATIC_ASSET_BYTES = 25 * 1024 * 1024;
 
 export const SUPPORTED_READ_METHODS = ['GET', 'HEAD', 'OPTIONS'] as const;
+
+// hCaptcha's public test sitekey; the production sitekey is a launch blocker.
+export const HCAPTCHA_TEST_SITEKEY = '10000000-ffff-ffff-ffff-000000000001';
+export const HCAPTCHA_SITEKEY = HCAPTCHA_TEST_SITEKEY;
+export const HCAPTCHA_SCRIPT_URL = 'https://js.hcaptcha.com/1/api.js';
+
+/** Legal operator for the imprint; null until provided, which blocks launch. */
+export const OPERATOR: { name: string; address: string[]; email: string } | null = null;

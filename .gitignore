@@ -6,5 +6,6 @@ site/.astro/
 .dev.vars
 .dev.vars.*
 !.dev.vars.example
+!.dev.vars.test
 .env*
 .DS_Store

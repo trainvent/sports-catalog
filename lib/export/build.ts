@@ -128,7 +128,7 @@ export function indexEntry(exercise: Exercise, variants: Variant[], setups: Map<
     static: exercise.static,
     variantIds: variants.map((v) => v.id),
     href: `${API_BASE}/exercises/${exercise.id}.json`,
-    facets: Object.fromEntries(Object.entries(facet).map(([k, v]) => [k, sorted(v)])),
+    facets: Object.fromEntries(Object.entries(facet).map(([k, v]) => [k, sorted(v)])) as Record<keyof typeof facet, string[]>,
   };
 }
 

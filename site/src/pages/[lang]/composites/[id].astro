@@ -1,0 +1,36 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Text from '../../../components/Text.astro';
+import { LOCALES } from '../../../../../lib/config.ts';
+import { siteData } from '../../../lib/catalog.ts';
+import { localized, path, t, type Locale } from '../../../lib/i18n.ts';
+
+export async function getStaticPaths() {
+  const data = await siteData();
+  return LOCALES.flatMap((lang) => data.catalog.composites.map((c) => ({ params: { lang, id: c.id } })));
+}
+const locale = Astro.params.lang as Locale;
+const data = await siteData();
+const composite = data.composites.get(Astro.params.id!)!;
+---
+<Base locale={locale} title={localized(locale, composite.name)!.text} section="catalogue">
+  <article class="stack">
+    <Text locale={locale} value={composite.name} as="h1" flag />
+    <Text locale={locale} value={composite.description} as="p" flag />
+    <dl class="facts">
+      <dt>{t(locale, 'composite.rounds')}</dt>
+      <dd>{composite.rounds === 'per-session' ? t(locale, 'composite.roundsPerSession') : composite.rounds}</dd>
+    </dl>
+    <h2>{t(locale, 'composite.stations')}</h2>
+    <ol class="variant-list">
+      {composite.stations.map((s) => (
+        <li class="card">
+          <a href={path(locale, 'variants', s.variantId)}><Text locale={locale} value={data.variants.get(s.variantId)!.name} /></a>
+          <span class="muted"> · <a href={path(locale, 'setups', s.setupId)}><Text locale={locale} value={data.setups.get(s.setupId)!.name} /></a></span>
+          <div class="meta">{t(locale, 'composite.work', { seconds: s.workSeconds })} · {t(locale, 'composite.rest', { seconds: s.restSeconds })}</div>
+          <Text locale={locale} value={s.repetitionRule} as="p" />
+        </li>
+      ))}
+    </ol>
+  </article>
+</Base>

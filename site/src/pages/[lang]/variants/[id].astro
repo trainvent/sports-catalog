@@ -1,0 +1,106 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Balance from '../../../components/Balance.astro';
+import MuscleMap from '../../../components/MuscleMap.astro';
+import Sources from '../../../components/Sources.astro';
+import Text from '../../../components/Text.astro';
+import { LOCALES } from '../../../../../lib/config.ts';
+import { resolveInstructions, resolveMetadata } from '../../../../../lib/model/resolve.ts';
+import { siteData } from '../../../lib/catalog.ts';
+import { gripLabel, levelLabel, muscleNames, regionNames, regionStates, resistanceLabel, termLabel } from '../../../lib/format.ts';
+import { localized, localizedList, path, t, type Key, type Locale } from '../../../lib/i18n.ts';
+
+export async function getStaticPaths() {
+  const data = await siteData();
+  return LOCALES.flatMap((lang) => data.catalog.variants.map((v) => ({ params: { lang, id: v.id } })));
+}
+const locale = Astro.params.lang as Locale;
+const data = await siteData();
+const variant = data.variants.get(Astro.params.id!)!;
+const exercise = data.exercises.get(variant.exerciseId)!;
+const meta = resolveMetadata(exercise, variant);
+const instructions = localizedList(locale, resolveInstructions(exercise, variant).value ?? undefined);
+const primary = meta.primaryMuscles.value;
+const secondary = meta.secondaryMuscles.value;
+const known = (value: string) => value !== 'unknown';
+const enumLabel = (prefix: string, value: string) => (value === 'unknown' || value === 'inapplicable' ? t(locale, value) : t(locale, `${prefix}.${value}` as Key));
+const composites = data.catalog.composites.filter((c) => c.stations.some((s) => s.variantId === variant.id));
+const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 3 });
+const name = localized(locale, variant.name)!.text;
+---
+<Base locale={locale} title={name} section="catalogue" noindex={variant.status !== 'active'}>
+  <div class="detail">
+    <article class="stack">
+      <p class="muted"><a href={path(locale, 'exercises', exercise.id)}>{t(locale, 'variant.of', { exercise: localized(locale, exercise.name)!.text })}</a></p>
+      <Text locale={locale} value={variant.name} as="h1" flag />
+      {variant.status === 'deprecated' && (
+        <p class="notice">{t(locale, 'status.deprecated')}. {t(locale, 'status.replacedBy')}:
+          {variant.replacedBy?.map((id, i) => <>{i > 0 && ', '}<a href={path(locale, 'variants', id)}><Text locale={locale} value={data.variants.get(id)?.name} /></a></>)}
+        </p>
+      )}
+      {variant.reviewStatus === 'unreviewed' && <p class="notice">{t(locale, 'review.unreviewedNote')}</p>}
+      <Text locale={locale} value={variant.description} as="p" flag />
+      <dl class="facts">
+        <dt>{t(locale, 'variant.execution')}</dt><dd>{termLabel(locale, data, variant.execution)}</dd>
+        <dt>{t(locale, 'variant.range')}</dt><dd>{termLabel(locale, data, variant.range)}{known(variant.range) && variant.range !== 'inapplicable' && <span class="muted"> – <Text locale={locale} value={data.terms.get(variant.range)?.description} /></span>}</dd>
+        <dt>{t(locale, 'variant.grip')}</dt><dd>{gripLabel(locale, variant.grip)}</dd>
+        <dt>{t(locale, 'variant.level')}</dt><dd>{levelLabel(locale, meta.level.value)}</dd>
+        <dt>{t(locale, 'variant.unit')}</dt><dd>{enumLabel('unit', variant.unit)}</dd>
+        <dt>{t(locale, 'variant.count')}</dt><dd>{enumLabel('count', variant.countBasis)}</dd>
+        <dt>{t(locale, 'variant.load')}</dt><dd>{enumLabel('load', variant.loadConvention)}</dd>
+        <dt>{t(locale, 'exercise.balance')}</dt><dd><Balance locale={locale} balance={meta.balance.value} /></dd>
+      </dl>
+
+      <h2>{t(locale, 'variant.setups')}</h2>
+      <div class="table-scroll"><table>
+        <thead><tr><th>{t(locale, 'setup.equipment')}</th><th>{t(locale, 'setup.resistance')}</th><th>{t(locale, 'variant.difficulty')}</th><th>{t(locale, 'variant.weightFactor')}</th></tr></thead>
+        <tbody>
+          {variant.setups.map((pair) => {
+            const setup = data.setups.get(pair.setupId)!;
+            const a = data.assumptions.get(`${variant.id}|${pair.setupId}`);
+            return (
+              <tr>
+                <td><a href={path(locale, 'setups', setup.id)}><Text locale={locale} value={setup.name} /></a>
+                  {pair.reviewStatus === 'unreviewed' && <> <span class="badge unreviewed">{t(locale, 'review.unreviewed')}</span></>}
+                </td>
+                <td>{resistanceLabel(locale, data, setup.resistance)}</td>
+                <td>{a?.defaultDifficulty == null ? <span class="muted">{t(locale, 'variant.notRated')}</span> : <>{number.format(a.defaultDifficulty)}{a.difficultyProvenance.kind === 'level-mapping' && <span class="muted"> ({t(locale, 'variant.fromLevel')})</span>}</>}</td>
+                <td>{a?.weightFactor == null ? <span class="muted">{t(locale, 'variant.notRated')}</span> : t(locale, 'variant.perKg', { value: number.format(a.weightFactor) })}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table></div>
+      <p class="hint">{t(locale, 'variant.sportsDefaults')}</p>
+
+      <h2>{t(locale, 'variant.instructions')}</h2>
+      {instructions && instructions.items.length > 0
+        ? <ol lang={instructions.lang === locale ? undefined : instructions.lang}>{instructions.items.map((step) => <li>{step}</li>)}</ol>
+        : <p class="muted">{t(locale, 'variant.noInstructions')}</p>}
+      {instructions?.missing && <p><span class="missing">{t(locale, 'missing.translation')}</span></p>}
+
+      {composites.length > 0 && (
+        <>
+          <h2>{t(locale, 'browse.workouts')}</h2>
+          <ul>{composites.map((c) => <li><a href={path(locale, 'composites', c.id)}><Text locale={locale} value={c.name} /></a></li>)}</ul>
+        </>
+      )}
+      <Sources locale={locale} sources={variant.sources} />
+      <div class="actions">
+        <a class="button secondary" href={`${path(locale, 'contribute')}?kind=correction&entry=${variant.id}`}>{t(locale, 'exercise.suggest')}</a>
+      </div>
+    </article>
+    <aside class="stack">
+      {primary === 'unknown'
+        ? <p class="muted">{t(locale, 'muscles.unknown')}</p>
+        : <>
+            <MuscleMap locale={locale} states={regionStates(data, primary, secondary)} regionNames={regionNames(locale, data)} />
+            <dl class="facts">
+              <dt>{t(locale, 'muscles.primary')}</dt><dd>{muscleNames(locale, data, primary)}</dd>
+              <dt>{t(locale, 'muscles.secondary')}</dt><dd>{muscleNames(locale, data, secondary)}</dd>
+            </dl>
+            <p class="hint">{t(locale, 'muscles.legend')}</p>
+          </>}
+    </aside>
+  </div>
+</Base>

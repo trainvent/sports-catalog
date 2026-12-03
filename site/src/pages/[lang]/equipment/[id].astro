@@ -1,0 +1,30 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Text from '../../../components/Text.astro';
+import { LOCALES } from '../../../../../lib/config.ts';
+import { siteData } from '../../../lib/catalog.ts';
+import { resistanceLabel, sortByName } from '../../../lib/format.ts';
+import { localized, path, t, type Locale } from '../../../lib/i18n.ts';
+
+export async function getStaticPaths() {
+  const data = await siteData();
+  return LOCALES.flatMap((lang) => data.catalog.equipment.map((e) => ({ params: { lang, id: e.id } })));
+}
+const locale = Astro.params.lang as Locale;
+const data = await siteData();
+const item = data.equipment.get(Astro.params.id!)!;
+const setups = sortByName(locale, data.setupsByEquipment.get(item.id) ?? []);
+const variants = sortByName(locale, [...new Set(setups.flatMap((s) => data.variantsBySetup.get(s.id) ?? []))].filter((v) => v.status === 'active'));
+---
+<Base locale={locale} title={localized(locale, item.name)!.text} section="equipment">
+  <article class="stack">
+    <Text locale={locale} value={item.name} as="h1" flag />
+    <Text locale={locale} value={item.description} as="p" flag />
+    <h2>{t(locale, 'equipment.setups')}</h2>
+    <ul>
+      {setups.map((s) => <li><a href={path(locale, 'setups', s.id)}><Text locale={locale} value={s.name} /></a> <span class="muted">· {resistanceLabel(locale, data, s.resistance)}</span></li>)}
+    </ul>
+    <h2>{t(locale, 'equipment.variants')} <span class="muted">({variants.length})</span></h2>
+    <ul>{variants.map((v) => <li><a href={path(locale, 'variants', v.id)}><Text locale={locale} value={v.name} /></a></li>)}</ul>
+  </article>
+</Base>

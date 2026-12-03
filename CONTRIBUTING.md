@@ -11,15 +11,14 @@ developer or have every detail figured out to contribute.
 - Improve the original muscle diagram, accessibility or catalogue browsing.
 - Report a confusing distinction or discuss the model before we implement it.
 
-The project is currently at the specification stage. Ideas and corrections to the
-[spec](tasks/spec.md) are welcome; validation and local development commands will
-be documented when the implementation exists.
+Ideas and corrections to the [spec](tasks/spec.md) are welcome. To work on the
+data or code, see [local development](docs/dev/setup.md); `npm run check` runs
+every check before you send a pull request.
 
 ## Suggesting an exercise
 
-The planned site will offer Suggest an exercise and Suggest a correction forms.
-On-site requests will include an hCaptcha check before entering maintainer review.
-Until it is available, open an issue with the name and a description of the
+The site offers a form for suggesting an exercise or a correction, with an
+hCaptcha check before maintainer review. You can also open an issue with the name and a description of the
 movement. Mention equipment, execution, range, grip and resistance when relevant.
 A source link is helpful if you
 have one. Unknown details can stay unknown, and an image is not required.
@@ -47,7 +46,7 @@ public immediately—please don't put private contact details there.
 
 For a larger request, open a GitHub issue using **Discuss a bigger change**.
 Features, model changes and larger imports benefit from a discussion first.
-The planned website will link to Issues alongside its simpler request forms.
+The website links to Issues alongside its simpler request form.
 
 Small, focused pull requests are easiest to review. Explain what you changed and
 why; discuss larger restructurings in an issue first. Use the existing IDs and

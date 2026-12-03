@@ -1,0 +1,65 @@
+import { readFile } from 'node:fs/promises';
+import {
+  DATA_RELEASE,
+  HCAPTCHA_SITEKEY,
+  HCAPTCHA_TEST_SITEKEY,
+  OPERATOR,
+  PUBLIC_REPOSITORY_URL,
+} from '../lib/config.ts';
+import { listReleases } from '../lib/export/releases.ts';
+import { loadCatalog } from '../lib/model/load.ts';
+import { uiTranslationDigest } from '../lib/model/ui-digest.ts';
+
+const PLACEHOLDER_OWNER = '/OWNER/';
+const REQUIRED_VARS = [
+  'HCAPTCHA_SITEKEY',
+  'GITHUB_APP_ID',
+  'GITHUB_INSTALLATION_ID',
+  'TRIAGE_REPO',
+  'ACCESS_TEAM_DOMAIN',
+  'ACCESS_AUD',
+  'ADMIN_EMAILS',
+  'ALERT_FROM',
+  'ALERT_TO',
+];
+const MANUAL = [
+  'Secrets set in Cloudflare: HCAPTCHA_SECRET, GITHUB_APP_PRIVATE_KEY (wrangler secret list).',
+  'Cloudflare Access application protects trnvnt.com/api/admin* for the admin allowlist.',
+  'send_email binding restricted to the verified ALERT_TO address.',
+  'Imprint and privacy text reviewed for the operator.',
+];
+
+const blockers: string[] = [];
+
+if (PUBLIC_REPOSITORY_URL.includes(PLACEHOLDER_OWNER)) blockers.push(`Public repository URL is a placeholder (${PUBLIC_REPOSITORY_URL}).`);
+if (OPERATOR === null) blockers.push('Operator details for the imprint are missing (OPERATOR in lib/config.ts).');
+if (HCAPTCHA_SITEKEY === HCAPTCHA_TEST_SITEKEY) blockers.push('The site uses the hCaptcha test sitekey.');
+
+// wrangler.jsonc carries full-line comments only.
+const wrangler = JSON.parse((await readFile('wrangler.jsonc', 'utf8')).replace(/^\s*\/\/.*$/gm, '')) as { vars: Record<string, string> };
+const empty = REQUIRED_VARS.filter((name) => !wrangler.vars[name]);
+if (empty.length) blockers.push(`Production Worker vars are empty: ${empty.join(', ')}.`);
+if (wrangler.vars.HCAPTCHA_SITEKEY && wrangler.vars.HCAPTCHA_SITEKEY !== HCAPTCHA_SITEKEY) {
+  blockers.push('The Worker and site use different hCaptcha sitekeys.');
+}
+
+const catalog = await loadCatalog();
+const approvedNames = new Set(
+  catalog.review.batches.filter((b) => b.status === 'approved').flatMap((b) => b.entries.filter((e) => e.field === 'name').map((e) => e.target)),
+);
+const unapproved = catalog.review.coreSet.map((c) => c.target).filter((target) => !approvedNames.has(target));
+if (unapproved.length) blockers.push(`Core German names awaiting review (${unapproved.length}): ${unapproved.join(', ')}.`);
+
+const digest = await uiTranslationDigest('.', catalog.vocabulary);
+const ui = catalog.review.batches.filter((b) => b.kind === 'ui' && b.status === 'approved');
+if (!ui.some((b) => b.uiDictionarySha256 === digest)) {
+  blockers.push(`German interface text is not approved in its current form (digest ${digest.slice(0, 12)}…).`);
+}
+
+if (!(await listReleases()).includes(DATA_RELEASE)) blockers.push(`Release ${DATA_RELEASE} has not been cut (npm run release:cut).`);
+
+console.log(blockers.length ? `Launch blockers (${blockers.length}):` : 'No launch blockers found in the repository.');
+for (const blocker of blockers) console.log(`  ✗ ${blocker}`);
+console.log('Check by hand:');
+for (const item of MANUAL) console.log(`  · ${item}`);
+process.exitCode = blockers.length ? 1 : 0;

@@ -1,0 +1,2 @@
+# Present on purpose: its existence stops Wrangler and the Workers test pool from
+# loading a local .dev.vars into the "test" environment. Test values live in wrangler.jsonc.

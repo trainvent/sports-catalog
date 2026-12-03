@@ -1,5 +1,9 @@
-<!doctype html>
-<html lang="en">
-  <head><meta charset="utf-8" /><title>Not found</title></head>
-  <body><h1>Page not found</h1><p><a href="/en/">Catalogue</a> · <a href="/de/">Katalog</a></p></body>
-</html>
+---
+import Base from '../layouts/Base.astro';
+import { path, t } from '../lib/i18n.ts';
+---
+<Base locale="en" title={t('en', 'notFound.title')} noindex>
+  <h1>{t('en', 'notFound.title')}</h1>
+  <p lang="de">{t('de', 'notFound.title')}</p>
+  <p><a href={path('en')}>{t('en', 'nav.catalogue')}</a> · <a href={path('de')} lang="de">{t('de', 'nav.catalogue')}</a></p>
+</Base>

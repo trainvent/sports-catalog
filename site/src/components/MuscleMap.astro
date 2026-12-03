@@ -1,0 +1,31 @@
+---
+import { BODY_VIEWBOX, REGIONS, SILHOUETTE, type View } from '../lib/body-map.ts';
+import { t, type Locale } from '../lib/i18n.ts';
+import Shape from './Shape.astro';
+
+interface Props {
+  locale: Locale;
+  /** Region ID → display state. Omit for an interactive filter map. */
+  states?: Map<string, 'primary' | 'secondary'>;
+  interactive?: boolean;
+  regionNames: Map<string, string>;
+}
+const { locale, states, interactive = false, regionNames } = Astro.props;
+const views: View[] = ['front', 'back'];
+---
+<div class:list={['muscle-map', { interactive }]} aria-hidden={interactive ? 'true' : undefined}>
+  {views.map((view) => (
+    <figure>
+      <svg viewBox={BODY_VIEWBOX} role={interactive ? undefined : 'img'} aria-label={interactive ? undefined : t(locale, view === 'front' ? 'muscles.front' : 'muscles.back')}>
+        {SILHOUETTE.map((shape) => <Shape shape={shape} class="body-shape" />)}
+        {REGIONS[view].map(({ region, shapes }) => (
+          <g class="region" data-region={region} data-state={states?.get(region)}>
+            <title>{regionNames.get(region)}</title>
+            {shapes.map((shape) => <Shape shape={shape} />)}
+          </g>
+        ))}
+      </svg>
+      <figcaption>{t(locale, view === 'front' ? 'muscles.front' : 'muscles.back')}</figcaption>
+    </figure>
+  ))}
+</div>

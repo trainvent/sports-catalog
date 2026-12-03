@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import { localePaths, t, type Locale } from '../../lib/i18n.ts';
+
+export const getStaticPaths = localePaths;
+const locale = Astro.params.lang as Locale;
+---
+<Base locale={locale} title={t(locale, 'privacy.title')} noindex>
+  <article class="stack">
+    <h1>{t(locale, 'privacy.title')}</h1>
+    <p class="notice">{t(locale, 'legal.draft')}</p>
+    <h2>{t(locale, 'privacy.suggestions')}</h2>
+    <p>{t(locale, 'privacy.suggestionsText')}</p>
+  </article>
+</Base>

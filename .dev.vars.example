@@ -1,6 +1,8 @@
 # Copy to .dev.vars for `npm run dev` (local Wrangler). Never commit .dev.vars.
 # hCaptcha publishes these test keys; they always pass with the test response.
-ALLOWED_ORIGINS=http://localhost:8787
+# wrangler dev rewrites an Origin matching its own address to the route host, so the
+# site's own form arrives as http://trnvnt.com (local scheme, route host).
+ALLOWED_ORIGINS=http://trnvnt.com
 HCAPTCHA_SITEKEY=10000000-ffff-ffff-ffff-000000000001
 HCAPTCHA_SECRET=0x0000000000000000000000000000000000000000
 # Leave GitHub empty locally: intake then keeps requests in "delivery-failed" (not configured).
