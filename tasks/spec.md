@@ -17,9 +17,12 @@ calling a server or sharing training records.
 
 The first release provides curated exercise data, equipment, performed variants,
 source mappings, validation, a deterministic export and an Astro browsing site.
-Start with movements already used by Sports, including its local calisthenics
-entries. Import additional upstream entries only with reviewed classifications;
-catalogue size is not an acceptance criterion.
+Import the entire pinned upstream dataset, without its exercise photographs,
+and add the reviewed Sports calisthenics entries. Account for every upstream
+record in the import manifest. An unresolved classification or family mapping
+remains explicitly unresolved; do not omit the record or invent equivalence to
+achieve full coverage. Validate the model on a small representative set first,
+then complete the full import before the initial implementation is accepted.
 
 Use [free-exercise-db](https://github.com/yuhonas/free-exercise-db) as an initial
 source. Build our own data model rather than retaining its flat exercise list as
@@ -51,8 +54,31 @@ A variant can require multiple pieces of equipment. Bodyweight describes the
 resistance context, not a physical apparatus; a no-equipment variant can have an
 empty equipment list. Session-specific band placement, box height, assistance or
 added kilograms remain setup/load records in the consuming application.
-Substantial movement changes, such as partial range of motion, can define a
-separate variant; merely doing fewer repetitions does not.
+Merely doing fewer repetitions does not define a different variant.
+
+### Three variant groups
+
+Represent a performed variant through three independent groups:
+
+| Group | Examples | Meaning |
+| --- | --- | --- |
+| Equipment | Straight bar; rings | What apparatus the movement uses |
+| Execution | Strict; kipping | How the movement is performed |
+| Range | Standard pull-up; chest-to-bar | The defined movement endpoints |
+
+Use **Equipment**, rather than Setup, for the first group. Setup retains its
+session-specific meaning: band placement, box height, grip details where relevant
+and similar recorded conditions. A variant references reviewed group values;
+their combination is its performed identity. Not every group applies to every
+exercise. Distinguish an inapplicable dimension from one not yet classified.
+
+Describe range through concrete endpoints appropriate to the exercise. A normal
+pull-up and chest-to-bar pull-up can share a base exercise while differing in
+range. Do not introduce a generic Partial option or offer incomplete repetitions
+as an easier catalogue progression. If upstream explicitly describes a partial
+movement, retain that source record for coverage and flag its treatment for
+review; do not silently relabel it as the standard movement. Existing training
+records remain outside this catalogue change.
 
 Do not create separate Test exercises. A test is session context; a recorded zero
 can represent failure at an ordinary variant. Missing results do not imply failure.
@@ -61,7 +87,7 @@ can represent failure at an ordinary variant. Missing results do not imply failu
 
 - Exercises: stable ID, translated names/descriptions, search aliases and source references.
 - Equipment: stable ID, translated names/descriptions and source references where available.
-- Variants: stable ID, exercise ID, equipment IDs, technique description, measurement
+- Variants: stable ID, exercise ID, equipment IDs, execution/range references, measurement
   unit, instructions, force, level, primary/secondary muscles and source references.
 - Sports assumptions: variant ID, optional default difficulty and optional default
   weight factor. Keep consumer-specific coefficients separate from upstream facts.
@@ -122,12 +148,30 @@ setup may have unknown kilograms. Do not invent band conversions or treat blank
 load/difficulty as measured zero. Signed load and setup belong to session records,
 not to a new catalogue entry for each weight or band.
 
+## Tags and related exercises
+
+Use a controlled vocabulary of stable tag IDs with translated labels. Derive
+equipment, execution, range, force and muscle facets from their authoritative
+fields rather than storing independently editable duplicates. Curated movement
+tags may add meaningful groupings not represented by those fields.
+
+Generate related-exercise suggestions from shared exercise identity and explicit
+facets/tags. Present a short reason, such as same movement or shared primary
+muscles. Derive these lists from the current dataset so maintaining a record does
+not require manually updating incoming and outgoing relationship links.
+
+Related does not mean equivalent, easier or harder. Do not generate a directed
+progression ladder from tag overlap or a coarse beginner/intermediate/expert
+level. Manually maintained easier/harder links are not required for the initial
+release. Grouping and search must also work for records awaiting classification.
+
 ## Curation and provenance
 
 Pin imported source revisions and record source IDs, URLs, applicable licences
 and import checksums. Retain the upstream Unlicense for imported material and
-choose a licence for our original data/code before publication. Review image
-rights separately; missing imagery must not prevent a useful entry.
+choose a licence for our original data/code before publication. Do not download,
+bundle or hotlink upstream exercise photographs. Preserve source attribution and
+the provenance of imported text and metadata.
 
 Review every proposed replacement for current Sports exercises. If no clear fit
 exists or a movement description is ambiguous, **ask the user before assigning
@@ -150,6 +194,8 @@ apply an extra loaded-exercise multiplier to the whole composite.
 Keep human-reviewable source records in JSON, validated against versioned schemas.
 Proposed directories are `data/exercises/`, `data/equipment/`, `data/variants/`,
 `data/composites/`, `data/sources/` and `data/sports-assumptions/`.
+Keep controlled facet/tag vocabularies and muscle-region mappings as reviewed
+data alongside these records, with stable references and validation.
 Use `schemas/` for schemas, `scripts/` for import/validation/export commands and
 `site/` for the Astro frontend. Keep developer documentation in `docs/dev/`,
 architecture decisions in `docs/adr/` and active work in `tasks/`.
@@ -171,14 +217,40 @@ The primary experience is a searchable catalogue, with documentation alongside i
 Provide English and German names and interface text from the start.
 
 - Browse and search exercises by translated name and aliases.
-- Filter by equipment, force, level and muscles.
+- Filter by equipment, execution, range, force, level and muscles.
 - Open an exercise page showing its shared description and available variants.
 - Select a variant to see equipment, technique, muscles, instructions and source.
 - Browse equipment and its related variants; expose downloadable versioned JSON.
 - Show Cal-Intervals as a composite with links to its stations.
+- Generate related-exercise groups using the shared identity and controlled tags.
+- Explore exercises by selecting regions on a front/back muscle map.
 
-Keep uncertainty visible without clutter. A missing image or unknown level has a
-clear empty state. Distinguish shared information from variant-specific differences.
+### Interactive muscle map
+
+Create an original front/back body diagram as SVG with independently selectable
+muscle regions. The supplied Strava screenshot is a reference for the interaction
+idea, not artwork to copy. Do not extract its silhouettes, shapes, styling or assets.
+
+On an exercise/variant page, highlight primary and secondary muscles distinctly.
+On the browse page, selecting a region filters the catalogue to exercises using
+that muscle; allow choosing primary only or primary plus secondary involvement.
+Show the selected muscle name and a clear way to clear the filter. Support
+keyboard operation and an equivalent text-based muscle selector.
+
+Keep canonical muscle IDs independent of SVG region IDs. Review the mapping
+between source muscle terminology, catalogue muscles and displayed body regions.
+Highlight both sides when the metadata is bilateral/unspecified; do not imply
+that unilateral involvement was measured. Muscles without a suitable drawn region
+remain available through the text selector. Missing muscle data must read as
+unknown, not as evidence that the region is uninvolved.
+
+Use categorical primary/secondary highlights, not an invented activation percentage,
+training-load heatmap or measured recruitment intensity. Both the diagram and
+filters read the same resolved variant metadata used in the JSON export.
+
+Keep uncertainty visible without clutter. Unknown level or muscle metadata has a
+clear empty state. Exercise photographs are outside the initial release.
+Distinguish shared information from variant-specific differences.
 Use keyboard-accessible controls and layouts that work on phones and desktops.
 Before implementing an open visual choice, present 2–3 rough options for review.
 
@@ -203,13 +275,28 @@ deployment queue until separately requested.
 1. Validate the model with a small reviewed set, including bar/ring muscle-up
    variants and all four Cal-Intervals stations. Finalise schemas and ID rules.
 2. Implement source validation, explicit upstream mappings and deterministic export.
-   Include cases for unknown metadata, duplicate IDs and invalid references.
+   Import every pinned upstream record without photographs, account for unresolved
+   mappings, and add the reviewed local entries. Include cases for unknown metadata,
+   duplicate IDs and invalid references.
 3. Add the Astro catalogue using the same export; review rough layouts before
-   building the selected design. Verify search, filters, translations and accessibility.
+   building the selected design. Include the original interactive muscle diagram,
+   generated related groups and three variant facets. Verify search, filters,
+   translations and accessibility.
 4. Document release/hosting steps and consumer pinning. Publish only when requested.
 5. Plan Sports integration separately, including a reviewed historical ID migration.
 
 The initial implementation is ready when a developer can build and validate the
 catalogue and site locally; navigate from Muscle-up to distinct ring/bar variants;
 trace entries to their sources; inspect all Cal-Intervals stations; and consume
-the same versioned JSON offline. No existing training data changes to demonstrate it.
+the same versioned JSON offline. Every upstream record is accounted for, no source
+exercise photographs are shipped, and selecting a muscle region filters the same
+catalogue as the text selector. No existing training data changes to demonstrate it.
+
+## Decisions still to confirm
+
+- Confirm the load convention for each resistance context: added kilograms for
+  bodyweight movements, total external weight including the bar for barbell work,
+  and combined weight for paired kettlebells/dumbbells.
+- Confirm whether mixed movements can have multiple force classifications rather
+  than one primary force. Do not treat the latest variant-group decisions as
+  approval to change that part of the schema.

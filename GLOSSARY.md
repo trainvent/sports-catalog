@@ -13,10 +13,28 @@ The apparatus used to perform a movement, such as gymnastic rings or a straight 
 _Avoid_: Tool, exercise.
 
 **Variant**:
-A defined way to perform an exercise with specified equipment and technique,
+A defined way to perform an exercise with specified equipment, execution and range,
 such as a strict muscle-up on rings. Variants can differ in difficulty and the
 results that are meaningfully comparable.
 _Avoid_: A separate base exercise for every apparatus, arbitrary combinations.
+
+**Execution**:
+The defined movement technique, such as strict or kipping.
+_Avoid_: Session effort, weight or repetition count.
+
+**Range**:
+The defined endpoints of a movement, such as a standard pull-up or chest-to-bar.
+_Avoid_: A generic partial-repetition difficulty level.
+
+**Tag**:
+A controlled label used to group and discover related movements. Shared tags do
+not establish equivalent performance or a universal progression order.
+_Avoid_: An easier/harder link, an exercise identity.
+
+**Muscle region**:
+A selectable area of the body diagram associated with one or more catalogue
+muscles. Its highlight indicates listed involvement, not measured activation.
+_Avoid_: A measured training-load heatmap.
 
 **Setup**:
 The specific arrangement used during a session, such as a named assistance band
