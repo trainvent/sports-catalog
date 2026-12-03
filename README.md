@@ -25,6 +25,8 @@ or send a small pull request. A useful contribution can be as simple as a better
 name or a clearer description of how a movement is performed.
 The planned website will also offer forms for new entries and corrections;
 suggestions are reviewed before they are added to the shared catalogue.
+For bigger ideas—new features, model changes or larger imports—the site will link
+directly to GitHub Issues so we can discuss them together.
 
 See [Contributing](CONTRIBUTING.md) for a short guide. If a detail is uncertain,
 say so—we can work it out together.

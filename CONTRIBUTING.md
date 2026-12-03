@@ -33,6 +33,10 @@ are added to the source records and published for everyone.
 
 ## Sending a change
 
+For a larger request, open a GitHub issue using **Discuss a bigger change**.
+Features, model changes and larger imports benefit from a discussion first.
+The planned website will link to Issues alongside its simpler request forms.
+
 Small, focused pull requests are easiest to review. Explain what you changed and
 why; discuss larger restructurings in an issue first. Use the existing IDs and
 terminology where they fit, and keep source attribution with imported material.

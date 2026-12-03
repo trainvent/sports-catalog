@@ -1,0 +1,15 @@
+name: Discuss a bigger change
+description: Propose a feature, a model change or a larger import.
+body:
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you like to change?
+      description: Explain the idea in your own words. You don't need an implementation plan.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: What would this help with?
+      description: Examples, current limitations or related discussions are welcome.

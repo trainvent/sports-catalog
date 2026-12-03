@@ -301,6 +301,12 @@ kept off the client and basic abuse controls. Choose its hosting during site
 implementation; the static site itself does not store submissions or secret tokens.
 Catalogue accounts, personalisation and a SQL database are not required for this flow.
 
+For larger requests, show a **Discuss on GitHub** link on the contribution page
+and beside the site request forms. Route feature proposals, model changes and
+larger imports to GitHub Issues for an open discussion before implementation.
+Use the actual public repository URL once created; keep it in one shared site
+configuration value. Small entry requests and corrections retain the on-site flow.
+
 Accept small pull requests and explain larger model changes through issues.
 Document validation commands when they exist. Keep uncertainty explicit during
 review, preserve stable identities, and welcome corrections from non-developers.
