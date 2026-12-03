@@ -28,8 +28,11 @@ Use [free-exercise-db](https://github.com/yuhonas/free-exercise-db) as an initia
 source. Build our own data model rather than retaining its flat exercise list as
 the public contract. Preserve upstream identities as source references.
 
-No account system, training journal, personal results database or live API server
-is needed for the first release. GitHub hosting, DNS changes, publication and
+There is one shared catalogue, with no user-specific catalogue copies, personal
+customisation or account system. A training journal, personal results database
+and mutable catalogue API are outside scope. A small proposal-only submission
+endpoint may support the on-site contribution form without becoming a catalogue
+database. GitHub hosting, DNS changes, publication and
 Sports workbook/plugin migrations are separate steps requiring an explicit request.
 
 ## Core model
@@ -283,11 +286,20 @@ and muscle-map improvements. The README prominently invites contributions and
 links to a short CONTRIBUTING guide. Provide simple GitHub issue forms; a useful
 suggestion must not require code, JSON, imagery or fully researched metadata.
 
-The Astro site includes a visible Contribute link and an entry-specific Suggest
-a correction action. Provide a way to suggest a missing exercise from browsing
-and empty search results. Once the public repository exists, these links open
-the corresponding issue form with the entry ID/URL prefilled where relevant.
-An in-site account or contribution backend is not required.
+The Astro site includes a visible Contribute link, an entry-specific Suggest a
+correction action and a Suggest an exercise action in browsing/empty results.
+Visitors can describe a request in a form on the site, with the entry ID/URL
+prefilled for corrections. Requests become pending proposals for maintainer
+review; they never directly change the published catalogue or create a personal
+copy. The maintainer reviews, edits and adds accepted changes to the JSON records,
+then validation and publication update the shared catalogue.
+
+Use the repository's issue queue for review where practical. The existing GitHub
+issue forms remain an alternative route. Fully on-site submission can use a small
+server-side/serverless endpoint that creates pending issues, with credentials
+kept off the client and basic abuse controls. Choose its hosting during site
+implementation; the static site itself does not store submissions or secret tokens.
+Catalogue accounts, personalisation and a SQL database are not required for this flow.
 
 Accept small pull requests and explain larger model changes through issues.
 Document validation commands when they exist. Keep uncertainty explicit during
@@ -313,6 +325,10 @@ apply an extra loaded-exercise multiplier to the whole composite.
 ## Data delivery
 
 Keep human-reviewable source records in JSON, validated against versioned schemas.
+**JSON in Git is the confirmed source of truth**, with one shared reviewed dataset.
+Generate the site's data and versioned consumer exports from those records. No SQL
+database or S3 storage service is required for the initial catalogue; requests are
+review inputs, not a second editable copy of its data.
 Proposed directories are `data/exercises/`, `data/equipment/`, `data/variants/`,
 `data/setups/`, `data/composites/`, `data/sources/` and `data/sports-assumptions/`.
 Keep controlled facet/tag vocabularies and muscle-region mappings as reviewed

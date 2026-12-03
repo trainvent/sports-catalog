@@ -8,6 +8,7 @@ Planned address: **https://catalog.sports.trainvent.com**.
 
 The catalogue and its website belong in this repository. The Sports Obsidian
 plugin and other applications consume versioned, offline-capable exports.
+JSON records in Git are the source of truth for one shared catalogue.
 
 Start with the [implementation spec](tasks/spec.md) and [glossary](GLOSSARY.md).
 This repository currently contains the specification only; implementation,
@@ -22,6 +23,8 @@ improvements to the muscle map are all welcome.
 You don't need to write code or prepare JSON. Open an issue describing your idea,
 or send a small pull request. A useful contribution can be as simple as a better
 name or a clearer description of how a movement is performed.
+The planned website will also offer forms for new entries and corrections;
+suggestions are reviewed before they are added to the shared catalogue.
 
 See [Contributing](CONTRIBUTING.md) for a short guide. If a detail is uncertain,
 say so—we can work it out together.

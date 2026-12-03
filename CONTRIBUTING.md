@@ -17,13 +17,19 @@ be documented when the implementation exists.
 
 ## Suggesting an exercise
 
-Open an issue with its name and a description of the movement. Mention equipment,
-execution, range and resistance when relevant. A source link is helpful if you
+The planned site will offer Suggest an exercise and Suggest a correction forms.
+Until it is available, open an issue with the name and a description of the
+movement. Mention equipment, execution, range, grip and resistance when relevant.
+A source link is helpful if you
 have one. Unknown details can stay unknown, and an image is not required.
 
 For example: “A strict muscle-up on a straight bar, without assistance.” If you're
 unsure whether something is an exercise or a variant, describe it in your own
 words and we can place it together.
+
+Suggestions go through maintainer review before joining the shared catalogue.
+You don't need a personal catalogue or to edit JSON yourself. Accepted changes
+are added to the source records and published for everyone.
 
 ## Sending a change
 
