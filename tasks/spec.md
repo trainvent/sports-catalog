@@ -251,10 +251,30 @@ release. Grouping and search must also work for records awaiting classification.
 ## Curation and provenance
 
 Pin imported source revisions and record source IDs, URLs, applicable licences
-and import checksums. Retain the upstream Unlicense for imported material and
-choose a licence for our original data/code before publication. Do not download,
+and import checksums. Original project code, documentation and catalogue
+contributions use **MIT**. Retain the upstream Unlicense and any other applicable
+notices for imported material; do not erase provenance or imply exclusive
+authorship of source records. Do not download,
 bundle or hotlink upstream exercise photographs. Preserve source attribution and
 the provenance of imported text and metadata.
+
+## Community contributions
+
+Make it welcoming to add exercises, equipment, variants, corrections, translations
+and muscle-map improvements. The README prominently invites contributions and
+links to a short CONTRIBUTING guide. Provide simple GitHub issue forms; a useful
+suggestion must not require code, JSON, imagery or fully researched metadata.
+
+The Astro site includes a visible Contribute link and an entry-specific Suggest
+a correction action. Provide a way to suggest a missing exercise from browsing
+and empty search results. Once the public repository exists, these links open
+the corresponding issue form with the entry ID/URL prefilled where relevant.
+An in-site account or contribution backend is not required.
+
+Accept small pull requests and explain larger model changes through issues.
+Document validation commands when they exist. Keep uncertainty explicit during
+review, preserve stable identities, and welcome corrections from non-developers.
+Original contributions use MIT; third-party imports retain applicable notices.
 
 Review every proposed replacement for current Sports exercises. If no clear fit
 exists or a movement description is ambiguous, **ask the user before assigning

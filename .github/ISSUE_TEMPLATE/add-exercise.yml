@@ -1,0 +1,23 @@
+name: Suggest an exercise or variant
+description: Help expand the catalogue—no JSON or code needed.
+title: "Exercise: "
+body:
+  - type: input
+    id: name
+    attributes:
+      label: What is it called?
+      placeholder: Strict bar muscle-up
+    validations:
+      required: true
+  - type: textarea
+    id: movement
+    attributes:
+      label: Describe the movement
+      description: Mention equipment, technique, range or resistance if relevant. It's fine to leave uncertain details open.
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: Anything else that helps?
+      description: Optional source links, related catalogue entries or details you'd like to discuss. No image is required.

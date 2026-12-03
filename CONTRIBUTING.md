@@ -1,0 +1,41 @@
+# Contributing
+
+Thanks for helping make Sports Catalog more useful. You don't need to be a
+developer or have every detail figured out to contribute.
+
+## Ways to help
+
+- Suggest a missing exercise, equipment item or variant.
+- Improve a name, movement description or muscle classification.
+- Add or correct a translation, starting with English and German.
+- Improve the original muscle diagram, accessibility or catalogue browsing.
+- Report a confusing distinction or discuss the model before we implement it.
+
+The project is currently at the specification stage. Ideas and corrections to the
+[spec](tasks/spec.md) are welcome; validation and local development commands will
+be documented when the implementation exists.
+
+## Suggesting an exercise
+
+Open an issue with its name and a description of the movement. Mention equipment,
+execution, range and resistance when relevant. A source link is helpful if you
+have one. Unknown details can stay unknown, and an image is not required.
+
+For example: “A strict muscle-up on a straight bar, without assistance.” If you're
+unsure whether something is an exercise or a variant, describe it in your own
+words and we can place it together.
+
+## Sending a change
+
+Small, focused pull requests are easiest to review. Explain what you changed and
+why; discuss larger restructurings in an issue first. Use the existing IDs and
+terminology where they fit, and keep source attribution with imported material.
+
+Please don't copy exercise photographs or graphics from other apps. Original
+muscle-map artwork is welcome. Share only material you can contribute, and keep
+any applicable third-party notices. Original contributions use the project's
+[MIT License](LICENSE); imported material retains its applicable licence.
+
+Be constructive, give people room to ask questions, and distinguish a supported
+fact from an estimate. Different techniques and equipment deserve clear
+descriptions rather than assumptions about what someone meant.

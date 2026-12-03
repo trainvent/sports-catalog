@@ -12,3 +12,22 @@ plugin and other applications consume versioned, offline-capable exports.
 Start with the [implementation spec](tasks/spec.md) and [glossary](GLOSSARY.md).
 This repository currently contains the specification only; implementation,
 upstream import, hosting and consumer migrations have not started.
+
+## Help build the catalogue
+
+Know an exercise we're missing? Spotted an unclear instruction? We'd love your
+help. New movements, equipment and variants, corrections, translations and
+improvements to the muscle map are all welcome.
+
+You don't need to write code or prepare JSON. Open an issue describing your idea,
+or send a small pull request. A useful contribution can be as simple as a better
+name or a clearer description of how a movement is performed.
+
+See [Contributing](CONTRIBUTING.md) for a short guide. If a detail is uncertain,
+say so—we can work it out together.
+
+## License
+
+Original project code, documentation and catalogue contributions are available
+under the [MIT License](LICENSE). Imported material keeps its original licence
+notices and source attribution. We do not import upstream exercise photographs.
