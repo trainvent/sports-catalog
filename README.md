@@ -37,7 +37,8 @@ required for reads. Access restrictions can be revisited if load or abuse warran
 On-site contribution forms are protected by hCaptcha and feed maintainer review.
 
 Planned hosting uses one Cloudflare Worker for the static Astro site, generated
-JSON API and request intake. Data remains JSON in Git, with append-only versioned
+JSON API and request intake, with assets-first delivery for matching static reads.
+Data remains JSON in Git, with append-only versioned
 release snapshots; Durable Objects hold operational request state only.
 
 See [Contributing](CONTRIBUTING.md) for a short guide. If a detail is uncertain,

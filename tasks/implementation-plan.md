@@ -11,6 +11,10 @@ Contract: [spec](spec.md). Vocabulary: [glossary](../GLOSSARY.md).
 - Ask before assigning an unclear exercise fit, merging identities or resolving
   contradictory Sports review cases. Keep affected imports provisional and continue
   independent work. Do not reopen already confirmed movements unnecessarily.
+- Ask the user to approve German wording in early batches of at most ten core
+  entries, starting with the representative set. Agents draft and check text;
+  they cannot approve their own translations. Record explicit approval and continue
+  independent work while a batch is pending.
 - Stop before publication if core German review, operator/legal details, private
   triage settings, real repository URLs or production credentials are missing.
 - DNS/account changes, live issue creation, push/release, production deployment and
@@ -21,8 +25,10 @@ Astro build, generated API and `POST /api/requests`. Public reads have no tokens
 hCaptcha protects forms. Intake goes to a private GitHub triage repo through a
 repository-scoped GitHub App. Reply email is optional/private. Catalogue JSON
 stays in Git; Durable Objects hold only operational request state.
+Prefer assets-first delivery: known static reads avoid Worker invocations. Step 0
+must prove the route/header/method contract before the rest of the implementation.
 
-Work in `/home/leonmarq/Code/sports-catalog`. Use current supported Node LTS, npm,
+Work from this repository's root. Use current supported Node LTS, npm,
 TypeScript and Astro. Commit working changes on main; no push or deployment here.
 All steps before launch must work with fixtures, mocks and local Wrangler.
 
@@ -34,9 +40,18 @@ All steps before launch must work with fixtures, mocks and local Wrangler.
   `/api/requests`, schema/data/profile versions and public/private repository URLs.
 - [ ] Add Wrangler assets/routing/DO configuration, placeholder environment settings,
   secret exclusions and developer setup notes. No real credentials required.
+- [ ] Generate `_headers` for JSON CORS/cache policy and `_redirects` for the root
+  HTTP 308. Prefer assets-first, avoid global SPA/404 navigation interception and
+  add only minimal routes requiring code to `run_worker_first`.
+- [ ] Run a Wrangler matrix: existing/missing JSON with GET/HEAD/OPTIONS and unsupported
+  methods, direct browser navigation to missing API paths, JSON 404/405 with headers,
+  successful static reads bypassing the handler, cache rules and the root 308.
+  Worker errors/OPTIONS must receive their own headers. Resolve any routing failure
+  here; do not silently make every read a billed Worker invocation.
 
 Gate: clean install and local checks work; API routing cannot fall back to HTML.
 The root redirect is an actual HTTP redirect, not only a static HTML refresh.
+Successful static GET/HEAD requests do not execute application Worker code.
 
 ## 1. Model a representative set
 
@@ -49,6 +64,11 @@ The root redirect is an actual HTTP redirect, not only a static HTML refresh.
   paired kettlebells, static/unilateral examples, unreviewed curls and Cal-Intervals.
 - [ ] Read the Sports inputs linked in the spec, preserve their confirmed movement
   definitions, and record a portable core-set manifest. Never modify the sibling repo.
+- [ ] Use configurable `SPORTS_SOURCE_ROOT` with a sibling-checkout default; record
+  source commit/relative paths and copy only approved metadata/provenance needed
+  for standalone builds. The private source repo is not a public dependency.
+- [ ] Draft the first core German batch and request user approval now, before full
+  import or late launch preparation. Track pending/approved wording in the manifest.
 
 Gate: fixtures cover the actual edge cases without guessed measurements or a
 Cartesian explosion; unresolved records validate and remain searchable/exportable.
@@ -57,10 +77,12 @@ Cartesian explosion; unresolved records validate and remain searchable/exportabl
 
 - [ ] Implement the spec's route bodies, combined JSON with public sportsAssumptions,
   indexes, source/checksum manifests and deterministic resolution.
-- [ ] Add SemVer release cutting from 0.1.0, append-only snapshots in `releases/`,
-  byte-preserving asset assembly and CI checks against modified/deleted releases.
-- [ ] Implement Worker GET/HEAD/OPTIONS handling, JSON errors, CORS/cache policy and
-  configured rate-limit responses. Document the contract using the representative set.
+- [ ] Use 0.x for development and 1.0.0 for the first stable public release. Add
+  append-only snapshots in `releases/`, byte-preserving assembly and CI checks
+  against changed/deleted published files. Reject any static asset over 25 MiB.
+- [ ] Finish static JSON/header generation and the Worker fallback's errors/OPTIONS
+  under the step-0 routing result. Do not intercept every successful static read.
+  Document the contract using the representative set.
 
 Gate: local Wrangler returns JSON 404/405, correct headers and public reads. Two
 release fixtures prove that deploying the newer data retains the older bytes.
@@ -87,6 +109,18 @@ metadata is explicit, and no placeholder legal page is represented as launch-rea
   Test normal delivery, concurrent retries, different-body key reuse, GitHub timeout
   and crash windows. Persist uncertain outcomes and require reconciliation before
   re-creation; do not use issue search or Workers KV as a uniqueness guarantee.
+- [ ] Register intents in the operational index before issue creation. Add bounded
+  alarm-driven reconciliation via the normal paginated issue list (`state=all`,
+  overlapping time window, exact marker). A found issue confirms delivery; no
+  match does not justify another creation POST.
+- [ ] Add a maintainer-only authenticated admin tool for listing unresolved requests,
+  reconciliation, verified attachment, cancellation and explicit requeueing.
+  Document its daily check and configure unresolved/expiry alerts before launch.
+  Show the user the spec's pending-confirmation message and opaque receipt.
+- [ ] Apply the 30-day maximum DO retention from first acceptance using alarms,
+  including pending records/index entries. Alert seven days before unresolved
+  expiry; retries cannot extend retention. Keep optional email only in private
+  operational state. Document separate GitHub issue cleanup after closure.
 - [ ] Implement draft recovery, opaque public receipts, manual private reply and
   sanitized public publication instructions. Keep secrets/PII out of public output.
 
@@ -100,6 +134,8 @@ bypass checks. Retries reuse one intent, and uncertain writes are not blindly re
 - [ ] Add the reviewed Sports set, classify only supported details and retain source
   force separately from curated numeric balance. No imported photographs.
 - [ ] Complete reviewed German names/descriptions for the core manifest and shared UI;
+  obtain any remaining user approvals in batches rather than self-approving drafts.
+  Previously approved unchanged wording can be reused with its recorded approval;
   other records may retain the agreed missing-translation state.
 - [ ] Run the same schema/export/site/intake checks against the complete dataset.
   Ask about affected ambiguities without blocking unrelated work.
@@ -109,14 +145,21 @@ German passes review. Full family curation is not required to expose provisional
 
 ## 6. Verify and prepare launch
 
-- [ ] Run all CI checks plus browser and Wrangler integration flows: API errors,
+- [ ] Run all CI checks plus browser and Wrangler integration flows: asset-first
+  handler bypass, navigation/method matrix, static and Worker response headers,
   CORS, caching/rate limits, retained-release bytes, provisional/deprecated IDs,
   localized pages, muscle filters and private submission recovery.
+- [ ] Test paginated positive reconciliation, absent markers, concurrent retries,
+  admin authentication/resolution, notification/retention alarms and queue cleanup.
+  CI must reject oversized static files and changes to published release bytes.
 - [ ] Verify actual hCaptcha/host/GitHub processing and retention against legal text;
   obtain confirmed operator/Impressum details. Do not infer identity or address.
 - [ ] Prepare production App installation/private triage, hCaptcha domain settings,
   domain/asset routing, public repository URLs, release workflow and rollback steps.
   Rollbacks must also retain all published release snapshots.
+- [ ] Confirm deployed headers/routing and actual asset/Worker request behaviour
+  before launch. If read abuse later needs WAF limits, verify plan availability
+  and JSON/Retry-After behaviour instead of routing all reads through code by default.
 - [ ] Record checks actually run and outstanding launch blockers. Publish only on
   request. Move completed task docs into `tasks/archive/` after implementation finishes.
 

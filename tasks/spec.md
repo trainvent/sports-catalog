@@ -343,8 +343,8 @@ then validation and publication update the shared catalogue.
 
 On-site submissions enter a **private GitHub triage repository**, not the public
 catalogue repository. Passing CAPTCHA is not publication approval. Add an optional
-reply email, clearly marked private; send it only to private operational/triage
-storage and never include it in public issues, catalogue JSON, exports or logs.
+reply email, clearly marked private; keep the structured address only in private
+operational storage, not GitHub issues, catalogue JSON, exports or logs.
 Anonymous submissions remain allowed, with no promise of an individual reply.
 The maintainer can reply manually using the provided contact address; an email
 notification service is not required for the initial release.
@@ -390,26 +390,30 @@ pistol variations, sliding hamstring curl, bear crawl and wrist/shoulder mobilit
 Reuse the reviewed descriptions in the existing Sports project; do not restart
 those decisions or infer equivalence from similar names.
 
-Read-only implementation inputs on this workstation:
+Read-only development inputs come from a configurable `SPORTS_SOURCE_ROOT`,
+defaulting to the sibling checkout `../obsidian-sports-plugin` relative to this
+repository's root. The source repository is private; do not assume public GitHub
+links to its contents work. No developer home path is part of the public contract.
 
-- [Current exercise references](/home/leonmarq/Code/obsidian-sports-plugin/templates/exercise-references.json)
-  contain the final canonical IDs, aliases and local metadata.
-- [Exercise mapping review](/home/leonmarq/Code/obsidian-sports-plugin/tasks/archive/exercise-catalog-matches.md)
-  contains approved movement descriptions and historical qualifications.
-- [Catalogue implementation notes](/home/leonmarq/Code/obsidian-sports-plugin/docs/dev/exercise-catalog.md),
-  [group definitions](/home/leonmarq/Code/obsidian-sports-plugin/templates/exercise-groups.json)
-  and [composite identities](/home/leonmarq/Code/obsidian-sports-plugin/src/model/composite-exercise-ids.json)
-  supply supporting context, not authority to change Sports data.
-- [Pinned upstream source metadata](/home/leonmarq/Code/obsidian-sports-plugin/src/data/exercise-catalog-source.json)
-  gives the existing revision/checksum and expected count for that snapshot.
-- [German workbook dictionary](/home/leonmarq/Code/obsidian-sports-plugin/templates/de.json)
-  provides existing translated movement names/descriptions to review and reuse.
+| Path relative to SPORTS_SOURCE_ROOT | Purpose |
+| --- | --- |
+| `templates/exercise-references.json` | Final canonical IDs, aliases and local metadata |
+| `tasks/archive/exercise-catalog-matches.md` | Approved movement descriptions and historical qualifications |
+| `docs/dev/exercise-catalog.md` | Implementation context |
+| `templates/exercise-groups.json` | Existing group definitions |
+| `src/model/composite-exercise-ids.json` | Existing composite identities |
+| `src/data/exercise-catalog-source.json` | Pinned upstream revision/checksum and snapshot entry count |
+| `templates/de.json` | Existing German wording to draft and review |
 
 Some historical review prose predates later consolidation. Use current references
 for identity, preserve the reviewed movement meaning, and ask about contradictions
 rather than applying superseded historical IDs or undoing this catalogue's newer
 decisions. These paths are read-only; copy needed provenance into this repository
-so published builds do not depend on a sibling checkout.
+so published builds do not depend on a sibling checkout. Record the source commit
+and relative file locator when transferring approved metadata; use public pinned
+links only for material actually published under its applicable licence. Include
+the needed reviewed inputs in this repository rather than requiring public
+contributors or CI to access the private project.
 Transfer movement definitions/metadata only, not personal goals, schedules,
 recorded results or private plugin source code.
 
@@ -438,8 +442,10 @@ version and source-revision metadata. Publish immutable, versioned data artifact
 that the plugin can pin and bundle. Catalogue releases must not trigger automatic
 network requests or metadata updates in consuming applications.
 
-Data releases use SemVer, beginning at `0.1.0`, without a leading `v`. API/schema
-major versioning is separate. Fixes/metadata corrections increment patch, additive
+Development snapshots may use `0.x`; the first stable public release is **1.0.0**,
+without a leading `v`. Public consumers are not asked to rely on development
+snapshots as a stable contract. API/schema major versioning is separate.
+Fixes/metadata corrections increment patch, additive
 entries/compatible fields increment minor, and breaking export-schema changes
 require a new schema major/API prefix as well as an appropriate data release.
 Every release remains identifiable even when later curation changes classifications.
@@ -462,6 +468,10 @@ to reconstruct release history.
 Rollback packages combine the selected known-good application code with the full
 currently published release inventory; redeploying an old asset package that drops
 newer published snapshots is not a valid rollback.
+CI checks every assembled static asset against Cloudflare's 25 MiB per-file limit,
+including each retained `catalog.json`. Stop release preparation before an asset
+exceeds the limit; explicitly design and review sharding or alternate distribution
+before it is needed. Never delete or rewrite old releases to make a deployment fit.
 
 Publish shared Sports defaults in a namespaced `sportsAssumptions` block of the
 complete export, with its own profile/calculation version, movement/setup references,
@@ -507,16 +517,29 @@ files. No authentication gateway or mutable catalogue database is needed. The
 site build and API exports read the same repository data.
 
 A single Cloudflare Worker serves the Astro build, generated API assets and
-`POST /api/requests` on the same origin. Run Worker code first for `/` and `/api/*` so
-missing API assets produce JSON 404 responses rather than an HTML fallback.
-Handle the request POST route before read-API asset lookup; unsupported methods
-return JSON 405 with Allow. Pages may have an ordinary HTML 404 outside `/api/`.
+`POST /api/requests` on the same origin. **Prefer assets-first routing**: matching
+GET/HEAD JSON files are served directly as Static Assets, without invoking the
+Worker or consuming its request quota. Unmatched paths and requests requiring
+code fall through to the Worker. It returns JSON 404/405/OPTIONS responses and
+handles the proposal POST route; pages may have HTML 404s outside `/api/`.
+
+Step 0 must prove that behaviour in local Wrangler, including unsupported methods
+to an existing JSON path and direct browser navigation to a missing API path.
+Do not let SPA/404 navigation fallback turn an API miss into HTML. Prefer no
+global asset not-found fallback and let the Worker choose JSON versus page 404s;
+check the relevant navigation compatibility setting. Use `run_worker_first` only
+for narrow routes proved to need it, not `/` or all `/api/*`. If the matrix fails,
+resolve the minimal routing exception before proceeding rather than silently
+sending every successful read through billed Worker code.
 
 Serve JSON content types, stable machine-readable errors, appropriate cache
 validators and browser CORS support. Return 404 for unknown entries/releases and,
 where rate limits are applied, 429 with Retry-After. No HTML challenge pages or
 CAPTCHA gates in JSON responses.
-Set these response contracts in Worker code before serving the asset response.
+Generate `_headers` for successful static responses and `_redirects` for the
+root 308. Set corresponding headers separately on Worker-generated errors and
+OPTIONS responses; `_headers` does not apply to them. Test effective cache headers
+for overlapping rules so short current-data caching cannot override release caching.
 Read responses allow cross-origin GET/HEAD/OPTIONS without cookies. Same-origin
 site forms do not need a separate cross-origin submission flow. Use named cache
 policy constants: immutable versioned data has one-year browser caching with
@@ -536,7 +559,11 @@ Use CDN caching and the host's available traffic/abuse controls for public reads
 Document caching, bulk downloads and offline use to reduce repeat requests.
 Monitor aggregate traffic, error rates, bandwidth/cost and cache behaviour. Add
 stricter read rate limits or reconsider access policy if real load/abuse warrants
-it. Do not build an API-token service or credential store pre-emptively.
+it. Prefer a compatible Cloudflare WAF rule for read protection rather than adding
+a Worker invocation to every successful read. Verify the actual plan/rule supports
+the required machine-readable response and Retry-After contract before enabling it.
+Do not build an API-token service or credential store pre-emptively. Missing paths,
+form submissions and other code-handled requests still consume Worker resources.
 
 ### Contribution submissions
 
@@ -570,16 +597,59 @@ Serialize concurrent attempts, recording states such as received, verified,
 delivery-in-progress, delivered and outcome-unknown. Verify hCaptcha before first
 acceptance; do not revalidate its already-used proof merely to acknowledge a
 previously accepted identical request. New/unverified attempts need a valid proof.
-The record stores only data needed for private delivery/recovery and has an
-explicit retention policy; do not log plaintext email, payload or proof.
+The record stores only data needed for private delivery/recovery; do not log
+plaintext email, payload or proof. See the fixed retention policy below.
 
 Add an opaque request marker to private triage issues. Save the returned issue
 reference after a confirmed GitHub response. A timeout/crash after sending a
 creation request is **outcome unknown**, not permission to send another POST.
-Keep the intent recoverable, suspend automatic re-creation and require maintainer
-reconciliation before requeueing. GitHub search visibility and Workers KV cannot
-establish that a timed-out issue was not created. Do not promise distributed
-exactly-once delivery: tests prove retry deduplication and safe uncertainty handling.
+Keep the intent recoverable and suspend automatic re-creation. A bounded background
+reconciler can list the private repository's normal issue endpoint with `state=all`,
+an overlapping `since` window and complete pagination, excluding pull requests.
+Match the exact request marker. A positive match repairs the saved issue reference
+and marks delivery confirmed; absence is not proof that no issue was created and
+must not trigger another creation POST. Do not use the delayed search endpoint
+or Workers KV as a uniqueness guarantee. The triage repository is dedicated to
+intake issues; a marker match remains required even if another issue appears there.
+
+Register each intent in a small operational queue-index Durable Object before
+sending any GitHub creation request. The index contains opaque IDs/timestamps,
+not contact data; per-request state remains authoritative. This makes outstanding
+intents discoverable even if a process crashes before updating the index's status.
+Schedule reconciliation through Durable Object alarms with bounded backoff.
+
+Provide a maintainer-only authenticated admin tool to list pending/unknown states,
+retry a read-only reconciliation, attach a positively verified issue reference,
+cancel an intent or explicitly requeue it after investigation. Resolution actions
+check the current state and are recorded without private payloads. Keep this
+interface inaccessible to public read clients; admin authentication does not
+introduce catalogue user accounts or API read tokens. Document the admin workflow
+and daily queue check, and require an operational alert channel before launch for
+unresolved delivery/approaching expiry. The public pending response is 202 with
+an opaque reference and “Request received; delivery confirmation pending.” A
+confirmed response may say the request was received for private review; neither
+response exposes the private issue URL. No distributed exactly-once claim is made.
+
+### Retention
+
+Durable Object request records, payloads, optional emails and index entries have
+a **30-day maximum lifetime from first acceptance**, including undelivered and
+outcome-unknown requests. Retries do not extend it. Use alarms for reconciliation
+and expiry, alert the maintainer seven days before unresolved data expires, and
+purge the record at the deadline. The receipt states its expiry; retry deduplication
+is bounded by this retention window. After expiry, the UI explains that a genuinely
+new submission needs a fresh proof and request key rather than promising an old
+receipt can be recovered indefinitely. Raw CAPTCHA proofs are never persisted.
+
+Store the structured optional reply email only in private operational state,
+not in the GitHub issue. Maintainers can retrieve it through the authenticated
+tool during that 30-day window. Private triage issues contain proposal text and
+the opaque request marker, and follow a separate policy: retain while under review,
+then delete 30 days after closure through the maintainer's administrative workflow.
+Deleting DO records does not delete GitHub issues. Explain GitHub's separate service/
+backup retention in the privacy information; do not promise end-to-end hard deletion
+from all provider copies after 30 days. Keep this workflow out of the intake App's
+minimal permissions rather than silently granting repository administration.
 
 Keep thresholds, allowed origins, sitekey/domain configuration and body-size
 limits in named configuration. Treat edge rate limits as abuse mitigation rather
@@ -600,7 +670,8 @@ Use a SQLite-backed Durable Object namespace for operational submission state,
 with its strongly consistent storage APIs. This is not a catalogue SQL database,
 does not replace JSON records and does not create per-user catalogues. No Workers
 KV dependency is needed for submission deduplication. Use Wrangler configuration
-for assets, `/` and `/api/*` Worker-first routing, Durable Object bindings/migrations,
+for assets-first routing, `_headers`, `_redirects`, minimal code-required routes,
+Durable Object bindings/migrations,
 environment secrets and custom-domain deployment. Test the actual routing in
 Wrangler locally before launch, including missing assets, API errors and redirects.
 
@@ -608,8 +679,15 @@ Technical references:
 [Astro static endpoints](https://docs.astro.build/en/guides/endpoints/),
 [hCaptcha integration and server validation](https://docs.hcaptcha.com/),
 [Worker assets and routing](https://developers.cloudflare.com/workers/static-assets/binding/),
+[Static asset routing](https://developers.cloudflare.com/workers/static-assets/routing/worker-script/),
+[Static headers](https://developers.cloudflare.com/workers/static-assets/headers/),
+[Static redirects](https://developers.cloudflare.com/workers/static-assets/redirects/),
+[Static asset billing](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/),
+[Static asset limits](https://developers.cloudflare.com/workers/platform/limits/),
 [Durable Object storage](https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/),
 [GitHub App permissions](https://docs.github.com/en/apps/creating-github-apps/about-creating-github-apps/about-creating-github-apps),
+[Repository issue listing](https://docs.github.com/en/rest/issues/issues#list-repository-issues),
+[Semantic versioning](https://semver.org/),
 [Worker rate-limit behaviour](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/).
 
 ## Astro website
@@ -622,13 +700,22 @@ and legal pages. The language-neutral API remains `/api/v1/`. Redirect `/` to
 `/en/` without guessing a locale from each request; provide a visible language
 switcher, self-canonical URLs and language-alternate links. Set this before layout
 implementation so canonical links and entry URLs do not change later.
-Serve the root redirect from the Worker as HTTP 308, not an HTML-only redirect page.
+Serve the root HTTP 308 through `_redirects`, not an HTML-only redirect or a
+Worker invocation for every homepage visit. Verify it in the step-0 matrix.
 
 Launch requires reviewed German names/descriptions for the core Sports exercise
 set and all shared interface text. Define that set from the current exercise
 references and save it as an explicit review manifest; the rest of the full import
 may launch with the missing-translation state. Translations of technique meaning
-need review, not merely automated completion.
+need **the user's approval**, not merely automated completion or agent self-review.
+Begin review with representative fixtures, in batches of no more than ten core
+entries, and keep a manifest of pending/approved wording and source revisions.
+An agent can draft from the existing German dictionary and check consistency;
+only user confirmation marks new or changed text approved. Reuse an existing
+explicit approval only where its wording and movement meaning are unchanged.
+Request the first batch before the full import, continue independent work while
+waiting, and invalidate affected approvals when material wording changes. Unapproved
+core German is a publication stop, not a reason to block unrelated local work.
 
 When a selected-language name or description is missing, display a concise,
 localized missing-translation label in the corresponding place. Keep the entry
@@ -688,7 +775,7 @@ Build the site statically and deploy its output together with the generated API
 files through the single Worker boundary. Keep it separate from the existing
 Sports website and link between them. The Worker does not render catalogue data
 on demand or require accounts for reads.
-Hosting and custom-domain configuration are not part of this specification task.
+Production deployment, account changes and domain changes require a separate request.
 
 ### Legal pages and submission privacy
 

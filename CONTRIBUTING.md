@@ -35,6 +35,9 @@ are added to the source records and published for everyone.
 Site submissions are private until reviewed. You may include an email for a
 manual reply; it is optional and is excluded from public copies and catalogue
 exports. Accepted proposals may be published after private details are removed.
+The structured reply email stays in private request storage for at most 30 days,
+not in the GitHub issue. Private triage issues have their own retention policy,
+described in the site's privacy information.
 If you open an issue directly in the public GitHub repository, that issue is
 public immediately—please don't put private contact details there.
 
