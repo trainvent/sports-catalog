@@ -51,14 +51,14 @@ _Avoid_: Treating an unrecorded load as zero.
 
 **Force**:
 The catalogue's visible movement classification: pull, push, static or mixed.
-It is determined by the meaningful movement components, separately from muscles
-involved and user-defined training groups.
+Dynamic classifications follow the pull/push balance; static remains separate.
 _Avoid_: Muscle group, Library group.
 
-**Movement component**:
-A meaningful pulling, pushing or static part of a movement. Multiple components
-make its classification Mixed, without specifying their relative contribution.
-_Avoid_: Incidental stabilisation, a percentage of training volume.
+**Pull/push balance**:
+A rough movement estimate from 0 (entirely pull) to 10 (entirely push), shared by
+an exercise's variants unless a variant explicitly differs. An unknown balance
+is distinct from a balanced movement.
+_Avoid_: Measured muscle activation, a training-volume allocation, static as a midpoint.
 
 **Difficulty**:
 A planning coefficient for a variant, distinct from a person's reported effort

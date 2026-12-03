@@ -85,11 +85,12 @@ can represent failure at an ordinary variant. Missing results do not imply failu
 
 ### Fields and inheritance
 
-- Exercises: stable ID, translated names/descriptions, search aliases and source references.
+- Exercises: stable ID, translated names/descriptions, search aliases, default
+  pull/push balance, separate static classification and source references.
 - Equipment: stable ID, translated names/descriptions and source references where available.
 - Variants: stable ID, exercise ID, equipment IDs, execution/range references, measurement
-  unit, instructions, movement components, derived force classification, level,
-  primary/secondary muscles and source references.
+  unit, instructions, optional pull/push balance override, derived force classification,
+  level, primary/secondary muscles and source references.
 - Sports assumptions: variant ID, optional default difficulty and optional default
   weight factor. Keep consumer-specific coefficients separate from upstream facts.
 - Composite workouts: stable ID and ordered stations with variant IDs, work/rest
@@ -102,19 +103,29 @@ consistent rule for absent/inherited fields versus an explicitly empty list;
 unknown must not silently become zero, a guessed muscle or a guessed force.
 
 Force classification presents **Pull, Push, Static or Mixed**, independently of
-muscle lists and Library group IDs. Store the reviewed underlying movement
-components using pull, push and static. Derive a single-component classification
-from that component, or Mixed when at least two distinct components apply. Do not
-maintain classification as an independently editable duplicate of the components.
+muscle lists and Library group IDs. Store a curated integer **pull/push balance
+from 0 to 10 on the base exercise**: 0 is entirely pull, 10 entirely push, and
+intermediate values express a rough balance. The proposed Muscle-up base value
+is 3, representing the user's approximate 70% pull / 30% push estimate. This is
+editorial classification, not measured activation, force, work or time.
 
-A muscle-up can display Mixed with pull and push as its underlying components.
-It appears in Mixed browsing and in pull/push filters through those components.
-Only classify meaningful movement components: incidental stabilisation does not
-make every dynamic exercise Mixed. Leave ambiguous cases unclassified pending
-review; Mixed means known combined movements, not unknown classification.
-Do not infer percentage contributions or automatically allocate 50/50 training
-volume from the component list. Existing Sports analytics remain unchanged until
-their separately approved integration defines how to handle mixed movements.
+Variants inherit their exercise's balance by default. A variant may optionally
+store a different balance when a meaningful difference is reviewed; no variant
+overrides are required for the initial releases. Do not duplicate the base value
+onto every variant or create artificial differences to populate a field. Omission
+means inherit, explicit null means unknown, and zero is a valid known pull value.
+Exports expose the resolved value and whether it was inherited or overridden.
+
+Derive the spectrum marker and dynamic labels from that one resolved value:
+0 is Pull, 10 is Push, and 1–9 are Mixed. A mixed movement appears in both pull
+and push filters as well as Mixed browsing. Missing balance has no marker and
+remains unclassified; do not silently place it at 5. Retain Static as a separate
+movement property/classification, never the midpoint of the pull/push spectrum.
+Do not also maintain a redundant movement-component list for this classification.
+
+Do not automatically allocate training volume from the balance or interpret it
+as a muscle-activation percentage. Existing Sports analytics remain unchanged
+until their separately approved integration defines how to use this metadata.
 
 Level uses beginner, intermediate or expert. Translated labels never change
 stored values or IDs.
