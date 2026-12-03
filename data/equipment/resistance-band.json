@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "resistance-band",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Resistance band"
+  },
+  "description": {
+    "en": "An elastic band. Whether it assists or resists depends on the setup."
+  },
+  "sourceTerms": [
+    "bands"
+  ],
+  "sources": []
+}

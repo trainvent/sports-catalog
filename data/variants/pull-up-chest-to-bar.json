@@ -1,0 +1,47 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "pull-up-chest-to-bar",
+  "exerciseId": "pull-up",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Chest-to-bar pull-up"
+  },
+  "execution": "unknown",
+  "range": "pull-up-chest-to-bar",
+  "grip": "unknown",
+  "unit": "reps",
+  "countBasis": "bilateral",
+  "loadConvention": "added",
+  "level": "unknown",
+  "primaryMuscles": [
+    "lats"
+  ],
+  "secondaryMuscles": [
+    "biceps",
+    "middle-back"
+  ],
+  "setups": [
+    {
+      "setupId": "straight-bar",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "setupId": "straight-bar-band-assisted",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "setupId": "straight-bar-weighted-vest",
+      "reviewStatus": "reviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "sports",
+      "sourceId": "local:chest_to_bar_pull_up",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "templates/exercise-references.json"
+    }
+  ]
+}

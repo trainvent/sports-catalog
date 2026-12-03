@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trnvnt.com/schemas/v1/sports-assumptions.schema.json",
+  "title": "Sports assumptions",
+  "description": "Shared Sports planning coefficients, kept separate from upstream facts.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["profileVersion", "levelMapping", "entries"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "profileVersion": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "levelMapping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "beginner", "intermediate", "expert"],
+      "properties": {
+        "version": { "type": "string" },
+        "beginner": { "$ref": "#/$defs/difficulty" },
+        "intermediate": { "$ref": "#/$defs/difficulty" },
+        "expert": { "$ref": "#/$defs/difficulty" }
+      }
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["variantId", "setupId", "defaultDifficulty", "weightFactor", "provenance"],
+        "properties": {
+          "variantId": { "$ref": "common.schema.json#/$defs/id" },
+          "setupId": {
+            "description": "null applies to every reviewed compatible setup of the variant.",
+            "oneOf": [{ "$ref": "common.schema.json#/$defs/id" }, { "type": "null" }]
+          },
+          "defaultDifficulty": { "oneOf": [{ "$ref": "#/$defs/difficulty" }, { "type": "null" }] },
+          "weightFactor": { "oneOf": [{ "type": "number", "minimum": 0 }, { "type": "null" }] },
+          "provenance": { "$ref": "common.schema.json#/$defs/sourceRef" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "difficulty": { "type": "number", "minimum": 0, "maximum": 10 }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "fixed-bar-low",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Low fixed bar"
+  },
+  "equipment": [
+    "straight-bar"
+  ],
+  "resistance": {
+    "device": null,
+    "effect": "none"
+  },
+  "sources": []
+}

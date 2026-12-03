@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "source-bands",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Bands (source)"
+  },
+  "equipment": [
+    "resistance-band"
+  ],
+  "resistance": {
+    "device": "resistance-band",
+    "effect": "unknown"
+  },
+  "sourceTerms": [
+    "bands"
+  ],
+  "sources": []
+}

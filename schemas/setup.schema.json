@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trnvnt.com/schemas/v1/setup.schema.json",
+  "title": "Setup profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "status",
+    "reviewStatus",
+    "name",
+    "equipment",
+    "resistance",
+    "sources"
+  ],
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/lifecycle"
+    }
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "status": {
+      "$ref": "common.schema.json#/$defs/status"
+    },
+    "replacedBy": {
+      "$ref": "common.schema.json#/$defs/ids"
+    },
+    "reviewStatus": {
+      "$ref": "common.schema.json#/$defs/reviewStatus"
+    },
+    "name": {
+      "$ref": "common.schema.json#/$defs/localizedText"
+    },
+    "description": {
+      "$ref": "common.schema.json#/$defs/localizedText"
+    },
+    "equipment": {
+      "description": "Apparatus used; [] means none (bodyweight context).",
+      "oneOf": [
+        {
+          "$ref": "common.schema.json#/$defs/ids"
+        },
+        {
+          "const": "unknown"
+        }
+      ]
+    },
+    "resistance": {
+      "oneOf": [
+        {
+          "enum": [
+            "unknown",
+            "inapplicable"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "device",
+            "effect"
+          ],
+          "properties": {
+            "device": {
+              "oneOf": [
+                {
+                  "$ref": "common.schema.json#/$defs/id"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "effect": {
+              "enum": [
+                "assisting",
+                "resisting",
+                "none",
+                "unknown"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "device": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "effect": {
+                "const": "none"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "effect": {
+                "enum": [
+                  "assisting",
+                  "resisting",
+                  "unknown"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "description": "'inapplicable' when the equipment itself is the external load (for example kettlebells)."
+    },
+    "sourceTerms": {
+      "type": "array",
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "description": "Exact upstream equipment values explicitly equivalent to this setup."
+    },
+    "sources": {
+      "$ref": "common.schema.json#/$defs/sources"
+    }
+  }
+}

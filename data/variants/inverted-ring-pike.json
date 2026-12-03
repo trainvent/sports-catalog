@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "inverted-ring-pike",
+  "exerciseId": "inverted-ring-pike",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Inverted ring pike"
+  },
+  "execution": "unknown",
+  "range": "inverted-pike-straight-to-90",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "added",
+  "level": "unknown",
+  "setups": [
+    {
+      "setupId": "gymnastic-rings",
+      "reviewStatus": "reviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "sports",
+      "sourceId": "local:upside_down_hanging_shoulder_ab_work",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "templates/exercise-references.json"
+    }
+  ]
+}

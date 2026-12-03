@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "ez-curl-bar",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "EZ curl bar"
+  },
+  "sourceTerms": [
+    "e-z curl bar"
+  ],
+  "sources": []
+}

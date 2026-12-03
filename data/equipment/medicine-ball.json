@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "medicine-ball",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Medicine ball"
+  },
+  "sourceTerms": [
+    "medicine ball"
+  ],
+  "sources": []
+}

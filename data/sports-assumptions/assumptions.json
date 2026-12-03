@@ -1,0 +1,67 @@
+{
+  "$schema": "../../schemas/sports-assumptions.schema.json",
+  "profileVersion": "1.0.0",
+  "levelMapping": {
+    "version": "1",
+    "beginner": 2,
+    "intermediate": 6,
+    "expert": 9
+  },
+  "entries": [
+    {
+      "variantId": "muscle-up-bar",
+      "setupId": null,
+      "defaultDifficulty": 8,
+      "weightFactor": 0.04,
+      "provenance": {
+        "source": "sports",
+        "sourceId": "local:bar_muscle_up",
+        "relation": "local-definition",
+        "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+        "path": "templates/exercise-references.json"
+      }
+    },
+    {
+      "variantId": "mike-tyson-push-up",
+      "setupId": null,
+      "defaultDifficulty": 4,
+      "weightFactor": 0,
+      "provenance": {
+        "source": "sports",
+        "sourceId": "local:mike_tyson_push_up",
+        "relation": "local-definition",
+        "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+        "path": "tasks/archive/exercise-catalog-matches.md",
+        "note": "Approved: keep local, difficulty 4, factor 0."
+      }
+    },
+    {
+      "variantId": "inverted-ring-pike",
+      "setupId": null,
+      "defaultDifficulty": 5,
+      "weightFactor": null,
+      "provenance": {
+        "source": "sports",
+        "sourceId": "local:upside_down_hanging_shoulder_ab_work",
+        "relation": "local-definition",
+        "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+        "path": "tasks/archive/exercise-catalog-matches.md",
+        "note": "Approved: difficulty 5."
+      }
+    },
+    {
+      "variantId": "handstand-walk-strict",
+      "setupId": null,
+      "defaultDifficulty": null,
+      "weightFactor": 0,
+      "provenance": {
+        "source": "sports",
+        "sourceId": "local:strict_handstand_walk",
+        "relation": "local-definition",
+        "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+        "path": "templates/exercise-references.json",
+        "note": "No approved numerical difficulty yet."
+      }
+    }
+  ]
+}

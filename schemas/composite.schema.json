@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trnvnt.com/schemas/v1/composite.schema.json",
+  "title": "Composite workout",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "status", "reviewStatus", "name", "stations", "rounds", "sources"],
+  "allOf": [{ "$ref": "common.schema.json#/$defs/lifecycle" }],
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "$ref": "common.schema.json#/$defs/id" },
+    "status": { "$ref": "common.schema.json#/$defs/status" },
+    "replacedBy": { "$ref": "common.schema.json#/$defs/ids" },
+    "reviewStatus": { "$ref": "common.schema.json#/$defs/reviewStatus" },
+    "name": { "$ref": "common.schema.json#/$defs/localizedText" },
+    "description": { "$ref": "common.schema.json#/$defs/localizedText" },
+    "rounds": {
+      "description": "A fixed round count, or set per session by the prescription.",
+      "oneOf": [{ "type": "integer", "minimum": 1 }, { "const": "per-session" }]
+    },
+    "stations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["variantId", "setupId", "workSeconds", "restSeconds"],
+        "properties": {
+          "variantId": { "$ref": "common.schema.json#/$defs/id" },
+          "setupId": { "$ref": "common.schema.json#/$defs/id" },
+          "workSeconds": { "type": "integer", "minimum": 1 },
+          "restSeconds": { "type": "integer", "minimum": 0 },
+          "repetitionRule": { "$ref": "common.schema.json#/$defs/localizedText" }
+        }
+      }
+    },
+    "sources": { "$ref": "common.schema.json#/$defs/sources" }
+  }
+}

@@ -1,0 +1,286 @@
+import { readdir, readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { Ajv2020 } from 'ajv/dist/2020.js';
+import addFormatsModule from 'ajv-formats';
+import { LOCALES } from '../config.ts';
+import type { Catalog, LocalizedText, ReviewEntry, Variant } from './types.ts';
+
+const SCHEMA_DIR = 'schemas';
+const SCHEMA_ID_BASE = 'https://trnvnt.com/schemas/v1/';
+const addFormats = addFormatsModule as unknown as (ajv: Ajv2020) => void;
+
+export interface ValidationIssue {
+  where: string;
+  message: string;
+}
+
+const RECORD_SCHEMAS = {
+  exercises: 'exercise',
+  variants: 'variant',
+  setups: 'setup',
+  equipment: 'equipment',
+  composites: 'composite',
+} as const;
+
+export async function createSchemaValidator(schemaDir = SCHEMA_DIR) {
+  const ajv = new Ajv2020({ allErrors: true, strict: true, strictTypes: false, strictRequired: false, allowUnionTypes: true });
+  addFormats(ajv);
+  for (const file of (await readdir(schemaDir)).filter((f) => f.endsWith('.schema.json')).sort()) {
+    ajv.addSchema(JSON.parse(await readFile(join(schemaDir, file), 'utf8')));
+  }
+  return (schema: string, value: unknown, where: string): ValidationIssue[] => {
+    const validate = ajv.getSchema(`${SCHEMA_ID_BASE}${schema}.schema.json`);
+    if (!validate) throw new Error(`Unknown schema ${schema}`);
+    if (validate(value)) return [];
+    return (validate.errors ?? []).map((e) => ({ where, message: `${e.instancePath || '/'} ${e.message}` }));
+  };
+}
+
+export async function validateCatalog(catalog: Catalog, schemaDir = SCHEMA_DIR): Promise<ValidationIssue[]> {
+  const check = await createSchemaValidator(schemaDir);
+  const issues: ValidationIssue[] = [];
+  for (const [key, schema] of Object.entries(RECORD_SCHEMAS)) {
+    for (const record of catalog[key as keyof typeof RECORD_SCHEMAS]) {
+      issues.push(...check(schema, record, `${key}/${record.id}`));
+    }
+  }
+  issues.push(...check('vocabulary', catalog.vocabulary, 'vocabulary'));
+  issues.push(...check('sports-assumptions', catalog.assumptions, 'sports-assumptions'));
+  issues.push(...check('translation-review', catalog.review, 'translations/review'));
+  if (issues.length) return issues; // reference checks assume well-formed records
+  issues.push(...checkReferences(catalog));
+  issues.push(...checkSources(catalog));
+  issues.push(...checkTranslations(catalog));
+  return issues;
+}
+
+function index<T extends { id: string }>(records: T[], kind: string, issues: ValidationIssue[]): Map<string, T> {
+  const map = new Map<string, T>();
+  for (const record of records) {
+    if (map.has(record.id)) issues.push({ where: `${kind}/${record.id}`, message: 'duplicate ID' });
+    map.set(record.id, record);
+  }
+  return map;
+}
+
+function checkReferences(catalog: Catalog): ValidationIssue[] {
+  const issues: ValidationIssue[] = [];
+  const exercises = index(catalog.exercises, 'exercises', issues);
+  const variants = index(catalog.variants, 'variants', issues);
+  const setups = index(catalog.setups, 'setups', issues);
+  const equipment = index(catalog.equipment, 'equipment', issues);
+  const composites = index(catalog.composites, 'composites', issues);
+  const v = catalog.vocabulary;
+  const muscles = index(v.muscles, 'vocabulary/muscles', issues);
+  const regions = index(v.regions, 'vocabulary/regions', issues);
+  const executions = index(v.executions, 'vocabulary/executions', issues);
+  const ranges = index(v.ranges, 'vocabulary/ranges', issues);
+  const tags = index(v.tags, 'vocabulary/tags', issues);
+
+  const ref = (where: string, what: string, id: string, map: Map<string, unknown>) => {
+    if (!map.has(id)) issues.push({ where, message: `unknown ${what} "${id}"` });
+  };
+  const classified = (where: string, what: string, value: string, map: Map<string, unknown>) => {
+    if (value !== 'unknown' && value !== 'inapplicable') ref(where, what, value, map);
+  };
+  const muscleList = (where: string, list: string[] | 'unknown' | undefined) => {
+    if (Array.isArray(list)) for (const m of list) ref(where, 'muscle', m, muscles);
+  };
+  const replacements = (where: string, record: { replacedBy?: string[] }, map: Map<string, { status: string }>) => {
+    for (const id of record.replacedBy ?? []) {
+      ref(where, 'successor', id, map);
+      if (map.get(id)?.status === 'deprecated') issues.push({ where, message: `successor "${id}" is itself deprecated` });
+    }
+  };
+
+  for (const muscle of v.muscles) if (muscle.region) ref(`vocabulary/muscles/${muscle.id}`, 'region', muscle.region, regions);
+  for (const range of v.ranges) for (const id of range.exerciseIds ?? []) ref(`vocabulary/ranges/${range.id}`, 'exercise', id, exercises);
+
+  for (const e of catalog.exercises) {
+    const where = `exercises/${e.id}`;
+    for (const t of e.tags ?? []) ref(where, 'tag', t, tags);
+    muscleList(where, e.primaryMuscles);
+    muscleList(where, e.secondaryMuscles);
+    replacements(where, e, exercises);
+  }
+  const variantsByExercise = new Map<string, Variant[]>();
+  for (const variant of catalog.variants) {
+    const where = `variants/${variant.id}`;
+    ref(where, 'exercise', variant.exerciseId, exercises);
+    variantsByExercise.set(variant.exerciseId, [...(variantsByExercise.get(variant.exerciseId) ?? []), variant]);
+    classified(where, 'execution', variant.execution, executions);
+    classified(where, 'range', variant.range, ranges);
+    const range = ranges.get(variant.range);
+    if (range?.exerciseIds && !range.exerciseIds.includes(variant.exerciseId)) {
+      issues.push({ where, message: `range "${variant.range}" is not defined for exercise "${variant.exerciseId}"` });
+    }
+    for (const t of variant.tags ?? []) ref(where, 'tag', t, tags);
+    muscleList(where, variant.primaryMuscles);
+    muscleList(where, variant.secondaryMuscles);
+    replacements(where, variant, variants);
+    if (variant.unit !== 'reps' && variant.unit !== 'unknown' && variant.countBasis === 'bilateral') {
+      issues.push({ where, message: 'bilateral repetition counting applies only to repetitions' });
+    }
+    const seen = new Set<string>();
+    for (const pair of variant.setups) {
+      ref(where, 'setup', pair.setupId, setups);
+      if (seen.has(pair.setupId)) issues.push({ where, message: `duplicate compatible setup "${pair.setupId}"` });
+      seen.add(pair.setupId);
+      muscleList(`${where}/${pair.setupId}`, pair.primaryMuscles);
+      muscleList(`${where}/${pair.setupId}`, pair.secondaryMuscles);
+    }
+  }
+  for (const e of catalog.exercises) {
+    if (e.status === 'active' && !variantsByExercise.get(e.id)?.some((x) => x.status === 'active')) {
+      issues.push({ where: `exercises/${e.id}`, message: 'active exercise has no active movement variant' });
+    }
+  }
+  for (const s of catalog.setups) {
+    const where = `setups/${s.id}`;
+    if (Array.isArray(s.equipment)) for (const id of s.equipment) ref(where, 'equipment', id, equipment);
+    if (typeof s.resistance === 'object' && s.resistance.device) {
+      ref(where, 'resistance device', s.resistance.device, equipment);
+      if (Array.isArray(s.equipment) && !s.equipment.includes(s.resistance.device)) {
+        issues.push({ where, message: 'resistance device must also be listed as equipment' });
+      }
+    }
+    replacements(where, s, setups);
+  }
+  for (const e of catalog.equipment) replacements(`equipment/${e.id}`, e, equipment);
+  for (const c of catalog.composites) {
+    const where = `composites/${c.id}`;
+    replacements(where, c, composites);
+    c.stations.forEach((station, i) => {
+      const variant = variants.get(station.variantId);
+      if (!variant) return ref(`${where}/stations/${i}`, 'variant', station.variantId, variants);
+      if (!variant.setups.some((p) => p.setupId === station.setupId)) {
+        issues.push({ where: `${where}/stations/${i}`, message: `setup "${station.setupId}" is not a compatible setup of "${variant.id}"` });
+      }
+    });
+  }
+  const pairs = new Set<string>();
+  for (const entry of catalog.assumptions.entries) {
+    const where = `sports-assumptions/${entry.variantId}/${entry.setupId ?? '*'}`;
+    const variant = variants.get(entry.variantId);
+    if (!variant) {
+      ref(where, 'variant', entry.variantId, variants);
+      continue;
+    }
+    if (entry.setupId && !variant.setups.some((p) => p.setupId === entry.setupId)) {
+      issues.push({ where, message: `setup "${entry.setupId}" is not compatible with "${variant.id}"` });
+    }
+    const key = `${entry.variantId}|${entry.setupId}`;
+    if (pairs.has(key)) issues.push({ where, message: 'duplicate assumption entry' });
+    pairs.add(key);
+    for (const value of [entry.defaultDifficulty, entry.weightFactor]) {
+      if (value !== null && !Number.isFinite(value)) issues.push({ where, message: 'non-finite coefficient' });
+    }
+  }
+  return issues;
+}
+
+function checkSources(catalog: Catalog): ValidationIssue[] {
+  const issues: ValidationIssue[] = [];
+  const { source, records, snapshotSha256 } = catalog.upstream;
+  if (snapshotSha256 !== source.sha256) {
+    issues.push({ where: 'sources/free-exercise-db', message: `snapshot checksum ${snapshotSha256} != pinned ${source.sha256}` });
+  }
+  if (records.length !== source.entries) {
+    issues.push({ where: 'sources/free-exercise-db', message: `snapshot has ${records.length} records, pinned ${source.entries}` });
+  }
+  const upstreamIds = new Set(records.map((r) => r.id));
+  const accounted = new Set(catalog.accounting.map((a) => a.sourceId));
+  for (const id of upstreamIds) if (!accounted.has(id)) issues.push({ where: `sources/free-exercise-db/${id}`, message: 'upstream record not accounted for' });
+  const exactClaims = new Map<string, string[]>();
+  const all = [...catalog.exercises, ...catalog.variants, ...catalog.setups, ...catalog.equipment, ...catalog.composites];
+  for (const record of all) {
+    for (const ref of record.sources) {
+      if (ref.source !== 'free-exercise-db') continue;
+      if (!upstreamIds.has(ref.sourceId)) {
+        issues.push({ where: record.id, message: `unknown upstream source ID "${ref.sourceId}" (IDs are case-sensitive)` });
+      }
+    }
+  }
+  for (const variant of catalog.variants) {
+    if (variant.reviewStatus !== 'reviewed') continue;
+    for (const ref of variant.sources) {
+      if (ref.source === 'free-exercise-db' && ref.relation === 'exact') {
+        exactClaims.set(ref.sourceId, [...(exactClaims.get(ref.sourceId) ?? []), variant.id]);
+      }
+    }
+  }
+  for (const [sourceId, ids] of exactClaims) {
+    if (ids.length > 1) issues.push({ where: `sources/free-exercise-db/${sourceId}`, message: `exact match claimed by several variants: ${ids.join(', ')}` });
+  }
+  return issues;
+}
+
+const LOCALIZED_FIELDS = ['name', 'description'] as const;
+
+/** German on catalogue records must be wording the user approved in the review manifest. */
+function checkTranslations(catalog: Catalog): ValidationIssue[] {
+  const issues: ValidationIssue[] = [];
+  const approved = new Map<string, ReviewEntry>();
+  const targets = new Set<string>();
+  for (const batch of catalog.review.batches) {
+    const batchTargets = new Set(batch.entries.map((e) => e.target));
+    if (batch.kind === 'entries' && batchTargets.size > 10) {
+      issues.push({ where: `translations/${batch.id}`, message: 'a review batch covers at most ten entries' });
+    }
+    if (batch.status === 'approved' && !batch.approvedOn) {
+      issues.push({ where: `translations/${batch.id}`, message: 'approved batch needs approvedOn and the approval reference' });
+    }
+    for (const entry of batch.entries) {
+      if (batch.status === 'approved') approved.set(`${entry.target}#${entry.field}`, entry);
+    }
+  }
+  const kinds = {
+    exercise: catalog.exercises,
+    variant: catalog.variants,
+    setup: catalog.setups,
+    equipment: catalog.equipment,
+    composite: catalog.composites,
+  } as const;
+  for (const [kind, records] of Object.entries(kinds)) {
+    for (const record of records) {
+      const target = `${kind}:${record.id}`;
+      targets.add(target);
+      for (const field of LOCALIZED_FIELDS) {
+        const text = record[field] as LocalizedText | undefined;
+        for (const locale of Object.keys(text ?? {})) {
+          if (!(LOCALES as readonly string[]).includes(locale)) issues.push({ where: target, message: `unsupported locale "${locale}"` });
+        }
+        if (!text?.de) continue;
+        const entry = approved.get(`${target}#${field}`);
+        if (!entry) issues.push({ where: target, message: `German ${field} has no approved review entry` });
+        else if (entry.de !== text.de || entry.en !== text.en) {
+          issues.push({ where: target, message: `German ${field} differs from the approved wording; request a new review` });
+        }
+      }
+    }
+  }
+  for (const core of catalog.review.coreSet) {
+    if (!targets.has(core.target)) issues.push({ where: 'translations/coreSet', message: `unknown target "${core.target}"` });
+  }
+  return issues;
+}
+
+/** Published IDs must stay resolvable: every ID in a retained release exists now. */
+export function checkRetainedIds(catalog: Catalog, released: Record<string, Set<string>>): ValidationIssue[] {
+  const current: Record<string, Set<string>> = {
+    exercises: new Set(catalog.exercises.map((r) => r.id)),
+    variants: new Set(catalog.variants.map((r) => r.id)),
+    setups: new Set(catalog.setups.map((r) => r.id)),
+    equipment: new Set(catalog.equipment.map((r) => r.id)),
+    composites: new Set(catalog.composites.map((r) => r.id)),
+  };
+  const issues: ValidationIssue[] = [];
+  for (const [kind, ids] of Object.entries(released)) {
+    for (const id of ids) {
+      if (!current[kind]?.has(id)) {
+        issues.push({ where: `${kind}/${id}`, message: 'published ID was removed; retire it with status "deprecated" and replacedBy' });
+      }
+    }
+  }
+  return issues;
+}

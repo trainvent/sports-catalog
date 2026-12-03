@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "assisted-pull-up-machine",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Assisted pull-up machine"
+  },
+  "description": {
+    "en": "A machine whose counterweight platform supports part of the body weight."
+  },
+  "sources": []
+}

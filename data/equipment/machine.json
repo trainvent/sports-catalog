@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "machine",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Machine (unspecified)"
+  },
+  "description": {
+    "en": "A machine the source does not identify further."
+  },
+  "sourceTerms": [
+    "machine"
+  ],
+  "sources": []
+}

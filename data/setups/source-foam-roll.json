@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "source-foam-roll",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Foam roll (source)"
+  },
+  "equipment": [
+    "foam-roller"
+  ],
+  "resistance": "unknown",
+  "sourceTerms": [
+    "foam roll"
+  ],
+  "sources": []
+}

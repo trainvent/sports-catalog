@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "source-cable",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Cable (source)"
+  },
+  "equipment": [
+    "cable-machine"
+  ],
+  "resistance": "unknown",
+  "sourceTerms": [
+    "cable"
+  ],
+  "sources": []
+}

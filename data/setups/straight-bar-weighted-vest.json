@@ -1,0 +1,18 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "straight-bar-weighted-vest",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Straight bar, weighted vest"
+  },
+  "equipment": [
+    "straight-bar",
+    "weighted-vest"
+  ],
+  "resistance": {
+    "device": "weighted-vest",
+    "effect": "resisting"
+  },
+  "sources": []
+}

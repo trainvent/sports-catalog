@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "straight-bar",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Straight bar"
+  },
+  "description": {
+    "en": "A fixed horizontal bar, such as a pull-up bar."
+  },
+  "sources": []
+}

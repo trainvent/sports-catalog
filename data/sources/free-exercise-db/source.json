@@ -1,0 +1,16 @@
+{
+  "id": "free-exercise-db",
+  "name": "Free Exercise DB",
+  "homepage": "https://github.com/yuhonas/free-exercise-db",
+  "revision": "f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5",
+  "sourceUrl": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/dist/exercises.json",
+  "licenseUrl": "https://raw.githubusercontent.com/yuhonas/free-exercise-db/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/LICENSE.md",
+  "license": "Unlicense",
+  "recordUrlTemplate": "https://github.com/yuhonas/free-exercise-db/blob/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/{sourceId}.json",
+  "snapshotFile": "exercises.json",
+  "licenseFile": "LICENSE.md",
+  "sha256": "5bb747e3fc658f095a60dcbf6d53c96627acdcc6ffb6fffde86f7e26995d40bf",
+  "entries": 876,
+  "provisionalIdPrefix": "fedb-",
+  "imagesImported": false
+}

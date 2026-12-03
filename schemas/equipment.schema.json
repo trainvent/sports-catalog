@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trnvnt.com/schemas/v1/equipment.schema.json",
+  "title": "Equipment",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "status", "reviewStatus", "name", "sources"],
+  "allOf": [{ "$ref": "common.schema.json#/$defs/lifecycle" }],
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "$ref": "common.schema.json#/$defs/id" },
+    "status": { "$ref": "common.schema.json#/$defs/status" },
+    "replacedBy": { "$ref": "common.schema.json#/$defs/ids" },
+    "reviewStatus": { "$ref": "common.schema.json#/$defs/reviewStatus" },
+    "name": { "$ref": "common.schema.json#/$defs/localizedText" },
+    "description": { "$ref": "common.schema.json#/$defs/localizedText" },
+    "sourceTerms": { "type": "array", "items": { "type": "string" }, "description": "Exact upstream equipment values that denote this record." },
+    "sources": { "$ref": "common.schema.json#/$defs/sources" }
+  }
+}

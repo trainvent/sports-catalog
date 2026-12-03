@@ -1,0 +1,187 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trnvnt.com/schemas/v1/variant.schema.json",
+  "title": "Movement variant",
+  "description": "Absent balance/muscles/instructions inherit from the exercise; null or \"unknown\" is explicitly unknown; [] is explicitly none.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "exerciseId",
+    "status",
+    "reviewStatus",
+    "name",
+    "execution",
+    "range",
+    "grip",
+    "unit",
+    "countBasis",
+    "loadConvention",
+    "level",
+    "setups",
+    "sources"
+  ],
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/lifecycle"
+    }
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "exerciseId": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "status": {
+      "$ref": "common.schema.json#/$defs/status"
+    },
+    "replacedBy": {
+      "$ref": "common.schema.json#/$defs/ids"
+    },
+    "reviewStatus": {
+      "$ref": "common.schema.json#/$defs/reviewStatus"
+    },
+    "name": {
+      "$ref": "common.schema.json#/$defs/localizedText"
+    },
+    "description": {
+      "$ref": "common.schema.json#/$defs/localizedText"
+    },
+    "execution": {
+      "$ref": "#/$defs/classified"
+    },
+    "range": {
+      "$ref": "#/$defs/classified"
+    },
+    "grip": {
+      "oneOf": [
+        {
+          "enum": [
+            "unknown",
+            "inapplicable"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "orientation": {
+              "enum": [
+                0,
+                0.5,
+                1
+              ]
+            },
+            "description": {
+              "$ref": "common.schema.json#/$defs/localizedText"
+            }
+          }
+        }
+      ]
+    },
+    "unit": {
+      "enum": [
+        "reps",
+        "seconds",
+        "metres",
+        "unknown"
+      ]
+    },
+    "countBasis": {
+      "enum": [
+        "bilateral",
+        "per-side",
+        "inapplicable",
+        "unknown"
+      ]
+    },
+    "loadConvention": {
+      "enum": [
+        "added",
+        "total-external",
+        "combined-pair",
+        "inapplicable",
+        "unknown"
+      ]
+    },
+    "level": {
+      "$ref": "common.schema.json#/$defs/level"
+    },
+    "balance": {
+      "$ref": "common.schema.json#/$defs/balance"
+    },
+    "tags": {
+      "$ref": "common.schema.json#/$defs/ids"
+    },
+    "primaryMuscles": {
+      "$ref": "common.schema.json#/$defs/muscles"
+    },
+    "secondaryMuscles": {
+      "$ref": "common.schema.json#/$defs/muscles"
+    },
+    "instructions": {
+      "$ref": "common.schema.json#/$defs/localizedList"
+    },
+    "setups": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "setupId",
+          "reviewStatus"
+        ],
+        "properties": {
+          "setupId": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "reviewStatus": {
+            "$ref": "common.schema.json#/$defs/reviewStatus"
+          },
+          "level": {
+            "$ref": "common.schema.json#/$defs/level"
+          },
+          "balance": {
+            "$ref": "common.schema.json#/$defs/balance"
+          },
+          "primaryMuscles": {
+            "$ref": "common.schema.json#/$defs/muscles"
+          },
+          "secondaryMuscles": {
+            "$ref": "common.schema.json#/$defs/muscles"
+          },
+          "note": {
+            "$ref": "common.schema.json#/$defs/localizedText"
+          },
+          "sources": {
+            "$ref": "common.schema.json#/$defs/sources"
+          }
+        }
+      }
+    },
+    "sources": {
+      "$ref": "common.schema.json#/$defs/sources"
+    }
+  },
+  "$defs": {
+    "classified": {
+      "anyOf": [
+        {
+          "enum": [
+            "unknown",
+            "inapplicable"
+          ]
+        },
+        {
+          "$ref": "common.schema.json#/$defs/id"
+        }
+      ]
+    }
+  }
+}

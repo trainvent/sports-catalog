@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "weighted-vest",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Weighted vest"
+  },
+  "sources": []
+}

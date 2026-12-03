@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "source-medicine-ball",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Medicine ball (source)"
+  },
+  "equipment": [
+    "medicine-ball"
+  ],
+  "resistance": "unknown",
+  "sourceTerms": [
+    "medicine ball"
+  ],
+  "sources": []
+}

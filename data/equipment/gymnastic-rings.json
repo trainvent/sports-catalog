@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "gymnastic-rings",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Gymnastic rings"
+  },
+  "description": {
+    "en": "A pair of freely hanging rings."
+  },
+  "sources": []
+}

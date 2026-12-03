@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "scapular-pull-up",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Scapular pull-up"
+  },
+  "description": {
+    "en": "From a hang, the body rises a few centimetres by depressing the shoulder blades, keeping the arms straight."
+  },
+  "balance": null,
+  "static": false,
+  "tags": [
+    "calisthenics"
+  ],
+  "sources": []
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "wall",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Wall"
+  },
+  "description": {
+    "en": "A solid wall used for support or balance."
+  },
+  "sources": []
+}

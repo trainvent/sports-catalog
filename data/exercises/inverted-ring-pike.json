@@ -1,0 +1,35 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "inverted-ring-pike",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Inverted ring pike"
+  },
+  "description": {
+    "en": "Hanging from rings with straight arms and the torso inverted, the hips fold from straight to 90° and return."
+  },
+  "balance": null,
+  "static": false,
+  "tags": [
+    "calisthenics",
+    "inverted"
+  ],
+  "sources": [
+    {
+      "source": "sports",
+      "sourceId": "local:upside_down_hanging_shoulder_ab_work",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "tasks/archive/exercise-catalog-matches.md",
+      "note": "User confirmed arms straight, torso inverted, hips folding from straight to 90°."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Hanging_Pike",
+      "relation": "related",
+      "note": "Starts from an upright hang; not equivalent."
+    }
+  ]
+}

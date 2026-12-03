@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "assisted-pull-up-machine",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Assisted pull-up machine"
+  },
+  "equipment": [
+    "assisted-pull-up-machine"
+  ],
+  "resistance": {
+    "device": "assisted-pull-up-machine",
+    "effect": "assisting"
+  },
+  "sources": []
+}

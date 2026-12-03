@@ -1,0 +1,39 @@
+{
+  "name": "sports-catalog",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "validate": "node scripts/validate.ts",
+    "build": "node scripts/build.ts",
+    "build:api": "node scripts/build.ts --api-only",
+    "dev": "npm run build && wrangler dev",
+    "typecheck": "tsc -p tsconfig.json && tsc -p worker/tsconfig.json",
+    "test": "vitest run --project node && vitest run --project worker",
+    "check:routing": "node scripts/check-routing.ts",
+    "check:releases": "node scripts/check-releases.ts",
+    "check:launch": "node scripts/check-launch.ts",
+    "release:cut": "node scripts/release-cut.ts",
+    "check": "npm run typecheck && npm run validate && npm test && npm run check:releases && npm run build && npm run check:routing"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.10.2",
+    "@cloudflare/workers-types": "^5.20261202.1",
+    "@types/node": "^24.19.4",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "astro": "^7.4.14",
+    "jose": "^6.2.19",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.170.0"
+  },
+  "allowScripts": {
+    "workerd@1.20260815.1": true,
+    "workerd@1.20261129.1": true,
+    "esbuild@0.28.1": true,
+    "esbuild@0.28.2": true
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "exercise-ball",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Exercise ball"
+  },
+  "sourceTerms": [
+    "exercise ball"
+  ],
+  "sources": []
+}

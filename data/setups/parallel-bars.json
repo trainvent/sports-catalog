@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "parallel-bars",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Parallel bars"
+  },
+  "equipment": [
+    "parallel-bars"
+  ],
+  "resistance": {
+    "device": null,
+    "effect": "none"
+  },
+  "sources": []
+}

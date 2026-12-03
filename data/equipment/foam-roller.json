@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "foam-roller",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Foam roller"
+  },
+  "sourceTerms": [
+    "foam roll"
+  ],
+  "sources": []
+}

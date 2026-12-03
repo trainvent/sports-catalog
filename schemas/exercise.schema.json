@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trnvnt.com/schemas/v1/exercise.schema.json",
+  "title": "Exercise",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "status",
+    "reviewStatus",
+    "familyStatus",
+    "name",
+    "balance",
+    "static",
+    "sources"
+  ],
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/lifecycle"
+    }
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "status": {
+      "$ref": "common.schema.json#/$defs/status"
+    },
+    "replacedBy": {
+      "$ref": "common.schema.json#/$defs/ids"
+    },
+    "reviewStatus": {
+      "$ref": "common.schema.json#/$defs/reviewStatus"
+    },
+    "familyStatus": {
+      "enum": [
+        "resolved",
+        "unresolved"
+      ]
+    },
+    "name": {
+      "$ref": "common.schema.json#/$defs/localizedText"
+    },
+    "description": {
+      "$ref": "common.schema.json#/$defs/localizedText"
+    },
+    "aliases": {
+      "$ref": "common.schema.json#/$defs/localizedList"
+    },
+    "balance": {
+      "$ref": "common.schema.json#/$defs/balance",
+      "description": "0 entirely pull \u2026 10 entirely push; null is unknown."
+    },
+    "static": {
+      "oneOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "const": "unknown"
+        }
+      ]
+    },
+    "tags": {
+      "$ref": "common.schema.json#/$defs/ids"
+    },
+    "primaryMuscles": {
+      "$ref": "common.schema.json#/$defs/muscles"
+    },
+    "secondaryMuscles": {
+      "$ref": "common.schema.json#/$defs/muscles"
+    },
+    "instructions": {
+      "$ref": "common.schema.json#/$defs/localizedList"
+    },
+    "sources": {
+      "$ref": "common.schema.json#/$defs/sources"
+    },
+    "sourceForce": {
+      "enum": [
+        "pull",
+        "push",
+        "static"
+      ],
+      "description": "Raw upstream force label of a provisional import; never converted into a balance."
+    }
+  }
+}

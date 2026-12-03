@@ -1,0 +1,56 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "dip-upright",
+  "exerciseId": "dip",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Parallel-bar dip (upright torso)"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "reps",
+  "countBasis": "bilateral",
+  "loadConvention": "added",
+  "level": "beginner",
+  "description": {
+    "en": "Upright torso with the elbows kept close to the body."
+  },
+  "primaryMuscles": [
+    "triceps"
+  ],
+  "secondaryMuscles": [
+    "chest",
+    "shoulders"
+  ],
+  "instructions": {
+    "en": [
+      "To get into the starting position, hold your body at arm's length with your arms nearly locked above the bars.",
+      "Now, inhale and slowly lower yourself downward. Your torso should remain upright and your elbows should stay close to your body. This helps to better focus on tricep involvement. Lower yourself until there is a 90 degree angle formed between the upper arm and forearm.",
+      "Then, exhale and push your torso back up using your triceps to bring your body back to the starting position.",
+      "Repeat the movement for the prescribed amount of repetitions."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "parallel-bars",
+      "reviewStatus": "reviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Dips_-_Triceps_Version",
+      "relation": "exact"
+    },
+    {
+      "source": "sports",
+      "sourceId": "Dips_-_Triceps_Version",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "templates/exercise-references.json",
+      "note": "Approved: upright torso, elbows close."
+    }
+  ]
+}

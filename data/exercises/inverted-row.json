@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "inverted-row",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Bar row"
+  },
+  "description": {
+    "en": "A horizontal pull with the heels on the floor, hanging beneath a fixed bar."
+  },
+  "balance": null,
+  "static": false,
+  "tags": [
+    "calisthenics"
+  ],
+  "sources": []
+}

@@ -1,0 +1,53 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "handstand-push-up-wall",
+  "exerciseId": "handstand-push-up",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Wall handstand push-up (back to wall)"
+  },
+  "execution": "unknown",
+  "range": "handstand-push-up-head-to-floor",
+  "grip": "unknown",
+  "unit": "reps",
+  "countBasis": "bilateral",
+  "loadConvention": "added",
+  "level": "expert",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "triceps"
+  ],
+  "instructions": {
+    "en": [
+      "With your back to the wall bend at the waist and place both hands on the floor at shoulder width.",
+      "Kick yourself up against the wall with your arms straight. Your body should be upside down with the arms and legs fully extended. Keep your whole body as straight as possible. Tip: If doing this for the first time, have a spotter help you. Also, make sure that you keep facing the wall with your head, rather than looking down.",
+      "Slowly lower yourself to the ground as you inhale until your head almost touches the floor. Tip: It is of utmost importance that you come down slow in order to avoid head injury.",
+      "Push yourself back up slowly as you exhale until your elbows are nearly locked.",
+      "Repeat for the recommended amount of repetitions."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "wall",
+      "reviewStatus": "reviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Handstand_Push-Ups",
+      "relation": "exact"
+    },
+    {
+      "source": "sports",
+      "sourceId": "Handstand_Push-Ups",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "templates/exercise-references.json",
+      "note": "Approved: back-to-wall, head-to-floor repetitions (Full-ROM wall HSPU)."
+    }
+  ]
+}

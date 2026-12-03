@@ -1,0 +1,14 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "two-kettlebells",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Two kettlebells"
+  },
+  "equipment": [
+    "kettlebell"
+  ],
+  "resistance": "inapplicable",
+  "sources": []
+}

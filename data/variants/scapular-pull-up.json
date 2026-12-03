@@ -1,0 +1,53 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "scapular-pull-up",
+  "exerciseId": "scapular-pull-up",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Scapular pull-up"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": {
+    "orientation": 1
+  },
+  "unit": "reps",
+  "countBasis": "bilateral",
+  "loadConvention": "added",
+  "level": "beginner",
+  "primaryMuscles": [
+    "traps"
+  ],
+  "secondaryMuscles": [
+    "lats",
+    "middle-back"
+  ],
+  "instructions": {
+    "en": [
+      "Take a pronated grip on a pull-up bar.",
+      "From a hanging position, raise yourself a few inches without using your arms. Do this by depressing your shoulder girdle in a reverse shrugging motion.",
+      "Pause at the completion of the movement, and then slowly return to the starting position before performing more repetitions."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "straight-bar",
+      "reviewStatus": "reviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Scapular_Pull-Up",
+      "relation": "exact"
+    },
+    {
+      "source": "sports",
+      "sourceId": "Scapular_Pull-Up",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "templates/exercise-references.json"
+    }
+  ]
+}

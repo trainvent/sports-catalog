@@ -1,0 +1,45 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "double-kettlebell-snatch",
+  "exerciseId": "double-kettlebell-snatch",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Double kettlebell snatch"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "reps",
+  "countBasis": "bilateral",
+  "loadConvention": "combined-pair",
+  "level": "expert",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "hamstrings",
+    "quadriceps"
+  ],
+  "instructions": {
+    "en": [
+      "Place two kettlebells behind your feet. Bend your knees and sit back to pick up the kettlebells.",
+      "Swing the kettlebells between your legs forcefully and reverse the direction.",
+      "Drive through with your hips and lock the ketttlebells overhead in one uninterrupted motion."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "two-kettlebells",
+      "reviewStatus": "reviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Double_Kettlebell_Snatch",
+      "relation": "exact"
+    }
+  ]
+}

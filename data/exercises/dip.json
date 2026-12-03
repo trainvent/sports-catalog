@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "dip",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Dip"
+  },
+  "description": {
+    "en": "A vertical press from support between two bars, lowering until the elbows bend and pressing back up."
+  },
+  "balance": null,
+  "static": false,
+  "tags": [
+    "calisthenics"
+  ],
+  "sources": []
+}

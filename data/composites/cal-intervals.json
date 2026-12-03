@@ -1,0 +1,49 @@
+{
+  "$schema": "../../schemas/composite.schema.json",
+  "id": "cal-intervals",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Cal-Intervals"
+  },
+  "description": {
+    "en": "A four-station circuit: 30 seconds of work and 20 seconds of rest per station. The number of rounds is set per session."
+  },
+  "rounds": "per-session",
+  "stations": [
+    {
+      "variantId": "pull-up",
+      "setupId": "straight-bar",
+      "workSeconds": 30,
+      "restSeconds": 20
+    },
+    {
+      "variantId": "mike-tyson-push-up",
+      "setupId": "no-equipment",
+      "workSeconds": 30,
+      "restSeconds": 20
+    },
+    {
+      "variantId": "double-kettlebell-snatch",
+      "setupId": "two-kettlebells",
+      "workSeconds": 30,
+      "restSeconds": 20
+    },
+    {
+      "variantId": "inverted-ring-pike",
+      "setupId": "gymnastic-rings",
+      "workSeconds": 30,
+      "restSeconds": 20
+    }
+  ],
+  "sources": [
+    {
+      "source": "sports",
+      "sourceId": "local:cal_intervals",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "src/model/composite-exercise-ids.json",
+      "note": "Stations and 30/20 timing per the approved review; no extra loaded-exercise multiplier applies to the whole composite."
+    }
+  ]
+}

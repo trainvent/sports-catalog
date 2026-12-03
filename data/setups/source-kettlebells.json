@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "source-kettlebells",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Kettlebells (source)"
+  },
+  "equipment": [
+    "kettlebell"
+  ],
+  "resistance": "unknown",
+  "sourceTerms": [
+    "kettlebells"
+  ],
+  "sources": []
+}

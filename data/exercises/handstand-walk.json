@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "handstand-walk",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Handstand walk"
+  },
+  "description": {
+    "en": "Walking on the hands in a freestanding handstand."
+  },
+  "balance": null,
+  "static": false,
+  "tags": [
+    "calisthenics",
+    "inverted"
+  ],
+  "sources": []
+}

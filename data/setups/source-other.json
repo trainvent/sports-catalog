@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "source-other",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Other equipment (source)"
+  },
+  "equipment": "unknown",
+  "resistance": "unknown",
+  "sourceTerms": [
+    "other"
+  ],
+  "sources": []
+}

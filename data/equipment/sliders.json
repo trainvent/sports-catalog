@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "sliders",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Sliders"
+  },
+  "description": {
+    "en": "Low-friction discs that slide along the floor."
+  },
+  "sources": []
+}

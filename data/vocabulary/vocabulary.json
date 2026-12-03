@@ -1,0 +1,474 @@
+{
+  "$schema": "../../schemas/vocabulary.schema.json",
+  "regions": [
+    {
+      "id": "chest",
+      "name": {
+        "en": "Chest",
+        "de": "Brust"
+      },
+      "views": [
+        "front"
+      ]
+    },
+    {
+      "id": "shoulders",
+      "name": {
+        "en": "Shoulders",
+        "de": "Schultern"
+      },
+      "views": [
+        "front",
+        "back"
+      ]
+    },
+    {
+      "id": "biceps",
+      "name": {
+        "en": "Biceps",
+        "de": "Bizeps"
+      },
+      "views": [
+        "front"
+      ]
+    },
+    {
+      "id": "triceps",
+      "name": {
+        "en": "Triceps",
+        "de": "Trizeps"
+      },
+      "views": [
+        "back"
+      ]
+    },
+    {
+      "id": "forearms",
+      "name": {
+        "en": "Forearms",
+        "de": "Unterarme"
+      },
+      "views": [
+        "front",
+        "back"
+      ]
+    },
+    {
+      "id": "upper-back",
+      "name": {
+        "en": "Upper back",
+        "de": "Oberer Rücken"
+      },
+      "views": [
+        "back"
+      ]
+    },
+    {
+      "id": "lats",
+      "name": {
+        "en": "Lats",
+        "de": "Latissimus"
+      },
+      "views": [
+        "back"
+      ]
+    },
+    {
+      "id": "lower-back",
+      "name": {
+        "en": "Lower back",
+        "de": "Unterer Rücken"
+      },
+      "views": [
+        "back"
+      ]
+    },
+    {
+      "id": "abs",
+      "name": {
+        "en": "Abs",
+        "de": "Bauch"
+      },
+      "views": [
+        "front"
+      ]
+    },
+    {
+      "id": "glutes",
+      "name": {
+        "en": "Glutes",
+        "de": "Gesäß"
+      },
+      "views": [
+        "back"
+      ]
+    },
+    {
+      "id": "quads",
+      "name": {
+        "en": "Quads",
+        "de": "Quadrizeps"
+      },
+      "views": [
+        "front"
+      ]
+    },
+    {
+      "id": "hamstrings",
+      "name": {
+        "en": "Hamstrings",
+        "de": "Beinbeuger"
+      },
+      "views": [
+        "back"
+      ]
+    },
+    {
+      "id": "calves",
+      "name": {
+        "en": "Calves",
+        "de": "Waden"
+      },
+      "views": [
+        "front",
+        "back"
+      ]
+    },
+    {
+      "id": "neck",
+      "name": {
+        "en": "Neck",
+        "de": "Nacken"
+      },
+      "views": [
+        "front",
+        "back"
+      ]
+    },
+    {
+      "id": "inner-thigh",
+      "name": {
+        "en": "Inner thigh",
+        "de": "Innenschenkel"
+      },
+      "views": [
+        "front"
+      ]
+    },
+    {
+      "id": "outer-thigh",
+      "name": {
+        "en": "Outer thigh",
+        "de": "Außenschenkel"
+      },
+      "views": [
+        "front",
+        "back"
+      ]
+    }
+  ],
+  "muscles": [
+    {
+      "id": "abdominals",
+      "name": {
+        "en": "Abdominals",
+        "de": "Bauchmuskeln"
+      },
+      "region": "abs",
+      "sourceTerms": [
+        "abdominals"
+      ]
+    },
+    {
+      "id": "abductors",
+      "name": {
+        "en": "Abductors",
+        "de": "Abduktoren"
+      },
+      "region": "outer-thigh",
+      "sourceTerms": [
+        "abductors"
+      ]
+    },
+    {
+      "id": "adductors",
+      "name": {
+        "en": "Adductors",
+        "de": "Adduktoren"
+      },
+      "region": "inner-thigh",
+      "sourceTerms": [
+        "adductors"
+      ]
+    },
+    {
+      "id": "biceps",
+      "name": {
+        "en": "Biceps",
+        "de": "Bizeps"
+      },
+      "region": "biceps",
+      "sourceTerms": [
+        "biceps"
+      ]
+    },
+    {
+      "id": "calves",
+      "name": {
+        "en": "Calves",
+        "de": "Waden"
+      },
+      "region": "calves",
+      "sourceTerms": [
+        "calves"
+      ]
+    },
+    {
+      "id": "chest",
+      "name": {
+        "en": "Chest",
+        "de": "Brust"
+      },
+      "region": "chest",
+      "sourceTerms": [
+        "chest"
+      ]
+    },
+    {
+      "id": "forearms",
+      "name": {
+        "en": "Forearms",
+        "de": "Unterarme"
+      },
+      "region": "forearms",
+      "sourceTerms": [
+        "forearms"
+      ]
+    },
+    {
+      "id": "glutes",
+      "name": {
+        "en": "Glutes",
+        "de": "Gesäßmuskeln"
+      },
+      "region": "glutes",
+      "sourceTerms": [
+        "glutes"
+      ]
+    },
+    {
+      "id": "hamstrings",
+      "name": {
+        "en": "Hamstrings",
+        "de": "Beinbeuger"
+      },
+      "region": "hamstrings",
+      "sourceTerms": [
+        "hamstrings"
+      ]
+    },
+    {
+      "id": "lats",
+      "name": {
+        "en": "Lats",
+        "de": "Latissimus"
+      },
+      "region": "lats",
+      "sourceTerms": [
+        "lats"
+      ]
+    },
+    {
+      "id": "lower-back",
+      "name": {
+        "en": "Lower back",
+        "de": "Unterer Rücken"
+      },
+      "region": "lower-back",
+      "sourceTerms": [
+        "lower back"
+      ]
+    },
+    {
+      "id": "middle-back",
+      "name": {
+        "en": "Middle back",
+        "de": "Mittlerer Rücken"
+      },
+      "region": "upper-back",
+      "sourceTerms": [
+        "middle back"
+      ]
+    },
+    {
+      "id": "neck",
+      "name": {
+        "en": "Neck",
+        "de": "Nacken"
+      },
+      "region": "neck",
+      "sourceTerms": [
+        "neck"
+      ]
+    },
+    {
+      "id": "quadriceps",
+      "name": {
+        "en": "Quadriceps",
+        "de": "Quadrizeps"
+      },
+      "region": "quads",
+      "sourceTerms": [
+        "quadriceps"
+      ]
+    },
+    {
+      "id": "shoulders",
+      "name": {
+        "en": "Shoulders",
+        "de": "Schultern"
+      },
+      "region": "shoulders",
+      "sourceTerms": [
+        "shoulders"
+      ]
+    },
+    {
+      "id": "traps",
+      "name": {
+        "en": "Traps",
+        "de": "Trapezmuskel"
+      },
+      "region": "upper-back",
+      "sourceTerms": [
+        "traps"
+      ]
+    },
+    {
+      "id": "triceps",
+      "name": {
+        "en": "Triceps",
+        "de": "Trizeps"
+      },
+      "region": "triceps",
+      "sourceTerms": [
+        "triceps"
+      ]
+    }
+  ],
+  "executions": [
+    {
+      "id": "strict",
+      "name": {
+        "en": "Strict",
+        "de": "Strikt"
+      },
+      "description": {
+        "en": "Performed without a kip or swing to generate momentum."
+      }
+    },
+    {
+      "id": "kipping",
+      "name": {
+        "en": "Kipping",
+        "de": "Mit Kipp"
+      },
+      "description": {
+        "en": "Uses a deliberate swing of the legs and hips to generate momentum."
+      }
+    },
+    {
+      "id": "straight-body",
+      "name": {
+        "en": "Straight body",
+        "de": "Gestreckter Körper"
+      },
+      "description": {
+        "en": "The body is kept straight throughout, without arching or piking."
+      }
+    }
+  ],
+  "ranges": [
+    {
+      "id": "muscle-up-full",
+      "name": {
+        "en": "Full muscle-up",
+        "de": "Voller Muscle-up"
+      },
+      "description": {
+        "en": "From a straight-arm hang, through the transition, to straight-arm support above the apparatus."
+      },
+      "exerciseIds": [
+        "muscle-up"
+      ]
+    },
+    {
+      "id": "pull-up-chest-to-bar",
+      "name": {
+        "en": "Chest to bar",
+        "de": "Brust zur Stange"
+      },
+      "description": {
+        "en": "From a straight-arm hang until the chest touches the bar."
+      },
+      "exerciseIds": [
+        "pull-up"
+      ]
+    },
+    {
+      "id": "handstand-push-up-head-to-floor",
+      "name": {
+        "en": "Head to floor",
+        "de": "Kopf zum Boden"
+      },
+      "description": {
+        "en": "From straight arms in a handstand, lowering until the head nearly touches the floor, then pressing back to straight arms."
+      },
+      "exerciseIds": [
+        "handstand-push-up"
+      ]
+    },
+    {
+      "id": "inverted-pike-straight-to-90",
+      "name": {
+        "en": "Straight to 90° hips",
+        "de": "Gestreckt bis 90° Hüfte"
+      },
+      "description": {
+        "en": "Arms straight with the torso inverted; the hips fold from straight to 90° and return."
+      },
+      "exerciseIds": [
+        "inverted-ring-pike"
+      ]
+    }
+  ],
+  "tags": [
+    {
+      "id": "calisthenics",
+      "name": {
+        "en": "Calisthenics",
+        "de": "Calisthenics"
+      }
+    },
+    {
+      "id": "inverted",
+      "name": {
+        "en": "Inverted",
+        "de": "Kopfüber"
+      },
+      "description": {
+        "en": "Performed upside down."
+      }
+    },
+    {
+      "id": "ballistic",
+      "name": {
+        "en": "Ballistic",
+        "de": "Ballistisch"
+      },
+      "description": {
+        "en": "Moves a load explosively through the full motion."
+      }
+    }
+  ]
+}

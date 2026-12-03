@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trnvnt.com/schemas/v1/translation-review.schema.json",
+  "title": "German translation review",
+  "description": "Agents draft; only the user approves. Records may carry German only once approved here.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "coreSet",
+    "batches"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "coreSet": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "target",
+          "sportsIds"
+        ],
+        "properties": {
+          "target": {
+            "$ref": "#/$defs/target"
+          },
+          "sportsIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "batches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "kind",
+          "status",
+          "requestedOn",
+          "entries"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "pending",
+              "approved",
+              "changes-requested"
+            ]
+          },
+          "requestedOn": {
+            "type": "string",
+            "format": "date"
+          },
+          "approvedOn": {
+            "type": "string",
+            "format": "date"
+          },
+          "approval": {
+            "type": "string",
+            "description": "Where/how the user approved, verbatim reference."
+          },
+          "entries": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "target",
+                "field",
+                "en",
+                "de"
+              ],
+              "properties": {
+                "target": {
+                  "$ref": "#/$defs/target"
+                },
+                "field": {
+                  "enum": [
+                    "name",
+                    "description"
+                  ]
+                },
+                "en": {
+                  "type": "string"
+                },
+                "de": {
+                  "type": "string"
+                },
+                "draftSource": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "kind": {
+            "enum": [
+              "entries",
+              "ui"
+            ]
+          },
+          "uiDictionarySha256": {
+            "type": "string",
+            "description": "For ui batches: SHA-256 of the German UI dictionary and vocabulary labels that were approved."
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "target": {
+      "type": "string",
+      "pattern": "^(exercise|variant|setup|equipment|composite):[a-z0-9]+(?:-[a-z0-9]+)*$"
+    }
+  }
+}

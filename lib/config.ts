@@ -1,0 +1,27 @@
+export const SITE_ORIGIN = 'https://trnvnt.com';
+export const LOCALES = ['en', 'de'] as const;
+export type Locale = (typeof LOCALES)[number];
+export const DEFAULT_LOCALE: Locale = 'en';
+
+export const API_BASE = '/api/v1';
+export const API_VERSION = 'v1';
+export const REQUESTS_PATH = '/api/requests';
+export const ADMIN_PATH = '/api/admin';
+
+export const SCHEMA_VERSION = '1.0.0';
+export const DATA_RELEASE = '0.1.0';
+export const SPORTS_PROFILE_VERSION = '1.0.0';
+export const LEVEL_DIFFICULTY_MAPPING_VERSION = '1';
+
+// Real repository URLs are a launch blocker; scripts/check-launch.ts reports them.
+export const PUBLIC_REPOSITORY_URL = 'https://github.com/OWNER/sports-catalog';
+export const PUBLIC_ISSUES_URL = `${PUBLIC_REPOSITORY_URL}/issues`;
+export const SPORTS_SITE_URL = 'https://sports.trainvent.com';
+
+export const CACHE_IMMUTABLE = 'public, max-age=31536000, immutable';
+export const CACHE_CURRENT = 'public, max-age=300, must-revalidate';
+export const CACHE_NONE = 'no-store';
+
+export const MAX_STATIC_ASSET_BYTES = 25 * 1024 * 1024;
+
+export const SUPPORTED_READ_METHODS = ['GET', 'HEAD', 'OPTIONS'] as const;

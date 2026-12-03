@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sports-catalog",
+  "main": "worker/src/index.ts",
+  "compatibility_date": "2026-12-01",
+  // Only the custom domain serves the site; alternate hostnames must not expose /api/admin.
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "trnvnt.com", "custom_domain": true }],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // No global fallback: unmatched paths reach the Worker, which picks JSON or HTML 404s.
+    "not_found_handling": "none",
+    "html_handling": "auto-trailing-slash"
+  },
+  "observability": { "enabled": true }
+}

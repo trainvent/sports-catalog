@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "handstand-push-up",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Handstand push-up"
+  },
+  "description": {
+    "en": "A vertical press in a handstand."
+  },
+  "balance": null,
+  "static": false,
+  "tags": [
+    "calisthenics",
+    "inverted"
+  ],
+  "sources": []
+}

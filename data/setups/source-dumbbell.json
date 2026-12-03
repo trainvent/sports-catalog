@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "source-dumbbell",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Dumbbell (source)"
+  },
+  "equipment": [
+    "dumbbell"
+  ],
+  "resistance": "unknown",
+  "sourceTerms": [
+    "dumbbell"
+  ],
+  "sources": []
+}

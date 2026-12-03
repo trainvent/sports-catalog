@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "wall-handstand",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Wall handstand"
+  },
+  "description": {
+    "en": "A handstand hold using a wall for balance."
+  },
+  "balance": null,
+  "static": true,
+  "tags": [
+    "calisthenics",
+    "inverted"
+  ],
+  "sources": []
+}

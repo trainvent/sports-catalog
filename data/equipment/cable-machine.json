@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "cable-machine",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Cable machine"
+  },
+  "sourceTerms": [
+    "cable"
+  ],
+  "sources": []
+}

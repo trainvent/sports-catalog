@@ -1,0 +1,18 @@
+{
+  "id": "sports",
+  "name": "Sports Obsidian plugin (private)",
+  "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+  "note": "Read-only development input from SPORTS_SOURCE_ROOT. The repository is private: only approved movement definitions are copied here, with their relative paths. Personal goals, schedules, results and plugin code are not transferred.",
+  "files": {
+    "exercise-references.json": "templates/exercise-references.json"
+  },
+  "consultedPaths": [
+    "templates/exercise-references.json",
+    "tasks/archive/exercise-catalog-matches.md",
+    "docs/dev/exercise-catalog.md",
+    "templates/exercise-groups.json",
+    "src/model/composite-exercise-ids.json",
+    "src/data/exercise-catalog-source.json",
+    "templates/de.json"
+  ]
+}

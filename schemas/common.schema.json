@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trnvnt.com/schemas/v1/common.schema.json",
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$", "maxLength": 120 },
+    "ids": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true },
+    "locale": { "enum": ["en", "de"] },
+    "localizedText": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/locale" },
+      "additionalProperties": { "type": "string", "minLength": 1 },
+      "required": ["en"]
+    },
+    "localizedList": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/locale" },
+      "additionalProperties": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+      "required": ["en"]
+    },
+    "status": { "enum": ["active", "deprecated"] },
+    "reviewStatus": { "enum": ["reviewed", "unreviewed"] },
+    "lifecycle": {
+      "if": { "properties": { "status": { "const": "deprecated" } }, "required": ["status"] },
+      "then": { "required": ["replacedBy"], "properties": { "replacedBy": { "minItems": 1 } } },
+      "else": { "not": { "required": ["replacedBy"] } }
+    },
+    "level": { "enum": ["beginner", "intermediate", "expert", "unknown"] },
+    "muscles": {
+      "oneOf": [
+        { "$ref": "#/$defs/ids" },
+        { "const": "unknown" }
+      ]
+    },
+    "balance": {
+      "oneOf": [
+        { "type": "integer", "minimum": 0, "maximum": 10 },
+        { "type": "null" }
+      ]
+    },
+    "sourceRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "sourceId", "relation"],
+      "properties": {
+        "source": { "enum": ["free-exercise-db", "sports"] },
+        "sourceId": { "type": "string", "minLength": 1 },
+        "relation": { "enum": ["exact", "related", "local-definition"] },
+        "revision": { "type": "string" },
+        "path": { "type": "string" },
+        "note": { "type": "string" }
+      }
+    },
+    "sources": { "type": "array", "items": { "$ref": "#/$defs/sourceRef" } }
+  }
+}

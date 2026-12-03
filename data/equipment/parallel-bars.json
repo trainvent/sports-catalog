@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "parallel-bars",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Parallel bars"
+  },
+  "description": {
+    "en": "Two parallel horizontal bars at hip height or higher."
+  },
+  "sources": []
+}

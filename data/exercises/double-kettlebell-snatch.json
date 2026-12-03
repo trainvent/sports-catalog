@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "double-kettlebell-snatch",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Double kettlebell snatch"
+  },
+  "description": {
+    "en": "Two kettlebells swung from between the legs and locked out overhead together in one motion."
+  },
+  "balance": null,
+  "static": false,
+  "tags": [
+    "ballistic"
+  ],
+  "sources": [
+    {
+      "source": "sports",
+      "sourceId": "Double_Kettlebell_Snatch",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "templates/exercise-references.json",
+      "note": "Sports station formerly named Manmaker; the user clarified two kettlebells lifted together overhead, like a snatch."
+    }
+  ]
+}

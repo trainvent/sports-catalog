@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "source-e-z-curl-bar",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "E-Z curl bar (source)"
+  },
+  "equipment": [
+    "ez-curl-bar"
+  ],
+  "resistance": "unknown",
+  "sourceTerms": [
+    "e-z curl bar"
+  ],
+  "sources": []
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "dip-belt",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Dip belt"
+  },
+  "description": {
+    "en": "A belt for hanging added weight from the hips."
+  },
+  "sources": []
+}

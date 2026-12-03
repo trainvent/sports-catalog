@@ -1,0 +1,154 @@
+import { beforeAll, describe, expect, it } from 'vitest';
+import { loadCatalog, provisionalIds } from '../lib/model/load.ts';
+import { validateCatalog, checkRetainedIds } from '../lib/model/validate.ts';
+import { adjustDifficulty, forceFrom, resolveAssumptions, resolveMetadata } from '../lib/model/resolve.ts';
+import type { Catalog } from '../lib/model/types.ts';
+
+let base: Catalog;
+const fresh = () => structuredClone(base);
+const messages = async (c: Catalog) => (await validateCatalog(c)).map((i) => `${i.where}: ${i.message}`);
+
+beforeAll(async () => {
+  base = await loadCatalog();
+});
+
+describe('catalogue data', () => {
+  it('validates and accounts for every upstream record', async () => {
+    expect(await messages(fresh())).toEqual([]);
+    const ids = new Set(base.accounting.map((a) => a.sourceId));
+    expect(ids.size).toBe(base.upstream.source.entries);
+  });
+
+  it('keeps bar and ring muscle-ups as distinct variants of one exercise', () => {
+    const muscleUps = base.variants.filter((v) => v.exerciseId === 'muscle-up').map((v) => v.id);
+    expect(muscleUps).toEqual(expect.arrayContaining(['muscle-up-bar', 'muscle-up-strict-false-grip', 'muscle-up-kipping-false-grip']));
+    const bar = base.variants.find((v) => v.id === 'muscle-up-bar')!;
+    expect(bar.setups.map((s) => s.setupId)).not.toContain('gymnastic-rings');
+  });
+
+  it('keeps pull-up assistance as setup profiles within the Pull-up family', () => {
+    const pull = base.variants.find((v) => v.id === 'pull-up')!;
+    const setups = new Map(base.setups.map((s) => [s.id, s]));
+    const effects = pull.setups.map((p) => setups.get(p.setupId)!.resistance);
+    expect(effects).toContainEqual({ device: 'resistance-band', effect: 'assisting' });
+    expect(effects).toContainEqual({ device: 'assisted-pull-up-machine', effect: 'assisting' });
+  });
+
+  it('records explicit load and count conventions', () => {
+    const byId = (id: string) => base.variants.find((v) => v.id === id)!;
+    expect(byId('double-kettlebell-snatch').loadConvention).toBe('combined-pair');
+    expect(byId('pistol-squat').countBasis).toBe('per-side');
+    expect(byId('wall-handstand').unit).toBe('seconds');
+  });
+
+  it('imports unreviewed curls provisionally without guessed classifications', () => {
+    const curl = base.variants.find((v) => v.id === 'fedb-hammer-curls')!;
+    expect(curl).toMatchObject({ reviewStatus: 'unreviewed', execution: 'unknown', range: 'unknown', grip: 'unknown', unit: 'unknown', loadConvention: 'unknown', level: 'beginner' });
+    expect(curl.secondaryMuscles).toEqual([]);
+    const exercise = base.exercises.find((e) => e.id === 'fedb-hammer-curls')!;
+    expect(exercise).toMatchObject({ familyStatus: 'unresolved', balance: null, static: 'unknown', sourceForce: 'pull' });
+  });
+
+  it('resolves every Cal-Intervals station to a compatible pair', () => {
+    const cal = base.composites.find((c) => c.id === 'cal-intervals')!;
+    expect(cal.stations).toHaveLength(4);
+    expect(cal.stations.every((s) => s.workSeconds === 30 && s.restSeconds === 20)).toBe(true);
+  });
+});
+
+describe('validation failures', () => {
+  it('rejects unknown references and incompatible stations', async () => {
+    const c = fresh();
+    c.variants.find((v) => v.id === 'pull-up')!.setups.push({ setupId: 'no-such-setup', reviewStatus: 'reviewed' });
+    c.composites[0]!.stations[0]!.setupId = 'gymnastic-rings';
+    const m = await messages(c);
+    expect(m).toContain('variants/pull-up: unknown setup "no-such-setup"');
+    expect(m.some((x) => x.includes('is not a compatible setup of "pull-up"'))).toBe(true);
+  });
+
+  it('rejects out-of-range balance, difficulty and negative weight factor', async () => {
+    const c = fresh();
+    c.exercises.find((e) => e.id === 'muscle-up')!.balance = 11;
+    c.assumptions.entries[0]!.defaultDifficulty = 10.5;
+    c.assumptions.entries[0]!.weightFactor = -0.01;
+    expect((await messages(c)).length).toBeGreaterThanOrEqual(3);
+  });
+
+  it('requires replacedBy for deprecated records', async () => {
+    const c = fresh();
+    c.exercises.find((e) => e.id === 'dip')!.status = 'deprecated';
+    expect((await messages(c)).some((m) => m.startsWith('exercises/dip'))).toBe(true);
+  });
+
+  it('rejects duplicate exact upstream claims and case-mismatched source IDs', async () => {
+    const c = fresh();
+    c.variants.find((v) => v.id === 'pull-up-chest-to-bar')!.sources.push({ source: 'free-exercise-db', sourceId: 'Pullups', relation: 'exact' });
+    c.variants.find((v) => v.id === 'dip-upright')!.sources.push({ source: 'free-exercise-db', sourceId: 'pullups', relation: 'related' });
+    const m = await messages(c);
+    expect(m.some((x) => x.includes('exact match claimed by several variants'))).toBe(true);
+    expect(m.some((x) => x.includes('unknown upstream source ID "pullups"'))).toBe(true);
+  });
+
+  it('rejects German wording that the user has not approved', async () => {
+    const c = fresh();
+    c.exercises.find((e) => e.id === 'pull-up')!.name.de = 'Klimmzug';
+    expect(await messages(c)).toContain('exercise:pull-up: German name has no approved review entry');
+    c.review.batches.push({ id: 'x', kind: 'entries', status: 'approved', requestedOn: '2026-12-03', approvedOn: '2026-12-03', entries: [{ target: 'exercise:pull-up', field: 'name', en: 'Pull-up', de: 'Klimmzug' }] });
+    expect(await messages(c)).toEqual([]);
+    c.exercises.find((e) => e.id === 'pull-up')!.name.de = 'Klimmzüge';
+    expect((await messages(c)).some((m) => m.includes('differs from the approved wording'))).toBe(true);
+  });
+
+  it('refuses to drop an ID published in a retained release', () => {
+    expect(checkRetainedIds(fresh(), { exercises: new Set(['muscle-up', 'gone']) })).toEqual([
+      { where: 'exercises/gone', message: expect.stringContaining('deprecated') },
+    ]);
+  });
+});
+
+describe('provisional IDs', () => {
+  it('are deterministic and disambiguate case-only collisions', () => {
+    const ids = provisionalIds('fedb-', ['Push_Up', 'push-up', '3_4_Sit-Up']);
+    expect(ids.get('3_4_Sit-Up')).toBe('fedb-3-4-sit-up');
+    expect(ids.get('Push_Up')).not.toBe(ids.get('push-up'));
+    expect(provisionalIds('fedb-', ['push-up', 'Push_Up']).get('Push_Up')).toBe(ids.get('Push_Up'));
+  });
+});
+
+describe('resolution', () => {
+  it('derives force from balance without placing unknown at 5', () => {
+    expect(forceFrom(0, false)).toMatchObject({ dynamic: 'pull', filters: ['pull'] });
+    expect(forceFrom(10, false)).toMatchObject({ dynamic: 'push', filters: ['push'] });
+    expect(forceFrom(3, false).filters).toEqual(['pull', 'push', 'mixed']);
+    expect(forceFrom(null, true)).toMatchObject({ dynamic: null, filters: ['static'] });
+    expect(forceFrom(null, 'unknown').filters).toEqual([]);
+  });
+
+  it('inherits balance, honours overrides and explicit unknowns', () => {
+    const c = fresh();
+    const exercise = c.exercises.find((e) => e.id === 'muscle-up')!;
+    const variant = c.variants.find((v) => v.id === 'muscle-up-bar')!;
+    expect(resolveMetadata(exercise, variant).balance).toEqual({ value: 3, origin: 'exercise' });
+    expect(resolveMetadata(exercise, { ...variant, balance: 0 }).balance).toEqual({ value: 0, origin: 'variant' });
+    expect(resolveMetadata(exercise, { ...variant, balance: null }).balance).toEqual({ value: null, origin: 'variant' });
+    expect(resolveMetadata(exercise, variant, { setupId: 'straight-bar', reviewStatus: 'reviewed', balance: 4 }).balance.origin).toBe('pair');
+  });
+
+  it('derives difficulty from level with provenance and keeps missing values null', () => {
+    const entries = resolveAssumptions(base);
+    const hammer = entries.find((e) => e.variantId === 'fedb-hammer-curls')!;
+    expect(hammer).toMatchObject({ defaultDifficulty: 2, weightFactor: null, difficultyProvenance: { kind: 'level-mapping', level: 'beginner' } });
+    const bar = entries.find((e) => e.variantId === 'muscle-up-bar' && e.setupId === 'straight-bar')!;
+    expect(bar).toMatchObject({ defaultDifficulty: 8, weightFactor: 0.04, difficultyProvenance: { kind: 'sports-reviewed', scope: 'variant' } });
+    const strict = entries.find((e) => e.variantId === 'handstand-walk-strict')!;
+    expect(strict).toMatchObject({ defaultDifficulty: null, weightFactor: 0 });
+  });
+
+  it('applies the Sports load adjustment with the upper bound', () => {
+    expect(adjustDifficulty(5, 10, 0.04)).toBeCloseTo(7);
+    expect(adjustDifficulty(6, -10, 0.04)).toBeCloseTo(6 / 1.4);
+    expect(adjustDifficulty(8, 40, 0.04)).toBe(10);
+    expect(adjustDifficulty(5, null, 0.04)).toBeNull();
+    expect(adjustDifficulty(null, 5, 0.04)).toBeNull();
+  });
+});
