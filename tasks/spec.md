@@ -30,9 +30,10 @@ the public contract. Preserve upstream identities as source references.
 
 There is one shared catalogue, with no user-specific catalogue copies, personal
 customisation or account system. A training journal, personal results database
-and mutable catalogue API are outside scope. A small proposal-only submission
-endpoint may support the on-site contribution form without becoming a catalogue
-database. GitHub hosting, DNS changes, publication and
+and mutable catalogue API are outside scope. A small gateway protects catalogue
+reads with CAPTCHA-issued API tokens and accepts protected contribution proposals.
+A minimal credential/abuse-control registry is operational state, not personal
+catalogues or a database containing the catalogue. GitHub hosting, DNS changes, publication and
 Sports workbook/plugin migrations are separate steps requiring an explicit request.
 
 ## Core model
@@ -301,11 +302,18 @@ kept off the client and basic abuse controls. Choose its hosting during site
 implementation; the static site itself does not store submissions or secret tokens.
 Catalogue accounts, personalisation and a SQL database are not required for this flow.
 
+All on-site proposal submissions require server-validated Cloudflare Turnstile
+CAPTCHA protection, including feature requests when submitted through the site.
+Apply the submission checks described under API access and abuse protection.
+
 For larger requests, show a **Discuss on GitHub** link on the contribution page
 and beside the site request forms. Route feature proposals, model changes and
 larger imports to GitHub Issues for an open discussion before implementation.
 Use the actual public repository URL once created; keep it in one shared site
 configuration value. Small entry requests and corrections retain the on-site flow.
+Requests submitted directly on GitHub use GitHub's own sign-in and abuse controls;
+our CAPTCHA cannot be inserted into a GitHub-hosted issue form. No site token is
+required to follow the Discuss on GitHub link.
 
 Accept small pull requests and explain larger model changes through issues.
 Document validation commands when they exist. Keep uncertainty explicit during
@@ -353,6 +361,112 @@ nonnegative weight factors, difficulty bounds, translation coverage, source
 provenance and duplicate or contradictory mappings. Fail unresolved references
 instead of silently dropping entries. Generated exports are reproducible from
 reviewed source records; the website and consumers use the same release data.
+
+## Read API
+
+Provide a documented, read-only JSON API under
+`https://catalog.sports.trainvent.com/api/v1/`. The public website and API describe
+the same validated catalogue release. The service is available without a catalogue
+account, but **catalogue API reads require a token issued after CAPTCHA**.
+This is the user's selected access policy, replacing the initial unauthenticated
+read proposal.
+
+| Route | Response |
+| --- | --- |
+| `GET /api/v1/exercises.json` | Compact exercise index with stable IDs and entry references |
+| `GET /api/v1/exercises/{id}.json` | One exercise with its movement variants and reviewed setup references |
+| `GET /api/v1/equipment.json` | Equipment catalogue |
+| `GET /api/v1/variants.json` | Movement variants |
+| `GET /api/v1/setups.json` | Reusable equipment/resistance profiles |
+| `GET /api/v1/composites.json` | Composite workout definitions, including Cal-Intervals |
+| `GET /api/v1/manifest.json` | Data release, schema version, source revisions, checksums and download locations |
+| `GET /api/v1/releases/{release}/catalog.json` | Immutable complete export for a specific data release |
+
+`v1` identifies the API/schema major version, independently of catalogue data
+releases. The current routes move together to a new validated release; immutable
+release paths never change contents. Document additive versus breaking changes.
+Consumers may fetch an index and entries or cache a complete release offline.
+Do not silently enable catalogue network updates in the Sports plugin.
+
+Generate the JSON bodies at build time. The runtime gateway authenticates and
+rate-limits access rather than querying a mutable catalogue database. Keep API
+files behind that gateway; emitting an identical unprotected API path through
+the public static origin would bypass the chosen access policy. The public site
+build can read repository data directly without embedding an API credential.
+
+Serve JSON content types, stable machine-readable errors, appropriate cache
+validators and browser CORS support, including Authorization-header preflight.
+Allow preflight without a bearer token; authenticate the actual catalogue request.
+Return 401 for missing/invalid/revoked credentials, 404 for unknown entries/releases,
+and 429 with Retry-After for rate limits. No HTML challenge pages in JSON responses.
+Initial filtering/search is local over the index; no unimplemented query endpoint
+or query-string behaviour should be implied by the API documentation.
+
+The authenticated service manages hosted API access; it does not make an open
+MIT catalogue secret. Public repository data, published release downloads and
+information displayed on the site retain their documented access/licence terms.
+
+## API access and abuse protection
+
+### Token acquisition
+
+Provide a public **Get API token** page. The visitor completes Cloudflare Turnstile
+once; `POST /access/token` verifies that short-lived challenge proof server-side
+before issuing a separate reusable, read-only API credential. Applications then
+send `Authorization: Bearer ...`; they do not solve CAPTCHA for every read.
+An API credential and a Turnstile challenge token are different token types.
+
+Validate the expected hostname and action for issuance. Keep the Turnstile secret
+server-side, reject missing/invalid/expired proofs, and handle replay/concurrent
+redemption explicitly. Turnstile validation is required on the server; its tokens
+expire after five minutes and replay detection is eventually consistent, so
+local issuance idempotency must prevent repeated issuance from the same proof.
+Use official testing keys in development rather than disabling the checks.
+
+Issue cryptographically random opaque credentials, return the full credential
+only at issuance, and retain hashes plus minimal lifecycle/abuse metadata in a
+small server-side registry. Do not log full credentials or accept them in URL
+query strings. Support maintainer revocation and document configured lifetime,
+renewal and recovery behaviour before launch. No account or per-user catalogue
+is introduced. Browser-only integrations must not treat a bundled shared token
+as secret; document a developer backend/proxy or end-user token acquisition path.
+
+### Reads and submissions
+
+Apply configurable rate limits to token issuance, catalogue reads and proposal
+submissions. Check authentication before serving cached catalogue content, so a
+warm cache cannot bypass the token requirement. Cached JSON can be shared across
+authorised callers without caching credentials or personal response data.
+
+For on-site entry, correction and feature-request submissions, require a fresh
+Turnstile proof verified for the proposal action. An API read credential does not
+authorise posting requests. Validate payload shape/size, bound text fields, prevent
+duplicate issues on retries, and rate-limit before creating a pending GitHub issue.
+Reject invalid proofs and make verifier/delivery failure recoverable without
+discarding the user's draft or accepting an unverified submission. No proposal
+updates catalogue JSON automatically.
+
+Keep thresholds, allowed origins/hostnames, actions, token lifetime and body-size
+limits in named configuration. Treat edge rate limits as abuse mitigation rather
+than an exact global quota unless a strongly coordinated counter is implemented.
+Record operational limits and necessary log retention; describe Turnstile/GitHub
+processing in the site's privacy information before enabling those services.
+
+### Planned hosting boundary
+
+Keep the Astro site static; GitHub Pages remains an option for its public pages.
+The protected API and form/token endpoints require a runtime: plan a small
+Cloudflare Worker with generated asset access and a minimal credential registry.
+Ensure protected routes run the Worker before static-asset serving, and protect
+or disable alternate origin/preview routes that could skip authentication.
+The exact domain routing, registry service and limits are deployment choices to
+finalise before launch, without changing JSON-in-Git as the source of truth.
+
+Technical references:
+[Astro static endpoints](https://docs.astro.build/en/guides/endpoints/),
+[Turnstile server validation](https://developers.cloudflare.com/turnstile/get-started/server-side-validation/),
+[Worker asset routing](https://developers.cloudflare.com/workers/static-assets/binding/),
+[Worker rate-limit behaviour](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/).
 
 ## Astro website
 
@@ -410,6 +524,8 @@ Before implementing an open visual choice, present 2–3 rough options for revie
 
 Build the site statically. GitHub Pages is the intended initial publishing route;
 keep it separate from the current Sports website and link between the two.
+Host token issuance, protected API reads and on-site proposal submissions through
+the runtime boundary above; a static Pages deployment alone cannot enforce them.
 Hosting and custom-domain configuration are not part of this specification task.
 
 ## Integration boundary
@@ -445,9 +561,16 @@ deployment queue until separately requested.
 4. Document release/hosting steps and consumer pinning. Publish only when requested.
 5. Plan Sports integration separately, including a reviewed historical ID migration.
 
+The actionable sequence, verification gates and runtime work are maintained in
+[Implementation plan](implementation-plan.md).
+
 The initial implementation is ready when a developer can build and validate the
 catalogue and site locally; navigate from Muscle-up to distinct ring/bar variants;
 trace entries to their sources; inspect all Cal-Intervals stations; and consume
 the same versioned JSON offline. Every upstream record is accounted for, no source
 exercise photographs are shipped, and selecting a muscle region filters the same
 catalogue as the text selector. No existing training data changes to demonstrate it.
+API acceptance additionally requires successful CAPTCHA-to-credential issuance,
+authorised JSON access, rejected unauthorised reads, immutable release responses,
+browser CORS and rate-limit checks. Proposal acceptance requires server-validated
+CAPTCHA and exactly one pending review item for a successful submission/retry.

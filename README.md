@@ -11,6 +11,8 @@ plugin and other applications consume versioned, offline-capable exports.
 JSON records in Git are the source of truth for one shared catalogue.
 
 Start with the [implementation spec](tasks/spec.md) and [glossary](GLOSSARY.md).
+The [implementation plan](tasks/implementation-plan.md) sets out the build sequence
+and verification gates.
 This repository currently contains the specification only; implementation,
 upstream import, hosting and consumer migrations have not started.
 
@@ -27,6 +29,9 @@ The planned website will also offer forms for new entries and corrections;
 suggestions are reviewed before they are added to the shared catalogue.
 For bigger ideas—new features, model changes or larger imports—the site will link
 directly to GitHub Issues so we can discuss them together.
+
+The planned JSON API uses reusable read tokens issued after a CAPTCHA check.
+On-site contribution forms are CAPTCHA-protected and feed maintainer review.
 
 See [Contributing](CONTRIBUTING.md) for a short guide. If a detail is uncertain,
 say so—we can work it out together.

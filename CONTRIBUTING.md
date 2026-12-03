@@ -18,6 +18,7 @@ be documented when the implementation exists.
 ## Suggesting an exercise
 
 The planned site will offer Suggest an exercise and Suggest a correction forms.
+On-site requests will include a CAPTCHA check before entering maintainer review.
 Until it is available, open an issue with the name and a description of the
 movement. Mention equipment, execution, range, grip and resistance when relevant.
 A source link is helpful if you
