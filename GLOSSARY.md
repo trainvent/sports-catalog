@@ -98,3 +98,18 @@ _Avoid_: A single exercise or an exercise variant.
 A frozen training snapshot whose recorded results, catalogue assumptions and
 scores retain their meaning at archival, independently of later catalogue updates.
 _Avoid_: An active plan containing completed sessions.
+
+**Provisional entry**:
+A source-backed exercise representation whose family or variant details have not
+been reviewed. Its unknown fields remain explicit while it is searchable.
+_Avoid_: An omitted record, a guessed equivalent.
+
+**Deprecated entry**:
+A published identity retained for existing references after a reviewed replacement
+or split. It points to its successors without silently changing old results.
+_Avoid_: A deleted or reassigned ID.
+
+**Triage request**:
+A privately submitted proposal awaiting maintainer review, with optional private
+reply details. Acceptance and public publication are separate actions.
+_Avoid_: A catalogue edit, an immediately public issue.

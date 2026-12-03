@@ -32,6 +32,12 @@ Suggestions go through maintainer review before joining the shared catalogue.
 You don't need a personal catalogue or to edit JSON yourself. Accepted changes
 are added to the source records and published for everyone.
 
+Site submissions are private until reviewed. You may include an email for a
+manual reply; it is optional and is excluded from public copies and catalogue
+exports. Accepted proposals may be published after private details are removed.
+If you open an issue directly in the public GitHub repository, that issue is
+public immediately—please don't put private contact details there.
+
 ## Sending a change
 
 For a larger request, open a GitHub issue using **Discuss a bigger change**.

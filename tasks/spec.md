@@ -37,7 +37,8 @@ customisation or account system. A training journal, personal results database
 and mutable catalogue API are outside scope. Catalogue reads are public, static
 and cached. A small submission endpoint accepts CAPTCHA-protected contribution
 proposals. No API credentials, issuance page or credential registry are needed.
-GitHub hosting, DNS changes, publication and
+Operational submission state may use Durable Object storage; the catalogue itself
+remains JSON in Git. GitHub hosting, DNS changes, publication and
 Sports workbook/plugin migrations are separate steps requiring an explicit request.
 
 ## Core model
@@ -145,6 +146,12 @@ can represent failure at an ordinary variant. Missing results do not imply failu
 - Composite workouts: stable ID and ordered stations with movement-variant/setup references, work/rest
   seconds and any explicit repetition/round rules.
 
+Schemas also carry the measurement unit and count convention, the applicable load
+convention (added load, total external including bar, or combined pair), level and
+the versioned 2/6/9 mapping, finite difficulty within 0–10 and nonnegative finite
+weight factor. Validate translation keys/coverage and explicit unknowns. Do not
+infer complete measurement semantics from an exercise name or equipment alone.
+
 Common instructions and muscle metadata may live on an exercise when they apply
 to all its variants. Variant-specific values take precedence. Export resolved
 metadata for simple consumers while retaining its provenance. Define one
@@ -190,6 +197,41 @@ Proposed new IDs are readable lowercase hyphenated strings, such as `muscle-up`,
 Once published, IDs remain stable
 when names, translations or descriptive metadata change. Finalise the ID and
 schema conventions before the first published data release.
+
+Published IDs are never reassigned or silently deleted when entries are regrouped.
+Retire an entry with `status: deprecated` and an explicit `replacedBy` list of
+same-kind successor IDs; preserve its source references and make the old endpoint
+return the deprecated record rather than a misleading 404 or ambiguous redirect.
+Support several successors for splits. Review full movement/setup pair migrations
+explicitly; replacement links alone do not authorise merging recorded history.
+
+### Provisional imports
+
+Every upstream record must have a valid searchable/exportable representation
+before family curation is complete. Default to one provisional exercise, one
+provisional movement variant, one setup and their compatibility record, identified
+deterministically from the exact source identity. Use `reviewStatus: unreviewed`
+and `familyStatus: unresolved`; keep the original English name and instructions
+with source provenance. Do not equate separately named curls, presses or other
+records just because a family seems plausible.
+
+Carry known source equipment, muscles and level through explicit source mappings.
+Execution, range, grip, unit, load convention, resistance device/effect and any
+other unsupported values remain unknown, not invented defaults or empty lists
+meaning none. Source category alone does not establish a measurement unit.
+The representation must validate with these unknowns and still appear in search,
+indexes and full exports with its review status. Consumer calculations requiring
+missing fields remain unavailable. Deduplicate setup definitions only where
+equivalence is explicit; never fabricate the complete five-category combination.
+
+Keep raw `sourceForce` when present. Do not turn upstream pull/push into numeric
+balance 0/10: those labels do not establish an entirely one-sided curated ratio.
+The curated balance stays unknown until reviewed. Preserve provenance for every
+derived assumption, including the agreed Sports level-to-difficulty mapping.
+
+Before first publication, provisional IDs can be consolidated through an audited
+mapping. After publication, regroup using preserved IDs and explicit deprecation/
+replacement records, retaining old references and immutable release snapshots.
 
 Consumers record **movement-variant ID plus setup-profile ID** and may group
 related combinations by exercise ID. Progress comparison also retains the actual
@@ -299,12 +341,26 @@ review; they never directly change the published catalogue or create a personal
 copy. The maintainer reviews, edits and adds accepted changes to the JSON records,
 then validation and publication update the shared catalogue.
 
-Use the repository's issue queue for review where practical. The existing GitHub
-issue forms remain an alternative route. Fully on-site submission can use a small
-server-side/serverless endpoint that creates pending issues, with credentials
-kept off the client and basic abuse controls. Choose its hosting during site
-implementation; the static site itself does not store submissions or secret tokens.
-Catalogue accounts, personalisation and a SQL database are not required for this flow.
+On-site submissions enter a **private GitHub triage repository**, not the public
+catalogue repository. Passing CAPTCHA is not publication approval. Add an optional
+reply email, clearly marked private; send it only to private operational/triage
+storage and never include it in public issues, catalogue JSON, exports or logs.
+Anonymous submissions remain allowed, with no promise of an individual reply.
+The maintainer can reply manually using the provided contact address; an email
+notification service is not required for the initial release.
+
+After review, the maintainer may publish a cleaned-up proposal to the public
+repository and prepare the accepted JSON change. Public copies exclude contact
+details and other private material. State this moderation/contact policy on the
+form before submission. A success receipt contains an opaque request reference,
+not the private repository URL or private issue contents.
+
+Use a GitHub App installed only on the private triage repository, with Issues
+read/write and GitHub's required metadata access. Keep its credentials and
+installation access tokens server-side; do not use a broad personal access token.
+Publishing accepted items is a separate maintainer action, not an extra permission
+silently granted to the intake App. Final repository creation/installation remains
+a deployment step requiring approval.
 
 All on-site proposal submissions require server-validated hCaptcha
 CAPTCHA protection, including feature requests when submitted through the site.
@@ -334,6 +390,29 @@ pistol variations, sliding hamstring curl, bear crawl and wrist/shoulder mobilit
 Reuse the reviewed descriptions in the existing Sports project; do not restart
 those decisions or infer equivalence from similar names.
 
+Read-only implementation inputs on this workstation:
+
+- [Current exercise references](/home/leonmarq/Code/obsidian-sports-plugin/templates/exercise-references.json)
+  contain the final canonical IDs, aliases and local metadata.
+- [Exercise mapping review](/home/leonmarq/Code/obsidian-sports-plugin/tasks/archive/exercise-catalog-matches.md)
+  contains approved movement descriptions and historical qualifications.
+- [Catalogue implementation notes](/home/leonmarq/Code/obsidian-sports-plugin/docs/dev/exercise-catalog.md),
+  [group definitions](/home/leonmarq/Code/obsidian-sports-plugin/templates/exercise-groups.json)
+  and [composite identities](/home/leonmarq/Code/obsidian-sports-plugin/src/model/composite-exercise-ids.json)
+  supply supporting context, not authority to change Sports data.
+- [Pinned upstream source metadata](/home/leonmarq/Code/obsidian-sports-plugin/src/data/exercise-catalog-source.json)
+  gives the existing revision/checksum and expected count for that snapshot.
+- [German workbook dictionary](/home/leonmarq/Code/obsidian-sports-plugin/templates/de.json)
+  provides existing translated movement names/descriptions to review and reuse.
+
+Some historical review prose predates later consolidation. Use current references
+for identity, preserve the reviewed movement meaning, and ask about contradictions
+rather than applying superseded historical IDs or undoing this catalogue's newer
+decisions. These paths are read-only; copy needed provenance into this repository
+so published builds do not depend on a sibling checkout.
+Transfer movement definitions/metadata only, not personal goals, schedules,
+recorded results or private plugin source code.
+
 Cal-Intervals remains a composite workout. Its current four stations are pull-up,
 Mike Tyson push-up, double kettlebell snatch and inverted ring pike, with 30 seconds
 work and 20 seconds rest per station. Resolve each to an approved variant. Do not
@@ -359,6 +438,37 @@ version and source-revision metadata. Publish immutable, versioned data artifact
 that the plugin can pin and bundle. Catalogue releases must not trigger automatic
 network requests or metadata updates in consuming applications.
 
+Data releases use SemVer, beginning at `0.1.0`, without a leading `v`. API/schema
+major versioning is separate. Fixes/metadata corrections increment patch, additive
+entries/compatible fields increment minor, and breaking export-schema changes
+require a new schema major/API prefix as well as an appropriate data release.
+Every release remains identifiable even when later curation changes classifications.
+
+Store publication snapshots in Git at `releases/{version}/catalog.json` and
+`releases/{version}/manifest.json`. These are intentional release records, not
+disposable `dist/` output. A release-cut command only creates a new version; it
+refuses an existing version. Every deployment copies all committed snapshots to
+their API release paths without parsing/reserialising their bytes. Retain every
+published snapshot during ordinary builds, deploys and rollbacks.
+
+CI compares all already-published release files against a trusted published
+revision/base inventory, not merely a candidate's own manifest, rejecting changes,
+deletions or renames and checking their recorded
+checksums. Release history is append-only. Current-release aliases are updated
+together with the matching site; old release responses stay byte-identical across
+new builds. Tests must include deploying a newer release while retrieving an older
+snapshot. Do not rely on fetching mutable latest assets or an ephemeral CI workspace
+to reconstruct release history.
+Rollback packages combine the selected known-good application code with the full
+currently published release inventory; redeploying an old asset package that drops
+newer published snapshots is not a valid rollback.
+
+Publish shared Sports defaults in a namespaced `sportsAssumptions` block of the
+complete export, with its own profile/calculation version, movement/setup references,
+default difficulty, weight factor and provenance. Expose the same public block as
+`/api/v1/sports-assumptions.json`. It contains no personal ratings, recorded workouts
+or private workbook data. Keep these coefficients distinguishable from upstream facts.
+
 Validation covers unique IDs, valid cross-references, supported units/classifications,
 nonnegative weight factors, difficulty bounds, translation coverage, source
 provenance and duplicate or contradictory mappings. Fail unresolved references
@@ -381,8 +491,10 @@ load, cost or abuse makes them necessary; token issuance is not initial work.
 | `GET /api/v1/variants.json` | Movement variants |
 | `GET /api/v1/setups.json` | Reusable equipment/resistance profiles |
 | `GET /api/v1/composites.json` | Composite workout definitions, including Cal-Intervals |
+| `GET /api/v1/sports-assumptions.json` | Shared, versioned Sports coefficients, separate from source facts |
 | `GET /api/v1/manifest.json` | Data release, schema version, source revisions, checksums and download locations |
 | `GET /api/v1/releases/{release}/catalog.json` | Immutable complete export for a specific data release |
+| `GET /api/v1/releases/{release}/manifest.json` | Immutable release metadata/checksums |
 
 `v1` identifies the API/schema major version, independently of catalogue data
 releases. The current routes move together to a new validated release; immutable
@@ -394,10 +506,22 @@ Generate the JSON bodies at build time and serve them as public cached static
 files. No authentication gateway or mutable catalogue database is needed. The
 site build and API exports read the same repository data.
 
+A single Cloudflare Worker serves the Astro build, generated API assets and
+`POST /api/requests` on the same origin. Run Worker code first for `/` and `/api/*` so
+missing API assets produce JSON 404 responses rather than an HTML fallback.
+Handle the request POST route before read-API asset lookup; unsupported methods
+return JSON 405 with Allow. Pages may have an ordinary HTML 404 outside `/api/`.
+
 Serve JSON content types, stable machine-readable errors, appropriate cache
 validators and browser CORS support. Return 404 for unknown entries/releases and,
 where rate limits are applied, 429 with Retry-After. No HTML challenge pages or
 CAPTCHA gates in JSON responses.
+Set these response contracts in Worker code before serving the asset response.
+Read responses allow cross-origin GET/HEAD/OPTIONS without cookies. Same-origin
+site forms do not need a separate cross-origin submission flow. Use named cache
+policy constants: immutable versioned data has one-year browser caching with
+`immutable`; moving indexes/manifests have a short revalidation policy. API errors
+and submission responses are not cached as successful catalogue content.
 Initial filtering/search is local over the index; no unimplemented query endpoint
 or query-string behaviour should be implied by the API documentation.
 
@@ -423,14 +547,39 @@ sitekey. Accept the proposal only when verification reports success. Configure
 domain allowlisting for the sitekey; do not use the returned hostname as an
 authentication check. Keep the secret server-side and use official test keys in
 development. Reject missing, invalid, expired or already-used responses; obtain a
-fresh response after submission, expiry or an error. Handle concurrent/retried
-submissions explicitly so replay or delivery retries cannot create duplicate issues.
+fresh response after submission, expiry or an error. hCaptcha enforces single-use
+proof validation; mocks must imitate that behaviour. Do not add a separate global
+registry of used CAPTCHA tokens in the Worker.
 These short-lived CAPTCHA proofs are not reusable API access credentials.
 Validate payload shape/size, bound text fields, prevent
-duplicate issues on retries, and rate-limit before creating a pending GitHub issue.
+duplicate issues on retries, and rate-limit before creating a private triage issue.
 Reject invalid proofs and make verifier/delivery failure recoverable without
 discarding the user's draft or accepting an unverified submission. No proposal
 updates catalogue JSON automatically.
+
+### Idempotency and uncertain delivery
+
+`POST /api/requests` accepts a request kind, optional catalogue entry ID, bounded
+proposal text, optional private reply email, hCaptcha response and idempotency key.
+Route each key to a Durable Object with strongly consistent persistent state.
+Bind it to a hash of the canonical logical submission, including contact details
+but excluding the ephemeral CAPTCHA response. A key reused with different content
+returns 409; a retry of the same accepted intent returns its saved receipt.
+
+Serialize concurrent attempts, recording states such as received, verified,
+delivery-in-progress, delivered and outcome-unknown. Verify hCaptcha before first
+acceptance; do not revalidate its already-used proof merely to acknowledge a
+previously accepted identical request. New/unverified attempts need a valid proof.
+The record stores only data needed for private delivery/recovery and has an
+explicit retention policy; do not log plaintext email, payload or proof.
+
+Add an opaque request marker to private triage issues. Save the returned issue
+reference after a confirmed GitHub response. A timeout/crash after sending a
+creation request is **outcome unknown**, not permission to send another POST.
+Keep the intent recoverable, suspend automatic re-creation and require maintainer
+reconciliation before requeueing. GitHub search visibility and Workers KV cannot
+establish that a timed-out issue was not created. Do not promise distributed
+exactly-once delivery: tests prove retry deduplication and safe uncertainty handling.
 
 Keep thresholds, allowed origins, sitekey/domain configuration and body-size
 limits in named configuration. Treat edge rate limits as abuse mitigation rather
@@ -440,22 +589,46 @@ processing in the site's privacy information before enabling those services.
 
 ### Planned hosting boundary
 
-Keep the Astro site and catalogue API static; GitHub Pages remains an option for
-both. On-site proposal submission requires a runtime: plan a small Cloudflare
-Worker for hCaptcha verification and pending GitHub issue delivery. Ensure all
-submission routes enforce verification, input checks and rate limits. Finalise
-domain routing and submission limits before launch; the catalogue remains JSON
-in Git, without an API credential registry or catalogue database.
+Use **one Cloudflare Worker with Static Assets** for the public site, public read
+API and private-triage submission handler on `https://trnvnt.com`. Astro still
+builds static files; Worker routing supplies the JSON errors, response headers,
+same-origin POST and optional rate limits required by the contract. Choose this
+before scaffolding; GitHub Pages and a split Pages/Worker origin are not deployment
+targets for this plan. Keep read data public and token-free.
+
+Use a SQLite-backed Durable Object namespace for operational submission state,
+with its strongly consistent storage APIs. This is not a catalogue SQL database,
+does not replace JSON records and does not create per-user catalogues. No Workers
+KV dependency is needed for submission deduplication. Use Wrangler configuration
+for assets, `/` and `/api/*` Worker-first routing, Durable Object bindings/migrations,
+environment secrets and custom-domain deployment. Test the actual routing in
+Wrangler locally before launch, including missing assets, API errors and redirects.
 
 Technical references:
 [Astro static endpoints](https://docs.astro.build/en/guides/endpoints/),
 [hCaptcha integration and server validation](https://docs.hcaptcha.com/),
+[Worker assets and routing](https://developers.cloudflare.com/workers/static-assets/binding/),
+[Durable Object storage](https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/),
+[GitHub App permissions](https://docs.github.com/en/apps/creating-github-apps/about-creating-github-apps/about-creating-github-apps),
 [Worker rate-limit behaviour](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/).
 
 ## Astro website
 
 The primary experience is a searchable catalogue, with documentation alongside it.
 Provide English and German names and interface text from the start.
+
+Use `/en/` and `/de/` for localized pages, including contribution, API-documentation
+and legal pages. The language-neutral API remains `/api/v1/`. Redirect `/` to
+`/en/` without guessing a locale from each request; provide a visible language
+switcher, self-canonical URLs and language-alternate links. Set this before layout
+implementation so canonical links and entry URLs do not change later.
+Serve the root redirect from the Worker as HTTP 308, not an HTML-only redirect page.
+
+Launch requires reviewed German names/descriptions for the core Sports exercise
+set and all shared interface text. Define that set from the current exercise
+references and save it as an explicit review manifest; the rest of the full import
+may launch with the missing-translation state. Translations of technique meaning
+need review, not merely automated completion.
 
 When a selected-language name or description is missing, display a concise,
 localized missing-translation label in the corresponding place. Keep the entry
@@ -482,6 +655,11 @@ Start with recognisable regions: chest, shoulders, biceps, triceps, forearms,
 upper back, lats, lower back, abs, glutes, quads, hamstrings and calves. Retain
 finer source muscle detail underneath without requiring individual muscle-head
 regions in the first release.
+Map source traps and middle back to the coarse upper-back region while retaining
+their distinct text labels. Add neck and inner/outer-thigh regions for neck,
+adductors and abductors. Keep all canonical/source muscle labels reachable from
+the text selector even when their coarse drawn region is shared. Review these
+region mappings in the layout/muscle-map gate; do not silently drop unmatched labels.
 
 On an exercise/variant page, highlight primary and secondary muscles distinctly.
 On the browse page, selecting a region filters the catalogue to exercises using
@@ -506,12 +684,22 @@ Distinguish shared information from variant-specific differences.
 Use keyboard-accessible controls and layouts that work on phones and desktops.
 Before implementing an open visual choice, present 2–3 rough options for review.
 
-Build the site statically. GitHub Pages is the intended initial publishing route;
-keep it separate from the current Sports website and link between the two.
-Host on-site proposal submissions through the runtime boundary above; public
-catalogue reads need no application server. A static Pages deployment alone cannot
-verify contribution CAPTCHAs or deliver pending review issues.
+Build the site statically and deploy its output together with the generated API
+files through the single Worker boundary. Keep it separate from the existing
+Sports website and link between them. The Worker does not render catalogue data
+on demand or require accounts for reads.
 Hosting and custom-domain configuration are not part of this specification task.
+
+### Legal pages and submission privacy
+
+Provide Impressum/legal-notice and privacy pages in both languages, reachable from
+the footer and request forms. Obtain the operator's confirmed identity, address,
+contact and other applicable details before launch; do not invent them or copy
+unverified personal details from another project. Assess the applicable information
+requirements, including [DDG §5](https://www.gesetze-im-internet.de/ddg/__5.html).
+The launch gate must resolve required information; a placeholder is not a finished
+legal page. Document hosting, hCaptcha, private GitHub triage, optional email,
+operational storage, manual follow-up and actual retention/deletion rules.
 
 ## Integration boundary
 
@@ -532,19 +720,13 @@ deployment queue until separately requested.
 
 ## Implementation sequence and acceptance
 
-1. Validate the model with a small reviewed set, including bar/ring muscle-up
-   variants and all four Cal-Intervals stations. Finalise schemas and ID rules.
-2. Implement source validation, explicit upstream mappings and deterministic export.
-   Import every pinned upstream record without photographs, account for unresolved
-   mappings, and add the reviewed local entries. Include cases for unknown metadata,
-   duplicate IDs and invalid references.
-3. Add the Astro catalogue using the same export; review rough layouts before
-   building the selected design. Include the original interactive muscle diagram,
-   generated related groups and five variant categories with reusable setups.
-   Verify search, filters,
-   translations and accessibility.
-4. Document release/hosting steps and consumer pinning. Publish only when requested.
-5. Plan Sports integration separately, including a reviewed historical ID migration.
+Build a representative end-to-end slice first: model, exports/release retention,
+Worker read contract, localized browsing/muscle map and protected private triage.
+Then run the full import using the provisional shape and continue curation without
+blocking unrelated implementation. Complete full coverage and core German review
+before acceptance. Prepare publication last; Sports consumer migration remains a
+separate task. Use the implementation plan for actions and verification gates,
+rather than maintaining a second detailed sequence here.
 
 The actionable sequence, verification gates and runtime work are maintained in
 [Implementation plan](implementation-plan.md).
@@ -558,4 +740,5 @@ catalogue as the text selector. No existing training data changes to demonstrate
 API acceptance additionally requires public JSON access without credentials or
 CAPTCHA, immutable release responses, browser CORS and correct cache behaviour.
 Verify host rate-limit behaviour when configured. Proposal acceptance requires server-validated
-CAPTCHA and exactly one pending review item for a successful submission/retry.
+CAPTCHA, private contact handling, strongly coordinated retry deduplication and
+recoverable outcome-unknown delivery without automatic duplicate issue creation.

@@ -26,14 +26,19 @@ improvements to the muscle map are all welcome.
 You don't need to write code or prepare JSON. Open an issue describing your idea,
 or send a small pull request. A useful contribution can be as simple as a better
 name or a clearer description of how a movement is performed.
-The planned website will also offer forms for new entries and corrections;
-suggestions are reviewed before they are added to the shared catalogue.
+The planned website will also offer forms for new entries and corrections.
+Submissions go to private triage; an optional reply email stays private. Accepted
+ideas can be published after review without their private contact details.
 For bigger ideas—new features, model changes or larger imports—the site will link
 directly to GitHub Issues so we can discuss them together.
 
 The planned JSON API is public and cached, with no account, token or CAPTCHA
 required for reads. Access restrictions can be revisited if load or abuse warrants it.
 On-site contribution forms are protected by hCaptcha and feed maintainer review.
+
+Planned hosting uses one Cloudflare Worker for the static Astro site, generated
+JSON API and request intake. Data remains JSON in Git, with append-only versioned
+release snapshots; Durable Objects hold operational request state only.
 
 See [Contributing](CONTRIBUTING.md) for a short guide. If a detail is uncertain,
 say so—we can work it out together.

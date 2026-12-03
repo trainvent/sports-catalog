@@ -1,179 +1,130 @@
 # Sports Catalog implementation plan
 
-Status: ready to execute locally. Implementation has not started.
-Updated: 2026-12-03. Canonical origin: **https://trnvnt.com**.
-Basis: [spec](spec.md), including option C, five variant categories, JSON in Git,
-MIT, public cached JSON access and hCaptcha-protected maintainer-reviewed requests.
+Status: ready for a representative local build; implementation has not started.
+Updated: 2026-12-03. Origin: **https://trnvnt.com**.
+Contract: [spec](spec.md). Vocabulary: [glossary](../GLOSSARY.md).
 
-## Start here
+## Stop points and settled decisions
 
-Work in `/home/leonmarq/Code/sports-catalog` and complete the numbered steps in
-order. Read [the spec](spec.md), [glossary](../GLOSSARY.md) and
-[contribution guide](../CONTRIBUTING.md) first. Use current LTS Node, npm,
-TypeScript and Astro; select supported current dependency versions when scaffolding.
-Commit coherent working changes on main, without pushing or publishing.
+- Ask for the layout choice after showing 2–3 rough options; independent data/API
+  work can continue while that choice is pending.
+- Ask before assigning an unclear exercise fit, merging identities or resolving
+  contradictory Sports review cases. Keep affected imports provisional and continue
+  independent work. Do not reopen already confirmed movements unnecessarily.
+- Stop before publication if core German review, operator/legal details, private
+  triage settings, real repository URLs or production credentials are missing.
+- DNS/account changes, live issue creation, push/release, production deployment and
+  Sports workbook/vault migrations require a separate request.
 
-Keep one shared JSON catalogue, reusable movement/setup definitions and the five
-categories: Equipment, Execution, Range, Grip and Resistance device/effect. API
-reads stay public; hCaptcha protects submissions only. No personal catalogue,
-API token service, copied photographs or automatic progression ladder is in scope.
+Hosting is decided: **one Cloudflare Worker with Static Assets**, including the
+Astro build, generated API and `POST /api/requests`. Public reads have no tokens;
+hCaptcha protects forms. Intake goes to a private GitHub triage repo through a
+repository-scoped GitHub App. Reply email is optional/private. Catalogue JSON
+stays in Git; Durable Objects hold only operational request state.
 
-Implementation can start without production credentials or DNS access. Use
-local fixtures and mocked external services until the deployment step. Do not
-edit the Sports plugin, its workbooks, vaults or archives as part of this build.
+Work in `/home/leonmarq/Code/sports-catalog`. Use current supported Node LTS, npm,
+TypeScript and Astro. Commit working changes on main; no push or deployment here.
+All steps before launch must work with fixtures, mocks and local Wrangler.
 
-### Working structure
+## 0. Scaffold and pin the contracts
 
-- `data/`: reviewed JSON records, translations, provenance and compatibility pairs.
-- `schemas/`, `src/`, `scripts/`, `tests/`: shared model, validation, import/export and checks.
-- `site/`: Astro browsing site, original muscle map and generated public API files.
-- `worker/`: hCaptcha-protected request delivery with server-side secrets.
-- `docs/dev/`: developer setup, API contract, curation and deployment instructions.
+- [ ] Create the workspace, shared model/validation tools, Astro site, Worker,
+  Durable Object test harness, lockfile and local/CI check commands.
+- [ ] Configure origin, `/en/` and `/de/`, `/` → `/en/`, `/api/v1/`,
+  `/api/requests`, schema/data/profile versions and public/private repository URLs.
+- [ ] Add Wrangler assets/routing/DO configuration, placeholder environment settings,
+  secret exclusions and developer setup notes. No real credentials required.
 
-## 0. Scaffold the local workflow
+Gate: clean install and local checks work; API routing cannot fall back to HTML.
+The root redirect is an actual HTTP redirect, not only a static HTML refresh.
 
-- [ ] Create the npm/TypeScript workspace, Astro site and request-worker test harness.
-  Add focused validation, test and build scripts and a lockfile.
-- [ ] Add shared configuration for site origin, API schema version, catalogue release,
-  repository URL and submission endpoint. Production origin is `https://trnvnt.com`;
-  API base is `/api/v1/`, and the protected proposal endpoint is `POST /requests`.
-- [ ] Add `.env.example` with placeholder hCaptcha/GitHub settings, ignore real
-  secrets/build output and document the local commands in `docs/dev/`.
+## 1. Model a representative set
 
-Gate: a clean checkout can install and run the local checks. No cloud account,
-real secret, public repository creation or production service call is required.
+- [ ] Implement the spec's schemas/reference checks and provisional import shape.
+  Include lifecycle/replacedBy, source provenance and known/unknown/inapplicable states.
+- [ ] Validate the five categories, compatibility pairs, grip, unit/count basis,
+  load convention, level → 2/6/9, difficulty 0–10, factor ≥ 0, inherited balance and
+  optional overrides. Add translation-key and core-coverage checks.
+- [ ] Seed bar/ring muscle-ups, normal/chest-to-bar pull-ups, band/machine assistance,
+  paired kettlebells, static/unilateral examples, unreviewed curls and Cal-Intervals.
+- [ ] Read the Sports inputs linked in the spec, preserve their confirmed movement
+  definitions, and record a portable core-set manifest. Never modify the sibling repo.
 
-## 1. Define and validate the model
+Gate: fixtures cover the actual edge cases without guessed measurements or a
+Cartesian explosion; unresolved records validate and remain searchable/exportable.
 
-- [ ] Add JSON schemas and typed loaders for exercises, movement variants,
-  equipment, reusable setups, compatible pairs, muscles, translations, provenance,
-  Sports assumptions and composite workouts.
-- [ ] Validate IDs and cross-record references, the five categories, grip values,
-  device/effect compatibility, per-side counts, missing/inherited/explicit-zero
-  fields and base pull/push balance with optional overrides.
-- [ ] Exercise the model with bar/ring muscle-ups, normal/chest-to-bar pull-ups,
-  band versus counterweight assistance, paired kettlebells and Cal-Intervals.
-- [ ] Record explicit defaults and ownership: base pull/push balance inherited by
-  variants, optional overrides, movement execution/range/grip, reusable equipment
-  and device/effect profiles, per-session load. Keep named unknown states distinct
-  from explicit zero and an inapplicable category.
+## 2. Build exports, retained releases and the read API
 
-Gate: representative cases fit without duplicated equipment definitions or
-automatic generation of every possible combination. Ask about ambiguous fits.
+- [ ] Implement the spec's route bodies, combined JSON with public sportsAssumptions,
+  indexes, source/checksum manifests and deterministic resolution.
+- [ ] Add SemVer release cutting from 0.1.0, append-only snapshots in `releases/`,
+  byte-preserving asset assembly and CI checks against modified/deleted releases.
+- [ ] Implement Worker GET/HEAD/OPTIONS handling, JSON errors, CORS/cache policy and
+  configured rate-limit responses. Document the contract using the representative set.
 
-## 2. Import and curate the complete dataset
+Gate: local Wrangler returns JSON 404/405, correct headers and public reads. Two
+release fixtures prove that deploying the newer data retains the older bytes.
 
-- [ ] Pin the upstream revision/checksum and preserve licences/source IDs.
-  Import every record without photographs; emit a coverage/unresolved-mapping report.
-- [ ] Add the already reviewed local Sports movements and explicit source mappings.
-  Retain uncertainty instead of inventing missing muscles, equivalence or difficulty.
-- [ ] Resolve English/German text where available; show missing-translation labels
-  otherwise. Add controlled tags and muscle-region mappings.
-- [ ] Keep ambiguous family/variant/setup assignments unresolved and visible in
-  the coverage report. Pause the affected mapping and ask the user about a fit;
-  continue independent imports without inventing replacements or losing sources.
+## 3. Build the localized browsing slice
 
-Gate: every upstream record is accounted for, references validate, reviewed pairs
-are reproducible and no exercise photographs are copied or hotlinked.
+- [ ] Show rough layouts and obtain the selection. Build search, category filters,
+  exercise/variant/setup pages, related groups and public API docs from fixture exports.
+- [ ] Implement the original front/back SVG and text muscle selector, including the
+  reviewed coarse-region mappings and unmapped-label handling specified in the spec.
+- [ ] Add language routing/canonical/alternate links, missing-translation states,
+  contribution forms, Discuss on GitHub and Impressum/privacy page shells.
 
-## 3. Generate versioned data and API bodies
+Gate: keyboard/phone/desktop checks pass; map and text filters agree. Unknown
+metadata is explicit, and no placeholder legal page is represented as launch-ready.
 
-- [ ] Build deterministic resolved exports, compact indexes, individual entries
-  and manifests/checksums from the JSON source.
-- [ ] Add the specified v1 route bodies and immutable data-release exports.
-  Keep schema version and catalogue release version distinct.
-- [ ] Emit indexes, individual exercises, equipment, movement variants, setups,
-  composites and a manifest with source revisions/checksums. Generate URLs from
-  the shared origin rather than hardcoding a host in individual records.
-- [ ] Document response fields, offline consumption, IDs and error contracts.
-- [ ] Configure public JSON delivery, browser CORS and cache validators. Use
-  available host abuse controls; revisit stricter restrictions only for observed load.
+## 4. Implement private proposal intake
 
-Gate: repeated builds of the same source produce matching data/checksums; one
-release is internally consistent and immutable paths cannot be overwritten.
+- [ ] Follow the spec's `/api/requests` payload, private contact policy, hCaptcha
+  siteverify checks and same-origin validation/input/rate limits.
+- [ ] Add per-idempotency-key Durable Objects bound to logical-content hashes,
+  saved receipts and delivery state. Mocks enforce hCaptcha single-use behaviour.
+- [ ] Use a repo-scoped GitHub App installation credential for private triage.
+  Test normal delivery, concurrent retries, different-body key reuse, GitHub timeout
+  and crash windows. Persist uncertain outcomes and require reconciliation before
+  re-creation; do not use issue search or Workers KV as a uniqueness guarantee.
+- [ ] Implement draft recovery, opaque public receipts, manual private reply and
+  sanitized public publication instructions. Keep secrets/PII out of public output.
 
-## 4. Build the Astro browsing site
+Gate: no submission publishes publicly on CAPTCHA success; invalid proofs cannot
+bypass checks. Retries reuse one intent, and uncertain writes are not blindly repeated.
 
-- [ ] Present 2–3 rough layout options before implementing the chosen design.
-- [ ] Build search, the five category filters, exercise/variant/setup pages,
-  related groups and English/German interface with missing-translation states.
-- [ ] Create the original front/back SVG muscle map and equivalent keyboard/text
-  selector, using reviewed primary/secondary region mappings.
-- [ ] Add public API docs, Suggest an exercise, Suggest a correction
-  and Discuss on GitHub. Site forms submit proposals for review, not data changes.
-- [ ] Keep unfinished repository/form delivery settings explicit in local previews;
-  do not show a successful submission or link to a guessed public repository.
+## 5. Import everything and finish core review
 
-Gate: browsing works at phone/desktop widths and with keyboard controls; filters
-and muscle-map selection agree; apps can read the API without credentials or CAPTCHA.
+- [ ] Pin/download the full upstream snapshot and licence, import all records through
+  the now-tested provisional shape, and report coverage/unresolved mappings.
+- [ ] Add the reviewed Sports set, classify only supported details and retain source
+  force separately from curated numeric balance. No imported photographs.
+- [ ] Complete reviewed German names/descriptions for the core manifest and shared UI;
+  other records may retain the agreed missing-translation state.
+- [ ] Run the same schema/export/site/intake checks against the complete dataset.
+  Ask about affected ambiguities without blocking unrelated work.
 
-## 5. Implement protected proposal delivery
+Gate: every upstream record is accounted for, all references validate and core
+German passes review. Full family curation is not required to expose provisional entries.
 
-- [ ] Add a small Cloudflare Worker for proposal submissions, with server-side
-  hCaptcha/GitHub secrets and configurable input/rate limits. Keep the catalogue
-  API static and public; no credential issuance, access gateway or token registry.
-- [ ] Protect all on-site proposals with fresh server-validated hCaptcha responses,
-  expected-sitekey verification, domain allowlisting and development test keys,
-  input limits and retry deduplication; deliver a pending GitHub issue.
-  Direct GitHub submissions retain GitHub's own protections.
-- [ ] Define `POST /requests` with a request kind, optional target entry ID,
-  bounded proposal text, hCaptcha response and idempotency key. Retain the draft
-  on failure. Reconcile uncertain delivery before retrying issue creation; don't
-  claim success or blindly create duplicates when GitHub times out.
-- [ ] Document provider processing, operational limits and short log retention.
+## 6. Verify and prepare launch
 
-Gate: CAPTCHA is required for on-site submissions only. Directly posting to the
-endpoint cannot skip verification or directly modify catalogue records.
+- [ ] Run all CI checks plus browser and Wrangler integration flows: API errors,
+  CORS, caching/rate limits, retained-release bytes, provisional/deprecated IDs,
+  localized pages, muscle filters and private submission recovery.
+- [ ] Verify actual hCaptcha/host/GitHub processing and retention against legal text;
+  obtain confirmed operator/Impressum details. Do not infer identity or address.
+- [ ] Prepare production App installation/private triage, hCaptcha domain settings,
+  domain/asset routing, public repository URLs, release workflow and rollback steps.
+  Rollbacks must also retain all published release snapshots.
+- [ ] Record checks actually run and outstanding launch blockers. Publish only on
+  request. Move completed task docs into `tasks/archive/` after implementation finishes.
 
-## 6. Verify the complete flow
+Gate: one deployable Worker package, documented setup, reviewed core data and
+repeatable builds. Production services remain untouched until explicitly requested.
 
-- [ ] Run schema/reference/import/export checks and site/API builds in CI.
-- [ ] Test public API reads without credentials, warm-cache access, CORS and
-  host rate limits where configured. Test absent, invalid, expired and replayed
-  submission CAPTCHA proofs, including concurrent/retried submissions.
-- [ ] Test verifier and GitHub delivery failures, retained drafts, duplicate retries
-  and maintainer acceptance into a validated JSON change using safe test fixtures.
-- [ ] Use deterministic unit/integration checks for validation, mapping and export,
-  plus browser checks for the muscle selector, forms and cross-origin API reads.
-  Test the public JSON response type and missing-ID behaviour on the chosen host.
-- [ ] Check phone/desktop layouts, keyboard operation, translation gaps and muscle
-  filter results; verify immutable release and unknown-ID/error responses.
+## Separate follow-up
 
-Gate: tests prove the chosen contracts, not only successful page rendering.
-No live external issue creation or account changes during local checks.
-
-## 7. Prepare publication and later integration
-
-- [ ] Prepare CI validation and release/site workflows. Keep `https://trnvnt.com`
-  canonical, including API URLs, metadata, form origins and production hCaptcha
-  domain allowlisting. Keep `sports.trainvent.com` only as the existing Sports
-  site cross-link. Configure preview origins separately.
-- [ ] Before launch, choose the actual static host/runtime routing, verify browser
-  CORS/cache behaviour and set the real public repository URL. GitHub Pages is
-  the initial static-host candidate; the submission Worker is a separate runtime.
-  Finalise submission limits, provider settings and privacy text using the
-  actual configuration rather than assumed provider features.
-- [ ] Prepare production hCaptcha and GitHub credentials, a Wrangler configuration,
-  routing/origin checks and a rollback procedure. Deploy/publish only when requested.
-- [ ] Plan Sports consumer adoption separately: explicit variant/setup mappings,
-  current-plan recalculation with unchanged raw results, frozen archived snapshots.
-  Leave personal vaults, existing workbooks and queued ODS work untouched here.
-
-Deliverable: one validated shared catalogue, a browsable static site, versioned
-public cached JSON access and a CAPTCHA-protected, reviewed contribution workflow.
-
-## Completion and handoff
-
-- [ ] A clean checkout passes the documented validation, test and production builds.
-- [ ] The complete upstream import is accounted for, with unresolved decisions
-  listed explicitly and no fabricated metadata or imported photographs.
-- [ ] The five-category model, inherited defaults, muscle map, per-side counting
-  and translation gaps behave as specified in both site and exported JSON.
-- [ ] Public API examples work without tokens; contribution checks reject invalid
-  hCaptcha responses, preserve failed drafts and do not duplicate delivered requests.
-- [ ] Record checks actually run and any remaining launch blockers in this task.
-  Move finished task documents to `tasks/archive/` when implementation is complete.
-
-The domain change and this plan do not authorise DNS/account changes, live issue
-creation, a push/release, production deployment or Sports data migration. Prepare
-and verify those steps locally; perform them only when requested.
+Sports consumer adoption needs reviewed movement/setup mappings, recalculation of
+active plans with raw results preserved, and frozen archived snapshots. Existing
+plugin workbooks, personal vaults and queued ODS work are outside this build.
