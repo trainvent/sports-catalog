@@ -202,6 +202,22 @@ export interface ProvisionalOverride {
   reason: string;
 }
 
+export interface SportsMapping {
+  source: 'sports';
+  revision: string;
+  path: string;
+  note: string;
+  entries: {
+    sportsId: string;
+    name: string;
+    aliases: string[];
+    status: 'mapped' | 'flagged' | 'needs-decision';
+    targets: { variantId: string; setupId: string }[];
+    composite?: string;
+    note?: string;
+  }[];
+}
+
 export interface Catalog {
   exercises: Exercise[];
   variants: Variant[];
@@ -213,5 +229,6 @@ export interface Catalog {
   review: TranslationReview;
   upstream: { source: UpstreamSource; records: UpstreamRecord[]; snapshotSha256: string };
   sports: SportsSource;
+  sportsMapping: SportsMapping;
   accounting: SourceAccount[];
 }

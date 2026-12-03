@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "sliding-hamstring-curl",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Sliding hamstring curl"
+  },
+  "description": {
+    "en": "Lying on the back with heels on sliders, curling the heels towards the hips."
+  },
+  "balance": null,
+  "static": false,
+  "tags": [],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Ball_Leg_Curl",
+      "relation": "related",
+      "note": "Uses a ball instead of sliders."
+    }
+  ]
+}

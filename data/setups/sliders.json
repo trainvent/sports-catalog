@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "sliders",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Sliders"
+  },
+  "equipment": [
+    "sliders"
+  ],
+  "resistance": {
+    "device": null,
+    "effect": "none"
+  },
+  "sources": []
+}

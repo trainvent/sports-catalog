@@ -5,7 +5,8 @@
   "reviewStatus": "reviewed",
   "familyStatus": "resolved",
   "name": {
-    "en": "Handstand walk"
+    "en": "Handstand walk",
+    "de": "Handstand-Gehen"
   },
   "description": {
     "en": "Walking on the hands in a freestanding handstand."

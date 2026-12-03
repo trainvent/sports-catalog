@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trnvnt.com/schemas/v1/sports-mapping.schema.json",
+  "title": "Sports core-set mapping",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["source", "revision", "path", "note", "entries"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "source": { "const": "sports" },
+    "revision": { "type": "string" },
+    "path": { "type": "string" },
+    "note": { "type": "string" },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["sportsId", "name", "aliases", "status", "targets"],
+        "properties": {
+          "sportsId": { "type": "string" },
+          "name": { "type": "string" },
+          "aliases": { "type": "array", "items": { "type": "string" } },
+          "status": { "enum": ["mapped", "flagged", "needs-decision"] },
+          "targets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["variantId", "setupId"],
+              "properties": {
+                "variantId": { "$ref": "common.schema.json#/$defs/id" },
+                "setupId": { "$ref": "common.schema.json#/$defs/id" }
+              }
+            }
+          },
+          "composite": { "$ref": "common.schema.json#/$defs/id" },
+          "note": { "type": "string" }
+        }
+      }
+    }
+  }
+}

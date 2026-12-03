@@ -5,12 +5,13 @@
   "reviewStatus": "reviewed",
   "familyStatus": "resolved",
   "name": {
-    "en": "Muscle-up"
+    "en": "Muscle-up",
+    "de": "Muscle-up"
   },
   "description": {
     "en": "A pull from a hang that transitions into a dip, finishing in straight-arm support above the bar or rings."
   },
-  "balance": 3,
+  "balance": 0.3,
   "static": false,
   "tags": [
     "calisthenics"
@@ -22,7 +23,7 @@
       "relation": "related",
       "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
       "path": "templates/exercise-references.json",
-      "note": "Balance 3 follows the user's approximate 70% pull / 30% push estimate."
+      "note": "Balance 0.3 follows the user's approximate 70% pull / 30% push estimate."
     }
   ]
 }

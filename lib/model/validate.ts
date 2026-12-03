@@ -47,6 +47,7 @@ export async function validateCatalog(catalog: Catalog, schemaDir = SCHEMA_DIR):
   issues.push(...check('vocabulary', catalog.vocabulary, 'vocabulary'));
   issues.push(...check('sports-assumptions', catalog.assumptions, 'sports-assumptions'));
   issues.push(...check('translation-review', catalog.review, 'translations/review'));
+  issues.push(...check('sports-mapping', catalog.sportsMapping, 'sources/sports/mapping'));
   if (issues.length) return issues; // reference checks assume well-formed records
   issues.push(...checkReferences(catalog));
   issues.push(...checkSources(catalog));
@@ -138,7 +139,7 @@ function checkReferences(catalog: Catalog): ValidationIssue[] {
   for (const s of catalog.setups) {
     const where = `setups/${s.id}`;
     if (Array.isArray(s.equipment)) for (const id of s.equipment) ref(where, 'equipment', id, equipment);
-    if (typeof s.resistance === 'object' && s.resistance.device) {
+    if (typeof s.resistance === 'object' && s.resistance.device && s.resistance.device !== 'unknown') {
       ref(where, 'resistance device', s.resistance.device, equipment);
       if (Array.isArray(s.equipment) && !s.equipment.includes(s.resistance.device)) {
         issues.push({ where, message: 'resistance device must also be listed as equipment' });
@@ -157,6 +158,21 @@ function checkReferences(catalog: Catalog): ValidationIssue[] {
         issues.push({ where: `${where}/stations/${i}`, message: `setup "${station.setupId}" is not a compatible setup of "${variant.id}"` });
       }
     });
+  }
+  const sportsIds = new Set<string>();
+  for (const entry of catalog.sportsMapping.entries) {
+    const where = `sources/sports/mapping/${entry.sportsId}`;
+    if (sportsIds.has(entry.sportsId)) issues.push({ where, message: 'duplicate Sports ID' });
+    sportsIds.add(entry.sportsId);
+    if (entry.status === 'mapped' && entry.targets.length === 0 && !entry.composite) issues.push({ where, message: 'mapped entry has no target' });
+    if (entry.composite) ref(where, 'composite', entry.composite, composites);
+    for (const target of entry.targets) {
+      const variant = variants.get(target.variantId);
+      if (!variant) ref(where, 'variant', target.variantId, variants);
+      else if (!variant.setups.some((p) => p.setupId === target.setupId)) {
+        issues.push({ where, message: `setup "${target.setupId}" is not compatible with "${target.variantId}"` });
+      }
+    }
   }
   const pairs = new Set<string>();
   for (const entry of catalog.assumptions.entries) {

@@ -1,0 +1,43 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "muscle-up-transition-low-bar",
+  "exerciseId": "muscle-up-transition",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Low-bar transition"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "reps",
+  "countBasis": "bilateral",
+  "loadConvention": "added",
+  "level": "unknown",
+  "description": {
+    "en": "Feet stay supported on the floor beneath a low bar."
+  },
+  "primaryMuscles": [
+    "lats"
+  ],
+  "secondaryMuscles": [
+    "biceps",
+    "chest",
+    "triceps"
+  ],
+  "setups": [
+    {
+      "setupId": "fixed-bar-low",
+      "reviewStatus": "reviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "sports",
+      "sourceId": "local:low_bar_transition",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "templates/exercise-references.json"
+    }
+  ]
+}

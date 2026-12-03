@@ -26,6 +26,14 @@
     {
       "setupId": "no-equipment",
       "reviewStatus": "reviewed"
+    },
+    {
+      "setupId": "support-assisted",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "setupId": "counterweight",
+      "reviewStatus": "reviewed"
     }
   ],
   "sources": [
@@ -34,7 +42,52 @@
       "sourceId": "local:unassisted_pistol",
       "relation": "local-definition",
       "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
-      "path": "templates/exercise-references.json"
+      "path": "templates/exercise-references.json",
+      "note": "Grouped per user decision 2026-12-03."
+    },
+    {
+      "source": "sports",
+      "sourceId": "local:assisted_pistol",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "templates/exercise-references.json",
+      "note": "Assistance is the support-assisted setup."
+    },
+    {
+      "source": "sports",
+      "sourceId": "local:counterweight_pistol",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "templates/exercise-references.json",
+      "note": "Counterweight setup; its mass is not negative assistance."
+    },
+    {
+      "source": "sports",
+      "sourceId": "local:light_counterweight_pistol",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "templates/exercise-references.json",
+      "note": "A lighter counterweight is a session amount."
+    },
+    {
+      "source": "sports",
+      "sourceId": "local:pistol_clusters",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "templates/exercise-references.json",
+      "note": "Clusters are session protocol context, not a variant."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Kettlebell_Pistol_Squat",
+      "relation": "related",
+      "note": "Holds a kettlebell in front; not equivalent."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Smith_Machine_Pistol_Squat",
+      "relation": "related",
+      "note": "Loaded Smith bar; not equivalent."
     }
   ]
 }

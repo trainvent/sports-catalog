@@ -5,12 +5,13 @@
   "reviewStatus": "reviewed",
   "familyStatus": "resolved",
   "name": {
-    "en": "Mike Tyson push-up"
+    "en": "Mike Tyson push-up",
+    "de": "Mike-Tyson-Liegestütz"
   },
   "description": {
     "en": "A push-up with an added rocking movement; a standard push-up omits the rocking."
   },
-  "balance": null,
+  "balance": 1,
   "static": false,
   "tags": [
     "calisthenics"

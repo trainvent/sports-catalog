@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "counterweight",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Counterweight"
+  },
+  "description": {
+    "en": "A weight held out in front to counterbalance the body."
+  },
+  "sources": []
+}

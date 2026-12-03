@@ -5,7 +5,8 @@
   "reviewStatus": "reviewed",
   "familyStatus": "resolved",
   "name": {
-    "en": "Wall handstand"
+    "en": "Wall handstand",
+    "de": "Handstand an der Wand"
   },
   "description": {
     "en": "A handstand hold using a wall for balance."

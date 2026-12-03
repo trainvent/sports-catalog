@@ -1,0 +1,604 @@
+{
+  "$schema": "../../../schemas/sports-mapping.schema.json",
+  "source": "sports",
+  "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+  "path": "templates/exercise-references.json",
+  "note": "Proposed catalogue references for the Sports core set. Not permission to migrate recorded training data; consumer integration reviews ambiguous and one-to-many cases separately.",
+  "entries": [
+    {
+      "sportsId": "local:mike_tyson_push_up",
+      "name": "Mike Tyson push-up",
+      "aliases": [
+        "mike_tyson_push_up"
+      ],
+      "status": "mapped",
+      "targets": [
+        {
+          "variantId": "mike-tyson-push-up",
+          "setupId": "no-equipment"
+        }
+      ]
+    },
+    {
+      "sportsId": "Double_Kettlebell_Snatch",
+      "name": "Double kettlebell snatch",
+      "aliases": [
+        "manmaker"
+      ],
+      "status": "mapped",
+      "targets": [
+        {
+          "variantId": "double-kettlebell-snatch",
+          "setupId": "two-kettlebells"
+        }
+      ],
+      "note": "Alias manmaker."
+    },
+    {
+      "sportsId": "local:upside_down_hanging_shoulder_ab_work",
+      "name": "Inverted ring pike",
+      "aliases": [
+        "upside_down_hanging_shoulder_ab_work"
+      ],
+      "status": "mapped",
+      "targets": [
+        {
+          "variantId": "inverted-ring-pike",
+          "setupId": "gymnastic-rings"
+        }
+      ]
+    },
+    {
+      "sportsId": "local:chest_to_wall_handstand",
+      "name": "Chest-to-wall handstand",
+      "aliases": [
+        "chest_to_wall_handstand"
+      ],
+      "status": "mapped",
+      "targets": [
+        {
+          "variantId": "wall-handstand-chest-to-wall",
+          "setupId": "wall"
+        }
+      ]
+    },
+    {
+      "sportsId": "local:deeper_wall_hspu",
+      "name": "Deeper wall HSPU",
+      "aliases": [
+        "deeper_wall_hspu"
+      ],
+      "status": "mapped",
+      "targets": [
+        {
+          "variantId": "handstand-push-up-wall-deeper",
+          "setupId": "wall"
+        }
+      ]
+    },
+    {
+      "sportsId": "local:deficit_pike_push_up",
+      "name": "Deficit pike push-up",
+      "aliases": [
+        "deficit_pike_push_up"
+      ],
+      "status": "mapped",
+      "targets": [
+        {
+          "variantId": "pike-push-up-deficit",
+          "setupId": "no-equipment"
+        }
+      ]
+    },
+    {
+      "sportsId": "local:bear_crawl",
+      "name": "Bear crawl",
+      "aliases": [
+        "bear_crawl",
+        "easy_bear_crawl"
+      ],
+      "status": "mapped",
+      "targets": [
+        {
+          "variantId": "bear-crawl",
+          "setupId": "no-equipment"
+        }
+      ]
+    },
+    {
+      "sportsId": "local:handstand_walk",
+      "name": "Handstand walk",
+      "aliases": [
+        "handstand_walk",
+        "easy_handstand_walk",
+        "handstand_walk_test"
+      ],
+      "status": "mapped",
+      "targets": [
+        {
+          "variantId": "handstand-walk",
+          "setupId": "no-equipment"
+        }
+      ],
+      "note": "Easy/test aliases are session context."
+    },
+    {
+      "sportsId": "local:strict_handstand_walk",
+      "name": "Strict handstand walk",
+      "aliases": [
+        "strict_handstand_walk"
+      ],
+      "status": "mapped",
+      "targets": [
+        {
+          "variantId": "handstand-walk-strict",
+          "setupId": "no-equipment"
+        }
+      ]
+    },
+    {
+      "sportsId": "local:wall_handstand",
+      "name": "Wall handstand",
+      "aliases": [
+        "wall_handstand",
+        "easy_wall_handstand"
+      ],
+      "status": "mapped",
+      "targets": [
+        {
+          "variantId": "wall-handstand",
+          "setupId": "wall"
+        }
+      ]
+    },
+    {
+      "sportsId": "local:elevated_pike_push_up",
+      "name": "Elevated pike push-up",
+      "aliases": [
+        "elevated_pike_push_up"
+      ],
+      "status": "mapped",
+      "targets": [
+        {
+          "variantId": "pike-push-up",
+          "setupId": "box-feet-elevated"
+        }
+      ]
+    },
+    {
+      "sportsId": "Handstand_Push-Ups",
+      "name": "Full-ROM wall HSPU",
+      "aliases": [
+        "full_rom_wall_hspu",
+        "wall_hspu_clusters",
+        "wall_hspu_test"
+      ],
+      "status": "mapped",
+      "targets": [
+        {
+          "variantId": "handstand-push-up-wall",
+          "setupId": "wall"
+        }
+      ],
+      "note": "Cluster and test aliases are session protocol/context; cluster results stay distinct from continuous sets."
+    },
+    {
+      "sportsId": "local:partial_wall_hspu",
+      "name": "Partial wall HSPU",
+      "aliases": [
+        "partial_wall_hspu"
+      ],
+      "status": "flagged",
+      "targets": [],
+      "note": "Deliberately reduced range. Not a catalogue progression (spec: no generic partial option); review before modelling."
+    },
+    {
+      "sportsId": "local:pike_push_up",
+      "name": "Pike push-up",
+      "aliases": [
+        "pike_push_up",
+        "pike_push_up_back_off"
+      ],
+      "status": "mapped",
+      "targets": [
+        {
+          "variantId": "pike-push-up",
+          "setupId": "no-equipment"
+        }
+      ],
+      "note": "Back-off is a prescription."
+    },
+    {
+      "sportsId": "local:wrist_shoulder_mobility",
+      "name": "Wrist/shoulder mobility",
+      "aliases": [
+        "wrist_shoulder_mobility",
+        "gentle_wrist_shoulder_mobility"
+      ],
+      "status": "mapped",
+      "targets": [
+        {
+          "variantId": "wrist-shoulder-mobility",
+          "setupId": "no-equipment"
+        }
+      ]
+    },
+    {
+      "sportsId": "local:band_transition_drill",
+      "name": "Band transition drill",
+      "aliases": [
+        "band_transition_drill"
+      ],
+      "status": "mapped",
+      "targets": [
+        {
+          "variantId": "muscle-up-transition-band-drill",
+          "setupId": "straight-bar-band-assisted"
+        }
+      ]
+    },
+    {
+      "sportsId": "local:bar_muscle_up",
+      "name": "Bar muscle-up",
+      "aliases": [
+        "bar_muscle_up",
+        "band_assisted_muscle_up",
+        "light_band_muscle_up",
+        "light_band_or_strict_muscle_up",
+        "muscle_up_test",
+        "quality_muscle_up_attempts",
+        "stronger_band_back_off_muscle_up"
+      ],
+      "status": "mapped",
+      "targets": [
+        {
+          "variantId": "muscle-up-strict-overhand",
+          "setupId": "straight-bar"
+        },
+        {
+          "variantId": "muscle-up-strict-overhand",
+          "setupId": "straight-bar-band-assisted"
+        }
+      ],
+      "note": "Assisted aliases use the band setup with signed session load; test/attempt aliases keep their recorded identities."
+    },
+    {
+      "sportsId": "local:band_assisted_transition",
+      "name": "Band-assisted transition",
+      "aliases": [
+        "band_assisted_transition"
+      ],
+      "status": "mapped",
+      "targets": [
+        {
+          "variantId": "muscle-up-transition",
+          "setupId": "straight-bar-band-assisted"
+        }
+      ]
+    },
+    {
+      "sportsId": "local:chest_to_bar_pull_up",
+      "name": "Chest-to-bar pull-up",
+      "aliases": [
+        "chest_to_bar_pull_up"
+      ],
+      "status": "mapped",
+      "targets": [
+        {
+          "variantId": "pull-up-chest-to-bar",
+          "setupId": "straight-bar"
+        }
+      ]
+    },
+    {
+      "sportsId": "Inverted_Row",
+      "name": "Bar row",
+      "aliases": [
+        "bar_row"
+      ],
+      "status": "mapped",
+      "targets": [
+        {
+          "variantId": "inverted-row",
+          "setupId": "fixed-bar-low"
+        }
+      ]
+    },
+    {
+      "sportsId": "local:straight_bar_dip",
+      "name": "Straight-bar dip",
+      "aliases": [
+        "straight_bar_dip"
+      ],
+      "status": "mapped",
+      "targets": [
+        {
+          "variantId": "dip-straight-bar",
+          "setupId": "straight-bar"
+        }
+      ]
+    },
+    {
+      "sportsId": "local:high_pull",
+      "name": "High pull",
+      "aliases": [
+        "high_pull",
+        "easy_high_pull"
+      ],
+      "status": "mapped",
+      "targets": [
+        {
+          "variantId": "high-pull",
+          "setupId": "straight-bar"
+        }
+      ]
+    },
+    {
+      "sportsId": "local:low_bar_transition",
+      "name": "Low-bar transition",
+      "aliases": [
+        "low_bar_transition",
+        "easy_low_bar_transition"
+      ],
+      "status": "mapped",
+      "targets": [
+        {
+          "variantId": "muscle-up-transition-low-bar",
+          "setupId": "fixed-bar-low"
+        }
+      ]
+    },
+    {
+      "sportsId": "Scapular_Pull-Up",
+      "name": "Scapular pull-up",
+      "aliases": [
+        "scapular_pull_up",
+        "easy_scapular_pull_up"
+      ],
+      "status": "mapped",
+      "targets": [
+        {
+          "variantId": "scapular-pull-up",
+          "setupId": "straight-bar"
+        }
+      ]
+    },
+    {
+      "sportsId": "local:explosive_pull_up",
+      "name": "Explosive pull-up",
+      "aliases": [
+        "explosive_pull_up"
+      ],
+      "status": "mapped",
+      "targets": [
+        {
+          "variantId": "pull-up-explosive",
+          "setupId": "straight-bar"
+        }
+      ]
+    },
+    {
+      "sportsId": "local:high_pull_chest_to_bar_intent",
+      "name": "High pull (chest-to-bar intent)",
+      "aliases": [
+        "high_pull_chest_to_bar_intent"
+      ],
+      "status": "mapped",
+      "targets": [
+        {
+          "variantId": "high-pull-chest-to-bar-intent",
+          "setupId": "straight-bar"
+        }
+      ]
+    },
+    {
+      "sportsId": "local:jumping_muscle_up",
+      "name": "Jumping muscle-up",
+      "aliases": [
+        "jumping_muscle_up"
+      ],
+      "status": "mapped",
+      "targets": [
+        {
+          "variantId": "muscle-up-jumping",
+          "setupId": "apparatus-unspecified"
+        }
+      ]
+    },
+    {
+      "sportsId": "Dips_-_Triceps_Version",
+      "name": "Parallel-bar dip",
+      "aliases": [
+        "parallel_bar_dip"
+      ],
+      "status": "mapped",
+      "targets": [
+        {
+          "variantId": "dip-upright",
+          "setupId": "parallel-bars"
+        }
+      ]
+    },
+    {
+      "sportsId": "Pullups",
+      "name": "Pull-up",
+      "aliases": [
+        "pull_up"
+      ],
+      "status": "mapped",
+      "targets": [
+        {
+          "variantId": "pull-up",
+          "setupId": "straight-bar"
+        }
+      ]
+    },
+    {
+      "sportsId": "local:assisted_full_depth_pistol",
+      "name": "Assisted full-depth pistol",
+      "aliases": [
+        "assisted_full_depth_pistol"
+      ],
+      "status": "mapped",
+      "targets": [
+        {
+          "variantId": "pistol-squat-full-depth",
+          "setupId": "support-assisted"
+        }
+      ]
+    },
+    {
+      "sportsId": "local:assisted_pistol",
+      "name": "Assisted pistol",
+      "aliases": [
+        "assisted_pistol"
+      ],
+      "status": "mapped",
+      "targets": [
+        {
+          "variantId": "pistol-squat",
+          "setupId": "support-assisted"
+        }
+      ]
+    },
+    {
+      "sportsId": "local:assisted_smooth_pistol",
+      "name": "Assisted smooth pistol",
+      "aliases": [
+        "assisted_smooth_pistol"
+      ],
+      "status": "mapped",
+      "targets": [
+        {
+          "variantId": "pistol-squat-controlled",
+          "setupId": "support-assisted"
+        }
+      ]
+    },
+    {
+      "sportsId": "local:box_pistol",
+      "name": "Box pistol",
+      "aliases": [
+        "box_pistol"
+      ],
+      "status": "mapped",
+      "targets": [
+        {
+          "variantId": "pistol-squat-to-box",
+          "setupId": "box"
+        }
+      ]
+    },
+    {
+      "sportsId": "local:sliding_hamstring_curl",
+      "name": "Sliding hamstring curl",
+      "aliases": [
+        "sliding_hamstring_curl"
+      ],
+      "status": "mapped",
+      "targets": [
+        {
+          "variantId": "sliding-hamstring-curl",
+          "setupId": "sliders"
+        }
+      ]
+    },
+    {
+      "sportsId": "local:counterweight_pistol",
+      "name": "Counterweight pistol",
+      "aliases": [
+        "counterweight_pistol"
+      ],
+      "status": "mapped",
+      "targets": [
+        {
+          "variantId": "pistol-squat",
+          "setupId": "counterweight"
+        }
+      ]
+    },
+    {
+      "sportsId": "local:light_counterweight_pistol",
+      "name": "Light-counterweight pistol",
+      "aliases": [
+        "light_counterweight_pistol"
+      ],
+      "status": "mapped",
+      "targets": [
+        {
+          "variantId": "pistol-squat",
+          "setupId": "counterweight"
+        }
+      ],
+      "note": "Lighter counterweight is a session amount."
+    },
+    {
+      "sportsId": "local:lower_box_pistol_with_counterweight",
+      "name": "Lower-box pistol with counterweight",
+      "aliases": [
+        "lower_box_pistol_with_counterweight"
+      ],
+      "status": "mapped",
+      "targets": [
+        {
+          "variantId": "pistol-squat-to-box",
+          "setupId": "box-counterweight"
+        }
+      ],
+      "note": "Box height is a session setup."
+    },
+    {
+      "sportsId": "local:pistol_clusters",
+      "name": "Pistol clusters",
+      "aliases": [
+        "pistol_clusters"
+      ],
+      "status": "mapped",
+      "targets": [
+        {
+          "variantId": "pistol-squat",
+          "setupId": "no-equipment"
+        }
+      ],
+      "note": "Clusters are session protocol context."
+    },
+    {
+      "sportsId": "local:unassisted_pistol",
+      "name": "Unassisted pistol",
+      "aliases": [
+        "unassisted_pistol",
+        "pistol_test"
+      ],
+      "status": "mapped",
+      "targets": [
+        {
+          "variantId": "pistol-squat",
+          "setupId": "no-equipment"
+        }
+      ],
+      "note": "Pistol test alias is session context."
+    },
+    {
+      "sportsId": "local:unassisted_pistol_to_target",
+      "name": "Unassisted pistol to target",
+      "aliases": [
+        "unassisted_pistol_to_target"
+      ],
+      "status": "mapped",
+      "targets": [
+        {
+          "variantId": "pistol-squat-to-target",
+          "setupId": "no-equipment"
+        }
+      ]
+    },
+    {
+      "sportsId": "local:cal_intervals",
+      "name": "Cal-Intervals",
+      "aliases": [],
+      "status": "mapped",
+      "targets": [],
+      "composite": "cal-intervals"
+    }
+  ]
+}

@@ -10,7 +10,7 @@
   "description": {
     "en": "A horizontal pull with the heels on the floor, hanging beneath a fixed bar."
   },
-  "balance": null,
+  "balance": 0,
   "static": false,
   "tags": [
     "calisthenics"

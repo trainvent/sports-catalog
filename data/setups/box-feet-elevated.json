@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "box-feet-elevated",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Feet on a box"
+  },
+  "equipment": [
+    "box"
+  ],
+  "resistance": {
+    "device": null,
+    "effect": "none"
+  },
+  "sources": []
+}

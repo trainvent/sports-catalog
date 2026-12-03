@@ -21,8 +21,8 @@ describe('catalogue data', () => {
 
   it('keeps bar and ring muscle-ups as distinct variants of one exercise', () => {
     const muscleUps = base.variants.filter((v) => v.exerciseId === 'muscle-up').map((v) => v.id);
-    expect(muscleUps).toEqual(expect.arrayContaining(['muscle-up-bar', 'muscle-up-strict-false-grip', 'muscle-up-kipping-false-grip']));
-    const bar = base.variants.find((v) => v.id === 'muscle-up-bar')!;
+    expect(muscleUps).toEqual(expect.arrayContaining(['muscle-up-strict-overhand', 'muscle-up-strict-false-grip', 'muscle-up-kipping-false-grip']));
+    const bar = base.variants.find((v) => v.id === 'muscle-up-strict-overhand')!;
     expect(bar.setups.map((s) => s.setupId)).not.toContain('gymnastic-rings');
   });
 
@@ -49,6 +49,12 @@ describe('catalogue data', () => {
     expect(exercise).toMatchObject({ familyStatus: 'unresolved', balance: null, static: 'unknown', sourceForce: 'pull' });
   });
 
+  it('maps or flags every Sports reference entry', () => {
+    const refs = new Set(base.sportsMapping.entries.map((e) => e.sportsId));
+    for (const id of ['local:bar_muscle_up', 'Pullups', 'local:partial_wall_hspu', 'local:pistol_clusters', 'local:cal_intervals']) expect(refs).toContain(id);
+    expect(base.sportsMapping.entries.find((e) => e.sportsId === 'local:partial_wall_hspu')!.status).toBe('flagged');
+  });
+
   it('resolves every Cal-Intervals station to a compatible pair', () => {
     const cal = base.composites.find((c) => c.id === 'cal-intervals')!;
     expect(cal.stations).toHaveLength(4);
@@ -68,7 +74,7 @@ describe('validation failures', () => {
 
   it('rejects out-of-range balance, difficulty and negative weight factor', async () => {
     const c = fresh();
-    c.exercises.find((e) => e.id === 'muscle-up')!.balance = 11;
+    c.exercises.find((e) => e.id === 'muscle-up')!.balance = 0.35;
     c.assumptions.entries[0]!.defaultDifficulty = 10.5;
     c.assumptions.entries[0]!.weightFactor = -0.01;
     expect((await messages(c)).length).toBeGreaterThanOrEqual(3);
@@ -91,11 +97,14 @@ describe('validation failures', () => {
 
   it('rejects German wording that the user has not approved', async () => {
     const c = fresh();
-    c.exercises.find((e) => e.id === 'pull-up')!.name.de = 'Klimmzug';
-    expect(await messages(c)).toContain('exercise:pull-up: German name has no approved review entry');
-    c.review.batches.push({ id: 'x', kind: 'entries', status: 'approved', requestedOn: '2026-12-03', approvedOn: '2026-12-03', entries: [{ target: 'exercise:pull-up', field: 'name', en: 'Pull-up', de: 'Klimmzug' }] });
+    c.exercises.find((e) => e.id === 'dip')!.name.de = 'Dip';
+    expect(await messages(c)).toContain('exercise:dip: German name has no approved review entry');
+    c.review.batches.push({ id: 'x', kind: 'entries', status: 'pending', requestedOn: '2026-12-03', entries: [{ target: 'exercise:dip', field: 'name', en: 'Dip', de: 'Dip' }] });
+    expect(await messages(c)).toContain('exercise:dip: German name has no approved review entry');
+    c.review.batches.at(-1)!.status = 'approved';
+    c.review.batches.at(-1)!.approvedOn = '2026-12-03';
     expect(await messages(c)).toEqual([]);
-    c.exercises.find((e) => e.id === 'pull-up')!.name.de = 'Klimmzüge';
+    c.exercises.find((e) => e.id === 'dip')!.name.de = 'Barrendip';
     expect((await messages(c)).some((m) => m.includes('differs from the approved wording'))).toBe(true);
   });
 
@@ -118,8 +127,8 @@ describe('provisional IDs', () => {
 describe('resolution', () => {
   it('derives force from balance without placing unknown at 5', () => {
     expect(forceFrom(0, false)).toMatchObject({ dynamic: 'pull', filters: ['pull'] });
-    expect(forceFrom(10, false)).toMatchObject({ dynamic: 'push', filters: ['push'] });
-    expect(forceFrom(3, false).filters).toEqual(['pull', 'push', 'mixed']);
+    expect(forceFrom(1, false)).toMatchObject({ dynamic: 'push', filters: ['push'] });
+    expect(forceFrom(0.3, false).filters).toEqual(['pull', 'push', 'mixed']);
     expect(forceFrom(null, true)).toMatchObject({ dynamic: null, filters: ['static'] });
     expect(forceFrom(null, 'unknown').filters).toEqual([]);
   });
@@ -127,18 +136,18 @@ describe('resolution', () => {
   it('inherits balance, honours overrides and explicit unknowns', () => {
     const c = fresh();
     const exercise = c.exercises.find((e) => e.id === 'muscle-up')!;
-    const variant = c.variants.find((v) => v.id === 'muscle-up-bar')!;
-    expect(resolveMetadata(exercise, variant).balance).toEqual({ value: 3, origin: 'exercise' });
+    const variant = c.variants.find((v) => v.id === 'muscle-up-strict-overhand')!;
+    expect(resolveMetadata(exercise, variant).balance).toEqual({ value: 0.3, origin: 'exercise' });
     expect(resolveMetadata(exercise, { ...variant, balance: 0 }).balance).toEqual({ value: 0, origin: 'variant' });
     expect(resolveMetadata(exercise, { ...variant, balance: null }).balance).toEqual({ value: null, origin: 'variant' });
-    expect(resolveMetadata(exercise, variant, { setupId: 'straight-bar', reviewStatus: 'reviewed', balance: 4 }).balance.origin).toBe('pair');
+    expect(resolveMetadata(exercise, variant, { setupId: 'straight-bar', reviewStatus: 'reviewed', balance: 0.4 }).balance.origin).toBe('pair');
   });
 
   it('derives difficulty from level with provenance and keeps missing values null', () => {
     const entries = resolveAssumptions(base);
     const hammer = entries.find((e) => e.variantId === 'fedb-hammer-curls')!;
     expect(hammer).toMatchObject({ defaultDifficulty: 2, weightFactor: null, difficultyProvenance: { kind: 'level-mapping', level: 'beginner' } });
-    const bar = entries.find((e) => e.variantId === 'muscle-up-bar' && e.setupId === 'straight-bar')!;
+    const bar = entries.find((e) => e.variantId === 'muscle-up-strict-overhand' && e.setupId === 'straight-bar')!;
     expect(bar).toMatchObject({ defaultDifficulty: 8, weightFactor: 0.04, difficultyProvenance: { kind: 'sports-reviewed', scope: 'variant' } });
     const strict = entries.find((e) => e.variantId === 'handstand-walk-strict')!;
     expect(strict).toMatchObject({ defaultDifficulty: null, weightFactor: 0 });

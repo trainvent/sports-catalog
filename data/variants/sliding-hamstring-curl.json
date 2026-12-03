@@ -1,0 +1,39 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "sliding-hamstring-curl",
+  "exerciseId": "sliding-hamstring-curl",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Sliding hamstring curl"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "reps",
+  "countBasis": "bilateral",
+  "loadConvention": "added",
+  "level": "unknown",
+  "primaryMuscles": [
+    "hamstrings"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "calves"
+  ],
+  "setups": [
+    {
+      "setupId": "sliders",
+      "reviewStatus": "reviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "sports",
+      "sourceId": "local:sliding_hamstring_curl",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "templates/exercise-references.json"
+    }
+  ]
+}

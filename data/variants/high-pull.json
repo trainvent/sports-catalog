@@ -1,0 +1,43 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "high-pull",
+  "exerciseId": "high-pull",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "High pull"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "reps",
+  "countBasis": "bilateral",
+  "loadConvention": "added",
+  "level": "unknown",
+  "primaryMuscles": [
+    "lats"
+  ],
+  "secondaryMuscles": [
+    "biceps",
+    "middle-back"
+  ],
+  "setups": [
+    {
+      "setupId": "straight-bar",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "setupId": "straight-bar-band-assisted",
+      "reviewStatus": "reviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "sports",
+      "sourceId": "local:high_pull",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "templates/exercise-references.json"
+    }
+  ]
+}

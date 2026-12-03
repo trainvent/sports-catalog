@@ -5,12 +5,13 @@
   "reviewStatus": "reviewed",
   "familyStatus": "resolved",
   "name": {
-    "en": "Pull-up"
+    "en": "Pull-up",
+    "de": "Klimmzug"
   },
   "description": {
     "en": "A vertical pull from a straight-arm hang towards the bar."
   },
-  "balance": null,
+  "balance": 0,
   "static": false,
   "tags": [
     "calisthenics"

@@ -1,0 +1,41 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "pistol-squat-to-target",
+  "exerciseId": "pistol-squat",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Pistol squat to target"
+  },
+  "execution": "unknown",
+  "range": "pistol-to-target",
+  "grip": "inapplicable",
+  "unit": "reps",
+  "countBasis": "per-side",
+  "loadConvention": "added",
+  "level": "unknown",
+  "primaryMuscles": [
+    "quadriceps"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "hamstrings",
+    "calves"
+  ],
+  "setups": [
+    {
+      "setupId": "no-equipment",
+      "reviewStatus": "reviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "sports",
+      "sourceId": "local:unassisted_pistol_to_target",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "templates/exercise-references.json",
+      "note": "Grouped per user decision 2026-12-03."
+    }
+  ]
+}

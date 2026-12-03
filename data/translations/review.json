@@ -1,5 +1,222 @@
 {
   "$schema": "../../schemas/translation-review.schema.json",
-  "coreSet": [],
-  "batches": []
+  "coreSet": [
+    {
+      "target": "exercise:bear-crawl",
+      "sportsIds": [
+        "local:bear_crawl"
+      ]
+    },
+    {
+      "target": "exercise:dip",
+      "sportsIds": [
+        "Dips_-_Triceps_Version",
+        "local:straight_bar_dip"
+      ]
+    },
+    {
+      "target": "exercise:double-kettlebell-snatch",
+      "sportsIds": [
+        "Double_Kettlebell_Snatch"
+      ]
+    },
+    {
+      "target": "exercise:handstand-push-up",
+      "sportsIds": [
+        "Handstand_Push-Ups",
+        "local:deeper_wall_hspu"
+      ]
+    },
+    {
+      "target": "exercise:handstand-walk",
+      "sportsIds": [
+        "local:handstand_walk",
+        "local:strict_handstand_walk"
+      ]
+    },
+    {
+      "target": "exercise:high-pull",
+      "sportsIds": [
+        "local:high_pull",
+        "local:high_pull_chest_to_bar_intent"
+      ]
+    },
+    {
+      "target": "exercise:inverted-ring-pike",
+      "sportsIds": [
+        "local:upside_down_hanging_shoulder_ab_work"
+      ]
+    },
+    {
+      "target": "exercise:inverted-row",
+      "sportsIds": [
+        "Inverted_Row"
+      ]
+    },
+    {
+      "target": "exercise:mike-tyson-push-up",
+      "sportsIds": [
+        "local:mike_tyson_push_up"
+      ]
+    },
+    {
+      "target": "exercise:muscle-up",
+      "sportsIds": [
+        "local:bar_muscle_up",
+        "local:jumping_muscle_up"
+      ]
+    },
+    {
+      "target": "exercise:muscle-up-transition",
+      "sportsIds": [
+        "local:band_assisted_transition",
+        "local:band_transition_drill",
+        "local:low_bar_transition"
+      ]
+    },
+    {
+      "target": "exercise:pike-push-up",
+      "sportsIds": [
+        "local:deficit_pike_push_up",
+        "local:elevated_pike_push_up",
+        "local:pike_push_up"
+      ]
+    },
+    {
+      "target": "exercise:pistol-squat",
+      "sportsIds": [
+        "local:assisted_full_depth_pistol",
+        "local:assisted_pistol",
+        "local:assisted_smooth_pistol",
+        "local:box_pistol",
+        "local:counterweight_pistol",
+        "local:light_counterweight_pistol",
+        "local:lower_box_pistol_with_counterweight",
+        "local:pistol_clusters",
+        "local:unassisted_pistol",
+        "local:unassisted_pistol_to_target"
+      ]
+    },
+    {
+      "target": "exercise:pull-up",
+      "sportsIds": [
+        "Pullups",
+        "local:chest_to_bar_pull_up",
+        "local:explosive_pull_up"
+      ]
+    },
+    {
+      "target": "exercise:scapular-pull-up",
+      "sportsIds": [
+        "Scapular_Pull-Up"
+      ]
+    },
+    {
+      "target": "exercise:sliding-hamstring-curl",
+      "sportsIds": [
+        "local:sliding_hamstring_curl"
+      ]
+    },
+    {
+      "target": "exercise:wall-handstand",
+      "sportsIds": [
+        "local:chest_to_wall_handstand",
+        "local:wall_handstand"
+      ]
+    },
+    {
+      "target": "exercise:wrist-shoulder-mobility",
+      "sportsIds": [
+        "local:wrist_shoulder_mobility"
+      ]
+    },
+    {
+      "target": "composite:cal-intervals",
+      "sportsIds": [
+        "local:cal_intervals"
+      ]
+    }
+  ],
+  "batches": [
+    {
+      "id": "core-1",
+      "kind": "entries",
+      "status": "approved",
+      "requestedOn": "2026-12-03",
+      "approvedOn": "2026-12-03",
+      "approval": "User selected 'Approve all ten' for German batch 1 in the Claude Code session of 2026-12-03.",
+      "entries": [
+        {
+          "target": "exercise:muscle-up",
+          "field": "name",
+          "en": "Muscle-up",
+          "de": "Muscle-up",
+          "draftSource": "sports:templates/de.json#exercises/Bar muscle-up"
+        },
+        {
+          "target": "exercise:pull-up",
+          "field": "name",
+          "en": "Pull-up",
+          "de": "Klimmzug",
+          "draftSource": "sports:templates/de.json#exercises/Pull-up"
+        },
+        {
+          "target": "exercise:double-kettlebell-snatch",
+          "field": "name",
+          "en": "Double kettlebell snatch",
+          "de": "Doppelter Kettlebell-Snatch",
+          "draftSource": "sports:templates/de.json#exercises/Double kettlebell snatch"
+        },
+        {
+          "target": "exercise:mike-tyson-push-up",
+          "field": "name",
+          "en": "Mike Tyson push-up",
+          "de": "Mike-Tyson-Liegestütz",
+          "draftSource": "sports:templates/de.json#exercises/Mike Tyson push-up"
+        },
+        {
+          "target": "exercise:inverted-ring-pike",
+          "field": "name",
+          "en": "Inverted ring pike",
+          "de": "Invertierter Pike an den Ringen",
+          "draftSource": "sports:templates/de.json#exercises/Inverted ring pike"
+        },
+        {
+          "target": "exercise:pistol-squat",
+          "field": "name",
+          "en": "Pistol squat",
+          "de": "Pistol Squat",
+          "draftSource": "sports:templates/de.json#text/Pistol squat"
+        },
+        {
+          "target": "exercise:wall-handstand",
+          "field": "name",
+          "en": "Wall handstand",
+          "de": "Handstand an der Wand",
+          "draftSource": "sports:templates/de.json#exercises/Wall handstand"
+        },
+        {
+          "target": "exercise:handstand-walk",
+          "field": "name",
+          "en": "Handstand walk",
+          "de": "Handstand-Gehen",
+          "draftSource": "sports:templates/de.json#exercises/Handstand walk"
+        },
+        {
+          "target": "exercise:handstand-push-up",
+          "field": "name",
+          "en": "Handstand push-up",
+          "de": "Handstand-Liegestütz",
+          "draftSource": "sports:templates/de.json#text/Handstand push-up"
+        },
+        {
+          "target": "composite:cal-intervals",
+          "field": "name",
+          "en": "Cal-Intervals",
+          "de": "Cal-Intervals",
+          "draftSource": "sports:templates/de.json#text/Cal-Intervals (kept)"
+        }
+      ]
+    }
+  ]
 }

@@ -1,0 +1,44 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "pull-up-explosive",
+  "exerciseId": "pull-up",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Explosive pull-up"
+  },
+  "execution": "explosive",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "reps",
+  "countBasis": "bilateral",
+  "loadConvention": "added",
+  "level": "unknown",
+  "primaryMuscles": [
+    "lats"
+  ],
+  "secondaryMuscles": [
+    "biceps",
+    "middle-back"
+  ],
+  "setups": [
+    {
+      "setupId": "straight-bar",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "setupId": "straight-bar-band-assisted",
+      "reviewStatus": "reviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "sports",
+      "sourceId": "local:explosive_pull_up",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "templates/exercise-references.json",
+      "note": "Grouped per user decision 2026-12-03."
+    }
+  ]
+}

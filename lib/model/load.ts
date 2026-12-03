@@ -10,6 +10,7 @@ import type {
   Setup,
   SourceAccount,
   SportsAssumptions,
+  SportsMapping,
   SportsSource,
   TranslationReview,
   UpstreamRecord,
@@ -95,6 +96,7 @@ export async function loadCatalog(dataDir = DATA_DIR): Promise<Catalog> {
   const assumptions = stripSchema(await readJson<SportsAssumptions>(join(dataDir, 'sports-assumptions/assumptions.json')));
   const review = stripSchema(await readJson<TranslationReview>(join(dataDir, 'translations/review.json')));
   const sports = await readJson<SportsSource>(join(dataDir, 'sources/sports/source.json'));
+  const sportsMapping = stripSchema(await readJson<SportsMapping>(join(dataDir, 'sources/sports/mapping.json')));
 
   const upstreamDir = join(dataDir, UPSTREAM_DIR);
   const source = await readJson<UpstreamSource>(join(upstreamDir, 'source.json'));
@@ -116,6 +118,7 @@ export async function loadCatalog(dataDir = DATA_DIR): Promise<Catalog> {
     review,
     upstream: { source, records, snapshotSha256 },
     sports,
+    sportsMapping,
     accounting: [],
   };
   addProvisionalImports(catalog, overrides);

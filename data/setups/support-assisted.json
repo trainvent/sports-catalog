@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "support-assisted",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Support assistance (unspecified)"
+  },
+  "equipment": "unknown",
+  "resistance": {
+    "device": "unknown",
+    "effect": "assisting"
+  },
+  "sources": []
+}

@@ -1,0 +1,36 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "wrist-shoulder-mobility",
+  "exerciseId": "wrist-shoulder-mobility",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Wrist/shoulder mobility"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "inapplicable",
+  "level": "unknown",
+  "primaryMuscles": [
+    "forearms",
+    "shoulders"
+  ],
+  "setups": [
+    {
+      "setupId": "no-equipment",
+      "reviewStatus": "reviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "sports",
+      "sourceId": "local:wrist_shoulder_mobility",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "templates/exercise-references.json"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "muscle-up-transition",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Muscle-up transition"
+  },
+  "description": {
+    "en": "The transition from the top of the pull into support, practised on its own; not a complete muscle-up."
+  },
+  "balance": null,
+  "static": false,
+  "tags": [
+    "calisthenics"
+  ],
+  "sources": []
+}

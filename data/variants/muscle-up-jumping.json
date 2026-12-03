@@ -1,13 +1,13 @@
 {
   "$schema": "../../schemas/variant.schema.json",
-  "id": "muscle-up-bar",
+  "id": "muscle-up-jumping",
   "exerciseId": "muscle-up",
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Bar muscle-up"
+    "en": "Jumping muscle-up"
   },
-  "execution": "unknown",
+  "execution": "jumping",
   "range": "muscle-up-full",
   "grip": "unknown",
   "unit": "reps",
@@ -20,33 +20,22 @@
   "secondaryMuscles": [
     "biceps",
     "chest",
-    "triceps",
-    "shoulders",
-    "abdominals"
+    "triceps"
   ],
   "setups": [
     {
-      "setupId": "straight-bar",
-      "reviewStatus": "reviewed"
-    },
-    {
-      "setupId": "straight-bar-band-assisted",
+      "setupId": "apparatus-unspecified",
       "reviewStatus": "reviewed"
     }
   ],
   "sources": [
     {
       "source": "sports",
-      "sourceId": "local:bar_muscle_up",
+      "sourceId": "local:jumping_muscle_up",
       "relation": "local-definition",
       "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
-      "path": "templates/exercise-references.json"
-    },
-    {
-      "source": "free-exercise-db",
-      "sourceId": "Muscle_Up",
-      "relation": "related",
-      "note": "Source uses rings and a false grip; not a bar reference."
+      "path": "templates/exercise-references.json",
+      "note": "Not equated with a complete strict muscle-up; apparatus not confirmed."
     }
   ]
 }

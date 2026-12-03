@@ -1,0 +1,43 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "wall-handstand-chest-to-wall",
+  "exerciseId": "wall-handstand",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Chest-to-wall handstand"
+  },
+  "execution": "unknown",
+  "range": "inapplicable",
+  "grip": "inapplicable",
+  "unit": "seconds",
+  "countBasis": "inapplicable",
+  "loadConvention": "added",
+  "level": "unknown",
+  "description": {
+    "en": "Facing the wall, chest towards it."
+  },
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "triceps",
+    "abdominals"
+  ],
+  "setups": [
+    {
+      "setupId": "wall",
+      "reviewStatus": "reviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "sports",
+      "sourceId": "local:chest_to_wall_handstand",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "templates/exercise-references.json",
+      "note": "Grouped per user decision 2026-12-03."
+    }
+  ]
+}

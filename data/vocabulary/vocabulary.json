@@ -358,13 +358,33 @@
   ],
   "executions": [
     {
-      "id": "strict",
+      "id": "controlled",
       "name": {
-        "en": "Strict",
-        "de": "Strikt"
+        "en": "Controlled",
+        "de": "Kontrolliert"
       },
       "description": {
-        "en": "Performed without a kip or swing to generate momentum."
+        "en": "Performed smoothly at a steady pace, without bouncing."
+      }
+    },
+    {
+      "id": "explosive",
+      "name": {
+        "en": "Explosive",
+        "de": "Explosiv"
+      },
+      "description": {
+        "en": "Moving with maximal intended speed."
+      }
+    },
+    {
+      "id": "jumping",
+      "name": {
+        "en": "Jumping",
+        "de": "Mit Sprung"
+      },
+      "description": {
+        "en": "A jump from the floor supplies momentum."
       }
     },
     {
@@ -386,33 +406,30 @@
       "description": {
         "en": "The body is kept straight throughout, without arching or piking."
       }
+    },
+    {
+      "id": "strict",
+      "name": {
+        "en": "Strict",
+        "de": "Strikt"
+      },
+      "description": {
+        "en": "Performed without a kip or swing to generate momentum."
+      }
     }
   ],
   "ranges": [
     {
-      "id": "muscle-up-full",
+      "id": "handstand-push-up-deeper",
       "name": {
-        "en": "Full muscle-up",
-        "de": "Voller Muscle-up"
+        "en": "Deeper than head to floor",
+        "de": "Tiefer als Kopf zum Boden"
       },
       "description": {
-        "en": "From a straight-arm hang, through the transition, to straight-arm support above the apparatus."
+        "en": "Lowering further than the standard head-to-floor range."
       },
       "exerciseIds": [
-        "muscle-up"
-      ]
-    },
-    {
-      "id": "pull-up-chest-to-bar",
-      "name": {
-        "en": "Chest to bar",
-        "de": "Brust zur Stange"
-      },
-      "description": {
-        "en": "From a straight-arm hang until the chest touches the bar."
-      },
-      "exerciseIds": [
-        "pull-up"
+        "handstand-push-up"
       ]
     },
     {
@@ -439,6 +456,97 @@
       },
       "exerciseIds": [
         "inverted-ring-pike"
+      ]
+    },
+    {
+      "id": "muscle-up-full",
+      "name": {
+        "en": "Full muscle-up",
+        "de": "Voller Muscle-up"
+      },
+      "description": {
+        "en": "From a straight-arm hang, through the transition, to straight-arm support above the apparatus."
+      },
+      "exerciseIds": [
+        "muscle-up"
+      ]
+    },
+    {
+      "id": "pike-push-up-deficit",
+      "name": {
+        "en": "Deficit",
+        "de": "Defizit"
+      },
+      "description": {
+        "en": "Hands raised so the head can lower below hand level."
+      },
+      "exerciseIds": [
+        "pike-push-up"
+      ]
+    },
+    {
+      "id": "pistol-full-depth",
+      "name": {
+        "en": "Full depth",
+        "de": "Volle Tiefe"
+      },
+      "description": {
+        "en": "Lowering to the bottom of the single-leg squat."
+      },
+      "exerciseIds": [
+        "pistol-squat"
+      ]
+    },
+    {
+      "id": "pistol-to-box",
+      "name": {
+        "en": "To a box",
+        "de": "Bis zur Box"
+      },
+      "description": {
+        "en": "Lowering until seated on a box; its height is recorded per session."
+      },
+      "exerciseIds": [
+        "pistol-squat"
+      ]
+    },
+    {
+      "id": "pistol-to-target",
+      "name": {
+        "en": "To a target",
+        "de": "Bis zum Ziel"
+      },
+      "description": {
+        "en": "Lowering to a set target depth, recorded per session."
+      },
+      "exerciseIds": [
+        "pistol-squat"
+      ]
+    },
+    {
+      "id": "pull-up-chest-to-bar",
+      "name": {
+        "en": "Chest to bar",
+        "de": "Brust zur Stange"
+      },
+      "description": {
+        "en": "From a straight-arm hang until the chest touches the bar."
+      },
+      "exerciseIds": [
+        "pull-up"
+      ]
+    },
+    {
+      "id": "pull-up-standard",
+      "name": {
+        "en": "Standard",
+        "de": "Standard"
+      },
+      "description": {
+        "en": "From a straight-arm hang until the chin is above the bar."
+      },
+      "exerciseIds": [
+        "pull-up"
       ]
     }
   ],

@@ -1,0 +1,18 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "box-counterweight",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Box, counterweight"
+  },
+  "equipment": [
+    "box",
+    "counterweight"
+  ],
+  "resistance": {
+    "device": "counterweight",
+    "effect": "unknown"
+  },
+  "sources": []
+}

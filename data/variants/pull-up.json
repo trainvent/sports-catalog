@@ -7,9 +7,11 @@
   "name": {
     "en": "Pull-up"
   },
-  "execution": "unknown",
-  "range": "unknown",
-  "grip": "unknown",
+  "execution": "strict",
+  "range": "pull-up-standard",
+  "grip": {
+    "orientation": 1
+  },
   "unit": "reps",
   "countBasis": "bilateral",
   "loadConvention": "added",
@@ -64,7 +66,7 @@
       "source": "free-exercise-db",
       "sourceId": "Pullups",
       "relation": "exact",
-      "note": "Approved Sports match. Source pulls until the bar touches the upper chest; range awaits review."
+      "note": "User decision 2026-12-03: the ordinary pull-up; range is the distinguishing property, chest-to-bar is the separate harder range."
     }
   ]
 }

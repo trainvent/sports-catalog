@@ -51,8 +51,7 @@
       "$ref": "common.schema.json#/$defs/localizedList"
     },
     "balance": {
-      "$ref": "common.schema.json#/$defs/balance",
-      "description": "0 entirely pull \u2026 10 entirely push; null is unknown."
+      "$ref": "common.schema.json#/$defs/balance"
     },
     "static": {
       "oneOf": [

@@ -10,7 +10,7 @@
   "description": {
     "en": "A vertical press from support between two bars, lowering until the elbows bend and pressing back up."
   },
-  "balance": null,
+  "balance": 1,
   "static": false,
   "tags": [
     "calisthenics"

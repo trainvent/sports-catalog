@@ -4,7 +4,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Cal-Intervals"
+    "en": "Cal-Intervals",
+    "de": "Cal-Intervals"
   },
   "description": {
     "en": "A four-station circuit: 30 seconds of work and 20 seconds of rest per station. The number of rounds is set per session."

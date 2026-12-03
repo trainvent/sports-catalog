@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "apparatus-unspecified",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Apparatus not specified"
+  },
+  "equipment": "unknown",
+  "resistance": {
+    "device": null,
+    "effect": "none"
+  },
+  "sources": []
+}

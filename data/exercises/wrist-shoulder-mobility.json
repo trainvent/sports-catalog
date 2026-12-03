@@ -1,0 +1,30 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "wrist-shoulder-mobility",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Wrist/shoulder mobility"
+  },
+  "description": {
+    "en": "A combined mobility block for the wrists and shoulders."
+  },
+  "balance": null,
+  "static": false,
+  "tags": [],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Wrist_Circles",
+      "relation": "related",
+      "note": "A single drill; the block combines several."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Shoulder_Stretch",
+      "relation": "related",
+      "note": "A single stretch."
+    }
+  ]
+}

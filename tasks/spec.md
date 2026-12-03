@@ -159,10 +159,11 @@ consistent rule for absent/inherited fields versus an explicitly empty list;
 unknown must not silently become zero, a guessed muscle or a guessed force.
 
 Force classification presents **Pull, Push, Static or Mixed**, independently of
-muscle lists and Library group IDs. Store a curated integer **pull/push balance
-from 0 to 10 on the base exercise**: 0 is entirely pull, 10 entirely push, and
-intermediate values express a rough balance. The proposed Muscle-up base value
-is 3, representing the user's approximate 70% pull / 30% push estimate. This is
+muscle lists and Library group IDs. Store a curated **pull/push balance from 0
+to 1 in 0.1 steps on the base exercise** (decided 2026-12-03, replacing the
+earlier integer 0–10 scale to match the grip scale): 0 is entirely pull, 1
+entirely push, and intermediate values express a rough balance. The Muscle-up
+base value is 0.3, representing the user's approximate 70% pull / 30% push estimate. This is
 editorial classification, not measured activation, force, work or time.
 
 Movement variants and their reviewed setup combinations inherit their exercise's
@@ -174,9 +175,9 @@ means inherit, explicit null means unknown, and zero is a valid known pull value
 Exports expose the resolved value and whether it was inherited or overridden.
 
 Derive the spectrum marker and dynamic labels from that one resolved value:
-0 is Pull, 10 is Push, and 1–9 are Mixed. A mixed movement appears in both pull
+0 is Pull, 1 is Push, and 0.1–0.9 are Mixed. A mixed movement appears in both pull
 and push filters as well as Mixed browsing. Missing balance has no marker and
-remains unclassified; do not silently place it at 5. Retain Static as a separate
+remains unclassified; do not silently place it at 0.5. Retain Static as a separate
 movement property/classification, never the midpoint of the pull/push spectrum.
 Do not also maintain a redundant movement-component list for this classification.
 
@@ -225,7 +226,7 @@ missing fields remain unavailable. Deduplicate setup definitions only where
 equivalence is explicit; never fabricate the complete five-category combination.
 
 Keep raw `sourceForce` when present. Do not turn upstream pull/push into numeric
-balance 0/10: those labels do not establish an entirely one-sided curated ratio.
+balance 0/1: those labels do not establish an entirely one-sided curated ratio.
 The curated balance stays unknown until reviewed. Preserve provenance for every
 derived assumption, including the agreed Sports level-to-difficulty mapping.
 

@@ -5,12 +5,13 @@
   "reviewStatus": "reviewed",
   "familyStatus": "resolved",
   "name": {
-    "en": "Handstand push-up"
+    "en": "Handstand push-up",
+    "de": "Handstand-Liegestütz"
   },
   "description": {
     "en": "A vertical press in a handstand."
   },
-  "balance": null,
+  "balance": 1,
   "static": false,
   "tags": [
     "calisthenics",

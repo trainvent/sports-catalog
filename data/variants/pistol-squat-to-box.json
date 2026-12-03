@@ -1,0 +1,53 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "pistol-squat-to-box",
+  "exerciseId": "pistol-squat",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Box pistol"
+  },
+  "execution": "unknown",
+  "range": "pistol-to-box",
+  "grip": "inapplicable",
+  "unit": "reps",
+  "countBasis": "per-side",
+  "loadConvention": "added",
+  "level": "unknown",
+  "primaryMuscles": [
+    "quadriceps"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "hamstrings",
+    "calves"
+  ],
+  "setups": [
+    {
+      "setupId": "box",
+      "reviewStatus": "reviewed"
+    },
+    {
+      "setupId": "box-counterweight",
+      "reviewStatus": "reviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "sports",
+      "sourceId": "local:box_pistol",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "templates/exercise-references.json",
+      "note": "Grouped per user decision 2026-12-03."
+    },
+    {
+      "source": "sports",
+      "sourceId": "local:lower_box_pistol_with_counterweight",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "templates/exercise-references.json",
+      "note": "Box height is a session setup."
+    }
+  ]
+}

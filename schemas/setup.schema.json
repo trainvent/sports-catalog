@@ -68,7 +68,8 @@
           ],
           "properties": {
             "device": {
-              "oneOf": [
+              "description": "Equipment ID, null for no device, or \"unknown\" when an assisting/resisting device is not specified.",
+              "anyOf": [
                 {
                   "$ref": "common.schema.json#/$defs/id"
                 },

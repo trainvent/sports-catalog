@@ -20,7 +20,7 @@ export interface Resolved<T> {
 
 export type ForceClass = 'pull' | 'push' | 'mixed';
 export interface Force {
-  /** Derived from the resolved balance: 0 pull, 10 push, 1–9 mixed; null when balance is unknown. */
+  /** Derived from the resolved balance: 0 pull, 1 push, 0.1–0.9 mixed; null when balance is unknown. */
   dynamic: ForceClass | null;
   static: boolean | 'unknown';
   /** Filter memberships: mixed movements appear under pull, push and mixed. */
@@ -28,7 +28,7 @@ export interface Force {
 }
 
 export function forceFrom(balance: Balance, isStatic: boolean | 'unknown'): Force {
-  const dynamic: ForceClass | null = balance === null ? null : balance === 0 ? 'pull' : balance === 10 ? 'push' : 'mixed';
+  const dynamic: ForceClass | null = balance === null ? null : balance === 0 ? 'pull' : balance === 1 ? 'push' : 'mixed';
   const filters: Force['filters'] = dynamic === 'mixed' ? ['pull', 'push', 'mixed'] : dynamic ? [dynamic] : [];
   if (isStatic === true) filters.push('static');
   return { dynamic, static: isStatic, filters };

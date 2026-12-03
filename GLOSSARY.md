@@ -75,7 +75,7 @@ Dynamic classifications follow the pull/push balance; static remains separate.
 _Avoid_: Muscle group, Library group.
 
 **Pull/push balance**:
-A rough movement estimate from 0 (entirely pull) to 10 (entirely push), shared by
+A rough movement estimate from 0 (entirely pull) to 1 (entirely push) in 0.1 steps, shared by
 an exercise's variants unless a variant explicitly differs. An unknown balance
 is distinct from a balanced movement.
 _Avoid_: Measured muscle activation, a training-volume allocation, static as a midpoint.

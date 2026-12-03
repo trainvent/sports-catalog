@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "high-pull",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "High pull"
+  },
+  "description": {
+    "en": "A pull on a bar aiming to bring the body as high as possible."
+  },
+  "balance": null,
+  "static": false,
+  "tags": [
+    "calisthenics"
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Pullups",
+      "relation": "related",
+      "note": "Height and intent are not specified by the source."
+    }
+  ]
+}

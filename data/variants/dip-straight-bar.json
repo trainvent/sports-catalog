@@ -1,0 +1,45 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "dip-straight-bar",
+  "exerciseId": "dip",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Straight-bar dip"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "reps",
+  "countBasis": "bilateral",
+  "loadConvention": "added",
+  "level": "unknown",
+  "primaryMuscles": [
+    "triceps",
+    "chest"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "setups": [
+    {
+      "setupId": "straight-bar",
+      "reviewStatus": "reviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "sports",
+      "sourceId": "local:straight_bar_dip",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "templates/exercise-references.json"
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Dips_-_Triceps_Version",
+      "relation": "related",
+      "note": "Parallel bars; not equivalent."
+    }
+  ]
+}

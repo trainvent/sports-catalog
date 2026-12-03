@@ -2,54 +2,177 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://trnvnt.com/schemas/v1/common.schema.json",
   "$defs": {
-    "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$", "maxLength": 120 },
-    "ids": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true },
-    "locale": { "enum": ["en", "de"] },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "maxLength": 120
+    },
+    "ids": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/id"
+      },
+      "uniqueItems": true
+    },
+    "locale": {
+      "enum": [
+        "en",
+        "de"
+      ]
+    },
     "localizedText": {
       "type": "object",
-      "propertyNames": { "$ref": "#/$defs/locale" },
-      "additionalProperties": { "type": "string", "minLength": 1 },
-      "required": ["en"]
+      "propertyNames": {
+        "$ref": "#/$defs/locale"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      },
+      "required": [
+        "en"
+      ]
     },
     "localizedList": {
       "type": "object",
-      "propertyNames": { "$ref": "#/$defs/locale" },
-      "additionalProperties": { "type": "array", "items": { "type": "string", "minLength": 1 } },
-      "required": ["en"]
+      "propertyNames": {
+        "$ref": "#/$defs/locale"
+      },
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "en"
+      ]
     },
-    "status": { "enum": ["active", "deprecated"] },
-    "reviewStatus": { "enum": ["reviewed", "unreviewed"] },
+    "status": {
+      "enum": [
+        "active",
+        "deprecated"
+      ]
+    },
+    "reviewStatus": {
+      "enum": [
+        "reviewed",
+        "unreviewed"
+      ]
+    },
     "lifecycle": {
-      "if": { "properties": { "status": { "const": "deprecated" } }, "required": ["status"] },
-      "then": { "required": ["replacedBy"], "properties": { "replacedBy": { "minItems": 1 } } },
-      "else": { "not": { "required": ["replacedBy"] } }
+      "if": {
+        "properties": {
+          "status": {
+            "const": "deprecated"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "replacedBy"
+        ],
+        "properties": {
+          "replacedBy": {
+            "minItems": 1
+          }
+        }
+      },
+      "else": {
+        "not": {
+          "required": [
+            "replacedBy"
+          ]
+        }
+      }
     },
-    "level": { "enum": ["beginner", "intermediate", "expert", "unknown"] },
+    "level": {
+      "enum": [
+        "beginner",
+        "intermediate",
+        "expert",
+        "unknown"
+      ]
+    },
     "muscles": {
       "oneOf": [
-        { "$ref": "#/$defs/ids" },
-        { "const": "unknown" }
+        {
+          "$ref": "#/$defs/ids"
+        },
+        {
+          "const": "unknown"
+        }
       ]
     },
     "balance": {
+      "description": "Pull/push balance: 0 entirely pull \u2026 1 entirely push, in 0.1 steps; null is unknown.",
       "oneOf": [
-        { "type": "integer", "minimum": 0, "maximum": 10 },
-        { "type": "null" }
+        {
+          "enum": [
+            0,
+            0.1,
+            0.2,
+            0.3,
+            0.4,
+            0.5,
+            0.6,
+            0.7,
+            0.8,
+            0.9,
+            1
+          ]
+        },
+        {
+          "type": "null"
+        }
       ]
     },
     "sourceRef": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["source", "sourceId", "relation"],
+      "required": [
+        "source",
+        "sourceId",
+        "relation"
+      ],
       "properties": {
-        "source": { "enum": ["free-exercise-db", "sports"] },
-        "sourceId": { "type": "string", "minLength": 1 },
-        "relation": { "enum": ["exact", "related", "local-definition"] },
-        "revision": { "type": "string" },
-        "path": { "type": "string" },
-        "note": { "type": "string" }
+        "source": {
+          "enum": [
+            "free-exercise-db",
+            "sports"
+          ]
+        },
+        "sourceId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "relation": {
+          "enum": [
+            "exact",
+            "related",
+            "local-definition"
+          ]
+        },
+        "revision": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
       }
     },
-    "sources": { "type": "array", "items": { "$ref": "#/$defs/sourceRef" } }
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/sourceRef"
+      }
+    }
   }
 }
