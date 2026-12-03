@@ -115,7 +115,12 @@ metadata is explicit, and no placeholder legal page is represented as launch-rea
   match does not justify another creation POST.
 - [ ] Add a maintainer-only authenticated admin tool for listing unresolved requests,
   reconciliation, verified attachment, cancellation and explicit requeueing.
-  Document its daily check and configure unresolved/expiry alerts before launch.
+  Protect `/api/admin/*` with Cloudflare Access and a maintainer allowlist; verify
+  authenticated identity in the Worker and reject alternate-domain/preview bypasses.
+  Document its daily check. Add deduplicated unresolved/expiry alerts through the
+  Cloudflare email-sending binding to a configured verified maintainer address,
+  containing only an opaque reference, reason and protected admin link. Bound retries
+  and show notification failures in the queue; GitHub labels are not the alert channel.
   Show the user the spec's pending-confirmation message and opaque receipt.
 - [ ] Apply the 30-day maximum DO retention from first acceptance using alarms,
   including pending records/index entries. Alert seven days before unresolved
@@ -123,6 +128,8 @@ metadata is explicit, and no placeholder legal page is represented as launch-rea
   operational state. Document separate GitHub issue cleanup after closure.
 - [ ] Implement draft recovery, opaque public receipts, manual private reply and
   sanitized public publication instructions. Keep secrets/PII out of public output.
+- [ ] State the optional 30-day contact window on the form and in privacy text,
+  without promising a reply; contact details are deleted at the retention deadline.
 
 Gate: no submission publishes publicly on CAPTCHA success; invalid proofs cannot
 bypass checks. Retries reuse one intent, and uncertain writes are not blindly repeated.
@@ -150,13 +157,17 @@ German passes review. Full family curation is not required to expose provisional
   CORS, caching/rate limits, retained-release bytes, provisional/deprecated IDs,
   localized pages, muscle filters and private submission recovery.
 - [ ] Test paginated positive reconciliation, absent markers, concurrent retries,
-  admin authentication/resolution, notification/retention alarms and queue cleanup.
+  admin authentication/resolution and alternate-URL bypass denial,
+  notification retries/deduplication/failures, retention alarms and queue cleanup.
   CI must reject oversized static files and changes to published release bytes.
 - [ ] Verify actual hCaptcha/host/GitHub processing and retention against legal text;
   obtain confirmed operator/Impressum details. Do not infer identity or address.
 - [ ] Prepare production App installation/private triage, hCaptcha domain settings,
   domain/asset routing, public repository URLs, release workflow and rollback steps.
   Rollbacks must also retain all published release snapshots.
+- [ ] Configure the Access maintainer policy and verified alert sender/recipient;
+  confirm actual admin protection and email delivery before launch. Local mocks
+  do not satisfy these production gates; account changes still require a request.
 - [ ] Confirm deployed headers/routing and actual asset/Worker request behaviour
   before launch. If read abuse later needs WAF limits, verify plan availability
   and JSON/Retry-After behaviour instead of routing all reads through code by default.

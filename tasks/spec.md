@@ -346,8 +346,11 @@ catalogue repository. Passing CAPTCHA is not publication approval. Add an option
 reply email, clearly marked private; keep the structured address only in private
 operational storage, not GitHub issues, catalogue JSON, exports or logs.
 Anonymous submissions remain allowed, with no promise of an individual reply.
-The maintainer can reply manually using the provided contact address; an email
-notification service is not required for the initial release.
+The maintainer can reply manually using the provided contact address. On the form
+and in the privacy text, say: “If you provide an email, we may contact you within
+30 days of submission. Replies aren't guaranteed; your contact address is deleted
+afterward.” This is a contact window, not a response-time promise. Automated
+replies to submitters are not required for the initial release.
 
 After review, the maintainer may publish a cleaned-up proposal to the public
 repository and prepare the accepted JSON change. Public copies exclude contact
@@ -622,10 +625,23 @@ Provide a maintainer-only authenticated admin tool to list pending/unknown state
 retry a read-only reconciliation, attach a positively verified issue reference,
 cancel an intent or explicitly requeue it after investigation. Resolution actions
 check the current state and are recorded without private payloads. Keep this
-interface inaccessible to public read clients; admin authentication does not
-introduce catalogue user accounts or API read tokens. Document the admin workflow
-and daily queue check, and require an operational alert channel before launch for
-unresolved delivery/approaching expiry. The public pending response is 202 with
+interface under `/api/admin/*`, protected by Cloudflare Access with an explicit
+maintainer identity allowlist. Verify the authenticated Access identity in the
+Worker before every admin operation; do not trust an unverified email header.
+Reject requests without valid authorization, including through alternate domains,
+workers.dev and preview URLs. Admin authentication does not introduce catalogue
+user accounts or API read tokens. Test denied identities and bypass attempts.
+
+Document the admin workflow and daily queue check. Send unresolved-delivery and
+approaching-expiry alerts through Cloudflare's email-sending binding to the
+maintainer's configured, verified address. Include only an opaque request reference,
+the alert reason and an Access-protected admin link, never proposal text or contact
+details. Deduplicate alerts, bound retries, and expose failed notification attempts
+in the admin queue. A private-repo label may help organization but cannot replace
+alerts: an unknown delivery may have no GitHub issue. Verified recipient/sender
+configuration and an actual alert-delivery check are launch gates; use mocks locally.
+
+The public pending response is 202 with
 an opaque reference and “Request received; delivery confirmation pending.” A
 confirmed response may say the request was received for private review; neither
 response exposes the private issue URL. No distributed exactly-once claim is made.
