@@ -88,7 +88,8 @@ can represent failure at an ordinary variant. Missing results do not imply failu
 - Exercises: stable ID, translated names/descriptions, search aliases and source references.
 - Equipment: stable ID, translated names/descriptions and source references where available.
 - Variants: stable ID, exercise ID, equipment IDs, execution/range references, measurement
-  unit, instructions, force, level, primary/secondary muscles and source references.
+  unit, instructions, movement components, derived force classification, level,
+  primary/secondary muscles and source references.
 - Sports assumptions: variant ID, optional default difficulty and optional default
   weight factor. Keep consumer-specific coefficients separate from upstream facts.
 - Composite workouts: stable ID and ordered stations with variant IDs, work/rest
@@ -100,10 +101,23 @@ metadata for simple consumers while retaining its provenance. Define one
 consistent rule for absent/inherited fields versus an explicitly empty list;
 unknown must not silently become zero, a guessed muscle or a guessed force.
 
-Force supports pull, push and static, independently of muscle lists and Library
-group IDs. Select a primary force only when supported by the movement definition;
-leave ambiguous cases unclassified pending review. Level uses beginner,
-intermediate or expert. Translated labels never change stored values or IDs.
+Force classification presents **Pull, Push, Static or Mixed**, independently of
+muscle lists and Library group IDs. Store the reviewed underlying movement
+components using pull, push and static. Derive a single-component classification
+from that component, or Mixed when at least two distinct components apply. Do not
+maintain classification as an independently editable duplicate of the components.
+
+A muscle-up can display Mixed with pull and push as its underlying components.
+It appears in Mixed browsing and in pull/push filters through those components.
+Only classify meaningful movement components: incidental stabilisation does not
+make every dynamic exercise Mixed. Leave ambiguous cases unclassified pending
+review; Mixed means known combined movements, not unknown classification.
+Do not infer percentage contributions or automatically allocate 50/50 training
+volume from the component list. Existing Sports analytics remain unchanged until
+their separately approved integration defines how to handle mixed movements.
+
+Level uses beginner, intermediate or expert. Translated labels never change
+stored values or IDs.
 
 ### Identity and comparison
 
@@ -142,6 +156,12 @@ Represent the weight factor as a nonnegative fractional coefficient per kilogram
 - Added load: `base × (1 + kg × factor)`.
 - Quantified assistance: `base ÷ (1 + abs(kg) × factor)`.
 - Preserve the existing upper difficulty bound of 10.
+
+The confirmed load conventions are added kilograms for bodyweight movements,
+total external kilograms including the bar for barbell movements, and combined
+external kilograms for paired kettlebells/dumbbells. Make the applicable load
+convention explicit per variant so a consumer does not confuse added load with
+total external load or one implement with a pair.
 
 These are planning conventions, not measured biomechanics. A named assistance
 setup may have unknown kilograms. Do not invent band conversions or treat blank
@@ -291,12 +311,3 @@ trace entries to their sources; inspect all Cal-Intervals stations; and consume
 the same versioned JSON offline. Every upstream record is accounted for, no source
 exercise photographs are shipped, and selecting a muscle region filters the same
 catalogue as the text selector. No existing training data changes to demonstrate it.
-
-## Decisions still to confirm
-
-- Confirm the load convention for each resistance context: added kilograms for
-  bodyweight movements, total external weight including the bar for barbell work,
-  and combined weight for paired kettlebells/dumbbells.
-- Confirm whether mixed movements can have multiple force classifications rather
-  than one primary force. Do not treat the latest variant-group decisions as
-  approval to change that part of the schema.

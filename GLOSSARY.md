@@ -43,15 +43,22 @@ assistance cannot be expressed in kilograms.
 _Avoid_: Treating a band colour as a known kilogram value.
 
 **Load**:
-Added weight or estimated assistance used during a session. Added weight is
-positive, quantified assistance is negative, and explicit zero means unassisted
-with no added weight.
+The external weight or estimated assistance used during a session, interpreted
+according to the variant's load convention. Bodyweight movements use added
+weight, barbell movements include the bar, and paired implements use their
+combined weight; quantified assistance is negative.
 _Avoid_: Treating an unrecorded load as zero.
 
 **Force**:
-The catalogue's movement classification: pull, push or static. It is separate
-from muscles involved and from user-defined training groups.
+The catalogue's visible movement classification: pull, push, static or mixed.
+It is determined by the meaningful movement components, separately from muscles
+involved and user-defined training groups.
 _Avoid_: Muscle group, Library group.
+
+**Movement component**:
+A meaningful pulling, pushing or static part of a movement. Multiple components
+make its classification Mixed, without specifying their relative contribution.
+_Avoid_: Incidental stabilisation, a percentage of training volume.
 
 **Difficulty**:
 A planning coefficient for a variant, distinct from a person's reported effort
