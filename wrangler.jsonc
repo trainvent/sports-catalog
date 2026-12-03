@@ -14,5 +14,63 @@
     "not_found_handling": "none",
     "html_handling": "auto-trailing-slash"
   },
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  "durable_objects": {
+    "bindings": [
+      { "name": "REQUESTS", "class_name": "RequestIntent" },
+      { "name": "QUEUE", "class_name": "RequestQueue" }
+    ]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["RequestIntent", "RequestQueue"] }],
+  // Edge abuse mitigation per client IP, not an exact global quota.
+  "ratelimits": [{ "name": "REQUEST_LIMITER", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }],
+  // Restrict to the verified maintainer address with "destination_address" before launch.
+  "send_email": [{ "name": "ALERT_EMAIL" }],
+  // Empty values are launch blockers (see docs/dev/launch.md). Secrets: HCAPTCHA_SECRET, GITHUB_APP_PRIVATE_KEY.
+  "vars": {
+    "PUBLIC_ORIGIN": "https://trnvnt.com",
+    "ALLOWED_ORIGINS": "https://trnvnt.com",
+    "ADMIN_HOST": "trnvnt.com",
+    "HCAPTCHA_SITEKEY": "",
+    "HCAPTCHA_VERIFY_URL": "https://api.hcaptcha.com/siteverify",
+    "GITHUB_API_URL": "https://api.github.com",
+    "GITHUB_APP_ID": "",
+    "GITHUB_INSTALLATION_ID": "",
+    "TRIAGE_REPO": "",
+    "ACCESS_TEAM_DOMAIN": "",
+    "ACCESS_AUD": "",
+    "ADMIN_EMAILS": "",
+    "ALERT_FROM": "",
+    "ALERT_TO": ""
+  },
+  "env": {
+    // Used only by the Vitest Workers integration; all external services are mocked.
+    "test": {
+      "durable_objects": {
+        "bindings": [
+          { "name": "REQUESTS", "class_name": "RequestIntent" },
+          { "name": "QUEUE", "class_name": "RequestQueue" }
+        ]
+      },
+      "ratelimits": [{ "name": "REQUEST_LIMITER", "namespace_id": "1002", "simple": { "limit": 5, "period": 60 } }],
+      "send_email": [{ "name": "ALERT_EMAIL" }],
+      "vars": {
+        "PUBLIC_ORIGIN": "https://trnvnt.com",
+        "ALLOWED_ORIGINS": "https://trnvnt.com",
+        "ADMIN_HOST": "trnvnt.com",
+        "HCAPTCHA_SITEKEY": "10000000-ffff-ffff-ffff-000000000001",
+        "HCAPTCHA_SECRET": "0x0000000000000000000000000000000000000000",
+        "HCAPTCHA_VERIFY_URL": "https://api.hcaptcha.com/siteverify",
+        "GITHUB_API_URL": "https://api.github.com",
+        "GITHUB_APP_ID": "12345",
+        "GITHUB_INSTALLATION_ID": "67890",
+        "TRIAGE_REPO": "example-maintainer/catalog-triage",
+        "ACCESS_TEAM_DOMAIN": "example.cloudflareaccess.com",
+        "ACCESS_AUD": "test-audience",
+        "ADMIN_EMAILS": "maintainer@example.org",
+        "ALERT_FROM": "alerts@example.org",
+        "ALERT_TO": "maintainer@example.org"
+      }
+    }
+  }
 }

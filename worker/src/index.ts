@@ -1,6 +1,11 @@
 import { ADMIN_PATH, API_BASE, REQUESTS_PATH } from '../../lib/config.ts';
 import type { Env } from './env.ts';
+import { handleAdmin } from './admin/route.ts';
+import { handleRequests } from './intake/route.ts';
 import { jsonError, readApiFallback, withoutBodyForHead } from './http.ts';
+
+export { RequestIntent } from './intake/request-intent.ts';
+export { RequestQueue } from './intake/request-queue.ts';
 
 const NOT_FOUND_PAGE = '/404';
 
@@ -16,12 +21,8 @@ export default {
 
 async function route(request: Request, env: Env): Promise<Response> {
   const { pathname } = new URL(request.url);
-  if (pathname === REQUESTS_PATH) {
-    return jsonError(501, 'internal_error', 'Request intake is not configured yet.');
-  }
-  if (pathname === ADMIN_PATH || pathname.startsWith(`${ADMIN_PATH}/`)) {
-    return jsonError(404, 'not_found', 'Not found.');
-  }
+  if (pathname === REQUESTS_PATH) return handleRequests(request, env);
+  if (pathname === ADMIN_PATH || pathname.startsWith(`${ADMIN_PATH}/`)) return handleAdmin(request, env);
   if (pathname === API_BASE || pathname.startsWith(`${API_BASE}/`)) {
     return readApiFallback(request);
   }

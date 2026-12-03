@@ -84,7 +84,10 @@ async function cases(dist: string): Promise<Case[]> {
     { name: 'root redirect', method: 'GET', path: '/', headers: navigate, expect: { status: 308, worker: false, location: `/${DEFAULT_LOCALE}/` } },
     { name: 'HEAD root redirect', method: 'HEAD', path: '/', expect: { status: 308, worker: false, location: `/${DEFAULT_LOCALE}/` } },
     { name: 'localized home', method: 'GET', path: `/${DEFAULT_LOCALE}/`, headers: navigate, expect: { status: 200, worker: false, contentType: html } },
-    { name: 'GET requests endpoint', method: 'GET', path: '/api/requests', expect: { status: 405, worker: true, contentType: json } },
+    { name: 'GET requests endpoint', method: 'GET', path: '/api/requests', expect: { status: 405, worker: true, contentType: json, cache: CACHE_NONE } },
+    { name: 'POST requests from another origin', method: 'POST', path: '/api/requests', headers: { Origin: 'https://evil.example', 'Content-Type': 'application/json' }, expect: { status: 403, worker: true, contentType: json, cache: CACHE_NONE } },
+    // wrangler dev rewrites the host to the route's; host refusal is covered by worker/test/admin.test.ts.
+    { name: 'admin without Access assertion', method: 'GET', path: '/api/admin/requests', expect: { status: 403, worker: true, contentType: json, cache: CACHE_NONE } },
   );
   return list;
 }
@@ -116,6 +119,15 @@ function check(c: Case, res: Response, body: string): string[] {
   return failures;
 }
 
+async function serverResponds(): Promise<boolean> {
+  try {
+    await fetch(`${base}/`, { redirect: 'manual' });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 async function waitForServer(): Promise<void> {
   for (let i = 0; i < 120; i++) {
     try {
@@ -142,10 +154,20 @@ async function ensureReleaseFixture(dist: string): Promise<string | undefined> {
 async function main(): Promise<void> {
   const dist = 'dist';
   const fixture = await ensureReleaseFixture(dist);
-  const child = spawn('npx', ['wrangler', 'dev', '--port', String(port), '--ip', '127.0.0.1', '--var', 'ROUTING_PROBE:1', '--show-interactive-dev-session=false'], {
+  if (await serverResponds()) throw new Error(`Port ${port} is already in use; stop the other server first.`);
+  const child = spawn('node_modules/.bin/wrangler', ['dev', '--port', String(port), '--ip', '127.0.0.1', '--var', 'ROUTING_PROBE:1', '--show-interactive-dev-session=false'], {
     stdio: ['ignore', 'pipe', 'pipe'],
+    detached: true,
     env: { ...process.env, WRANGLER_SEND_METRICS: 'false' },
   });
+  const stop = () => {
+    try {
+      process.kill(-child.pid!, 'SIGTERM');
+    } catch {
+      // already gone
+    }
+  };
+  process.on('exit', stop);
   let log = '';
   child.stdout.on('data', (d) => (log += d));
   child.stderr.on('data', (d) => (log += d));
@@ -163,7 +185,7 @@ async function main(): Promise<void> {
     console.error(log);
     throw error;
   } finally {
-    child.kill('SIGTERM');
+    stop();
     if (fixture) await rm(fixture, { recursive: true, force: true });
   }
   if (failed) {

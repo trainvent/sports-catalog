@@ -1,0 +1,10 @@
+# Copy to .dev.vars for `npm run dev` (local Wrangler). Never commit .dev.vars.
+# hCaptcha publishes these test keys; they always pass with the test response.
+ALLOWED_ORIGINS=http://localhost:8787
+HCAPTCHA_SITEKEY=10000000-ffff-ffff-ffff-000000000001
+HCAPTCHA_SECRET=0x0000000000000000000000000000000000000000
+# Leave GitHub empty locally: intake then keeps requests in "delivery-failed" (not configured).
+# GITHUB_APP_ID=
+# GITHUB_INSTALLATION_ID=
+# TRIAGE_REPO=owner/private-triage-repo
+# GITHUB_APP_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\n...PKCS#8...\n-----END PRIVATE KEY-----"
