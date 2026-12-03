@@ -30,7 +30,8 @@ suggestions are reviewed before they are added to the shared catalogue.
 For bigger ideas—new features, model changes or larger imports—the site will link
 directly to GitHub Issues so we can discuss them together.
 
-The planned JSON API uses reusable read tokens issued after a CAPTCHA check.
+The planned JSON API is public and cached, with no account, token or CAPTCHA
+required for reads. Access restrictions can be revisited if load or abuse warrants it.
 On-site contribution forms are CAPTCHA-protected and feed maintainer review.
 
 See [Contributing](CONTRIBUTING.md) for a short guide. If a detail is uncertain,
