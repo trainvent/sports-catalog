@@ -302,7 +302,7 @@ kept off the client and basic abuse controls. Choose its hosting during site
 implementation; the static site itself does not store submissions or secret tokens.
 Catalogue accounts, personalisation and a SQL database are not required for this flow.
 
-All on-site proposal submissions require server-validated Cloudflare Turnstile
+All on-site proposal submissions require server-validated hCaptcha
 CAPTCHA protection, including feature requests when submitted through the site.
 Apply the submission checks described under Abuse protection and hosting.
 
@@ -413,10 +413,14 @@ it. Do not build an API-token service or credential store pre-emptively.
 ### Contribution submissions
 
 For on-site entry, correction and feature-request submissions, require a fresh
-Turnstile proof verified server-side for the expected hostname and proposal action.
-Keep the verifier secret server-side and use official testing keys in development.
-Reject missing, invalid, expired or replayed proofs; handle concurrent/retried
-submissions explicitly because verifier replay detection is eventually consistent.
+hCaptcha response verified server-side with a form-encoded POST to
+`https://api.hcaptcha.com/siteverify`, including the secret, response and expected
+sitekey. Accept the proposal only when verification reports success. Configure
+domain allowlisting for the sitekey; do not use the returned hostname as an
+authentication check. Keep the secret server-side and use official test keys in
+development. Reject missing, invalid, expired or already-used responses; obtain a
+fresh response after submission, expiry or an error. Handle concurrent/retried
+submissions explicitly so replay or delivery retries cannot create duplicate issues.
 These short-lived CAPTCHA proofs are not reusable API access credentials.
 Validate payload shape/size, bound text fields, prevent
 duplicate issues on retries, and rate-limit before creating a pending GitHub issue.
@@ -424,24 +428,24 @@ Reject invalid proofs and make verifier/delivery failure recoverable without
 discarding the user's draft or accepting an unverified submission. No proposal
 updates catalogue JSON automatically.
 
-Keep thresholds, allowed origins/hostnames, actions and body-size
+Keep thresholds, allowed origins, sitekey/domain configuration and body-size
 limits in named configuration. Treat edge rate limits as abuse mitigation rather
 than an exact global quota unless a strongly coordinated counter is implemented.
-Record operational limits and necessary log retention; describe Turnstile/GitHub
+Record operational limits and necessary log retention; describe hCaptcha/GitHub
 processing in the site's privacy information before enabling those services.
 
 ### Planned hosting boundary
 
 Keep the Astro site and catalogue API static; GitHub Pages remains an option for
 both. On-site proposal submission requires a runtime: plan a small Cloudflare
-Worker for Turnstile verification and pending GitHub issue delivery. Ensure all
+Worker for hCaptcha verification and pending GitHub issue delivery. Ensure all
 submission routes enforce verification, input checks and rate limits. Finalise
 domain routing and submission limits before launch; the catalogue remains JSON
 in Git, without an API credential registry or catalogue database.
 
 Technical references:
 [Astro static endpoints](https://docs.astro.build/en/guides/endpoints/),
-[Turnstile server validation](https://developers.cloudflare.com/turnstile/get-started/server-side-validation/),
+[hCaptcha integration and server validation](https://docs.hcaptcha.com/),
 [Worker rate-limit behaviour](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/).
 
 ## Astro website

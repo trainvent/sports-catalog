@@ -32,7 +32,7 @@ directly to GitHub Issues so we can discuss them together.
 
 The planned JSON API is public and cached, with no account, token or CAPTCHA
 required for reads. Access restrictions can be revisited if load or abuse warrants it.
-On-site contribution forms are CAPTCHA-protected and feed maintainer review.
+On-site contribution forms are protected by hCaptcha and feed maintainer review.
 
 See [Contributing](CONTRIBUTING.md) for a short guide. If a detail is uncertain,
 say so—we can work it out together.

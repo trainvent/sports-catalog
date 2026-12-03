@@ -59,9 +59,10 @@ and muscle-map selection agree; apps can read the API without credentials or CAP
 ## 5. Implement protected proposal delivery
 
 - [ ] Add a small Cloudflare Worker for proposal submissions, with server-side
-  Turnstile/GitHub secrets and configurable input/rate limits. Keep the catalogue
+  hCaptcha/GitHub secrets and configurable input/rate limits. Keep the catalogue
   API static and public; no credential issuance, access gateway or token registry.
-- [ ] Protect all on-site proposals with fresh server-validated Turnstile proofs,
+- [ ] Protect all on-site proposals with fresh server-validated hCaptcha responses,
+  expected-sitekey verification, domain allowlisting and development test keys,
   input limits and retry deduplication; deliver exactly one pending GitHub issue.
   Direct GitHub submissions retain GitHub's own protections.
 - [ ] Document provider processing, operational limits and short log retention.
@@ -87,7 +88,7 @@ No live external issue creation or account changes during local checks.
 
 - [ ] Finalise domain routing, public cache policy, submission limits and the
   public repository URL. Prepare CI release/site workflows and deployment docs.
-- [ ] Prepare production Turnstile and GitHub credentials, a Wrangler configuration,
+- [ ] Prepare production hCaptcha and GitHub credentials, a Wrangler configuration,
   routing/origin checks and a rollback procedure. Deploy/publish only when requested.
 - [ ] Plan Sports consumer adoption separately: explicit variant/setup mappings,
   current-plan recalculation with unchanged raw results, frozen archived snapshots.
