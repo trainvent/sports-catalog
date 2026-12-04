@@ -41,8 +41,8 @@ URL state, draft recovery, and a full submission with hCaptcha test keys
 
 - German review: done 2026-12-04 (core names, equipment, variants, terms, interface; see `archive/german-review-2026-12-04.md`).
 - Launch blockers from `npm run check:launch`: hCaptcha secret in Cloudflare, GitHub
-  App and triage repo, Cloudflare Access, approval of the new German imprint
-  labels, release `0.1.0` not cut. See `docs/dev/launch.md`.
+  App IDs, Cloudflare Access (Zero Trust not enabled yet),
+  release `0.1.0` not cut. See `docs/dev/launch.md`.
 - `trnvnt.com` is active on Cloudflare (2026-12-04) with Email Routing on;
   `it@trainvent.com` is a verified alert destination.
 - GitHub: `trainvent/sports-catalog` (private until launch, not pushed) and the
