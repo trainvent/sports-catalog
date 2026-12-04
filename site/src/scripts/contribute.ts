@@ -7,6 +7,8 @@ const FIELDS = ['kind', 'entryId', 'text', 'email'] as const;
 interface Draft {
   kind: string;
   entryId: string;
+  /** Display name passed by the page that linked here; the request sends only the ID. */
+  entryName?: string;
   text: string;
   email: string;
   idempotencyKey: string;
@@ -43,7 +45,11 @@ export function initContribute() {
 
   let draft: Draft = load<Draft>(DRAFT_KEY) ?? { kind: 'exercise', entryId: '', text: '', email: '', idempotencyKey: newKey() };
   draft.kind = params.get('kind') ?? draft.kind;
-  draft.entryId = params.get('entry') ?? draft.entryId;
+  if (params.has('entry')) {
+    draft.entryId = params.get('entry')!;
+    draft.entryName = params.get('name') ?? '';
+  }
+  const entryName = document.getElementById('entry-name')!;
 
   const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement | RadioNodeList;
 
@@ -53,6 +59,7 @@ export function initContribute() {
     (field('text') as HTMLInputElement).value = draft.text;
     (field('email') as HTMLInputElement).value = draft.email;
     entryField.hidden = !draft.entryId;
+    entryName.textContent = draft.entryName || draft.entryId;
     draftNote.hidden = !draft.text;
   }
 

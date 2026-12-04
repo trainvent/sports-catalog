@@ -102,7 +102,7 @@ const variantOf = t(locale, 'variant.of', { exercise: '\u0000' }).split('\u0000'
       )}
       <Sources locale={locale} sources={variant.sources} />
       <div class="actions">
-        <a class="button secondary" href={`${path(locale, 'contribute')}?kind=correction&entry=${variant.id}`}>{t(locale, 'exercise.suggest')}</a>
+        <a class="button secondary" href={`${path(locale, 'contribute')}?kind=correction&entry=${variant.id}&name=${encodeURIComponent(name)}`}>{t(locale, 'exercise.suggest')}</a>
       </div>
     </article>
     <aside class="stack">

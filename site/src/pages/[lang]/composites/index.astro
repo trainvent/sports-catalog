@@ -12,7 +12,7 @@ const composites = sortByName(locale, data.catalog.composites.filter((c) => c.st
 ---
 <Base locale={locale} title={t(locale, 'browse.workouts')} section="workouts">
   <h1>{t(locale, 'browse.workouts')}</h1>
-  <ul class="results">
+  <ul class="results grid">
     {composites.map((c) => (
       <li><a class="card result" href={path(locale, 'composites', c.id)}><Text locale={locale} value={c.name} as="h3" /><Text locale={locale} value={c.description} as="p" /></a></li>
     ))}

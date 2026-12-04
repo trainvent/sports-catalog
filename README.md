@@ -12,8 +12,8 @@ JSON records in Git are the source of truth for one shared catalogue.
 
 The [spec](tasks/spec.md) defines the agreed behaviour and the
 [glossary](GLOSSARY.md) defines the shared terms. [Tasks](tasks/README.md) tracks
-the current state. The catalogue, website, API and request intake run locally;
-the site is not published yet ([launch checklist](docs/dev/launch.md)).
+the current state. The catalogue, website, API and request intake are live at
+[trnvnt.com](https://trnvnt.com) ([launch notes](docs/dev/launch.md)).
 
 ```sh
 npm install

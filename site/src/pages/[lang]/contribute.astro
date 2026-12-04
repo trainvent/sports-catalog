@@ -22,10 +22,10 @@ const messages = Object.fromEntries(
           <legend>{t(locale, 'contribute.kind')}</legend>
           {kinds.map((kind, i) => <label><input type="radio" name="kind" value={kind} checked={i === 0} /> {t(locale, `contribute.kind.${kind}`)}</label>)}
         </fieldset>
-        <div class="field" id="entry-field" hidden>
-          <label for="entryId">{t(locale, 'contribute.entry')}</label>
-          <input type="text" id="entryId" name="entryId" readonly />
-        </div>
+        <p class="entry-line" id="entry-field" hidden>
+          <span class="muted">{t(locale, 'contribute.entry')}:</span> <strong id="entry-name"></strong>
+          <input type="hidden" id="entryId" name="entryId" />
+        </p>
         <div class="field">
           <label for="text">{t(locale, 'contribute.text')}</label>
           <p class="hint" id="text-hint">{t(locale, 'contribute.textHint')}</p>

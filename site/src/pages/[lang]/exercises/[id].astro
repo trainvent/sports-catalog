@@ -99,7 +99,7 @@ const name = localized(locale, exercise.name)!.text;
 
       <Sources locale={locale} sources={exercise.sources} />
       <div class="actions">
-        <a class="button secondary" href={`${path(locale, 'contribute')}?kind=correction&entry=${exercise.id}`}>{t(locale, 'exercise.suggest')}</a>
+        <a class="button secondary" href={`${path(locale, 'contribute')}?kind=correction&entry=${exercise.id}&name=${encodeURIComponent(name)}`}>{t(locale, 'exercise.suggest')}</a>
         <a class="button secondary" href={`${API_BASE}/exercises/${exercise.id}.json`}>{t(locale, 'exercise.json')}</a>
       </div>
     </article>

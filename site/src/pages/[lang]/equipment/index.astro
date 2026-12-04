@@ -12,7 +12,7 @@ const equipment = sortByName(locale, data.catalog.equipment.filter((e) => e.stat
 ---
 <Base locale={locale} title={t(locale, 'equipment.title')} section="equipment">
   <h1>{t(locale, 'equipment.title')}</h1>
-  <ul class="results">
+  <ul class="results grid">
     {equipment.map((e) => (
       <li><a class="card result" href={path(locale, 'equipment', e.id)}><Text locale={locale} value={e.name} as="h3" /><Text locale={locale} value={e.description} as="p" /></a></li>
     ))}
