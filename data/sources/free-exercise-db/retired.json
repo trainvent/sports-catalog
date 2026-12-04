@@ -15,13 +15,13 @@
     "sourceId": "Decline_Smith_Press",
     "replacedBy": {
       "exercises": [
-        "fedb-smith-machine-decline-press"
+        "bench-press"
       ],
       "variants": [
-        "fedb-smith-machine-decline-press"
+        "bench-press-decline"
       ]
     },
-    "reason": "Same movement and equipment as Smith_Machine_Decline_Press; consolidated before publication, 2026-12-04."
+    "reason": "Same movement and equipment as Smith_Machine_Decline_Press; consolidated before publication, 2026-12-04. Re-pointed 2026-12-04 when Smith_Machine_Decline_Press merged into bench-press-decline."
   },
   {
     "sourceId": "Band_Assisted_Pull-Up",
@@ -1078,5 +1078,497 @@
       ]
     },
     "reason": "Merged into good-morning / good-morning-seated; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Barbell_Bench_Press_-_Medium_Grip",
+    "replacedBy": {
+      "exercises": [
+        "bench-press"
+      ],
+      "variants": [
+        "bench-press"
+      ]
+    },
+    "reason": "Merged into bench-press / bench-press; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Bench_Press_-_Powerlifting",
+    "replacedBy": {
+      "exercises": [
+        "bench-press"
+      ],
+      "variants": [
+        "bench-press"
+      ]
+    },
+    "reason": "Merged into bench-press / bench-press; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Bench_Press_with_Chains",
+    "replacedBy": {
+      "exercises": [
+        "bench-press"
+      ],
+      "variants": [
+        "bench-press"
+      ]
+    },
+    "reason": "Merged into bench-press / bench-press; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Reverse_Band_Bench_Press",
+    "replacedBy": {
+      "exercises": [
+        "bench-press"
+      ],
+      "variants": [
+        "bench-press"
+      ]
+    },
+    "reason": "Merged into bench-press / bench-press; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Bench_Press_-_With_Bands",
+    "replacedBy": {
+      "exercises": [
+        "bench-press"
+      ],
+      "variants": [
+        "bench-press"
+      ]
+    },
+    "reason": "Merged into bench-press / bench-press; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Dumbbell_Bench_Press",
+    "replacedBy": {
+      "exercises": [
+        "bench-press"
+      ],
+      "variants": [
+        "bench-press"
+      ]
+    },
+    "reason": "Merged into bench-press / bench-press; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Smith_Machine_Bench_Press",
+    "replacedBy": {
+      "exercises": [
+        "bench-press"
+      ],
+      "variants": [
+        "bench-press"
+      ]
+    },
+    "reason": "Merged into bench-press / bench-press; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Dumbbell_Bench_Press_with_Neutral_Grip",
+    "replacedBy": {
+      "exercises": [
+        "bench-press"
+      ],
+      "variants": [
+        "bench-press-neutral-grip"
+      ]
+    },
+    "reason": "Merged into bench-press / bench-press-neutral-grip; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "One_Arm_Dumbbell_Bench_Press",
+    "replacedBy": {
+      "exercises": [
+        "bench-press"
+      ],
+      "variants": [
+        "bench-press-one-arm"
+      ]
+    },
+    "reason": "Merged into bench-press / bench-press-one-arm; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Close-Grip_Barbell_Bench_Press",
+    "replacedBy": {
+      "exercises": [
+        "bench-press"
+      ],
+      "variants": [
+        "bench-press-close-grip"
+      ]
+    },
+    "reason": "Merged into bench-press / bench-press-close-grip; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Close-Grip_Dumbbell_Press",
+    "replacedBy": {
+      "exercises": [
+        "bench-press"
+      ],
+      "variants": [
+        "bench-press-close-grip"
+      ]
+    },
+    "reason": "Merged into bench-press / bench-press-close-grip; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Close-Grip_EZ-Bar_Press",
+    "replacedBy": {
+      "exercises": [
+        "bench-press"
+      ],
+      "variants": [
+        "bench-press-close-grip"
+      ]
+    },
+    "reason": "Merged into bench-press / bench-press-close-grip; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Smith_Machine_Close-Grip_Bench_Press",
+    "replacedBy": {
+      "exercises": [
+        "bench-press"
+      ],
+      "variants": [
+        "bench-press-close-grip"
+      ]
+    },
+    "reason": "Merged into bench-press / bench-press-close-grip; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Wide-Grip_Barbell_Bench_Press",
+    "replacedBy": {
+      "exercises": [
+        "bench-press"
+      ],
+      "variants": [
+        "bench-press-wide-grip"
+      ]
+    },
+    "reason": "Merged into bench-press / bench-press-wide-grip; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Reverse_Triceps_Bench_Press",
+    "replacedBy": {
+      "exercises": [
+        "bench-press"
+      ],
+      "variants": [
+        "bench-press-reverse-grip"
+      ]
+    },
+    "reason": "Merged into bench-press / bench-press-reverse-grip; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Barbell_Guillotine_Bench_Press",
+    "replacedBy": {
+      "exercises": [
+        "bench-press"
+      ],
+      "variants": [
+        "bench-press-guillotine"
+      ]
+    },
+    "reason": "Merged into bench-press / bench-press-guillotine; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Barbell_Incline_Bench_Press_-_Medium_Grip",
+    "replacedBy": {
+      "exercises": [
+        "bench-press"
+      ],
+      "variants": [
+        "bench-press-incline"
+      ]
+    },
+    "reason": "Merged into bench-press / bench-press-incline; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Incline_Dumbbell_Press",
+    "replacedBy": {
+      "exercises": [
+        "bench-press"
+      ],
+      "variants": [
+        "bench-press-incline"
+      ]
+    },
+    "reason": "Merged into bench-press / bench-press-incline; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Hammer_Grip_Incline_DB_Bench_Press",
+    "replacedBy": {
+      "exercises": [
+        "bench-press"
+      ],
+      "variants": [
+        "bench-press-incline"
+      ]
+    },
+    "reason": "Merged into bench-press / bench-press-incline; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Smith_Machine_Incline_Bench_Press",
+    "replacedBy": {
+      "exercises": [
+        "bench-press"
+      ],
+      "variants": [
+        "bench-press-incline"
+      ]
+    },
+    "reason": "Merged into bench-press / bench-press-incline; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Decline_Barbell_Bench_Press",
+    "replacedBy": {
+      "exercises": [
+        "bench-press"
+      ],
+      "variants": [
+        "bench-press-decline"
+      ]
+    },
+    "reason": "Merged into bench-press / bench-press-decline; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Decline_Dumbbell_Bench_Press",
+    "replacedBy": {
+      "exercises": [
+        "bench-press"
+      ],
+      "variants": [
+        "bench-press-decline"
+      ]
+    },
+    "reason": "Merged into bench-press / bench-press-decline; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Wide-Grip_Decline_Barbell_Bench_Press",
+    "replacedBy": {
+      "exercises": [
+        "bench-press"
+      ],
+      "variants": [
+        "bench-press-decline"
+      ]
+    },
+    "reason": "Merged into bench-press / bench-press-decline; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Smith_Machine_Decline_Press",
+    "replacedBy": {
+      "exercises": [
+        "bench-press"
+      ],
+      "variants": [
+        "bench-press-decline"
+      ]
+    },
+    "reason": "Merged into bench-press / bench-press-decline; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Board_Press",
+    "replacedBy": {
+      "exercises": [
+        "bench-press"
+      ],
+      "variants": [
+        "bench-press-board"
+      ]
+    },
+    "reason": "Merged into bench-press / bench-press-board; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Pin_Presses",
+    "replacedBy": {
+      "exercises": [
+        "bench-press"
+      ],
+      "variants": [
+        "bench-press-pin"
+      ]
+    },
+    "reason": "Merged into bench-press / bench-press-pin; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Floor_Press",
+    "replacedBy": {
+      "exercises": [
+        "bench-press"
+      ],
+      "variants": [
+        "floor-press"
+      ]
+    },
+    "reason": "Merged into bench-press / floor-press; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Floor_Press_with_Chains",
+    "replacedBy": {
+      "exercises": [
+        "bench-press"
+      ],
+      "variants": [
+        "floor-press"
+      ]
+    },
+    "reason": "Merged into bench-press / floor-press; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Dumbbell_Floor_Press",
+    "replacedBy": {
+      "exercises": [
+        "bench-press"
+      ],
+      "variants": [
+        "floor-press"
+      ]
+    },
+    "reason": "Merged into bench-press / floor-press; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Alternating_Floor_Press",
+    "replacedBy": {
+      "exercises": [
+        "bench-press"
+      ],
+      "variants": [
+        "floor-press"
+      ]
+    },
+    "reason": "Merged into bench-press / floor-press; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "One_Arm_Floor_Press",
+    "replacedBy": {
+      "exercises": [
+        "bench-press"
+      ],
+      "variants": [
+        "floor-press-one-arm"
+      ]
+    },
+    "reason": "Merged into bench-press / floor-press-one-arm; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "One-Arm_Kettlebell_Floor_Press",
+    "replacedBy": {
+      "exercises": [
+        "bench-press"
+      ],
+      "variants": [
+        "floor-press-one-arm"
+      ]
+    },
+    "reason": "Merged into bench-press / floor-press-one-arm; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Extended_Range_One-Arm_Kettlebell_Floor_Press",
+    "replacedBy": {
+      "exercises": [
+        "bench-press"
+      ],
+      "variants": [
+        "floor-press-one-arm"
+      ]
+    },
+    "reason": "Merged into bench-press / floor-press-one-arm; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Leg-Over_Floor_Press",
+    "replacedBy": {
+      "exercises": [
+        "bench-press"
+      ],
+      "variants": [
+        "floor-press-one-arm"
+      ]
+    },
+    "reason": "Merged into bench-press / floor-press-one-arm; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Leverage_Chest_Press",
+    "replacedBy": {
+      "exercises": [
+        "chest-press"
+      ],
+      "variants": [
+        "chest-press"
+      ]
+    },
+    "reason": "Merged into chest-press / chest-press; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Machine_Bench_Press",
+    "replacedBy": {
+      "exercises": [
+        "chest-press"
+      ],
+      "variants": [
+        "chest-press"
+      ]
+    },
+    "reason": "Merged into chest-press / chest-press; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Cable_Chest_Press",
+    "replacedBy": {
+      "exercises": [
+        "chest-press"
+      ],
+      "variants": [
+        "chest-press"
+      ]
+    },
+    "reason": "Merged into chest-press / chest-press; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Standing_Cable_Chest_Press",
+    "replacedBy": {
+      "exercises": [
+        "chest-press"
+      ],
+      "variants": [
+        "chest-press"
+      ]
+    },
+    "reason": "Merged into chest-press / chest-press; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Leverage_Incline_Chest_Press",
+    "replacedBy": {
+      "exercises": [
+        "chest-press"
+      ],
+      "variants": [
+        "chest-press-incline"
+      ]
+    },
+    "reason": "Merged into chest-press / chest-press-incline; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Incline_Cable_Chest_Press",
+    "replacedBy": {
+      "exercises": [
+        "chest-press"
+      ],
+      "variants": [
+        "chest-press-incline"
+      ]
+    },
+    "reason": "Merged into chest-press / chest-press-incline; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Leverage_Decline_Chest_Press",
+    "replacedBy": {
+      "exercises": [
+        "chest-press"
+      ],
+      "variants": [
+        "chest-press-decline"
+      ]
+    },
+    "reason": "Merged into chest-press / chest-press-decline; user-approved family plan 2026-12-04, awaiting review."
   }
 ]

@@ -134,7 +134,8 @@ describe('source overrides', () => {
   it('retires exact duplicates with a pointer instead of deleting them', () => {
     const retired = base.exercises.find((e) => e.id === 'fedb-calf-press-on-the-leg-press-machine')!;
     expect(retired).toMatchObject({ status: 'deprecated', replacedBy: ['fedb-calf-press'] });
-    expect(base.variants.find((v) => v.id === 'fedb-decline-smith-press')).toMatchObject({ status: 'deprecated', replacedBy: ['fedb-smith-machine-decline-press'] });
+    expect(base.variants.find((v) => v.id === 'fedb-decline-smith-press')).toMatchObject({ status: 'deprecated', replacedBy: ['bench-press-decline'] });
+    expect(base.exercises.find((e) => e.id === 'fedb-smith-machine-decline-press')).toMatchObject({ status: 'deprecated', replacedBy: ['bench-press'] });
   });
 
   it('leaves no imported exercise on the unspecified machine', () => {

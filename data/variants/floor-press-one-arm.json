@@ -1,0 +1,74 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "floor-press-one-arm",
+  "exerciseId": "bench-press",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "One-arm floor press"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "intermediate",
+  "description": {
+    "en": "Lying on the floor, one weight pressed with one arm."
+  },
+  "primaryMuscles": [
+    "triceps"
+  ],
+  "secondaryMuscles": [
+    "chest",
+    "shoulders"
+  ],
+  "instructions": {
+    "en": [
+      "Lie down on a flat surface with your back pressing against the floor or an exercise mat. Make sure your knees are bent.",
+      "Have a partner hand you the bar on one hand. When starting, your arm should be just about fully extended, similar to the starting position of a barbell bench press. However, this time your grip will be neutral (palms facing your torso).",
+      "Make sure the hand you are not using to lift the weight is placed by your side.",
+      "Begin the exercise by lowering the barbell until your elbow touches the ground. Make sure to breathe in as this is the eccentric (lowering part of the exercise).",
+      "Then start lifting the barbell back up to the original starting position. Remember to breathe out during the concentric (lifting part of the exercise).",
+      "Repeat until you have performed your recommended repetitions.",
+      "Switch arms and repeat the movement."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "source-barbell",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "setupId": "source-kettlebells",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "One_Arm_Floor_Press",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into floor-press-one-arm (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "One-Arm_Kettlebell_Floor_Press",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into floor-press-one-arm (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Extended_Range_One-Arm_Kettlebell_Floor_Press",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into floor-press-one-arm (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Leg-Over_Floor_Press",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into floor-press-one-arm (user-approved family plan); awaiting review."
+    }
+  ]
+}

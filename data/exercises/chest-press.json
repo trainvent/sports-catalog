@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "chest-press",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Chest press"
+  },
+  "description": {
+    "en": "Pressing forward from the chest, seated or standing, on a machine or cable."
+  },
+  "balance": null,
+  "static": false,
+  "sources": []
+}

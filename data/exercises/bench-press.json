@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "bench-press",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Bench press"
+  },
+  "description": {
+    "en": "Lying on the back, pressing a load from the chest until the arms are straight."
+  },
+  "balance": null,
+  "static": false,
+  "sources": []
+}
