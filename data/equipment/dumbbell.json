@@ -4,7 +4,8 @@
   "status": "active",
   "reviewStatus": "unreviewed",
   "name": {
-    "en": "Dumbbell"
+    "en": "Dumbbell",
+    "de": "Kurzhantel"
   },
   "sourceTerms": [
     "dumbbell"

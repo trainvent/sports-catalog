@@ -4,7 +4,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Straight bar"
+    "en": "Straight bar",
+    "de": "Gerade Stange"
   },
   "description": {
     "en": "A fixed horizontal bar, such as a pull-up bar."

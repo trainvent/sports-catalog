@@ -4,7 +4,8 @@
   "status": "active",
   "reviewStatus": "unreviewed",
   "name": {
-    "en": "Machine (unspecified)"
+    "en": "Machine (unspecified)",
+    "de": "Gerät (nicht näher bestimmt)"
   },
   "description": {
     "en": "A machine the source does not identify further."

@@ -4,7 +4,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Sliders"
+    "en": "Sliders",
+    "de": "Gleitscheiben"
   },
   "description": {
     "en": "Low-friction discs that slide along the floor."

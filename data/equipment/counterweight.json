@@ -4,7 +4,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Counterweight"
+    "en": "Counterweight",
+    "de": "Gegengewicht"
   },
   "description": {
     "en": "A weight held out in front to counterbalance the body."

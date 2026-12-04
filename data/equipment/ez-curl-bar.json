@@ -4,7 +4,8 @@
   "status": "active",
   "reviewStatus": "unreviewed",
   "name": {
-    "en": "EZ curl bar"
+    "en": "EZ curl bar",
+    "de": "SZ-Stange"
   },
   "sourceTerms": [
     "e-z curl bar"

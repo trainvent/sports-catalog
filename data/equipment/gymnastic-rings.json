@@ -4,7 +4,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Gymnastic rings"
+    "en": "Gymnastic rings",
+    "de": "Turnringe"
   },
   "description": {
     "en": "A pair of freely hanging rings."

@@ -292,6 +292,146 @@
       ]
     },
     {
+      "id": "equipment-a",
+      "kind": "entries",
+      "status": "approved",
+      "requestedOn": "2026-12-04",
+      "approvedOn": "2026-12-04",
+      "approval": "User selected 'Approve all ten' for equipment batch A in the Claude Code session of 2026-12-04.",
+      "entries": [
+        {
+          "target": "equipment:assisted-pull-up-machine",
+          "field": "name",
+          "en": "Assisted pull-up machine",
+          "de": "Klimmzugmaschine mit Unterstützung"
+        },
+        {
+          "target": "equipment:barbell",
+          "field": "name",
+          "en": "Barbell",
+          "de": "Langhantel"
+        },
+        {
+          "target": "equipment:box",
+          "field": "name",
+          "en": "Box",
+          "de": "Box"
+        },
+        {
+          "target": "equipment:cable-machine",
+          "field": "name",
+          "en": "Cable machine",
+          "de": "Kabelzug"
+        },
+        {
+          "target": "equipment:counterweight",
+          "field": "name",
+          "en": "Counterweight",
+          "de": "Gegengewicht"
+        },
+        {
+          "target": "equipment:dip-belt",
+          "field": "name",
+          "en": "Dip belt",
+          "de": "Dipgürtel"
+        },
+        {
+          "target": "equipment:dumbbell",
+          "field": "name",
+          "en": "Dumbbell",
+          "de": "Kurzhantel"
+        },
+        {
+          "target": "equipment:exercise-ball",
+          "field": "name",
+          "en": "Exercise ball",
+          "de": "Gymnastikball"
+        },
+        {
+          "target": "equipment:ez-curl-bar",
+          "field": "name",
+          "en": "EZ curl bar",
+          "de": "SZ-Stange"
+        },
+        {
+          "target": "equipment:foam-roller",
+          "field": "name",
+          "en": "Foam roller",
+          "de": "Faszienrolle"
+        }
+      ]
+    },
+    {
+      "id": "equipment-b",
+      "kind": "entries",
+      "status": "approved",
+      "requestedOn": "2026-12-04",
+      "approvedOn": "2026-12-04",
+      "approval": "User approved equipment batch B on 2026-12-04; 'Machine (unspecified)' was changed to the user's chosen wording 'Gerät (nicht näher bestimmt)'.",
+      "entries": [
+        {
+          "target": "equipment:gymnastic-rings",
+          "field": "name",
+          "en": "Gymnastic rings",
+          "de": "Turnringe"
+        },
+        {
+          "target": "equipment:kettlebell",
+          "field": "name",
+          "en": "Kettlebell",
+          "de": "Kettlebell"
+        },
+        {
+          "target": "equipment:medicine-ball",
+          "field": "name",
+          "en": "Medicine ball",
+          "de": "Medizinball"
+        },
+        {
+          "target": "equipment:parallel-bars",
+          "field": "name",
+          "en": "Parallel bars",
+          "de": "Barren"
+        },
+        {
+          "target": "equipment:resistance-band",
+          "field": "name",
+          "en": "Resistance band",
+          "de": "Widerstandsband"
+        },
+        {
+          "target": "equipment:sliders",
+          "field": "name",
+          "en": "Sliders",
+          "de": "Gleitscheiben"
+        },
+        {
+          "target": "equipment:straight-bar",
+          "field": "name",
+          "en": "Straight bar",
+          "de": "Gerade Stange"
+        },
+        {
+          "target": "equipment:wall",
+          "field": "name",
+          "en": "Wall",
+          "de": "Wand"
+        },
+        {
+          "target": "equipment:weighted-vest",
+          "field": "name",
+          "en": "Weighted vest",
+          "de": "Gewichtsweste"
+        },
+        {
+          "target": "equipment:machine",
+          "field": "name",
+          "en": "Machine (unspecified)",
+          "de": "Gerät (nicht näher bestimmt)"
+        }
+      ]
+    },
+    {
       "id": "ui-1",
       "kind": "ui",
       "status": "pending",

@@ -4,7 +4,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Kettlebell"
+    "en": "Kettlebell",
+    "de": "Kettlebell"
   },
   "sourceTerms": [
     "kettlebells"

@@ -4,7 +4,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Wall"
+    "en": "Wall",
+    "de": "Wand"
   },
   "description": {
     "en": "A solid wall used for support or balance."

@@ -4,7 +4,8 @@
   "status": "active",
   "reviewStatus": "unreviewed",
   "name": {
-    "en": "Cable machine"
+    "en": "Cable machine",
+    "de": "Kabelzug"
   },
   "sourceTerms": [
     "cable"

@@ -4,7 +4,8 @@
   "status": "active",
   "reviewStatus": "unreviewed",
   "name": {
-    "en": "Foam roller"
+    "en": "Foam roller",
+    "de": "Faszienrolle"
   },
   "sourceTerms": [
     "foam roll"

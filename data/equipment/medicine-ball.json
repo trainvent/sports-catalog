@@ -4,7 +4,8 @@
   "status": "active",
   "reviewStatus": "unreviewed",
   "name": {
-    "en": "Medicine ball"
+    "en": "Medicine ball",
+    "de": "Medizinball"
   },
   "sourceTerms": [
     "medicine ball"

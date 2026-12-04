@@ -4,7 +4,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Assisted pull-up machine"
+    "en": "Assisted pull-up machine",
+    "de": "Klimmzugmaschine mit Unterstützung"
   },
   "description": {
     "en": "A machine whose counterweight platform supports part of the body weight."

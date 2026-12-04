@@ -4,7 +4,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Resistance band"
+    "en": "Resistance band",
+    "de": "Widerstandsband"
   },
   "description": {
     "en": "An elastic band. Whether it assists or resists depends on the setup."

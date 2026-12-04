@@ -4,7 +4,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Box"
+    "en": "Box",
+    "de": "Box"
   },
   "description": {
     "en": "A stable box or bench used as a depth target or support."
