@@ -64,6 +64,7 @@
   "review.reviewed": "Reviewed",
   "review.unreviewed": "Awaiting review",
   "review.unreviewedNote": "Imported from the source and not yet checked.",
+  "review.draftNote": "Not yet checked.",
   "status.deprecated": "Retired",
   "status.replacedBy": "Replaced by",
   "unit.reps": "Repetitions",

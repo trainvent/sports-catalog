@@ -22,7 +22,6 @@ const sports = sources.filter((s) => s.source === 'sports').length;
         <li>
           <a href={upstream.recordUrlTemplate.replace('{sourceId}', s.sourceId)}>{upstream.name}: {s.sourceId}</a>
           <span class="muted"> · {t(locale, relation[s.relation])}</span>
-          {s.note && <span class="muted" lang="en"> · {s.note}</span>}
         </li>
       ))}
       {sports > 0 && <li>{t(locale, 'source.sports')}</li>}

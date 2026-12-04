@@ -13,7 +13,9 @@ interface Props {
 const { locale, data, primary, secondary } = Astro.props;
 const known = primary !== 'unknown';
 const secondaryList = secondary === 'unknown' || primary === 'unknown' ? [] : secondary.filter((m) => !primary.includes(m));
+const empty = known && primary.length === 0 && secondaryList.length === 0;
 ---
+{!empty && <>
 <h2 class="visually-hidden">{t(locale, 'muscles.title')}</h2>
 {known
   ? <>
@@ -25,3 +27,4 @@ const secondaryList = secondary === 'unknown' || primary === 'unknown' ? [] : se
       <p class="hint">{t(locale, 'muscles.legend')}</p>
     </>
   : <p class="muted">{t(locale, 'muscles.unknown')}</p>}
+</>}

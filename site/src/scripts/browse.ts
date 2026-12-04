@@ -200,7 +200,7 @@ export function initBrowse() {
   const sortBy = (mode: 'local' | 'en') => {
     const key = mode === 'en' ? 'sortEn' : 'sortLocal';
     const sorted = cards.slice().sort(
-      (a, b) => Number(b.dataset.reviewed === 'true') - Number(a.dataset.reviewed === 'true') || collator.compare(a.dataset[key] ?? '', b.dataset[key] ?? ''),
+      (a, b) => Number(a.dataset.rank) - Number(b.dataset.rank) || collator.compare(a.dataset[key] ?? '', b.dataset[key] ?? ''),
     );
     ordered = sorted;
     render({ keepLimit: true });

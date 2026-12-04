@@ -89,3 +89,9 @@ export function searchText(data: SiteData, entry: IndexEntry): string {
   const names = [entry.name, ...variants.map((v) => v.name), ...equipment].flatMap((n) => Object.values(n));
   return [...new Set([...names, ...Object.values(entry.aliases ?? {}).flat()])].join(' ').toLowerCase();
 }
+
+/** Checked exercises first, then merged families awaiting review, then raw imports. */
+export function listRank(entry: Pick<IndexEntry, 'reviewStatus' | 'familyStatus'>): number {
+  if (entry.reviewStatus === 'reviewed') return 0;
+  return entry.familyStatus === 'resolved' ? 1 : 2;
+}

@@ -39,11 +39,11 @@ const name = localized(locale, exercise.name)!.text;
       <Name locale={locale} value={exercise.name} as="h1" flag />
       <AltName locale={locale} value={exercise.name} />
       {exercise.status === 'deprecated' && (
-        <p class="notice">{t(locale, 'status.deprecated')}. {t(locale, 'status.replacedBy')}:
+        <p class="notice">{t(locale, 'status.deprecated')}. {t(locale, 'status.replacedBy')}:{' '}
           {exercise.replacedBy?.map((id, i) => <>{i > 0 && ', '}<a href={path(locale, 'exercises', id)}><Name locale={locale} value={data.exercises.get(id)!.name} /></a></>)}
         </p>
       )}
-      {exercise.reviewStatus === 'unreviewed' && <p class="notice">{t(locale, 'review.unreviewedNote')}</p>}
+      {exercise.status === 'active' && exercise.reviewStatus === 'unreviewed' && <p class="notice">{t(locale, exercise.familyStatus === 'resolved' ? 'review.draftNote' : 'review.unreviewedNote')}</p>}
       {aliases && aliases.items.length > 0 && <p class="muted">{t(locale, 'exercise.aliases')}: <span lang={aliases.lang}>{aliases.items.join(', ')}</span></p>}
       <Text locale={locale} value={exercise.description} as="p" />
       {(forces.length > 0 || exercise.balance !== null || hasTags) && (
