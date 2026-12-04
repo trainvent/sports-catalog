@@ -9,8 +9,9 @@ needs a decision or credentials from the maintainer:
    `wrangler secret put HCAPTCHA_SECRET`.
 3. GitHub App ID, installation ID and private triage repository (`vars`), plus
    `wrangler secret put GITHUB_APP_PRIVATE_KEY` (PKCS#8).
-4. Cloudflare Access application for `trnvnt.com/api/admin*`; `ACCESS_TEAM_DOMAIN`,
-   `ACCESS_AUD` and `ADMIN_EMAILS`.
+4. Cloudflare Access application for `trnvnt.com/api/admin*`; `ACCESS_TEAM_DOMAIN`
+   and `ACCESS_AUD`, plus `wrangler secret put ADMIN_EMAILS` (comma-separated, kept
+   out of the public repository).
 5. Alert email: Email Routing enabled on `trnvnt.com` (the `ALERT_FROM` zone) and
    `it@trainvent.com` (`ALERT_TO`) verified as a destination address.
 6. German review: every core-set name and the interface text (`ui` batch with the

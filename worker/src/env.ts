@@ -19,7 +19,7 @@ export interface Env {
   TRIAGE_REPO: string;
   ACCESS_TEAM_DOMAIN: string;
   ACCESS_AUD: string;
-  ADMIN_EMAILS: string;
+  ADMIN_EMAILS?: string;
   ALERT_FROM: string;
   ALERT_TO: string;
 }

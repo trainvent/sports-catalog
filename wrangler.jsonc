@@ -26,7 +26,7 @@
   "ratelimits": [{ "name": "REQUEST_LIMITER", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }],
   // The destination must be a verified Email Routing address on the sending zone.
   "send_email": [{ "name": "ALERT_EMAIL", "destination_address": "it@trainvent.com" }],
-  // Empty values are launch blockers (see docs/dev/launch.md). Secrets: HCAPTCHA_SECRET, GITHUB_APP_PRIVATE_KEY.
+  // Empty values are launch blockers (see docs/dev/launch.md). Secrets: HCAPTCHA_SECRET, GITHUB_APP_PRIVATE_KEY, ADMIN_EMAILS.
   "vars": {
     "PUBLIC_ORIGIN": "https://trnvnt.com",
     "ALLOWED_ORIGINS": "https://trnvnt.com",
@@ -39,7 +39,6 @@
     "TRIAGE_REPO": "trainvent/sports-catalog-triage",
     "ACCESS_TEAM_DOMAIN": "",
     "ACCESS_AUD": "",
-    "ADMIN_EMAILS": "",
     "ALERT_FROM": "alerts@trnvnt.com",
     "ALERT_TO": "it@trainvent.com"
   },

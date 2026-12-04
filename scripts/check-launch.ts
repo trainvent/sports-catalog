@@ -18,12 +18,11 @@ const REQUIRED_VARS = [
   'TRIAGE_REPO',
   'ACCESS_TEAM_DOMAIN',
   'ACCESS_AUD',
-  'ADMIN_EMAILS',
   'ALERT_FROM',
   'ALERT_TO',
 ];
 const MANUAL = [
-  'Secrets set in Cloudflare: HCAPTCHA_SECRET, GITHUB_APP_PRIVATE_KEY (wrangler secret list).',
+  'Secrets set in Cloudflare: HCAPTCHA_SECRET, GITHUB_APP_PRIVATE_KEY, ADMIN_EMAILS (wrangler secret list).',
   'Cloudflare Access application protects trnvnt.com/api/admin* for the admin allowlist.',
   'Email Routing enabled on trnvnt.com and the ALERT_TO address verified as a destination.',
   'Imprint and privacy text reviewed for the operator.',
