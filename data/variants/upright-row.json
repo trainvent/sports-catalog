@@ -1,0 +1,88 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "upright-row",
+  "exerciseId": "upright-row",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Upright row"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "description": {
+    "en": "Both hands together."
+  },
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "traps"
+  ],
+  "instructions": {
+    "en": [
+      "Grasp a barbell with an overhand grip that is slightly less than shoulder width. The bar should be resting on the top of your thighs with your arms extended and a slight bend in your elbows. Your back should also be straight. This will be your starting position.",
+      "Now exhale and use the sides of your shoulders to lift the bar, raising your elbows up and to the side. Keep the bar close to your body as you raise it. Continue to lift the bar until it nearly touches your chin. Tip: Your elbows should drive the motion, and should always be higher than your forearms. Remember to keep your torso stationary and pause for a second at the top of the movement.",
+      "Lower the bar back down slowly to the starting position. Inhale as you perform this portion of the movement.",
+      "Repeat for the recommended amount of repetitions."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "source-barbell",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "setupId": "source-cable",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "setupId": "smith-machine",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "setupId": "source-dumbbell",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "setupId": "source-bands",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Upright_Barbell_Row",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into upright-row (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Upright_Cable_Row",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into upright-row (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Smith_Machine_Upright_Row",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into upright-row (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Standing_Dumbbell_Upright_Row",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into upright-row (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Upright_Row_-_With_Bands",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into upright-row (user-approved family plan); awaiting review."
+    }
+  ]
+}

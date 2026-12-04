@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "t-bar-row",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "T-bar row"
+  },
+  "description": {
+    "en": "Rowing one end of a bar whose other end is anchored to the floor."
+  },
+  "balance": null,
+  "static": false,
+  "sources": []
+}

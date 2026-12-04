@@ -1,0 +1,64 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "high-row",
+  "exerciseId": "seated-row",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "High row"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "description": {
+    "en": "Pulling down and back from above."
+  },
+  "primaryMuscles": [
+    "middle-back"
+  ],
+  "secondaryMuscles": [
+    "lats"
+  ],
+  "instructions": {
+    "en": [
+      "Load an appropriate weight onto the pins and adjust the seat height so that you can just reach the handles above you. Adjust the knee pad to help keep you down. Grasp the handles with a pronated grip. This will be your starting position.",
+      "Pull the handles towards your torso, retracting your shoulder blades as you flex the elbow.",
+      "Pause at the bottom of the motion, and then slowly return the handles to the starting position.",
+      "For multiple repetitions, avoid completely returning the weight to the stops to keep tension on the muscles being worked."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "row-machine",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "setupId": "source-cable",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Leverage_High_Row",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into high-row (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Kneeling_High_Pulley_Row",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into high-row (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Kneeling_Single-Arm_High_Pulley_Row",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into high-row (user-approved family plan); awaiting review."
+    }
+  ]
+}

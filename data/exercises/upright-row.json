@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "upright-row",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Upright row"
+  },
+  "description": {
+    "en": "Pulling a load up along the front of the body towards the chin."
+  },
+  "balance": null,
+  "static": false,
+  "sources": []
+}

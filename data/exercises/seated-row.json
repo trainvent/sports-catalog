@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "seated-row",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Seated row"
+  },
+  "description": {
+    "en": "Seated, pulling a cable or machine handle towards the body."
+  },
+  "balance": null,
+  "static": false,
+  "sources": []
+}

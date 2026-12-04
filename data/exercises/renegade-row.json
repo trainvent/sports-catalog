@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "renegade-row",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Renegade row"
+  },
+  "description": {
+    "en": "From a plank on two weights, rowing one weight at a time."
+  },
+  "balance": null,
+  "static": false,
+  "sources": []
+}

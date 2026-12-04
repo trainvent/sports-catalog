@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "bent-over-row",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Bent-over row"
+  },
+  "description": {
+    "en": "With the torso bent forward, pulling a free weight towards the body."
+  },
+  "balance": null,
+  "static": false,
+  "sources": []
+}

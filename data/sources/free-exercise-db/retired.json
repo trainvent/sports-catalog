@@ -2170,5 +2170,461 @@
       ]
     },
     "reason": "Merged into zottman-curl / zottman-curl-preacher; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Bent_Over_Barbell_Row",
+    "replacedBy": {
+      "exercises": [
+        "bent-over-row"
+      ],
+      "variants": [
+        "bent-over-row"
+      ]
+    },
+    "reason": "Merged into bent-over-row / bent-over-row; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Smith_Machine_Bent_Over_Row",
+    "replacedBy": {
+      "exercises": [
+        "bent-over-row"
+      ],
+      "variants": [
+        "bent-over-row"
+      ]
+    },
+    "reason": "Merged into bent-over-row / bent-over-row; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Bent_Over_Two-Dumbbell_Row",
+    "replacedBy": {
+      "exercises": [
+        "bent-over-row"
+      ],
+      "variants": [
+        "bent-over-row"
+      ]
+    },
+    "reason": "Merged into bent-over-row / bent-over-row; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Two-Arm_Kettlebell_Row",
+    "replacedBy": {
+      "exercises": [
+        "bent-over-row"
+      ],
+      "variants": [
+        "bent-over-row"
+      ]
+    },
+    "reason": "Merged into bent-over-row / bent-over-row; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Straight_Bar_Bench_Mid_Rows",
+    "replacedBy": {
+      "exercises": [
+        "bent-over-row"
+      ],
+      "variants": [
+        "bent-over-row"
+      ]
+    },
+    "reason": "Merged into bent-over-row / bent-over-row; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Bent_Over_Two-Dumbbell_Row_With_Palms_In",
+    "replacedBy": {
+      "exercises": [
+        "bent-over-row"
+      ],
+      "variants": [
+        "bent-over-row-neutral-grip"
+      ]
+    },
+    "reason": "Merged into bent-over-row / bent-over-row-neutral-grip; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Reverse_Grip_Bent-Over_Rows",
+    "replacedBy": {
+      "exercises": [
+        "bent-over-row"
+      ],
+      "variants": [
+        "bent-over-row-reverse-grip"
+      ]
+    },
+    "reason": "Merged into bent-over-row / bent-over-row-reverse-grip; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Alternating_Kettlebell_Row",
+    "replacedBy": {
+      "exercises": [
+        "bent-over-row"
+      ],
+      "variants": [
+        "bent-over-row-alternating"
+      ]
+    },
+    "reason": "Merged into bent-over-row / bent-over-row-alternating; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "One-Arm_Dumbbell_Row",
+    "replacedBy": {
+      "exercises": [
+        "bent-over-row"
+      ],
+      "variants": [
+        "one-arm-row"
+      ]
+    },
+    "reason": "Merged into bent-over-row / one-arm-row; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "One-Arm_Kettlebell_Row",
+    "replacedBy": {
+      "exercises": [
+        "bent-over-row"
+      ],
+      "variants": [
+        "one-arm-row"
+      ]
+    },
+    "reason": "Merged into bent-over-row / one-arm-row; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Barbell_Rear_Delt_Row",
+    "replacedBy": {
+      "exercises": [
+        "bent-over-row"
+      ],
+      "variants": [
+        "bent-over-row-rear-delt"
+      ]
+    },
+    "reason": "Merged into bent-over-row / bent-over-row-rear-delt; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Dumbbell_Incline_Row",
+    "replacedBy": {
+      "exercises": [
+        "bent-over-row"
+      ],
+      "variants": [
+        "chest-supported-row"
+      ]
+    },
+    "reason": "Merged into bent-over-row / chest-supported-row; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Lying_Cambered_Barbell_Row",
+    "replacedBy": {
+      "exercises": [
+        "bent-over-row"
+      ],
+      "variants": [
+        "chest-supported-row"
+      ]
+    },
+    "reason": "Merged into bent-over-row / chest-supported-row; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Bent_Over_Two-Arm_Long_Bar_Row",
+    "replacedBy": {
+      "exercises": [
+        "t-bar-row"
+      ],
+      "variants": [
+        "t-bar-row"
+      ]
+    },
+    "reason": "Merged into t-bar-row / t-bar-row; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "T-Bar_Row_with_Handle",
+    "replacedBy": {
+      "exercises": [
+        "t-bar-row"
+      ],
+      "variants": [
+        "t-bar-row"
+      ]
+    },
+    "reason": "Merged into t-bar-row / t-bar-row; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Bent_Over_One-Arm_Long_Bar_Row",
+    "replacedBy": {
+      "exercises": [
+        "t-bar-row"
+      ],
+      "variants": [
+        "t-bar-row-one-arm"
+      ]
+    },
+    "reason": "Merged into t-bar-row / t-bar-row-one-arm; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "One-Arm_Long_Bar_Row",
+    "replacedBy": {
+      "exercises": [
+        "t-bar-row"
+      ],
+      "variants": [
+        "t-bar-row-one-arm"
+      ]
+    },
+    "reason": "Merged into t-bar-row / t-bar-row-one-arm; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Lying_T-Bar_Row",
+    "replacedBy": {
+      "exercises": [
+        "t-bar-row"
+      ],
+      "variants": [
+        "t-bar-row-chest-supported"
+      ]
+    },
+    "reason": "Merged into t-bar-row / t-bar-row-chest-supported; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Seated_Cable_Rows",
+    "replacedBy": {
+      "exercises": [
+        "seated-row"
+      ],
+      "variants": [
+        "seated-row"
+      ]
+    },
+    "reason": "Merged into seated-row / seated-row; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Elevated_Cable_Rows",
+    "replacedBy": {
+      "exercises": [
+        "seated-row"
+      ],
+      "variants": [
+        "seated-row"
+      ]
+    },
+    "reason": "Merged into seated-row / seated-row; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Leverage_Iso_Row",
+    "replacedBy": {
+      "exercises": [
+        "seated-row"
+      ],
+      "variants": [
+        "seated-row"
+      ]
+    },
+    "reason": "Merged into seated-row / seated-row; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Seated_One-arm_Cable_Pulley_Rows",
+    "replacedBy": {
+      "exercises": [
+        "seated-row"
+      ],
+      "variants": [
+        "seated-row-one-arm"
+      ]
+    },
+    "reason": "Merged into seated-row / seated-row-one-arm; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Shotgun_Row",
+    "replacedBy": {
+      "exercises": [
+        "seated-row"
+      ],
+      "variants": [
+        "cable-row-standing-one-arm"
+      ]
+    },
+    "reason": "Merged into seated-row / cable-row-standing-one-arm; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Leverage_High_Row",
+    "replacedBy": {
+      "exercises": [
+        "seated-row"
+      ],
+      "variants": [
+        "high-row"
+      ]
+    },
+    "reason": "Merged into seated-row / high-row; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Kneeling_High_Pulley_Row",
+    "replacedBy": {
+      "exercises": [
+        "seated-row"
+      ],
+      "variants": [
+        "high-row"
+      ]
+    },
+    "reason": "Merged into seated-row / high-row; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Kneeling_Single-Arm_High_Pulley_Row",
+    "replacedBy": {
+      "exercises": [
+        "seated-row"
+      ],
+      "variants": [
+        "high-row"
+      ]
+    },
+    "reason": "Merged into seated-row / high-row; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Low_Pulley_Row_To_Neck",
+    "replacedBy": {
+      "exercises": [
+        "seated-row"
+      ],
+      "variants": [
+        "seated-row-rear-delt"
+      ]
+    },
+    "reason": "Merged into seated-row / seated-row-rear-delt; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Cable_Rope_Rear-Delt_Rows",
+    "replacedBy": {
+      "exercises": [
+        "seated-row"
+      ],
+      "variants": [
+        "seated-row-rear-delt"
+      ]
+    },
+    "reason": "Merged into seated-row / seated-row-rear-delt; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Alternating_Renegade_Row",
+    "replacedBy": {
+      "exercises": [
+        "renegade-row"
+      ],
+      "variants": [
+        "renegade-row"
+      ]
+    },
+    "reason": "Merged into renegade-row / renegade-row; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Upright_Barbell_Row",
+    "replacedBy": {
+      "exercises": [
+        "upright-row"
+      ],
+      "variants": [
+        "upright-row"
+      ]
+    },
+    "reason": "Merged into upright-row / upright-row; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Upright_Cable_Row",
+    "replacedBy": {
+      "exercises": [
+        "upright-row"
+      ],
+      "variants": [
+        "upright-row"
+      ]
+    },
+    "reason": "Merged into upright-row / upright-row; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Smith_Machine_Upright_Row",
+    "replacedBy": {
+      "exercises": [
+        "upright-row"
+      ],
+      "variants": [
+        "upright-row"
+      ]
+    },
+    "reason": "Merged into upright-row / upright-row; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Standing_Dumbbell_Upright_Row",
+    "replacedBy": {
+      "exercises": [
+        "upright-row"
+      ],
+      "variants": [
+        "upright-row"
+      ]
+    },
+    "reason": "Merged into upright-row / upright-row; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Upright_Row_-_With_Bands",
+    "replacedBy": {
+      "exercises": [
+        "upright-row"
+      ],
+      "variants": [
+        "upright-row"
+      ]
+    },
+    "reason": "Merged into upright-row / upright-row; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Smith_Machine_One-Arm_Upright_Row",
+    "replacedBy": {
+      "exercises": [
+        "upright-row"
+      ],
+      "variants": [
+        "upright-row-one-arm"
+      ]
+    },
+    "reason": "Merged into upright-row / upright-row-one-arm; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Dumbbell_One-Arm_Upright_Row",
+    "replacedBy": {
+      "exercises": [
+        "upright-row"
+      ],
+      "variants": [
+        "upright-row-one-arm"
+      ]
+    },
+    "reason": "Merged into upright-row / upright-row-one-arm; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Face_Pull",
+    "replacedBy": {
+      "exercises": [
+        "face-pull"
+      ],
+      "variants": [
+        "face-pull"
+      ]
+    },
+    "reason": "Merged into face-pull / face-pull; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Suspended_Row",
+    "replacedBy": {
+      "exercises": [
+        "inverted-row"
+      ],
+      "variants": [
+        "inverted-row"
+      ]
+    },
+    "reason": "Same movement as the bar row on the suspension trainer; user-approved family plan 2026-12-04."
   }
 ]

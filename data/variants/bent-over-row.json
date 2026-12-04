@@ -1,0 +1,86 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "bent-over-row",
+  "exerciseId": "bent-over-row",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Bent-over row"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "description": {
+    "en": "Both arms, overhand grip."
+  },
+  "primaryMuscles": [
+    "middle-back"
+  ],
+  "secondaryMuscles": [
+    "biceps",
+    "lats",
+    "shoulders"
+  ],
+  "instructions": {
+    "en": [
+      "Holding a barbell with a pronated grip (palms facing down), bend your knees slightly and bring your torso forward, by bending at the waist, while keeping the back straight until it is almost parallel to the floor. Tip: Make sure that you keep the head up. The barbell should hang directly in front of you as your arms hang perpendicular to the floor and your torso. This is your starting position.",
+      "Now, while keeping the torso stationary, breathe out and lift the barbell to you. Keep the elbows close to the body and only use the forearms to hold the weight. At the top contracted position, squeeze the back muscles and hold for a brief pause.",
+      "Then inhale and slowly lower the barbell back to the starting position.",
+      "Repeat for the recommended amount of repetitions."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "source-barbell",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "setupId": "smith-machine",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "setupId": "source-dumbbell",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "setupId": "source-kettlebells",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Bent_Over_Barbell_Row",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into bent-over-row (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Smith_Machine_Bent_Over_Row",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into bent-over-row (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Bent_Over_Two-Dumbbell_Row",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into bent-over-row (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Two-Arm_Kettlebell_Row",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into bent-over-row (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Straight_Bar_Bench_Mid_Rows",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into bent-over-row (user-approved family plan); awaiting review."
+    }
+  ]
+}

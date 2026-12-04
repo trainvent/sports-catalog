@@ -58,6 +58,12 @@
       "sourceId": "Inverted_Row_with_Straps",
       "relation": "exact",
       "note": "Drafted 2026-12-04: the same variant on setup suspension-trainer; the setup pairing awaits the user's review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Suspended_Row",
+      "relation": "exact",
+      "note": "User-approved family plan 2026-12-04: the bar row on the suspension trainer."
     }
   ]
 }

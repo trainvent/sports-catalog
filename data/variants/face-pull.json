@@ -1,0 +1,45 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "face-pull",
+  "exerciseId": "face-pull",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Face pull"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "intermediate",
+  "description": {
+    "en": "Standing at a cable set at head height."
+  },
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "middle-back"
+  ],
+  "instructions": {
+    "en": [
+      "Facing a high pulley with a rope or dual handles attached, pull the weight directly towards your face, separating your hands as you do so. Keep your upper arms parallel to the ground."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "source-cable",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Face_Pull",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into face-pull (user-approved family plan); awaiting review."
+    }
+  ]
+}
