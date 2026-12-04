@@ -75,13 +75,13 @@
     "sourceId": "Chin-Up",
     "replacedBy": {
       "exercises": [
-        "pull-up"
+        "chin-up"
       ],
       "variants": [
-        "pull-up-underhand"
+        "chin-up"
       ]
     },
-    "reason": "Same movement as the pull-up variant pull-up-underhand; user decision 2026-12-04 (drafted variant awaiting review)."
+    "reason": "Same movement as the chin-up; user decision 2026-12-04 (drafted variant awaiting review)."
   },
   {
     "sourceId": "V-Bar_Pullup",
@@ -123,13 +123,13 @@
     "sourceId": "One_Arm_Chin-Up",
     "replacedBy": {
       "exercises": [
-        "pull-up"
+        "chin-up"
       ],
       "variants": [
-        "pull-up-one-arm"
+        "chin-up-one-arm"
       ]
     },
-    "reason": "Same movement as the pull-up variant pull-up-one-arm; user decision 2026-12-04 (drafted variant awaiting review)."
+    "reason": "Same movement as the chin-up variant chin-up-one-arm; user decision 2026-12-04 (drafted variant awaiting review)."
   },
   {
     "sourceId": "Dips_-_Chest_Version",

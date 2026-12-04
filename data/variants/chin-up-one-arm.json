@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/variant.schema.json",
-  "id": "pull-up-one-arm",
-  "exerciseId": "pull-up",
+  "id": "chin-up-one-arm",
+  "exerciseId": "chin-up",
   "status": "active",
   "reviewStatus": "unreviewed",
   "name": {

@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "chin-up",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Chin-up"
+  },
+  "description": {
+    "en": "A vertical pull from a straight-arm hang with the palms facing you."
+  },
+  "balance": null,
+  "static": false,
+  "tags": [
+    "calisthenics"
+  ],
+  "sources": []
+}
