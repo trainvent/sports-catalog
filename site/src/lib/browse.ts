@@ -1,5 +1,6 @@
 import { COMMON_FILTER_OPTIONS, LONG_FILTER } from '../../../lib/config.ts';
 import type { IndexEntry } from '../../../lib/export/build.ts';
+import type { LocalizedText } from '../../../lib/model/types.ts';
 import { t, type Key, type Locale } from './i18n.ts';
 import type { SiteData } from './catalog.ts';
 import { equipmentLabel, forceLabel, gripFacetLabel, levelLabel, regionOf, resistanceLabel, termLabel } from './format.ts';
@@ -83,10 +84,26 @@ export function cardAttributes(data: SiteData, entry: IndexEntry): Record<string
 }
 
 /** Exercise, alias, variant and equipment names in every language, matched from word starts by the browse script. */
+const mergedNames = new WeakMap<SiteData, Map<string, LocalizedText[]>>();
+
+/** Names of retired records by the exercise that replaced them, so their old names still find it. */
+function retiredNamesByReplacement(data: SiteData): Map<string, LocalizedText[]> {
+  let names = mergedNames.get(data);
+  if (!names) {
+    names = new Map();
+    for (const old of data.index) {
+      for (const id of old.status === 'deprecated' ? (old.replacedBy ?? []) : []) names.set(id, [...(names.get(id) ?? []), old.name]);
+    }
+    mergedNames.set(data, names);
+  }
+  return names;
+}
+
 export function searchText(data: SiteData, entry: IndexEntry): string {
   const variants = entry.variantIds.map((id) => data.variants.get(id)!).filter((v) => v.status === 'active');
   const equipment = entry.facets.equipment.map((id) => data.equipment.get(id)?.name).filter((n) => n !== undefined);
-  const names = [entry.name, ...variants.map((v) => v.name), ...equipment].flatMap((n) => Object.values(n));
+  const retired = retiredNamesByReplacement(data).get(entry.id) ?? [];
+  const names = [entry.name, ...variants.map((v) => v.name), ...equipment, ...retired].flatMap((n) => Object.values(n));
   return [...new Set([...names, ...Object.values(entry.aliases ?? {}).flat()])].join(' ').toLowerCase();
 }
 
