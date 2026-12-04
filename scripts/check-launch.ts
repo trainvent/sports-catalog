@@ -25,7 +25,6 @@ const MANUAL = [
   'Secrets set in Cloudflare: HCAPTCHA_SECRET, GITHUB_APP_PRIVATE_KEY, ADMIN_EMAILS (wrangler secret list).',
   'Cloudflare Access application protects trnvnt.com/api/admin* for the admin allowlist.',
   'Email Routing enabled on trnvnt.com and the ALERT_TO address verified as a destination.',
-  'Imprint and privacy text reviewed for the operator.',
 ];
 
 const blockers: string[] = [];
@@ -33,6 +32,10 @@ const blockers: string[] = [];
 if (PUBLIC_REPOSITORY_URL.includes(PLACEHOLDER_OWNER)) blockers.push(`Public repository URL is a placeholder (${PUBLIC_REPOSITORY_URL}).`);
 if (OPERATOR === null) blockers.push('Operator details for the imprint are missing (OPERATOR in lib/config.ts).');
 if (HCAPTCHA_SITEKEY === HCAPTCHA_TEST_SITEKEY) blockers.push('The site uses the hCaptcha test sitekey.');
+for (const locale of ['de', 'en']) {
+  const privacy = await readFile(`site/src/legal/privacy.${locale}.md`, 'utf8');
+  if (!/^reviewed: true$/m.test(privacy)) blockers.push(`Privacy text (${locale}) is not marked reviewed in site/src/legal/privacy.${locale}.md.`);
+}
 
 // wrangler.jsonc carries full-line comments only.
 const wrangler = JSON.parse((await readFile('wrangler.jsonc', 'utf8')).replace(/^\s*\/\/.*$/gm, '')) as { vars: Record<string, string> };

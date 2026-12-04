@@ -3,8 +3,9 @@
 `npm run check:launch` lists the blockers it can see in the repository. Each
 needs a decision or credentials from the maintainer:
 
-1. Reviewed privacy text. The imprint uses `OPERATOR` in `lib/config.ts`; keep it
-   in step with https://next.trainvent.com/de/imprint/.
+1. Privacy text in `site/src/legal/privacy.{de,en}.md`, set to `reviewed: true` once
+   the operator has approved it. The imprint uses `OPERATOR` in `lib/config.ts`;
+   keep it in step with https://next.trainvent.com/de/imprint/.
 2. The hCaptcha secret for the production sitekey, via
    `wrangler secret put HCAPTCHA_SECRET`.
 3. GitHub App ID, installation ID and private triage repository (`vars`), plus

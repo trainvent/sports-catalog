@@ -179,8 +179,6 @@
   "api.r.balance": "Das Verhältnis Ziehen/Drücken reicht von 0 (nur Ziehen) bis 1 (nur Drücken) in Schritten von 0,1; null ist unbekannt.",
   "api.r.german": "Deutsche Texte erscheinen nur, wenn sie geprüft sind; sonst steht nur Englisch im Datensatz.",
   "api.r.ids": "IDs bleiben erhalten. Zurückgezogene Einträge bleiben mit „deprecated“ und „replacedBy“ abrufbar.",
-  "privacy.suggestions": "Vorschläge",
-  "privacy.suggestionsText": "Vorschläge werden zur Prüfung in einem privaten Repository gespeichert. Eine freiwillig angegebene E-Mail-Adresse wird getrennt davon gespeichert, nur für eine mögliche Antwort genutzt und spätestens 30 Tage nach dem Absenden gelöscht. Zum Schutz vor Missbrauch wird hCaptcha verwendet.",
   "exercise.tags": "Tags",
   "browse.untranslatedNote": "Namen ohne Übersetzung werden auf Englisch angezeigt.",
   "browse.countOne": "1 Übung",

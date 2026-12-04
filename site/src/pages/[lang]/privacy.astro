@@ -1,15 +1,18 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { localePaths, t, type Locale } from '../../lib/i18n.ts';
+import * as de from '../../legal/privacy.de.md';
+import * as en from '../../legal/privacy.en.md';
 
 export const getStaticPaths = localePaths;
 const locale = Astro.params.lang as Locale;
+const { Content, frontmatter } = { de, en }[locale];
+const reviewed = frontmatter.reviewed === true;
 ---
-<Base locale={locale} title={t(locale, 'privacy.title')} noindex>
+<Base locale={locale} title={t(locale, 'privacy.title')} noindex={!reviewed}>
   <article class="stack">
     <h1>{t(locale, 'privacy.title')}</h1>
-    <p class="notice">{t(locale, 'legal.draft')}</p>
-    <h2>{t(locale, 'privacy.suggestions')}</h2>
-    <p>{t(locale, 'privacy.suggestionsText')}</p>
+    {!reviewed && <p class="notice">{t(locale, 'legal.draft')}</p>}
+    <Content />
   </article>
 </Base>

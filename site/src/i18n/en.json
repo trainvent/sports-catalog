@@ -179,8 +179,6 @@
   "api.r.balance": "Pull/push balance runs from 0 (entirely pull) to 1 (entirely push) in 0.1 steps; null is unknown.",
   "api.r.german": "German text appears only once reviewed; otherwise the record holds English only.",
   "api.r.ids": "IDs are kept. Retired entries remain available with “deprecated” and “replacedBy”.",
-  "privacy.suggestions": "Suggestions",
-  "privacy.suggestionsText": "Suggestions are stored in a private repository for review. An optional email address is stored separately, used only for a possible reply and deleted no later than 30 days after submission. hCaptcha is used to prevent abuse.",
   "exercise.tags": "Tags",
   "browse.untranslatedNote": "Names without a translation are shown in English.",
   "browse.countOne": "1 exercise",
