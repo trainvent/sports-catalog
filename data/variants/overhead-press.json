@@ -1,0 +1,90 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "overhead-press",
+  "exerciseId": "overhead-press",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Overhead press"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "description": {
+    "en": "Standing, both arms together."
+  },
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "triceps"
+  ],
+  "instructions": {
+    "en": [
+      "Start by placing a barbell that is about chest high on a squat rack. Once you have selected the weights, grab the barbell using a pronated (palms facing forward) grip. Make sure to grip the bar wider than shoulder width apart from each other.",
+      "Slightly bend the knees and place the barbell on your collar bone. Lift the barbell up keeping it lying on your chest. Take a step back and position your feet shoulder width apart from each other.",
+      "Once you pick up the barbell with the correct grip length, lift the bar up over your head by locking your arms. Hold at about shoulder level and slightly in front of your head. This is your starting position.",
+      "Lower the bar down to the collarbone slowly as you inhale.",
+      "Lift the bar back up to the starting position as you exhale.",
+      "Repeat for the recommended amount of repetitions."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "source-barbell",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "setupId": "source-dumbbell",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "setupId": "source-kettlebells",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "setupId": "source-cable",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "setupId": "source-bands",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Standing_Military_Press",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into overhead-press (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Standing_Dumbbell_Press",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into overhead-press (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Two-Arm_Kettlebell_Military_Press",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into overhead-press (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Cable_Shoulder_Press",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into overhead-press (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Shoulder_Press_-_With_Bands",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into overhead-press (user-approved family plan); awaiting review."
+    }
+  ]
+}

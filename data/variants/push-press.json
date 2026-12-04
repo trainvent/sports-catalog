@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "push-press",
+  "exerciseId": "push-press",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Push press"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "expert",
+  "description": {
+    "en": "From the front of the shoulders."
+  },
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "quadriceps",
+    "triceps"
+  ],
+  "instructions": {
+    "en": []
+  },
+  "setups": [
+    {
+      "setupId": "source-barbell",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "setupId": "source-kettlebells",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Push_Press",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into push-press (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Double_Kettlebell_Push_Press",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into push-press (user-approved family plan); awaiting review."
+    }
+  ]
+}

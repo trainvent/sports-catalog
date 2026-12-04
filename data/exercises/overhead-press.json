@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "overhead-press",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Overhead press"
+  },
+  "description": {
+    "en": "Pressing a load from the shoulders overhead until the arms are straight, using the arms only."
+  },
+  "balance": null,
+  "static": false,
+  "sources": []
+}

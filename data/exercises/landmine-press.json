@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "landmine-press",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Landmine press"
+  },
+  "description": {
+    "en": "Pressing the free end of a bar anchored to the floor up and forward."
+  },
+  "balance": null,
+  "static": false,
+  "sources": []
+}

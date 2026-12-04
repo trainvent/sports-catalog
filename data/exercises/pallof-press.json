@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "pallof-press",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Pallof press"
+  },
+  "description": {
+    "en": "Standing side-on to a cable and pressing the handle forward without letting the body turn."
+  },
+  "balance": null,
+  "static": false,
+  "sources": []
+}

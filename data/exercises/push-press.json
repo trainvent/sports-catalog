@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "push-press",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Push press"
+  },
+  "description": {
+    "en": "A short dip and drive with the legs sends the load overhead, finished by the arms."
+  },
+  "balance": null,
+  "static": false,
+  "sources": []
+}

@@ -45,6 +45,12 @@
       "sourceId": "Barbell_Guillotine_Bench_Press",
       "relation": "exact",
       "note": "Merged 2026-12-04 into bench-press-guillotine (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Neck_Press",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into bench-press-guillotine (user-approved family plan); awaiting review."
     }
   ]
 }

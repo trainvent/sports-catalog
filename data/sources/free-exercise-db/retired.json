@@ -2626,5 +2626,449 @@
       ]
     },
     "reason": "Same movement as the bar row on the suspension trainer; user-approved family plan 2026-12-04."
+  },
+  {
+    "sourceId": "Standing_Military_Press",
+    "replacedBy": {
+      "exercises": [
+        "overhead-press"
+      ],
+      "variants": [
+        "overhead-press"
+      ]
+    },
+    "reason": "Merged into overhead-press / overhead-press; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Standing_Dumbbell_Press",
+    "replacedBy": {
+      "exercises": [
+        "overhead-press"
+      ],
+      "variants": [
+        "overhead-press"
+      ]
+    },
+    "reason": "Merged into overhead-press / overhead-press; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Two-Arm_Kettlebell_Military_Press",
+    "replacedBy": {
+      "exercises": [
+        "overhead-press"
+      ],
+      "variants": [
+        "overhead-press"
+      ]
+    },
+    "reason": "Merged into overhead-press / overhead-press; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Cable_Shoulder_Press",
+    "replacedBy": {
+      "exercises": [
+        "overhead-press"
+      ],
+      "variants": [
+        "overhead-press"
+      ]
+    },
+    "reason": "Merged into overhead-press / overhead-press; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Shoulder_Press_-_With_Bands",
+    "replacedBy": {
+      "exercises": [
+        "overhead-press"
+      ],
+      "variants": [
+        "overhead-press"
+      ]
+    },
+    "reason": "Merged into overhead-press / overhead-press; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Barbell_Shoulder_Press",
+    "replacedBy": {
+      "exercises": [
+        "overhead-press"
+      ],
+      "variants": [
+        "overhead-press-seated"
+      ]
+    },
+    "reason": "Merged into overhead-press / overhead-press-seated; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Seated_Barbell_Military_Press",
+    "replacedBy": {
+      "exercises": [
+        "overhead-press"
+      ],
+      "variants": [
+        "overhead-press-seated"
+      ]
+    },
+    "reason": "Merged into overhead-press / overhead-press-seated; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Dumbbell_Shoulder_Press",
+    "replacedBy": {
+      "exercises": [
+        "overhead-press"
+      ],
+      "variants": [
+        "overhead-press-seated"
+      ]
+    },
+    "reason": "Merged into overhead-press / overhead-press-seated; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Seated_Dumbbell_Press",
+    "replacedBy": {
+      "exercises": [
+        "overhead-press"
+      ],
+      "variants": [
+        "overhead-press-seated"
+      ]
+    },
+    "reason": "Merged into overhead-press / overhead-press-seated; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Kettlebell_Seated_Press",
+    "replacedBy": {
+      "exercises": [
+        "overhead-press"
+      ],
+      "variants": [
+        "overhead-press-seated"
+      ]
+    },
+    "reason": "Merged into overhead-press / overhead-press-seated; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Seated_Cable_Shoulder_Press",
+    "replacedBy": {
+      "exercises": [
+        "overhead-press"
+      ],
+      "variants": [
+        "overhead-press-seated"
+      ]
+    },
+    "reason": "Merged into overhead-press / overhead-press-seated; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Smith_Machine_Overhead_Shoulder_Press",
+    "replacedBy": {
+      "exercises": [
+        "overhead-press"
+      ],
+      "variants": [
+        "overhead-press-seated"
+      ]
+    },
+    "reason": "Merged into overhead-press / overhead-press-seated; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Leverage_Shoulder_Press",
+    "replacedBy": {
+      "exercises": [
+        "overhead-press"
+      ],
+      "variants": [
+        "overhead-press-seated"
+      ]
+    },
+    "reason": "Merged into overhead-press / overhead-press-seated; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Machine_Shoulder_Military_Press",
+    "replacedBy": {
+      "exercises": [
+        "overhead-press"
+      ],
+      "variants": [
+        "overhead-press-seated"
+      ]
+    },
+    "reason": "Merged into overhead-press / overhead-press-seated; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Dumbbell_One-Arm_Shoulder_Press",
+    "replacedBy": {
+      "exercises": [
+        "overhead-press"
+      ],
+      "variants": [
+        "overhead-press-one-arm"
+      ]
+    },
+    "reason": "Merged into overhead-press / overhead-press-one-arm; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "One-Arm_Kettlebell_Military_Press_To_The_Side",
+    "replacedBy": {
+      "exercises": [
+        "overhead-press"
+      ],
+      "variants": [
+        "overhead-press-one-arm"
+      ]
+    },
+    "reason": "Merged into overhead-press / overhead-press-one-arm; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "One-Arm_Kettlebell_Para_Press",
+    "replacedBy": {
+      "exercises": [
+        "overhead-press"
+      ],
+      "variants": [
+        "overhead-press-one-arm"
+      ]
+    },
+    "reason": "Merged into overhead-press / overhead-press-one-arm; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Standing_Alternating_Dumbbell_Press",
+    "replacedBy": {
+      "exercises": [
+        "overhead-press"
+      ],
+      "variants": [
+        "overhead-press-alternating"
+      ]
+    },
+    "reason": "Merged into overhead-press / overhead-press-alternating; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Alternating_Kettlebell_Press",
+    "replacedBy": {
+      "exercises": [
+        "overhead-press"
+      ],
+      "variants": [
+        "overhead-press-alternating"
+      ]
+    },
+    "reason": "Merged into overhead-press / overhead-press-alternating; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Alternating_Cable_Shoulder_Press",
+    "replacedBy": {
+      "exercises": [
+        "overhead-press"
+      ],
+      "variants": [
+        "overhead-press-alternating"
+      ]
+    },
+    "reason": "Merged into overhead-press / overhead-press-alternating; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Kettlebell_Seesaw_Press",
+    "replacedBy": {
+      "exercises": [
+        "overhead-press"
+      ],
+      "variants": [
+        "overhead-press-alternating"
+      ]
+    },
+    "reason": "Merged into overhead-press / overhead-press-alternating; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "See-Saw_Press_Alternating_Side_Press",
+    "replacedBy": {
+      "exercises": [
+        "overhead-press"
+      ],
+      "variants": [
+        "overhead-press-alternating"
+      ]
+    },
+    "reason": "Merged into overhead-press / overhead-press-alternating; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Standing_Palms-In_Dumbbell_Press",
+    "replacedBy": {
+      "exercises": [
+        "overhead-press"
+      ],
+      "variants": [
+        "overhead-press-neutral-grip"
+      ]
+    },
+    "reason": "Merged into overhead-press / overhead-press-neutral-grip; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Standing_Palm-In_One-Arm_Dumbbell_Press",
+    "replacedBy": {
+      "exercises": [
+        "overhead-press"
+      ],
+      "variants": [
+        "overhead-press-neutral-grip"
+      ]
+    },
+    "reason": "Merged into overhead-press / overhead-press-neutral-grip; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Standing_Barbell_Press_Behind_Neck",
+    "replacedBy": {
+      "exercises": [
+        "overhead-press"
+      ],
+      "variants": [
+        "overhead-press-behind-neck"
+      ]
+    },
+    "reason": "Merged into overhead-press / overhead-press-behind-neck; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Bradford_Rocky_Presses",
+    "replacedBy": {
+      "exercises": [
+        "overhead-press"
+      ],
+      "variants": [
+        "overhead-press-bradford"
+      ]
+    },
+    "reason": "Merged into overhead-press / overhead-press-bradford; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Standing_Bradford_Press",
+    "replacedBy": {
+      "exercises": [
+        "overhead-press"
+      ],
+      "variants": [
+        "overhead-press-bradford"
+      ]
+    },
+    "reason": "Merged into overhead-press / overhead-press-bradford; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Arnold_Dumbbell_Press",
+    "replacedBy": {
+      "exercises": [
+        "overhead-press"
+      ],
+      "variants": [
+        "overhead-press-arnold"
+      ]
+    },
+    "reason": "Merged into overhead-press / overhead-press-arnold; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Kettlebell_Arnold_Press",
+    "replacedBy": {
+      "exercises": [
+        "overhead-press"
+      ],
+      "variants": [
+        "overhead-press-arnold"
+      ]
+    },
+    "reason": "Merged into overhead-press / overhead-press-arnold; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Push_Press",
+    "replacedBy": {
+      "exercises": [
+        "push-press"
+      ],
+      "variants": [
+        "push-press"
+      ]
+    },
+    "reason": "Merged into push-press / push-press; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Double_Kettlebell_Push_Press",
+    "replacedBy": {
+      "exercises": [
+        "push-press"
+      ],
+      "variants": [
+        "push-press"
+      ]
+    },
+    "reason": "Merged into push-press / push-press; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Push_Press_-_Behind_the_Neck",
+    "replacedBy": {
+      "exercises": [
+        "push-press"
+      ],
+      "variants": [
+        "push-press-behind-neck"
+      ]
+    },
+    "reason": "Merged into push-press / push-press-behind-neck; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "One-Arm_Kettlebell_Push_Press",
+    "replacedBy": {
+      "exercises": [
+        "push-press"
+      ],
+      "variants": [
+        "push-press-one-arm"
+      ]
+    },
+    "reason": "Merged into push-press / push-press-one-arm; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Pallof_Press",
+    "replacedBy": {
+      "exercises": [
+        "pallof-press"
+      ],
+      "variants": [
+        "pallof-press"
+      ]
+    },
+    "reason": "Merged into pallof-press / pallof-press; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Pallof_Press_With_Rotation",
+    "replacedBy": {
+      "exercises": [
+        "pallof-press"
+      ],
+      "variants": [
+        "pallof-press-rotation"
+      ]
+    },
+    "reason": "Merged into pallof-press / pallof-press-rotation; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Landmine_Linear_Jammer",
+    "replacedBy": {
+      "exercises": [
+        "landmine-press"
+      ],
+      "variants": [
+        "landmine-press"
+      ]
+    },
+    "reason": "Merged into landmine-press / landmine-press; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Neck_Press",
+    "replacedBy": {
+      "exercises": [
+        "bench-press"
+      ],
+      "variants": [
+        "bench-press-guillotine"
+      ]
+    },
+    "reason": "Same movement as the guillotine bench press; user-approved family plan 2026-12-04, awaiting review."
   }
 ]
