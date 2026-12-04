@@ -7,6 +7,7 @@ import Text from '../../components/Text.astro';
 import { siteData } from '../../lib/catalog.ts';
 import { cardAttributes, filterGroups, searchText } from '../../lib/browse.ts';
 import { equipmentLabel, regionNames } from '../../lib/format.ts';
+import { BROWSE_PAGE_SIZE } from '../../../../lib/config.ts';
 import { localePaths, path, t, type Locale } from '../../lib/i18n.ts';
 
 export const getStaticPaths = localePaths;
@@ -32,7 +33,7 @@ const labels = Object.fromEntries([
 ---
 <Base locale={locale} title={t(locale, 'site.name')} description={t(locale, 'site.tagline')} section="catalogue">
   <h1>{t(locale, 'browse.title')}</h1>
-  <div class="browse" id="browse" data-count-template={t(locale, 'browse.count')} data-count-one={t(locale, 'browse.countOne')} data-remove-template={t(locale, 'muscles.remove')}>
+  <div class="browse" id="browse" data-count-template={t(locale, 'browse.count')} data-count-one={t(locale, 'browse.countOne')} data-remove-template={t(locale, 'muscles.remove')} data-more-template={t(locale, 'browse.showMore')} data-page-size={BROWSE_PAGE_SIZE}>
     <script type="application/json" id="filter-labels" set:html={JSON.stringify(labels)} />
     <aside class="sidebar" data-collapsed="true" aria-label={t(locale, 'browse.filters')}>
       <div class="search">
@@ -91,6 +92,7 @@ const labels = Object.fromEntries([
           );
         })}
       </ul>
+      <button type="button" class="button secondary show-more" id="show-more" hidden></button>
       <div id="empty" hidden class="card stack">
         <p>{t(locale, 'browse.empty')}</p>
         <a class="button secondary" href={path(locale, 'contribute') + '?kind=exercise'}>{t(locale, 'browse.suggest')}</a>

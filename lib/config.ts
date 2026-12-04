@@ -55,4 +55,6 @@ export const OPERATOR: Operator | null = {
 };
 
 /** localStorage key for the German site's exercise-name language ('en' or absent). */
+export const BROWSE_PAGE_SIZE = 40;
+
 export const NAME_PREFERENCE_KEY = 'sports-catalog:exercise-names';

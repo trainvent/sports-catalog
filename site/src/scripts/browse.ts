@@ -48,7 +48,8 @@ function matches(card: HTMLElement, state: State, terms: string[]): boolean {
 export function initBrowse() {
   const root = document.getElementById('browse')!;
   const search = document.getElementById('q') as HTMLInputElement;
-  const cards = [...document.querySelectorAll<HTMLElement>('#results > li')];
+  const list = document.getElementById('results')!;
+  const cards = [...list.querySelectorAll<HTMLElement>(':scope > li')];
   const count = document.getElementById('result-count')!;
   const chips = document.getElementById('chips')!;
   const clear = document.getElementById('clear')!;
@@ -57,6 +58,9 @@ export function initBrowse() {
   const regions = [...root.querySelectorAll<SVGGElement>('.region')];
   const sidebar = root.querySelector<HTMLElement>('.sidebar')!;
   const toggle = root.querySelector<HTMLButtonElement>('.filters-toggle')!;
+  const more = document.getElementById('show-more')!;
+  const pageSize = Number(root.dataset.pageSize);
+  let limit = pageSize;
   const state = readUrl();
 
   const inputs = () => [...root.querySelectorAll<HTMLInputElement>('input[type=checkbox], input[type=radio]')];
@@ -84,14 +88,18 @@ export function initBrowse() {
     return button;
   }
 
-  function render() {
+  function render({ keepLimit = false } = {}) {
+    if (!keepLimit) limit = pageSize;
     const terms = state.q.toLowerCase().split(/\s+/).filter(Boolean);
     let visible = 0;
-    for (const card of cards) {
+    for (const card of list.children as HTMLCollectionOf<HTMLElement>) {
       const show = matches(card, state, terms);
-      card.hidden = !show;
+      card.hidden = !show || visible >= limit;
       if (show) visible++;
     }
+    const remaining = visible - limit;
+    more.hidden = remaining <= 0;
+    more.textContent = root.dataset.moreTemplate!.replace('{count}', String(Math.min(remaining, pageSize)));
     count.textContent = visible === 1 ? root.dataset.countOne! : root.dataset.countTemplate!.replace('{count}', String(visible));
     empty.hidden = visible > 0;
     for (const region of regions) region.setAttribute('data-state', state.muscle.has(region.dataset.region!) ? 'selected' : '');
@@ -127,6 +135,10 @@ export function initBrowse() {
       render();
     });
   }
+  more.addEventListener('click', () => {
+    limit += pageSize;
+    render({ keepLimit: true });
+  });
   clear.addEventListener('click', () => {
     state.q = '';
     state.muscle.clear();
@@ -140,7 +152,6 @@ export function initBrowse() {
     toggle.setAttribute('aria-expanded', String(collapsed));
   });
 
-  const list = document.getElementById('results')!;
   const collator = new Intl.Collator(document.documentElement.lang);
   const sortBy = (mode: 'local' | 'en') => {
     const key = mode === 'en' ? 'sortEn' : 'sortLocal';
@@ -148,6 +159,7 @@ export function initBrowse() {
       (a, b) => Number(b.dataset.reviewed === 'true') - Number(a.dataset.reviewed === 'true') || collator.compare(a.dataset[key] ?? '', b.dataset[key] ?? ''),
     );
     list.append(...sorted);
+    render({ keepLimit: true });
   };
   document.addEventListener('namechange', (event) => sortBy((event as CustomEvent<'local' | 'en'>).detail));
   if (nameMode() === 'en') sortBy('en');

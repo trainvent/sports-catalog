@@ -1,7 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import Balance from '../../../components/Balance.astro';
-import MuscleMap from '../../../components/MuscleMap.astro';
+import MuscleSummary from '../../../components/MuscleSummary.astro';
 import Sources from '../../../components/Sources.astro';
 import AltName from '../../../components/AltName.astro';
 import Name from '../../../components/Name.astro';
@@ -9,7 +9,7 @@ import Text from '../../../components/Text.astro';
 import { LOCALES } from '../../../../../lib/config.ts';
 import { resolveInstructions, resolveMetadata } from '../../../../../lib/model/resolve.ts';
 import { siteData } from '../../../lib/catalog.ts';
-import { gripLabel, levelLabel, muscleNames, regionNames, regionStates, resistanceLabel, termLabel } from '../../../lib/format.ts';
+import { gripLabel, levelLabel, resistanceLabel, termLabel } from '../../../lib/format.ts';
 import { localized, localizedList, path, t, type Key, type Locale } from '../../../lib/i18n.ts';
 
 export async function getStaticPaths() {
@@ -36,6 +36,7 @@ const rows = variant.setups.map((pair) => ({
 }));
 const showResistance = rows.some((r) => r.setup.resistance !== 'unknown');
 const showDifficulty = rows.some((r) => r.assumption?.defaultDifficulty != null);
+const difficultyFromLevel = rows.every((r) => r.assumption?.defaultDifficulty == null || r.assumption.difficultyProvenance.kind === 'level-mapping');
 const showWeightFactor = rows.some((r) => r.assumption?.weightFactor != null);
 const variantOf = t(locale, 'variant.of', { exercise: '\u0000' }).split('\u0000');
 ---
@@ -68,7 +69,7 @@ const variantOf = t(locale, 'variant.of', { exercise: '\u0000' }).split('\u0000'
         <thead><tr>
           <th>{t(locale, 'setup.equipment')}</th>
           {showResistance && <th>{t(locale, 'setup.resistance')}</th>}
-          {showDifficulty && <th>{t(locale, 'variant.difficulty')}</th>}
+          {showDifficulty && <th>{t(locale, 'variant.difficulty')}{difficultyFromLevel && <span class="muted"> ({t(locale, 'variant.fromLevel')})</span>}</th>}
           {showWeightFactor && <th>{t(locale, 'variant.weightFactor')}</th>}
         </tr></thead>
         <tbody>
@@ -79,7 +80,7 @@ const variantOf = t(locale, 'variant.of', { exercise: '\u0000' }).split('\u0000'
                   {pair.reviewStatus === 'unreviewed' && <> <span class="badge unreviewed">{t(locale, 'review.unreviewed')}</span></>}
                 </td>
                 {showResistance && <td>{resistanceLabel(locale, data, setup.resistance)}</td>}
-                {showDifficulty && <td>{a?.defaultDifficulty == null ? <span class="muted">{t(locale, 'variant.notRated')}</span> : <>{number.format(a.defaultDifficulty)}{a.difficultyProvenance.kind === 'level-mapping' && <span class="muted"> ({t(locale, 'variant.fromLevel')})</span>}</>}</td>}
+                {showDifficulty && <td>{a?.defaultDifficulty == null ? <span class="muted">{t(locale, 'variant.notRated')}</span> : <>{number.format(a.defaultDifficulty)}{!difficultyFromLevel && a.difficultyProvenance.kind === 'level-mapping' && <span class="muted"> ({t(locale, 'variant.fromLevel')})</span>}</>}</td>}
                 {showWeightFactor && <td>{a?.weightFactor == null ? <span class="muted">{t(locale, 'variant.notRated')}</span> : t(locale, 'variant.perKg', { value: number.format(a.weightFactor) })}</td>}
               </tr>
             );
@@ -105,20 +106,7 @@ const variantOf = t(locale, 'variant.of', { exercise: '\u0000' }).split('\u0000'
       </div>
     </article>
     <aside class="stack">
-      {primary === 'unknown'
-        ? <p class="muted">{t(locale, 'muscles.unknown')}</p>
-        : <>
-            <MuscleMap locale={locale} states={regionStates(data, primary, secondary)} regionNames={regionNames(locale, data)} />
-            <div class="legend">
-              <span><span class="swatch" style="background: var(--accent)"></span>{t(locale, 'muscles.primary')}</span>
-              <span><span class="swatch" style="background: var(--accent-soft)"></span>{t(locale, 'muscles.secondary')}</span>
-            </div>
-            <dl class="facts">
-              <dt>{t(locale, 'muscles.primary')}</dt><dd>{muscleNames(locale, data, primary)}</dd>
-              {secondary !== 'unknown' && secondary.length > 0 && <><dt>{t(locale, 'muscles.secondary')}</dt><dd>{muscleNames(locale, data, secondary)}</dd></>}
-            </dl>
-            <p class="hint">{t(locale, 'muscles.legend')}</p>
-          </>}
+      <MuscleSummary locale={locale} data={data} primary={primary} secondary={secondary} />
     </aside>
   </div>
 </Base>

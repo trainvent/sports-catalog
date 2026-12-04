@@ -1,0 +1,27 @@
+---
+import MuscleMap from './MuscleMap.astro';
+import type { SiteData } from '../lib/catalog.ts';
+import { muscleNames, regionNames, regionStates } from '../lib/format.ts';
+import { t, type Locale } from '../lib/i18n.ts';
+
+interface Props {
+  locale: Locale;
+  data: SiteData;
+  primary: string[] | 'unknown';
+  secondary: string[] | 'unknown';
+}
+const { locale, data, primary, secondary } = Astro.props;
+const known = primary !== 'unknown';
+const secondaryList = secondary === 'unknown' || primary === 'unknown' ? [] : secondary.filter((m) => !primary.includes(m));
+---
+<h2 class="visually-hidden">{t(locale, 'muscles.title')}</h2>
+{known
+  ? <>
+      <MuscleMap locale={locale} states={regionStates(data, primary, secondaryList)} regionNames={regionNames(locale, data)} />
+      <dl class="facts">
+        <dt><span class="swatch primary"></span>{t(locale, 'muscles.primary')}</dt><dd>{muscleNames(locale, data, primary)}</dd>
+        {secondaryList.length > 0 && <><dt><span class="swatch secondary"></span>{t(locale, 'muscles.secondary')}</dt><dd>{muscleNames(locale, data, secondaryList)}</dd></>}
+      </dl>
+      <p class="hint">{t(locale, 'muscles.legend')}</p>
+    </>
+  : <p class="muted">{t(locale, 'muscles.unknown')}</p>}

@@ -55,6 +55,14 @@ h3 { font-size: 1.05rem; margin: 0 0 0.4rem; }
 .lang a { padding: 0.1rem 0.4rem; border-radius: 6px; text-decoration: none; color: var(--muted); }
 .lang a[aria-current='true'] { background: var(--accent); color: var(--accent-text); }
 main { padding-top: 1.5rem; padding-bottom: 3rem; }
+.show-more { margin-top: 1rem; }
+@media (max-width: 40rem) {
+  .site-header .inner { gap: 0 1rem; padding-top: 0.5rem; }
+  .brand { order: 0; }
+  .lang { order: 1; }
+  .site-header nav { order: 2; flex-basis: 100%; flex-wrap: nowrap; overflow-x: auto; padding: 0.4rem 0 0.6rem; }
+  .site-header nav a { white-space: nowrap; }
+}
 .site-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
 .site-footer .inner { display: flex; gap: 1rem; flex-wrap: wrap; padding-top: 1rem; padding-bottom: 1.5rem; }
 .site-footer p { margin: 0; flex-basis: 100%; }
@@ -120,18 +128,25 @@ fieldset.field { border: 0; padding: 0; margin: 0 0 1rem; }
 .region[data-state='selected'], .region[aria-pressed='true'] { fill: var(--accent); }
 .region[data-state='primary'] { fill: var(--accent); }
 .region[data-state='secondary'] { fill: var(--accent-soft); }
-.legend { display: flex; gap: 1rem; font-size: 0.85rem; color: var(--muted); flex-wrap: wrap; }
-.swatch { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 3px; margin-right: 0.3rem; vertical-align: -0.1rem; }
+.swatch { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 3px; margin-right: 0.4rem; vertical-align: -0.1rem; }
+.swatch.primary { background: var(--accent); }
+.swatch.secondary { background: var(--accent-soft); }
 
 /* Detail pages */
 .detail { display: grid; grid-template-columns: 1fr 16rem; gap: 2rem; align-items: start; }
+.detail > * { min-width: 0; }
 @media (max-width: 52rem) { .detail { grid-template-columns: 1fr; } }
+@media (max-width: 32rem) {
+  dl.facts { grid-template-columns: 1fr; gap: 0; }
+  dl.facts dd + dt { margin-top: 0.5rem; }
+}
 .spectrum { position: relative; height: 0.5rem; border-radius: 999px; background: linear-gradient(90deg, var(--accent-soft), var(--region)); margin: 0.5rem 0 0.2rem; max-width: 16rem; }
 .spectrum span { position: absolute; top: -0.3rem; width: 1.1rem; height: 1.1rem; border-radius: 50%; background: var(--accent); transform: translateX(-50%); }
 .spectrum-labels { display: flex; justify-content: space-between; max-width: 16rem; font-size: 0.8rem; color: var(--muted); }
 .variant-list { display: grid; gap: 0.75rem; }
 .actions { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1rem; }
 table { border-collapse: collapse; width: 100%; }
+th .muted { font-weight: normal; }
 td, th { text-align: left; padding: 0.45rem 0.5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
 code { font-size: 0.9em; }
 form .field { display: grid; gap: 0.3rem; margin-bottom: 1rem; }

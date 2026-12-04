@@ -182,6 +182,7 @@
   "exercise.tags": "Tags",
   "browse.untranslatedNote": "Namen ohne Übersetzung werden auf Englisch angezeigt.",
   "browse.countOne": "1 Übung",
+  "browse.showMore": "{count} weitere anzeigen",
   "names.label": "Übungsnamen",
   "names.german": "Deutsch",
   "names.english": "Englisch",

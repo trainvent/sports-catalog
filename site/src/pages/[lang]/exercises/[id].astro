@@ -1,7 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import Balance from '../../../components/Balance.astro';
-import MuscleMap from '../../../components/MuscleMap.astro';
+import MuscleSummary from '../../../components/MuscleSummary.astro';
 import Sources from '../../../components/Sources.astro';
 import AltName from '../../../components/AltName.astro';
 import Name from '../../../components/Name.astro';
@@ -10,7 +10,7 @@ import { API_BASE, LOCALES } from '../../../../../lib/config.ts';
 import { gripFacet } from '../../../../../lib/export/build.ts';
 import { forceFrom, resolveMetadata } from '../../../../../lib/model/resolve.ts';
 import { siteData } from '../../../lib/catalog.ts';
-import { equipmentLabel, forceLabel, gripFacetLabel, levelLabel, muscleNames, regionNames, regionStates, termLabel } from '../../../lib/format.ts';
+import { equipmentLabel, forceLabel, gripFacetLabel, levelLabel, muscleNames, termLabel } from '../../../lib/format.ts';
 import { localized, localizedList, path, t, type Locale } from '../../../lib/i18n.ts';
 
 export async function getStaticPaths() {
@@ -104,21 +104,7 @@ const name = localized(locale, exercise.name)!.text;
       </div>
     </article>
     <aside class="stack">
-      <h2 class="visually-hidden">{t(locale, 'muscles.title')}</h2>
-      {musclesKnown
-        ? <>
-            <MuscleMap locale={locale} states={regionStates(data, primary, secondary)} regionNames={regionNames(locale, data)} />
-            <div class="legend">
-              <span><span class="swatch" style="background: var(--accent)"></span>{t(locale, 'muscles.primary')}</span>
-              <span><span class="swatch" style="background: var(--accent-soft)"></span>{t(locale, 'muscles.secondary')}</span>
-            </div>
-            <dl class="facts">
-              <dt>{t(locale, 'muscles.primary')}</dt><dd>{muscleNames(locale, data, primary)}</dd>
-              {secondary.length > 0 && <><dt>{t(locale, 'muscles.secondary')}</dt><dd>{muscleNames(locale, data, secondary)}</dd></>}
-            </dl>
-            <p class="hint">{t(locale, 'muscles.legend')}</p>
-          </>
-        : <p class="muted">{t(locale, 'muscles.unknown')}</p>}
+      <MuscleSummary locale={locale} data={data} primary={musclesKnown ? primary : 'unknown'} secondary={secondary} />
     </aside>
   </div>
 </Base>
