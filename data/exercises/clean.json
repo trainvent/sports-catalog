@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "clean",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Clean"
+  },
+  "description": {
+    "en": "Pulling the bar from the floor to the front of the shoulders in one explosive movement and catching it in a squat."
+  },
+  "balance": null,
+  "static": false,
+  "sources": []
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "clean-and-jerk",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Clean and jerk"
+  },
+  "description": {
+    "en": "A clean to the shoulders followed by a jerk overhead."
+  },
+  "balance": null,
+  "static": false,
+  "sources": []
+}

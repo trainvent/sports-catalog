@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "kettlebell-clean",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Kettlebell clean"
+  },
+  "description": {
+    "en": "Swinging a kettlebell from between the legs to the rack position at the shoulder."
+  },
+  "balance": null,
+  "static": false,
+  "sources": []
+}

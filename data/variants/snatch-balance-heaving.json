@@ -1,0 +1,52 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "snatch-balance-heaving",
+  "exerciseId": "snatch",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Heaving snatch balance"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "intermediate",
+  "description": {
+    "en": "Snatch balance with a dip and drive first."
+  },
+  "primaryMuscles": [
+    "quadriceps"
+  ],
+  "secondaryMuscles": [
+    "abdominals",
+    "forearms",
+    "glutes",
+    "hamstrings",
+    "shoulders",
+    "triceps"
+  ],
+  "instructions": {
+    "en": [
+      "This drill helps you learn the snatch. Begin by holding a light weight across the back of the shoulders. Your feet should be slightly wider than hip width apart with the feet turned out, the same position that you would perform a squat with.",
+      "Begin by dipping with the knees slightly, and popping back up to briefly unload the bar. Drive yourself underneath the bar, elevating it overhead as you descend into a full squat.",
+      "Return to a standing position."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "source-barbell",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Heaving_Snatch_Balance",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into snatch-balance-heaving (user-approved family plan); awaiting review."
+    }
+  ]
+}

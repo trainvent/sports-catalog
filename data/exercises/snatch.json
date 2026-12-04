@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "snatch",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Snatch"
+  },
+  "description": {
+    "en": "Pulling the bar with a wide grip from the floor to overhead in one movement and catching it in a squat."
+  },
+  "balance": null,
+  "static": false,
+  "sources": []
+}

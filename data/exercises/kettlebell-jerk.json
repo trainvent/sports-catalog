@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "kettlebell-jerk",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Kettlebell jerk"
+  },
+  "description": {
+    "en": "Driving kettlebells from the rack position overhead with a dip of the legs and dropping under them."
+  },
+  "balance": null,
+  "static": false,
+  "sources": []
+}

@@ -4666,5 +4666,509 @@
       ]
     },
     "reason": "Merged into pullover / pullover-cable; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Clean",
+    "replacedBy": {
+      "exercises": [
+        "clean"
+      ],
+      "variants": [
+        "clean"
+      ]
+    },
+    "reason": "Merged into clean / clean; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Dumbbell_Clean",
+    "replacedBy": {
+      "exercises": [
+        "clean"
+      ],
+      "variants": [
+        "clean"
+      ]
+    },
+    "reason": "Merged into clean / clean; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Power_Clean",
+    "replacedBy": {
+      "exercises": [
+        "clean"
+      ],
+      "variants": [
+        "clean-power"
+      ]
+    },
+    "reason": "Merged into clean / clean-power; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Hang_Clean",
+    "replacedBy": {
+      "exercises": [
+        "clean"
+      ],
+      "variants": [
+        "clean-hang"
+      ]
+    },
+    "reason": "Merged into clean / clean-hang; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Hang_Clean_-_Below_the_Knees",
+    "replacedBy": {
+      "exercises": [
+        "clean"
+      ],
+      "variants": [
+        "clean-hang-below-knees"
+      ]
+    },
+    "reason": "Merged into clean / clean-hang-below-knees; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Smith_Machine_Hang_Power_Clean",
+    "replacedBy": {
+      "exercises": [
+        "clean"
+      ],
+      "variants": [
+        "clean-hang-power"
+      ]
+    },
+    "reason": "Merged into clean / clean-hang-power; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Clean_from_Blocks",
+    "replacedBy": {
+      "exercises": [
+        "clean"
+      ],
+      "variants": [
+        "clean-blocks"
+      ]
+    },
+    "reason": "Merged into clean / clean-blocks; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Power_Clean_from_Blocks",
+    "replacedBy": {
+      "exercises": [
+        "clean"
+      ],
+      "variants": [
+        "clean-power-blocks"
+      ]
+    },
+    "reason": "Merged into clean / clean-power-blocks; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Split_Clean",
+    "replacedBy": {
+      "exercises": [
+        "clean"
+      ],
+      "variants": [
+        "clean-split"
+      ]
+    },
+    "reason": "Merged into clean / clean-split; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Clean_Pull",
+    "replacedBy": {
+      "exercises": [
+        "clean"
+      ],
+      "variants": [
+        "clean-pull"
+      ]
+    },
+    "reason": "Merged into clean / clean-pull; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Clean_Shrug",
+    "replacedBy": {
+      "exercises": [
+        "clean"
+      ],
+      "variants": [
+        "clean-shrug"
+      ]
+    },
+    "reason": "Merged into clean / clean-shrug; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Snatch",
+    "replacedBy": {
+      "exercises": [
+        "snatch"
+      ],
+      "variants": [
+        "snatch"
+      ]
+    },
+    "reason": "Merged into snatch / snatch; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Power_Snatch",
+    "replacedBy": {
+      "exercises": [
+        "snatch"
+      ],
+      "variants": [
+        "snatch-power"
+      ]
+    },
+    "reason": "Merged into snatch / snatch-power; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Hang_Snatch",
+    "replacedBy": {
+      "exercises": [
+        "snatch"
+      ],
+      "variants": [
+        "snatch-hang"
+      ]
+    },
+    "reason": "Merged into snatch / snatch-hang; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Hang_Snatch_-_Below_Knees",
+    "replacedBy": {
+      "exercises": [
+        "snatch"
+      ],
+      "variants": [
+        "snatch-hang-below-knees"
+      ]
+    },
+    "reason": "Merged into snatch / snatch-hang-below-knees; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Snatch_from_Blocks",
+    "replacedBy": {
+      "exercises": [
+        "snatch"
+      ],
+      "variants": [
+        "snatch-blocks"
+      ]
+    },
+    "reason": "Merged into snatch / snatch-blocks; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Power_Snatch_from_Blocks",
+    "replacedBy": {
+      "exercises": [
+        "snatch"
+      ],
+      "variants": [
+        "snatch-power-blocks"
+      ]
+    },
+    "reason": "Merged into snatch / snatch-power-blocks; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Split_Snatch",
+    "replacedBy": {
+      "exercises": [
+        "snatch"
+      ],
+      "variants": [
+        "snatch-split"
+      ]
+    },
+    "reason": "Merged into snatch / snatch-split; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Muscle_Snatch",
+    "replacedBy": {
+      "exercises": [
+        "snatch"
+      ],
+      "variants": [
+        "snatch-muscle"
+      ]
+    },
+    "reason": "Merged into snatch / snatch-muscle; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Snatch_Pull",
+    "replacedBy": {
+      "exercises": [
+        "snatch"
+      ],
+      "variants": [
+        "snatch-pull"
+      ]
+    },
+    "reason": "Merged into snatch / snatch-pull; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Snatch_Shrug",
+    "replacedBy": {
+      "exercises": [
+        "snatch"
+      ],
+      "variants": [
+        "snatch-shrug"
+      ]
+    },
+    "reason": "Merged into snatch / snatch-shrug; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Snatch_Balance",
+    "replacedBy": {
+      "exercises": [
+        "snatch"
+      ],
+      "variants": [
+        "snatch-balance"
+      ]
+    },
+    "reason": "Merged into snatch / snatch-balance; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Heaving_Snatch_Balance",
+    "replacedBy": {
+      "exercises": [
+        "snatch"
+      ],
+      "variants": [
+        "snatch-balance-heaving"
+      ]
+    },
+    "reason": "Merged into snatch / snatch-balance-heaving; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Split_Jerk",
+    "replacedBy": {
+      "exercises": [
+        "jerk"
+      ],
+      "variants": [
+        "jerk"
+      ]
+    },
+    "reason": "Merged into jerk / jerk; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Power_Jerk",
+    "replacedBy": {
+      "exercises": [
+        "jerk"
+      ],
+      "variants": [
+        "jerk-power"
+      ]
+    },
+    "reason": "Merged into jerk / jerk-power; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Squat_Jerk",
+    "replacedBy": {
+      "exercises": [
+        "jerk"
+      ],
+      "variants": [
+        "jerk-squat"
+      ]
+    },
+    "reason": "Merged into jerk / jerk-squat; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Jerk_Balance",
+    "replacedBy": {
+      "exercises": [
+        "jerk"
+      ],
+      "variants": [
+        "jerk-balance"
+      ]
+    },
+    "reason": "Merged into jerk / jerk-balance; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Jerk_Dip_Squat",
+    "replacedBy": {
+      "exercises": [
+        "jerk"
+      ],
+      "variants": [
+        "jerk-dip-squat"
+      ]
+    },
+    "reason": "Merged into jerk / jerk-dip-squat; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Clean_and_Jerk",
+    "replacedBy": {
+      "exercises": [
+        "clean-and-jerk"
+      ],
+      "variants": [
+        "clean-and-jerk"
+      ]
+    },
+    "reason": "Merged into clean-and-jerk / clean-and-jerk; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Two-Arm_Kettlebell_Clean",
+    "replacedBy": {
+      "exercises": [
+        "kettlebell-clean"
+      ],
+      "variants": [
+        "kettlebell-clean"
+      ]
+    },
+    "reason": "Merged into kettlebell-clean / kettlebell-clean; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "One-Arm_Kettlebell_Clean",
+    "replacedBy": {
+      "exercises": [
+        "kettlebell-clean"
+      ],
+      "variants": [
+        "kettlebell-clean-one-arm"
+      ]
+    },
+    "reason": "Merged into kettlebell-clean / kettlebell-clean-one-arm; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Kettlebell_Hang_Clean",
+    "replacedBy": {
+      "exercises": [
+        "kettlebell-clean"
+      ],
+      "variants": [
+        "kettlebell-clean-hang"
+      ]
+    },
+    "reason": "Merged into kettlebell-clean / kettlebell-clean-hang; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Alternating_Hang_Clean",
+    "replacedBy": {
+      "exercises": [
+        "kettlebell-clean"
+      ],
+      "variants": [
+        "kettlebell-clean-alternating"
+      ]
+    },
+    "reason": "Merged into kettlebell-clean / kettlebell-clean-alternating; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Double_Kettlebell_Alternating_Hang_Clean",
+    "replacedBy": {
+      "exercises": [
+        "kettlebell-clean"
+      ],
+      "variants": [
+        "kettlebell-clean-alternating"
+      ]
+    },
+    "reason": "Merged into kettlebell-clean / kettlebell-clean-alternating; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Kettlebell_Dead_Clean",
+    "replacedBy": {
+      "exercises": [
+        "kettlebell-clean"
+      ],
+      "variants": [
+        "kettlebell-clean-dead"
+      ]
+    },
+    "reason": "Merged into kettlebell-clean / kettlebell-clean-dead; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Open_Palm_Kettlebell_Clean",
+    "replacedBy": {
+      "exercises": [
+        "kettlebell-clean"
+      ],
+      "variants": [
+        "kettlebell-clean-open-palm"
+      ]
+    },
+    "reason": "Merged into kettlebell-clean / kettlebell-clean-open-palm; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "One-Arm_Open_Palm_Kettlebell_Clean",
+    "replacedBy": {
+      "exercises": [
+        "kettlebell-clean"
+      ],
+      "variants": [
+        "kettlebell-clean-open-palm"
+      ]
+    },
+    "reason": "Merged into kettlebell-clean / kettlebell-clean-open-palm; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Bottoms-Up_Clean_From_The_Hang_Position",
+    "replacedBy": {
+      "exercises": [
+        "kettlebell-clean"
+      ],
+      "variants": [
+        "kettlebell-clean-bottoms-up"
+      ]
+    },
+    "reason": "Merged into kettlebell-clean / kettlebell-clean-bottoms-up; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Two-Arm_Kettlebell_Jerk",
+    "replacedBy": {
+      "exercises": [
+        "kettlebell-jerk"
+      ],
+      "variants": [
+        "kettlebell-jerk"
+      ]
+    },
+    "reason": "Merged into kettlebell-jerk / kettlebell-jerk; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Double_Kettlebell_Jerk",
+    "replacedBy": {
+      "exercises": [
+        "kettlebell-jerk"
+      ],
+      "variants": [
+        "kettlebell-jerk"
+      ]
+    },
+    "reason": "Merged into kettlebell-jerk / kettlebell-jerk; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "One-Arm_Kettlebell_Jerk",
+    "replacedBy": {
+      "exercises": [
+        "kettlebell-jerk"
+      ],
+      "variants": [
+        "kettlebell-jerk-one-arm"
+      ]
+    },
+    "reason": "Merged into kettlebell-jerk / kettlebell-jerk-one-arm; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "One-Arm_Kettlebell_Split_Jerk",
+    "replacedBy": {
+      "exercises": [
+        "kettlebell-jerk"
+      ],
+      "variants": [
+        "kettlebell-jerk-split"
+      ]
+    },
+    "reason": "Merged into kettlebell-jerk / kettlebell-jerk-split; user-approved family plan 2026-12-04, awaiting review."
   }
 ]

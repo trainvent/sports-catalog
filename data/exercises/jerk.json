@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "jerk",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Jerk"
+  },
+  "description": {
+    "en": "Driving the bar from the front of the shoulders to overhead with the legs and dropping under it."
+  },
+  "balance": null,
+  "static": false,
+  "sources": []
+}

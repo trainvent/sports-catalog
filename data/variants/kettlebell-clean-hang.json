@@ -1,0 +1,51 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "kettlebell-clean-hang",
+  "exerciseId": "kettlebell-clean",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Kettlebell hang clean"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "intermediate",
+  "description": {
+    "en": "Started from a hang between the legs."
+  },
+  "primaryMuscles": [
+    "hamstrings"
+  ],
+  "secondaryMuscles": [
+    "calves",
+    "glutes",
+    "lower-back",
+    "shoulders",
+    "traps"
+  ],
+  "instructions": {
+    "en": [
+      "Place kettlebell between your feet. To get in the starting position, push your butt back and look straight ahead.",
+      "Clean kettlebell to your shoulder. Clean the kettlebell to your shoulders by extending through the legs and hips as you raise the kettlebell towards your shoulder. The wrist should rotate as you do so.",
+      "Lower kettlebell to a hanging position between your legs while keeping the hamstrings loaded. Keep your head up at all times."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "source-kettlebells",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Kettlebell_Hang_Clean",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into kettlebell-clean-hang (user-approved family plan); awaiting review."
+    }
+  ]
+}
