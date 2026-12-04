@@ -1,0 +1,14 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "calf-raise-machine",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Calf raise machine"
+  },
+  "equipment": [
+    "calf-raise-machine"
+  ],
+  "resistance": "unknown",
+  "sources": []
+}

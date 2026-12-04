@@ -1,0 +1,317 @@
+{
+  "$schema": "../../../schemas/source-overrides.schema.json",
+  "note": "Reviewed refinements of provisional imports (user decisions 2026-12-04): a specific setup where the source only says \"machine\", and names without the machine words. The source name is kept as an alias.",
+  "entries": [
+    {
+      "sourceId": "Ab_Crunch_Machine",
+      "setupId": "ab-crunch-machine",
+      "name": "Ab Crunch"
+    },
+    {
+      "sourceId": "Bicycling_Stationary",
+      "setupId": "exercise-bike",
+      "name": "Bicycling"
+    },
+    {
+      "sourceId": "Butterfly",
+      "setupId": "fly-machine"
+    },
+    {
+      "sourceId": "Calf-Machine_Shoulder_Shrug",
+      "setupId": "calf-raise-machine",
+      "name": "Shoulder Shrug"
+    },
+    {
+      "sourceId": "Calf_Press",
+      "setupId": "leg-press"
+    },
+    {
+      "sourceId": "Calf_Press_On_The_Leg_Press_Machine",
+      "setupId": "leg-press",
+      "name": "Calf Press"
+    },
+    {
+      "sourceId": "Chair_Squat",
+      "setupId": "barbell-squat-rack"
+    },
+    {
+      "sourceId": "Decline_Smith_Press",
+      "setupId": "smith-machine",
+      "name": "Decline Press"
+    },
+    {
+      "sourceId": "Dip_Machine",
+      "setupId": "dip-machine",
+      "name": "Seated Dip"
+    },
+    {
+      "sourceId": "Elliptical_Trainer",
+      "setupId": "elliptical-trainer"
+    },
+    {
+      "sourceId": "Glute_Ham_Raise",
+      "setupId": "glute-ham-bench"
+    },
+    {
+      "sourceId": "Hack_Squat",
+      "setupId": "hack-squat-machine"
+    },
+    {
+      "sourceId": "Jogging_Treadmill",
+      "setupId": "treadmill",
+      "name": "Jogging"
+    },
+    {
+      "sourceId": "Leg_Extensions",
+      "setupId": "leg-extension-machine"
+    },
+    {
+      "sourceId": "Leg_Press",
+      "setupId": "leg-press"
+    },
+    {
+      "sourceId": "Leverage_Chest_Press",
+      "setupId": "chest-press-machine",
+      "name": "Chest Press"
+    },
+    {
+      "sourceId": "Leverage_Deadlift",
+      "setupId": "plate-loaded-lever-machine",
+      "name": "Deadlift"
+    },
+    {
+      "sourceId": "Leverage_Decline_Chest_Press",
+      "setupId": "chest-press-machine",
+      "name": "Decline Chest Press"
+    },
+    {
+      "sourceId": "Leverage_High_Row",
+      "setupId": "row-machine",
+      "name": "High Row"
+    },
+    {
+      "sourceId": "Leverage_Incline_Chest_Press",
+      "setupId": "chest-press-machine",
+      "name": "Incline Chest Press"
+    },
+    {
+      "sourceId": "Leverage_Iso_Row",
+      "setupId": "row-machine",
+      "name": "Iso Row"
+    },
+    {
+      "sourceId": "Leverage_Shoulder_Press",
+      "setupId": "shoulder-press-machine",
+      "name": "Shoulder Press"
+    },
+    {
+      "sourceId": "Leverage_Shrug",
+      "setupId": "plate-loaded-lever-machine",
+      "name": "Shrug"
+    },
+    {
+      "sourceId": "Lunge_Sprint",
+      "setupId": "smith-machine"
+    },
+    {
+      "sourceId": "Lying_Leg_Curls",
+      "setupId": "leg-curl-machine"
+    },
+    {
+      "sourceId": "Lying_Machine_Squat",
+      "setupId": "hack-squat-machine",
+      "name": "Lying Squat"
+    },
+    {
+      "sourceId": "Lying_T-Bar_Row",
+      "setupId": "t-bar-row-machine"
+    },
+    {
+      "sourceId": "Machine_Bench_Press",
+      "setupId": "chest-press-machine",
+      "name": "Bench Press"
+    },
+    {
+      "sourceId": "Machine_Bicep_Curl",
+      "setupId": "arm-curl-machine",
+      "name": "Bicep Curl"
+    },
+    {
+      "sourceId": "Machine_Preacher_Curls",
+      "setupId": "arm-curl-machine",
+      "name": "Preacher Curls"
+    },
+    {
+      "sourceId": "Machine_Shoulder_Military_Press",
+      "setupId": "shoulder-press-machine",
+      "name": "Shoulder Press (Military)"
+    },
+    {
+      "sourceId": "Machine_Triceps_Extension",
+      "setupId": "triceps-extension-machine",
+      "name": "Triceps Extension"
+    },
+    {
+      "sourceId": "Narrow_Stance_Hack_Squats",
+      "setupId": "hack-squat-machine"
+    },
+    {
+      "sourceId": "Narrow_Stance_Leg_Press",
+      "setupId": "leg-press"
+    },
+    {
+      "sourceId": "Recumbent_Bike",
+      "setupId": "exercise-bike"
+    },
+    {
+      "sourceId": "Reverse_Hyperextension",
+      "setupId": "reverse-hyper-machine"
+    },
+    {
+      "sourceId": "Reverse_Machine_Flyes",
+      "setupId": "fly-machine",
+      "name": "Reverse Flyes"
+    },
+    {
+      "sourceId": "Rowing_Stationary",
+      "setupId": "rowing-machine",
+      "name": "Rowing"
+    },
+    {
+      "sourceId": "Running_Treadmill",
+      "setupId": "treadmill",
+      "name": "Running"
+    },
+    {
+      "sourceId": "Seated_Calf_Raise",
+      "setupId": "calf-raise-machine"
+    },
+    {
+      "sourceId": "Seated_Leg_Curl",
+      "setupId": "leg-curl-machine"
+    },
+    {
+      "sourceId": "Single-Leg_Leg_Extension",
+      "setupId": "leg-extension-machine"
+    },
+    {
+      "sourceId": "Smith_Machine_Behind_the_Back_Shrug",
+      "setupId": "smith-machine",
+      "name": "Behind The Back Shrug"
+    },
+    {
+      "sourceId": "Smith_Machine_Bench_Press",
+      "setupId": "smith-machine",
+      "name": "Bench Press"
+    },
+    {
+      "sourceId": "Smith_Machine_Bent_Over_Row",
+      "setupId": "smith-machine",
+      "name": "Bent Over Row"
+    },
+    {
+      "sourceId": "Smith_Machine_Calf_Raise",
+      "setupId": "smith-machine",
+      "name": "Calf Raise"
+    },
+    {
+      "sourceId": "Smith_Machine_Close-Grip_Bench_Press",
+      "setupId": "smith-machine",
+      "name": "Close-Grip Bench Press"
+    },
+    {
+      "sourceId": "Smith_Machine_Decline_Press",
+      "setupId": "smith-machine",
+      "name": "Decline Press"
+    },
+    {
+      "sourceId": "Smith_Machine_Hang_Power_Clean",
+      "setupId": "smith-machine",
+      "name": "Hang Power Clean"
+    },
+    {
+      "sourceId": "Smith_Machine_Hip_Raise",
+      "setupId": "smith-machine",
+      "name": "Hip Raise"
+    },
+    {
+      "sourceId": "Smith_Machine_Incline_Bench_Press",
+      "setupId": "smith-machine",
+      "name": "Incline Bench Press"
+    },
+    {
+      "sourceId": "Smith_Machine_Leg_Press",
+      "setupId": "smith-machine",
+      "name": "Leg Press"
+    },
+    {
+      "sourceId": "Smith_Machine_One-Arm_Upright_Row",
+      "setupId": "smith-machine",
+      "name": "One-Arm Upright Row"
+    },
+    {
+      "sourceId": "Smith_Machine_Overhead_Shoulder_Press",
+      "setupId": "smith-machine",
+      "name": "Overhead Shoulder Press"
+    },
+    {
+      "sourceId": "Smith_Machine_Pistol_Squat",
+      "setupId": "smith-machine",
+      "name": "Pistol Squat"
+    },
+    {
+      "sourceId": "Smith_Machine_Reverse_Calf_Raises",
+      "setupId": "smith-machine",
+      "name": "Reverse Calf Raises"
+    },
+    {
+      "sourceId": "Smith_Machine_Squat",
+      "setupId": "smith-machine",
+      "name": "Squat"
+    },
+    {
+      "sourceId": "Smith_Machine_Stiff-Legged_Deadlift",
+      "setupId": "smith-machine",
+      "name": "Stiff-Legged Deadlift"
+    },
+    {
+      "sourceId": "Smith_Machine_Upright_Row",
+      "setupId": "smith-machine",
+      "name": "Upright Row"
+    },
+    {
+      "sourceId": "Smith_Single-Leg_Split_Squat",
+      "setupId": "smith-machine",
+      "name": "Single-Leg Split Squat"
+    },
+    {
+      "sourceId": "Stairmaster",
+      "setupId": "stair-climber"
+    },
+    {
+      "sourceId": "Standing_Calf_Raises",
+      "setupId": "calf-raise-machine"
+    },
+    {
+      "sourceId": "Standing_Leg_Curl",
+      "setupId": "leg-curl-machine"
+    },
+    {
+      "sourceId": "Step_Mill",
+      "setupId": "stair-climber"
+    },
+    {
+      "sourceId": "Thigh_Abductor",
+      "setupId": "hip-abductor-adductor-machine"
+    },
+    {
+      "sourceId": "Thigh_Adductor",
+      "setupId": "hip-abductor-adductor-machine"
+    },
+    {
+      "sourceId": "Walking_Treadmill",
+      "setupId": "treadmill",
+      "name": "Walking"
+    }
+  ]
+}

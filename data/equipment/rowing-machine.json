@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "rowing-machine",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Rowing machine"
+  },
+  "description": {
+    "en": "A stationary rower with a sliding seat and a pull handle."
+  },
+  "sources": []
+}

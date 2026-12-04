@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "arm-curl-machine",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Arm curl machine"
+  },
+  "description": {
+    "en": "A seated machine with an arm pad for curling handles towards the shoulders."
+  },
+  "sources": []
+}

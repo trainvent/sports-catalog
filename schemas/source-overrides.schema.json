@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trnvnt.com/schemas/v1/source-overrides.schema.json",
+  "title": "Reviewed refinements of provisional imports",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["note", "entries"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "note": { "type": "string" },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["sourceId"],
+        "minProperties": 2,
+        "properties": {
+          "sourceId": { "type": "string" },
+          "setupId": { "$ref": "common.schema.json#/$defs/id", "description": "Replaces the setup derived from the source equipment term." },
+          "name": { "type": "string", "minLength": 1, "description": "English name; the source name becomes an alias." }
+        }
+      }
+    }
+  }
+}

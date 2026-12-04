@@ -1,0 +1,14 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "plate-loaded-lever-machine",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Plate-loaded lever machine"
+  },
+  "equipment": [
+    "plate-loaded-lever-machine"
+  ],
+  "resistance": "unknown",
+  "sources": []
+}

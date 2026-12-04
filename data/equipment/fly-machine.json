@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "fly-machine",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Fly machine"
+  },
+  "description": {
+    "en": "A pec deck: a seated machine whose arms swing together in front of the chest or apart behind it."
+  },
+  "sources": []
+}

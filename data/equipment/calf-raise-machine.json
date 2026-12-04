@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "calf-raise-machine",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Calf raise machine"
+  },
+  "description": {
+    "en": "A seated or standing machine that loads the body through shoulder or knee pads for raising the heels."
+  },
+  "sources": []
+}

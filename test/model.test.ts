@@ -116,6 +116,29 @@ describe('validation failures', () => {
   });
 });
 
+describe('source overrides', () => {
+  it('gives an imported machine exercise its specific setup and a name without the machine words', () => {
+    const exercise = base.exercises.find((e) => e.id === 'fedb-smith-machine-squat')!;
+    expect(exercise.name.en).toBe('Squat');
+    expect(exercise.aliases).toEqual({ en: ['Smith Machine Squat'] });
+    expect(base.variants.find((v) => v.id === 'fedb-smith-machine-squat')!.setups).toEqual([{ setupId: 'smith-machine', reviewStatus: 'unreviewed' }]);
+    expect(base.variants.find((v) => v.id === 'fedb-chair-squat')!.setups[0]!.setupId).toBe('barbell-squat-rack');
+  });
+
+  it('leaves no imported exercise on the unspecified machine', () => {
+    expect(base.variants.filter((v) => v.setups.some((p) => p.setupId === 'source-machine'))).toEqual([]);
+  });
+
+  it('rejects overrides for unknown records or setups', async () => {
+    const c = fresh();
+    c.upstream.overrides.push({ sourceId: 'smith_machine_squat', setupId: 'smith-machine' }, { sourceId: 'Leg_Press', setupId: 'no-such-setup' });
+    const found = await messages(c);
+    expect(found).toContain('sources/free-exercise-db/overrides/smith_machine_squat: unknown upstream source ID (IDs are case-sensitive)');
+    expect(found).toContain('sources/free-exercise-db/overrides/Leg_Press: duplicate override');
+    expect(found).toContain('sources/free-exercise-db/overrides/Leg_Press: unknown setup "no-such-setup"');
+  });
+});
+
 describe('provisional IDs', () => {
   it('are deterministic and disambiguate case-only collisions', () => {
     const ids = provisionalIds('fedb-', ['Push_Up', 'push-up', '3_4_Sit-Up']);

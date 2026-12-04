@@ -1,0 +1,14 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "smith-machine",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Smith machine"
+  },
+  "equipment": [
+    "smith-machine"
+  ],
+  "resistance": "unknown",
+  "sources": []
+}

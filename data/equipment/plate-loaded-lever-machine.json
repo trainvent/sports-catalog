@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "plate-loaded-lever-machine",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Plate-loaded lever machine"
+  },
+  "description": {
+    "en": "A machine with lever handles loaded with weight plates, used standing between the handles for deadlifts and shrugs."
+  },
+  "sources": []
+}

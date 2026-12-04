@@ -1,0 +1,14 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "leg-press",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Leg press"
+  },
+  "equipment": [
+    "leg-press"
+  ],
+  "resistance": "unknown",
+  "sources": []
+}

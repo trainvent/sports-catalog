@@ -25,7 +25,8 @@ npm run dev                      # build, then wrangler dev on http://localhost:
 ## Layout
 
 - `data/`: source records (JSON in Git is the source of truth). Provisional
-  free-exercise-db records are generated at build time, not stored.
+  free-exercise-db records are generated at build time, not stored. Reviewed setup
+  and name refinements for them are in `data/sources/free-exercise-db/overrides.json`.
 - `schemas/`: JSON Schemas, also served for API consumers.
 - `lib/model`: load, validate and resolve the catalogue. `lib/export`: API files and releases.
 - `site/`: Astro site. Interface text lives in `site/src/i18n/{en,de}.json`.

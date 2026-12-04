@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "stair-climber",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Stair climber"
+  },
+  "description": {
+    "en": "A stationary machine for climbing steps, with pedals or a revolving staircase."
+  },
+  "sources": []
+}

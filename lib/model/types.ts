@@ -202,6 +202,13 @@ export interface ProvisionalOverride {
   reason: string;
 }
 
+/** Reviewed refinements of a provisional import: a specific setup and/or a cleaner English name. */
+export interface SourceOverride {
+  sourceId: string;
+  setupId?: string;
+  name?: string;
+}
+
 export interface SportsMapping {
   source: 'sports';
   revision: string;
@@ -227,7 +234,7 @@ export interface Catalog {
   vocabulary: Vocabulary;
   assumptions: SportsAssumptions;
   review: TranslationReview;
-  upstream: { source: UpstreamSource; records: UpstreamRecord[]; snapshotSha256: string };
+  upstream: { source: UpstreamSource; records: UpstreamRecord[]; snapshotSha256: string; overrides: SourceOverride[] };
   sports: SportsSource;
   sportsMapping: SportsMapping;
   accounting: SourceAccount[];

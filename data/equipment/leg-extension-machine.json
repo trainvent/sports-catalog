@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "leg-extension-machine",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Leg extension machine"
+  },
+  "description": {
+    "en": "A seated machine for straightening the knees against a pad at the shins."
+  },
+  "sources": []
+}

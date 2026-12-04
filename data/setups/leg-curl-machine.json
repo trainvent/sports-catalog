@@ -1,0 +1,14 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "leg-curl-machine",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Leg curl machine"
+  },
+  "equipment": [
+    "leg-curl-machine"
+  ],
+  "resistance": "unknown",
+  "sources": []
+}

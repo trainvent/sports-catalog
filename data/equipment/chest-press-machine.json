@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "chest-press-machine",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Chest press machine"
+  },
+  "description": {
+    "en": "A seated or lying machine for pressing handles forward from the chest, including incline and decline versions."
+  },
+  "sources": []
+}

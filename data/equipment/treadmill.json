@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "treadmill",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Treadmill"
+  },
+  "description": {
+    "en": "A moving belt for walking or running in place."
+  },
+  "sources": []
+}

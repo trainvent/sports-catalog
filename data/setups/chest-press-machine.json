@@ -1,0 +1,14 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "chest-press-machine",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Chest press machine"
+  },
+  "equipment": [
+    "chest-press-machine"
+  ],
+  "resistance": "unknown",
+  "sources": []
+}

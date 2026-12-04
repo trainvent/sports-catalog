@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "hip-abductor-adductor-machine",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Hip abductor/adductor machine"
+  },
+  "description": {
+    "en": "A seated machine for pressing the legs apart or squeezing them together."
+  },
+  "sources": []
+}

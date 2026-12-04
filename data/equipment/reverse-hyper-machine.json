@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "reverse-hyper-machine",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Reverse hyper machine"
+  },
+  "description": {
+    "en": "A machine for lifting the legs behind the body while the trunk lies on a pad."
+  },
+  "sources": []
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "dip-machine",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Dip machine"
+  },
+  "equipment": [
+    "dip-machine"
+  ],
+  "resistance": "unknown",
+  "sources": []
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "leg-curl-machine",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Leg curl machine"
+  },
+  "description": {
+    "en": "A lying, seated or standing machine for bending the knees against a pad at the lower legs."
+  },
+  "sources": []
+}

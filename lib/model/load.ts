@@ -9,6 +9,7 @@ import type {
   ProvisionalOverride,
   Setup,
   SourceAccount,
+  SourceOverride,
   SportsAssumptions,
   SportsMapping,
   SportsSource,
@@ -106,6 +107,7 @@ export async function loadCatalog(dataDir = DATA_DIR): Promise<Catalog> {
     .slice()
     .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
   const overrides = await readJson<ProvisionalOverride[]>(join(upstreamDir, 'retired.json'));
+  const refinements = (await readJson<{ entries: SourceOverride[] }>(join(upstreamDir, 'overrides.json'))).entries;
 
   const catalog: Catalog = {
     exercises,
@@ -116,7 +118,7 @@ export async function loadCatalog(dataDir = DATA_DIR): Promise<Catalog> {
     vocabulary,
     assumptions,
     review,
-    upstream: { source, records, snapshotSha256 },
+    upstream: { source, records, snapshotSha256, overrides: refinements },
     sports,
     sportsMapping,
     accounting: [],
@@ -144,6 +146,7 @@ export function addProvisionalImports(catalog: Catalog, overrides: ProvisionalOv
     for (const term of setup.sourceTerms ?? []) setupBySourceTerm.set(term, setup.id);
   }
   const overrideBySource = new Map(overrides.map((o) => [o.sourceId, o]));
+  const refinementBySource = new Map(catalog.upstream.overrides.map((o) => [o.sourceId, o]));
   const accounting: SourceAccount[] = [];
 
   for (const record of records) {
@@ -156,7 +159,8 @@ export function addProvisionalImports(catalog: Catalog, overrides: ProvisionalOv
         if (!muscle) throw new CatalogLoadError(`${source.id}/${record.id}: unmapped muscle term "${term}"`);
         return muscle;
       });
-    const setupId = setupBySourceTerm.get(record.equipment);
+    const refinement = refinementBySource.get(record.id);
+    const setupId = refinement?.setupId ?? setupBySourceTerm.get(record.equipment);
     if (!setupId) throw new CatalogLoadError(`${source.id}/${record.id}: unmapped equipment "${record.equipment}"`);
     const sourceRef = { source: source.id, sourceId: record.id, relation: 'exact' as const };
 
@@ -169,7 +173,8 @@ export function addProvisionalImports(catalog: Catalog, overrides: ProvisionalOv
       status: 'active',
       reviewStatus: 'unreviewed',
       familyStatus: 'unresolved',
-      name: { en: record.name },
+      name: { en: refinement?.name ?? record.name },
+      ...(refinement?.name ? { aliases: { en: [record.name] } } : {}),
       balance: null,
       static: 'unknown',
       ...(record.force ? { sourceForce: record.force } : {}),
@@ -180,7 +185,7 @@ export function addProvisionalImports(catalog: Catalog, overrides: ProvisionalOv
       exerciseId: id,
       status: 'active',
       reviewStatus: 'unreviewed',
-      name: { en: record.name },
+      name: { en: refinement?.name ?? record.name },
       execution: 'unknown',
       range: 'unknown',
       grip: 'unknown',

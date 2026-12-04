@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "row-machine",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Row machine"
+  },
+  "description": {
+    "en": "A chest-supported or seated machine for pulling handles towards the body."
+  },
+  "sources": []
+}

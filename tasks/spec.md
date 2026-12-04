@@ -230,6 +230,13 @@ balance 0/1: those labels do not establish an entirely one-sided curated ratio.
 The curated balance stays unknown until reviewed. Preserve provenance for every
 derived assumption, including the agreed Sports level-to-difficulty mapping.
 
+Reviewed refinements of provisional imports (decided 2026-12-04) live in
+`data/sources/free-exercise-db/overrides.json`: a specific setup where the source
+only says "machine" (generic machine types such as Smith machine, leg press or
+treadmill, never brand names), and English names without the machine words
+("Smith Machine Squat" becomes "Squat" on the Smith machine setup). The source
+name stays as an alias. Overrides refine a record; they do not review or merge it.
+
 Before first publication, provisional IDs can be consolidated through an audited
 mapping. After publication, regroup using preserved IDs and explicit deprecation/
 replacement records, retaining old references and immutable release snapshots.

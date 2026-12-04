@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "dip-machine",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Dip machine"
+  },
+  "description": {
+    "en": "A seated machine for pressing handles down beside the body; it adds load, unlike an assisted dip."
+  },
+  "sources": []
+}

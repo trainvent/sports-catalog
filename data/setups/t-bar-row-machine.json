@@ -1,0 +1,14 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "t-bar-row-machine",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "T-bar row machine"
+  },
+  "equipment": [
+    "t-bar-row-machine"
+  ],
+  "resistance": "unknown",
+  "sources": []
+}

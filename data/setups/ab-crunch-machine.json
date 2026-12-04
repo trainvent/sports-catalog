@@ -1,0 +1,14 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "ab-crunch-machine",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Ab crunch machine"
+  },
+  "equipment": [
+    "ab-crunch-machine"
+  ],
+  "resistance": "unknown",
+  "sources": []
+}

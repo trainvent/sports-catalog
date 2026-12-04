@@ -1,0 +1,14 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "row-machine",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Row machine"
+  },
+  "equipment": [
+    "row-machine"
+  ],
+  "resistance": "unknown",
+  "sources": []
+}

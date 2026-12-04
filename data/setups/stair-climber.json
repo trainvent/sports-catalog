@@ -1,0 +1,14 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "stair-climber",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Stair climber"
+  },
+  "equipment": [
+    "stair-climber"
+  ],
+  "resistance": "unknown",
+  "sources": []
+}

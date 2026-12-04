@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "t-bar-row-machine",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "T-bar row machine"
+  },
+  "description": {
+    "en": "A chest-supported machine with a lever arm, loaded at one end, for rowing."
+  },
+  "sources": []
+}

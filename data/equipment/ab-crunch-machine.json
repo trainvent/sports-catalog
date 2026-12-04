@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "ab-crunch-machine",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Ab crunch machine"
+  },
+  "description": {
+    "en": "A seated machine for curling the trunk forward against resistance."
+  },
+  "sources": []
+}

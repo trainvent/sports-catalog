@@ -1,0 +1,14 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "elliptical-trainer",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Elliptical trainer"
+  },
+  "equipment": [
+    "elliptical-trainer"
+  ],
+  "resistance": "unknown",
+  "sources": []
+}

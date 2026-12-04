@@ -1,0 +1,14 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "treadmill",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Treadmill"
+  },
+  "equipment": [
+    "treadmill"
+  ],
+  "resistance": "unknown",
+  "sources": []
+}

@@ -48,6 +48,7 @@ export async function validateCatalog(catalog: Catalog, schemaDir = SCHEMA_DIR):
   issues.push(...check('sports-assumptions', catalog.assumptions, 'sports-assumptions'));
   issues.push(...check('translation-review', catalog.review, 'translations/review'));
   issues.push(...check('sports-mapping', catalog.sportsMapping, 'sources/sports/mapping'));
+  issues.push(...check('source-overrides', { note: '', entries: catalog.upstream.overrides }, 'sources/free-exercise-db/overrides'));
   if (issues.length) return issues; // reference checks assume well-formed records
   issues.push(...checkReferences(catalog));
   issues.push(...checkSources(catalog));
@@ -207,6 +208,15 @@ function checkSources(catalog: Catalog): ValidationIssue[] {
   const upstreamIds = new Set(records.map((r) => r.id));
   const accounted = new Set(catalog.accounting.map((a) => a.sourceId));
   for (const id of upstreamIds) if (!accounted.has(id)) issues.push({ where: `sources/free-exercise-db/${id}`, message: 'upstream record not accounted for' });
+  const setupIds = new Set(catalog.setups.map((s) => s.id));
+  const overridden = new Set<string>();
+  for (const { sourceId, setupId } of catalog.upstream.overrides) {
+    const where = `sources/free-exercise-db/overrides/${sourceId}`;
+    if (!upstreamIds.has(sourceId)) issues.push({ where, message: 'unknown upstream source ID (IDs are case-sensitive)' });
+    if (overridden.has(sourceId)) issues.push({ where, message: 'duplicate override' });
+    overridden.add(sourceId);
+    if (setupId && !setupIds.has(setupId)) issues.push({ where, message: `unknown setup "${setupId}"` });
+  }
   const exactClaims = new Map<string, string[]>();
   const all = [...catalog.exercises, ...catalog.variants, ...catalog.setups, ...catalog.equipment, ...catalog.composites];
   for (const record of all) {

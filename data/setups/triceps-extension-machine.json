@@ -1,0 +1,14 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "triceps-extension-machine",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Triceps extension machine"
+  },
+  "equipment": [
+    "triceps-extension-machine"
+  ],
+  "resistance": "unknown",
+  "sources": []
+}

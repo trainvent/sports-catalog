@@ -1,0 +1,14 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "hack-squat-machine",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Hack squat machine"
+  },
+  "equipment": [
+    "hack-squat-machine"
+  ],
+  "resistance": "unknown",
+  "sources": []
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "leg-press",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Leg press"
+  },
+  "description": {
+    "en": "A machine where the legs push a weighted sled or platform away from a seat."
+  },
+  "sources": []
+}
