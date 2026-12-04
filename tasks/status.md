@@ -40,14 +40,14 @@ URL state, draft recovery, and a full submission with hCaptcha test keys
 ## Open
 
 - German review: done 2026-12-04 (core names, equipment, variants, terms, interface; see `archive/german-review-2026-12-04.md`).
-- Launch blockers from `npm run check:launch`: the three secrets
-  (set on deploy) and release `0.1.0` not cut. See `docs/dev/launch.md`.
+- Launched on 2026-12-04: Worker version `070c1cc8` on `https://trnvnt.com`, data
+  release `0.1.0`, secrets set, `trainvent/sports-catalog` public.
 - `trnvnt.com` is active on Cloudflare (2026-12-04) with Email Routing on;
   `it@trainvent.com` is a verified alert destination.
-- GitHub: `trainvent/sports-catalog` (private until launch, not pushed) and the
+- GitHub: the public `trainvent/sports-catalog` and the
   private `trainvent/sports-catalog-triage` exist. The GitHub App "Sports Catalog"
   (ID 6058711) is installed on the triage repository only; its PKCS#8 key is in
-  `~/.config/trainvent/sports-catalog/github-app.pem`, to be set as a secret on deploy.
+  `~/.config/trainvent/sports-catalog/github-app.pem`.
 - Cloudflare Access (team `holy-king-b301`) protects `trnvnt.com/api/admin` and
   `/api/admin/*` for the Maintainers policy (one-time PIN by email).
 - Not done without a separate request: release cut, push, deploy, DNS, live
