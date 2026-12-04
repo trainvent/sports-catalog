@@ -8,6 +8,7 @@
   --accent-text: #ffffff;
   --accent-soft: #a9d4b9;
   --region: #e9ebe8;
+  --body: #dcdedb;
   --region-hover: #cfd8d2;
   --warn: #8a5a00;
   --radius: 10px;
@@ -27,7 +28,8 @@
     --accent: #6fbf8f;
     --accent-text: #0f1a13;
     --accent-soft: #3f6b52;
-    --region: #2b2d2b;
+    --region: #3a3d3a;
+    --body: #272927;
     --region-hover: #3b4a40;
     --warn: #e0b050;
   }
@@ -130,11 +132,11 @@ fieldset.field { border: 0; padding: 0; margin: 0 0 1rem; }
 .muscle-map figure { margin: 0; text-align: center; }
 .muscle-map figcaption { font-size: 0.8rem; color: var(--muted); }
 .muscle-map svg { width: 100%; height: auto; max-height: 22rem; }
-.body-shape { fill: var(--line); pointer-events: none; }
-.region { fill: var(--region); stroke: var(--bg); stroke-width: 1.5; transition: fill 0.12s; }
+.body-shape { fill: var(--body); pointer-events: none; }
+.region { fill: var(--region); stroke: var(--bg); stroke-width: 0.9; stroke-linejoin: round; transition: fill 0.12s; }
 .interactive .region { cursor: pointer; }
 .interactive .region:hover { fill: var(--region-hover); }
-.region[data-state='selected'], .region[aria-pressed='true'] { fill: var(--accent); }
+.region[data-state='selected'], .region[aria-pressed='true'], .interactive .region[data-state='selected']:hover { fill: var(--accent); }
 .region[data-state='primary'] { fill: var(--accent); }
 .region[data-state='secondary'] { fill: var(--accent-soft); }
 .swatch { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 3px; margin-right: 0.4rem; vertical-align: -0.1rem; }
