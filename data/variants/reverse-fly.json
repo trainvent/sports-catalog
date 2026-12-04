@@ -1,0 +1,78 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "reverse-fly",
+  "exerciseId": "reverse-fly",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Reverse fly"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "description": {
+    "en": "Standing bent over, or at a machine or cable."
+  },
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [],
+  "instructions": {
+    "en": [
+      "To begin, lie down on an incline bench with the chest and stomach pressing against the incline. Have the dumbbells in each hand with the palms facing each other (neutral grip).",
+      "Extend the arms in front of you so that they are perpendicular to the angle of the bench. The legs should be stationary while applying pressure with the ball of your toes. This is the starting position.",
+      "Maintaining the slight bend of the elbows, move the weights out and away from each other (to the side) in an arc motion while exhaling. Tip: Try to squeeze your shoulder blades together to get the best results from this exercise.",
+      "The arms should be elevated until they are parallel to the floor.",
+      "Feel the contraction and slowly lower the weights back down to the starting position while inhaling.",
+      "Repeat for the recommended amount of repetitions."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "source-dumbbell",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "setupId": "fly-machine",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "setupId": "source-bands",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "setupId": "source-cable",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Reverse_Flyes",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into reverse-fly (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Reverse_Machine_Flyes",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into reverse-fly (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Back_Flyes_-_With_Bands",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into reverse-fly (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Cable_Rear_Delt_Fly",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into reverse-fly (user-approved family plan); awaiting review."
+    }
+  ]
+}

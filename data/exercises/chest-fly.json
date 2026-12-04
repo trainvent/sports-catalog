@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "chest-fly",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Chest fly"
+  },
+  "description": {
+    "en": "Bringing the arms together in a wide arc in front of the chest with the elbows slightly bent."
+  },
+  "balance": null,
+  "static": false,
+  "sources": []
+}

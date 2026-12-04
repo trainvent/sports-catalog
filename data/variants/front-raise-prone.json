@@ -1,0 +1,48 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "front-raise-prone",
+  "exerciseId": "front-raise",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Prone front raise"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "description": {
+    "en": "Lying face down on an incline bench, the bar raised past the head."
+  },
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "traps"
+  ],
+  "instructions": {
+    "en": [
+      "Place a bar on the ground behind the head of an incline bench.",
+      "Lay on the bench face down. With a pronated grip, pick the barbell up from the floor, keeping your arms straight. Allow the bar to hang straight down. This will be your starting position.",
+      "To begin, raise the barbell out in front of your head while keeping your arms extended.",
+      "Return to the starting position."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "source-barbell",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Straight_Raises_on_Incline_Bench",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into front-raise-prone (user-approved family plan); awaiting review."
+    }
+  ]
+}

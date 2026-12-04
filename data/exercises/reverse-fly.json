@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "reverse-fly",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Reverse fly"
+  },
+  "description": {
+    "en": "With the torso bent forward or supported, raising the arms out to the sides to work the rear shoulders and upper back."
+  },
+  "balance": null,
+  "static": false,
+  "sources": []
+}

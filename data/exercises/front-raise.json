@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "front-raise",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Front raise"
+  },
+  "description": {
+    "en": "Raising the arms in front of the body to shoulder height with the elbows slightly bent."
+  },
+  "balance": null,
+  "static": false,
+  "sources": []
+}

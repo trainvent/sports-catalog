@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "incline-shoulder-raise",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Incline shoulder raise"
+  },
+  "description": {
+    "en": "Lying back on an incline bench with straight arms, pushing the load up by moving only the shoulder blades forward."
+  },
+  "balance": null,
+  "static": false,
+  "sources": []
+}

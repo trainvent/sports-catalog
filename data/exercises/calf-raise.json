@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "calf-raise",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Calf raise"
+  },
+  "description": {
+    "en": "Rising onto the balls of the feet and lowering the heels again."
+  },
+  "balance": null,
+  "static": false,
+  "sources": []
+}

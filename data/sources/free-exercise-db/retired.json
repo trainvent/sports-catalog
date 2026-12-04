@@ -3,13 +3,13 @@
     "sourceId": "Calf_Press_On_The_Leg_Press_Machine",
     "replacedBy": {
       "exercises": [
-        "fedb-calf-press"
+        "calf-raise"
       ],
       "variants": [
-        "fedb-calf-press"
+        "calf-press"
       ]
     },
-    "reason": "Same movement and equipment as Calf_Press (calf press on the leg press); consolidated before publication, 2026-12-04."
+    "reason": "Same movement and equipment as Calf_Press (calf press on the leg press); consolidated before publication, 2026-12-04. Re-pointed 2026-12-04 after its successor was merged."
   },
   {
     "sourceId": "Decline_Smith_Press",
@@ -3538,5 +3538,617 @@
       ]
     },
     "reason": "Merged into jm-press / jm-press; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Side_Lateral_Raise",
+    "replacedBy": {
+      "exercises": [
+        "lateral-raise"
+      ],
+      "variants": [
+        "lateral-raise"
+      ]
+    },
+    "reason": "Merged into lateral-raise / lateral-raise; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Dumbbell_Raise",
+    "replacedBy": {
+      "exercises": [
+        "lateral-raise"
+      ],
+      "variants": [
+        "lateral-raise"
+      ]
+    },
+    "reason": "Merged into lateral-raise / lateral-raise; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Lateral_Raise_-_With_Bands",
+    "replacedBy": {
+      "exercises": [
+        "lateral-raise"
+      ],
+      "variants": [
+        "lateral-raise"
+      ]
+    },
+    "reason": "Merged into lateral-raise / lateral-raise; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Seated_Side_Lateral_Raise",
+    "replacedBy": {
+      "exercises": [
+        "lateral-raise"
+      ],
+      "variants": [
+        "lateral-raise-seated"
+      ]
+    },
+    "reason": "Merged into lateral-raise / lateral-raise-seated; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Cable_Seated_Lateral_Raise",
+    "replacedBy": {
+      "exercises": [
+        "lateral-raise"
+      ],
+      "variants": [
+        "lateral-raise-seated"
+      ]
+    },
+    "reason": "Merged into lateral-raise / lateral-raise-seated; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Standing_Low-Pulley_Deltoid_Raise",
+    "replacedBy": {
+      "exercises": [
+        "lateral-raise"
+      ],
+      "variants": [
+        "lateral-raise-one-arm"
+      ]
+    },
+    "reason": "Merged into lateral-raise / lateral-raise-one-arm; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "One-Arm_Incline_Lateral_Raise",
+    "replacedBy": {
+      "exercises": [
+        "lateral-raise"
+      ],
+      "variants": [
+        "lateral-raise-side-lying"
+      ]
+    },
+    "reason": "Merged into lateral-raise / lateral-raise-side-lying; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Front_Two-Dumbbell_Raise",
+    "replacedBy": {
+      "exercises": [
+        "front-raise"
+      ],
+      "variants": [
+        "front-raise"
+      ]
+    },
+    "reason": "Merged into front-raise / front-raise; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Front_Cable_Raise",
+    "replacedBy": {
+      "exercises": [
+        "front-raise"
+      ],
+      "variants": [
+        "front-raise"
+      ]
+    },
+    "reason": "Merged into front-raise / front-raise; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Front_Plate_Raise",
+    "replacedBy": {
+      "exercises": [
+        "front-raise"
+      ],
+      "variants": [
+        "front-raise"
+      ]
+    },
+    "reason": "Merged into front-raise / front-raise; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Single_Dumbbell_Raise",
+    "replacedBy": {
+      "exercises": [
+        "front-raise"
+      ],
+      "variants": [
+        "front-raise"
+      ]
+    },
+    "reason": "Merged into front-raise / front-raise; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Front_Dumbbell_Raise",
+    "replacedBy": {
+      "exercises": [
+        "front-raise"
+      ],
+      "variants": [
+        "front-raise-alternating"
+      ]
+    },
+    "reason": "Merged into front-raise / front-raise-alternating; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Front_Incline_Dumbbell_Raise",
+    "replacedBy": {
+      "exercises": [
+        "front-raise"
+      ],
+      "variants": [
+        "front-raise-incline"
+      ]
+    },
+    "reason": "Merged into front-raise / front-raise-incline; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Straight_Raises_on_Incline_Bench",
+    "replacedBy": {
+      "exercises": [
+        "front-raise"
+      ],
+      "variants": [
+        "front-raise-prone"
+      ]
+    },
+    "reason": "Merged into front-raise / front-raise-prone; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Standing_Dumbbell_Straight-Arm_Front_Delt_Raise_Above_Head",
+    "replacedBy": {
+      "exercises": [
+        "front-raise"
+      ],
+      "variants": [
+        "front-raise-overhead"
+      ]
+    },
+    "reason": "Merged into front-raise / front-raise-overhead; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Standing_Front_Barbell_Raise_Over_Head",
+    "replacedBy": {
+      "exercises": [
+        "front-raise"
+      ],
+      "variants": [
+        "front-raise-overhead"
+      ]
+    },
+    "reason": "Merged into front-raise / front-raise-overhead; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Reverse_Flyes",
+    "replacedBy": {
+      "exercises": [
+        "reverse-fly"
+      ],
+      "variants": [
+        "reverse-fly"
+      ]
+    },
+    "reason": "Merged into reverse-fly / reverse-fly; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Reverse_Machine_Flyes",
+    "replacedBy": {
+      "exercises": [
+        "reverse-fly"
+      ],
+      "variants": [
+        "reverse-fly"
+      ]
+    },
+    "reason": "Merged into reverse-fly / reverse-fly; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Back_Flyes_-_With_Bands",
+    "replacedBy": {
+      "exercises": [
+        "reverse-fly"
+      ],
+      "variants": [
+        "reverse-fly"
+      ]
+    },
+    "reason": "Merged into reverse-fly / reverse-fly; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Cable_Rear_Delt_Fly",
+    "replacedBy": {
+      "exercises": [
+        "reverse-fly"
+      ],
+      "variants": [
+        "reverse-fly"
+      ]
+    },
+    "reason": "Merged into reverse-fly / reverse-fly; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Seated_Bent-Over_Rear_Delt_Raise",
+    "replacedBy": {
+      "exercises": [
+        "reverse-fly"
+      ],
+      "variants": [
+        "reverse-fly-seated"
+      ]
+    },
+    "reason": "Merged into reverse-fly / reverse-fly-seated; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Bent_Over_Dumbbell_Rear_Delt_Raise_With_Head_On_Bench",
+    "replacedBy": {
+      "exercises": [
+        "reverse-fly"
+      ],
+      "variants": [
+        "reverse-fly-head-supported"
+      ]
+    },
+    "reason": "Merged into reverse-fly / reverse-fly-head-supported; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Lying_Rear_Delt_Raise",
+    "replacedBy": {
+      "exercises": [
+        "reverse-fly"
+      ],
+      "variants": [
+        "reverse-fly-lying"
+      ]
+    },
+    "reason": "Merged into reverse-fly / reverse-fly-lying; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Dumbbell_Lying_Rear_Lateral_Raise",
+    "replacedBy": {
+      "exercises": [
+        "reverse-fly"
+      ],
+      "variants": [
+        "reverse-fly-lying"
+      ]
+    },
+    "reason": "Merged into reverse-fly / reverse-fly-lying; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Dumbbell_Lying_One-Arm_Rear_Lateral_Raise",
+    "replacedBy": {
+      "exercises": [
+        "reverse-fly"
+      ],
+      "variants": [
+        "reverse-fly-lying-one-arm"
+      ]
+    },
+    "reason": "Merged into reverse-fly / reverse-fly-lying-one-arm; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Lying_One-Arm_Lateral_Raise",
+    "replacedBy": {
+      "exercises": [
+        "reverse-fly"
+      ],
+      "variants": [
+        "reverse-fly-lying-one-arm"
+      ]
+    },
+    "reason": "Merged into reverse-fly / reverse-fly-lying-one-arm; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Reverse_Flyes_With_External_Rotation",
+    "replacedBy": {
+      "exercises": [
+        "reverse-fly"
+      ],
+      "variants": [
+        "reverse-fly-external-rotation"
+      ]
+    },
+    "reason": "Merged into reverse-fly / reverse-fly-external-rotation; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Dumbbell_Flyes",
+    "replacedBy": {
+      "exercises": [
+        "chest-fly"
+      ],
+      "variants": [
+        "chest-fly"
+      ]
+    },
+    "reason": "Merged into chest-fly / chest-fly; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Flat_Bench_Cable_Flyes",
+    "replacedBy": {
+      "exercises": [
+        "chest-fly"
+      ],
+      "variants": [
+        "chest-fly"
+      ]
+    },
+    "reason": "Merged into chest-fly / chest-fly; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Butterfly",
+    "replacedBy": {
+      "exercises": [
+        "chest-fly"
+      ],
+      "variants": [
+        "chest-fly"
+      ]
+    },
+    "reason": "Merged into chest-fly / chest-fly; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "One-Arm_Flat_Bench_Dumbbell_Flye",
+    "replacedBy": {
+      "exercises": [
+        "chest-fly"
+      ],
+      "variants": [
+        "chest-fly-one-arm"
+      ]
+    },
+    "reason": "Merged into chest-fly / chest-fly-one-arm; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Incline_Dumbbell_Flyes",
+    "replacedBy": {
+      "exercises": [
+        "chest-fly"
+      ],
+      "variants": [
+        "chest-fly-incline"
+      ]
+    },
+    "reason": "Merged into chest-fly / chest-fly-incline; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Incline_Cable_Flye",
+    "replacedBy": {
+      "exercises": [
+        "chest-fly"
+      ],
+      "variants": [
+        "chest-fly-incline"
+      ]
+    },
+    "reason": "Merged into chest-fly / chest-fly-incline; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Incline_Dumbbell_Flyes_-_With_A_Twist",
+    "replacedBy": {
+      "exercises": [
+        "chest-fly"
+      ],
+      "variants": [
+        "chest-fly-incline"
+      ]
+    },
+    "reason": "Merged into chest-fly / chest-fly-incline; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Decline_Dumbbell_Flyes",
+    "replacedBy": {
+      "exercises": [
+        "chest-fly"
+      ],
+      "variants": [
+        "chest-fly-decline"
+      ]
+    },
+    "reason": "Merged into chest-fly / chest-fly-decline; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Cable_Crossover",
+    "replacedBy": {
+      "exercises": [
+        "chest-fly"
+      ],
+      "variants": [
+        "cable-crossover"
+      ]
+    },
+    "reason": "Merged into chest-fly / cable-crossover; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Low_Cable_Crossover",
+    "replacedBy": {
+      "exercises": [
+        "chest-fly"
+      ],
+      "variants": [
+        "cable-crossover-low"
+      ]
+    },
+    "reason": "Merged into chest-fly / cable-crossover-low; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Single-Arm_Cable_Crossover",
+    "replacedBy": {
+      "exercises": [
+        "chest-fly"
+      ],
+      "variants": [
+        "cable-crossover-one-arm"
+      ]
+    },
+    "reason": "Merged into chest-fly / cable-crossover-one-arm; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Standing_Calf_Raises",
+    "replacedBy": {
+      "exercises": [
+        "calf-raise"
+      ],
+      "variants": [
+        "calf-raise"
+      ]
+    },
+    "reason": "Merged into calf-raise / calf-raise; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Standing_Barbell_Calf_Raise",
+    "replacedBy": {
+      "exercises": [
+        "calf-raise"
+      ],
+      "variants": [
+        "calf-raise"
+      ]
+    },
+    "reason": "Merged into calf-raise / calf-raise; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Standing_Dumbbell_Calf_Raise",
+    "replacedBy": {
+      "exercises": [
+        "calf-raise"
+      ],
+      "variants": [
+        "calf-raise"
+      ]
+    },
+    "reason": "Merged into calf-raise / calf-raise; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Smith_Machine_Calf_Raise",
+    "replacedBy": {
+      "exercises": [
+        "calf-raise"
+      ],
+      "variants": [
+        "calf-raise"
+      ]
+    },
+    "reason": "Merged into calf-raise / calf-raise; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Calf_Raises_-_With_Bands",
+    "replacedBy": {
+      "exercises": [
+        "calf-raise"
+      ],
+      "variants": [
+        "calf-raise"
+      ]
+    },
+    "reason": "Merged into calf-raise / calf-raise; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Seated_Calf_Raise",
+    "replacedBy": {
+      "exercises": [
+        "calf-raise"
+      ],
+      "variants": [
+        "calf-raise-seated"
+      ]
+    },
+    "reason": "Merged into calf-raise / calf-raise-seated; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Barbell_Seated_Calf_Raise",
+    "replacedBy": {
+      "exercises": [
+        "calf-raise"
+      ],
+      "variants": [
+        "calf-raise-seated"
+      ]
+    },
+    "reason": "Merged into calf-raise / calf-raise-seated; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Dumbbell_Seated_One-Leg_Calf_Raise",
+    "replacedBy": {
+      "exercises": [
+        "calf-raise"
+      ],
+      "variants": [
+        "calf-raise-seated-one-leg"
+      ]
+    },
+    "reason": "Merged into calf-raise / calf-raise-seated-one-leg; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Donkey_Calf_Raises",
+    "replacedBy": {
+      "exercises": [
+        "calf-raise"
+      ],
+      "variants": [
+        "calf-raise-donkey"
+      ]
+    },
+    "reason": "Merged into calf-raise / calf-raise-donkey; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Calf_Press",
+    "replacedBy": {
+      "exercises": [
+        "calf-raise"
+      ],
+      "variants": [
+        "calf-press"
+      ]
+    },
+    "reason": "Merged into calf-raise / calf-press; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Barbell_Incline_Shoulder_Raise",
+    "replacedBy": {
+      "exercises": [
+        "incline-shoulder-raise"
+      ],
+      "variants": [
+        "incline-shoulder-raise"
+      ]
+    },
+    "reason": "Merged into incline-shoulder-raise / incline-shoulder-raise; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Dumbbell_Incline_Shoulder_Raise",
+    "replacedBy": {
+      "exercises": [
+        "incline-shoulder-raise"
+      ],
+      "variants": [
+        "incline-shoulder-raise"
+      ]
+    },
+    "reason": "Merged into incline-shoulder-raise / incline-shoulder-raise; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Smith_Incline_Shoulder_Raise",
+    "replacedBy": {
+      "exercises": [
+        "incline-shoulder-raise"
+      ],
+      "variants": [
+        "incline-shoulder-raise"
+      ]
+    },
+    "reason": "Merged into incline-shoulder-raise / incline-shoulder-raise; user-approved family plan 2026-12-04, awaiting review."
   }
 ]
