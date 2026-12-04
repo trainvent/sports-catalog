@@ -5,10 +5,28 @@ import { localePaths, t, type Locale } from '../../lib/i18n.ts';
 
 export const getStaticPaths = localePaths;
 const locale = Astro.params.lang as Locale;
+const details = OPERATOR && [
+  ['imprint.owner', OPERATOR.owner],
+  ['imprint.register', OPERATOR.register],
+  ['imprint.companyNumber', OPERATOR.companyNumber],
+  ['imprint.responsible', OPERATOR.responsible],
+] as const;
 ---
 <Base locale={locale} title={t(locale, 'imprint.title')} noindex={OPERATOR === null}>
-  <h1>{t(locale, 'imprint.title')}</h1>
-  {OPERATOR === null
-    ? <p class="notice">{t(locale, 'legal.draft')}</p>
-    : <address>{OPERATOR.name}<br />{OPERATOR.address.map((line) => <>{line}<br /></>)}<a href={`mailto:${OPERATOR.email}`}>{OPERATOR.email}</a></address>}
+  <article class="stack">
+    <h1>{t(locale, 'imprint.title')}</h1>
+    {OPERATOR === null || details === null
+      ? <p class="notice">{t(locale, 'legal.draft')}</p>
+      : <>
+          <address>
+            {OPERATOR.name}<br />
+            {OPERATOR.address.map((line) => <>{line}<br /></>)}
+          </address>
+          <dl class="facts">
+            <dt>{t(locale, 'imprint.email')}</dt><dd><a href={`mailto:${OPERATOR.email}`}>{OPERATOR.email}</a></dd>
+            <dt>{t(locale, 'imprint.phone')}</dt><dd><a href={`tel:${OPERATOR.phone.replace(/\s/g, '')}`}>{OPERATOR.phone}</a></dd>
+            {details.map(([key, value]) => <><dt>{t(locale, key)}</dt><dd>{value}</dd></>)}
+          </dl>
+        </>}
+  </article>
 </Base>

@@ -25,7 +25,7 @@ const REQUIRED_VARS = [
 const MANUAL = [
   'Secrets set in Cloudflare: HCAPTCHA_SECRET, GITHUB_APP_PRIVATE_KEY (wrangler secret list).',
   'Cloudflare Access application protects trnvnt.com/api/admin* for the admin allowlist.',
-  'send_email binding restricted to the verified ALERT_TO address.',
+  'Email Routing enabled on trnvnt.com and the ALERT_TO address verified as a destination.',
   'Imprint and privacy text reviewed for the operator.',
 ];
 

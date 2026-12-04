@@ -40,8 +40,9 @@ URL state, draft recovery, and a full submission with hCaptcha test keys
 ## Open
 
 - German review: done 2026-12-04 (core names, equipment, variants, terms, interface; see `archive/german-review-2026-12-04.md`).
-- Launch blockers from `npm run check:launch`: repository URL, operator
-  details, production hCaptcha keys, GitHub App and triage repo, Cloudflare
-  Access, alert addresses, release `0.1.0` not cut. See `docs/dev/launch.md`.
+- Launch blockers from `npm run check:launch`: production hCaptcha keys, GitHub
+  App and triage repo, Cloudflare Access, approval of the new German imprint
+  labels, release `0.1.0` not cut. Alerts need Email Routing on `trnvnt.com`
+  with `it@trainvent.com` verified. See `docs/dev/launch.md`.
 - Not done without a separate request: release cut, push, deploy, DNS, live
   issues, Sports workbook/vault migration.

@@ -14,7 +14,7 @@ export const SPORTS_PROFILE_VERSION = '1.0.0';
 export const LEVEL_DIFFICULTY_MAPPING_VERSION = '1';
 
 // Real repository URLs are a launch blocker; scripts/check-launch.ts reports them.
-export const PUBLIC_REPOSITORY_URL = 'https://github.com/OWNER/sports-catalog';
+export const PUBLIC_REPOSITORY_URL = 'https://github.com/trainvent/sports-catalog';
 export const PUBLIC_ISSUES_URL = `${PUBLIC_REPOSITORY_URL}/issues`;
 export const SPORTS_SITE_URL = 'https://sports.trainvent.com';
 
@@ -31,8 +31,28 @@ export const HCAPTCHA_TEST_SITEKEY = '10000000-ffff-ffff-ffff-000000000001';
 export const HCAPTCHA_SITEKEY = HCAPTCHA_TEST_SITEKEY;
 export const HCAPTCHA_SCRIPT_URL = 'https://js.hcaptcha.com/1/api.js';
 
-/** Legal operator for the imprint; null until provided, which blocks launch. */
-export const OPERATOR: { name: string; address: string[]; email: string } | null = null;
+export interface Operator {
+  name: string;
+  owner: string;
+  address: string[];
+  email: string;
+  phone: string;
+  register: string;
+  companyNumber: string;
+  responsible: string;
+}
+
+/** Legal operator for the imprint, as published at https://next.trainvent.com/de/imprint/. */
+export const OPERATOR: Operator | null = {
+  name: 'Trainvent',
+  owner: 'Leon Marquardt',
+  address: ['Ravensbergerstraße 75', '33602 Bielefeld', 'Deutschland'],
+  email: 'support@trainvent.com',
+  phone: '+49 160 3455942',
+  register: 'HRA 17633, Amtsgericht Bielefeld',
+  companyNumber: '143513874102001',
+  responsible: 'Leon Marquardt',
+};
 
 /** localStorage key for the German site's exercise-name language ('en' or absent). */
 export const NAME_PREFERENCE_KEY = 'sports-catalog:exercise-names';
