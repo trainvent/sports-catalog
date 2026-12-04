@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "reverse-crunch",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Reverse crunch"
+  },
+  "description": {
+    "en": "Lying on the back, curling the hips and knees towards the chest."
+  },
+  "balance": null,
+  "static": false,
+  "sources": []
+}

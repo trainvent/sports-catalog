@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "side-bend",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Side bend"
+  },
+  "description": {
+    "en": "Bending the torso to one side and back up against a load."
+  },
+  "balance": null,
+  "static": false,
+  "sources": []
+}

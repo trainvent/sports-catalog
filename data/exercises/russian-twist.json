@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "russian-twist",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Russian twist"
+  },
+  "description": {
+    "en": "Seated or lying back with the torso leaning back, turning the torso from side to side."
+  },
+  "balance": null,
+  "static": false,
+  "sources": []
+}

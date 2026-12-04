@@ -1,0 +1,48 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "crunch-oblique-decline",
+  "exerciseId": "crunch",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Decline oblique crunch"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "description": {
+    "en": "On a decline bench, curling towards one side."
+  },
+  "primaryMuscles": [
+    "abdominals"
+  ],
+  "secondaryMuscles": [],
+  "instructions": {
+    "en": [
+      "Secure your legs at the end of the decline bench and slowly lay down on the bench.",
+      "Raise your upper body off the bench until your torso is about 35-45 degrees if measured from the floor.",
+      "Put one hand beside your head and the other on your thigh. This will be your starting position.",
+      "Raise your upper body slowly from the starting position while turning your torso to the left. Continue crunching up as you exhale until your right elbow touches your left knee. Hold this contracted position for a second. Tip: Focus on keeping your abs tight and keeping the movement slow and controlled.",
+      "Lower your body back down slowly to the starting position as you inhale.",
+      "After completing one set on the right for the recommended amount of repetitions, switch to your left side. Tip: Focus on really twisting your torso and feeling the contraction when you are in the up position."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "source-body-only",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Decline_Oblique_Crunch",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into crunch-oblique-decline (user-approved family plan); awaiting review."
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "leg-raise",
+  "exerciseId": "leg-raise",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Lying leg raise"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "description": {
+    "en": "Lying on the back on a bench or the floor."
+  },
+  "primaryMuscles": [
+    "abdominals"
+  ],
+  "secondaryMuscles": [],
+  "instructions": {
+    "en": [
+      "Lie with your back flat on a bench and your legs extended in front of you off the end.",
+      "Place your hands either under your glutes with your palms down or by the sides holding on to the bench. This will be your starting position.",
+      "As you keep your legs extended, straight as possible with your knees slightly bent but locked raise your legs until they make a 90-degree angle with the floor. Exhale as you perform this portion of the movement and hold the contraction at the top for a second.",
+      "Now, as you inhale, slowly lower your legs back down to the starting position."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "source-body-only",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Flat_Bench_Lying_Leg_Raise",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into leg-raise (user-approved family plan); awaiting review."
+    }
+  ]
+}

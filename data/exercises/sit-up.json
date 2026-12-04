@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "sit-up",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Sit-up"
+  },
+  "description": {
+    "en": "Lying on the back, raising the whole torso until sitting upright."
+  },
+  "balance": null,
+  "static": false,
+  "sources": []
+}

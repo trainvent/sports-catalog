@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "crunch-kneeling-cable",
+  "exerciseId": "crunch",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Kneeling cable crunch"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "description": {
+    "en": "Kneeling below a high pulley."
+  },
+  "primaryMuscles": [
+    "abdominals"
+  ],
+  "secondaryMuscles": [],
+  "instructions": {
+    "en": [
+      "Kneel below a high pulley that contains a rope attachment.",
+      "Grasp cable rope attachment and lower the rope until your hands are placed next to your face.",
+      "Flex your hips slightly and allow the weight to hyperextend the lower back. This will be your starting position.",
+      "With the hips stationary, flex the waist as you contract the abs so that the elbows travel towards the middle of the thighs. Exhale as you perform this portion of the movement and hold the contraction for a second.",
+      "Slowly return to the starting position as you inhale. Tip: Make sure that you keep constant tension on the abs throughout the movement. Also, do not choose a weight so heavy that the lower back handles the brunt of the work.",
+      "Repeat for the recommended amount of repetitions."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "source-cable",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Cable_Crunch",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into crunch-kneeling-cable (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Rope_Crunch",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into crunch-kneeling-cable (user-approved family plan); awaiting review."
+    }
+  ]
+}

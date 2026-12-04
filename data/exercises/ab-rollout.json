@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "ab-rollout",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Ab rollout"
+  },
+  "description": {
+    "en": "Rolling a wheel or barbell forward until the body is stretched out and pulling it back with the abdominal muscles."
+  },
+  "balance": null,
+  "static": false,
+  "sources": []
+}

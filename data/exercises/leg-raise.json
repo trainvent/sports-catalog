@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "leg-raise",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Leg raise"
+  },
+  "description": {
+    "en": "Raising the legs towards the torso with the abdominal muscles."
+  },
+  "balance": null,
+  "static": false,
+  "sources": []
+}

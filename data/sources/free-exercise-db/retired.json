@@ -5170,5 +5170,521 @@
       ]
     },
     "reason": "Merged into kettlebell-jerk / kettlebell-jerk-split; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Crunches",
+    "replacedBy": {
+      "exercises": [
+        "crunch"
+      ],
+      "variants": [
+        "crunch"
+      ]
+    },
+    "reason": "Merged into crunch / crunch; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Crunch_-_Hands_Overhead",
+    "replacedBy": {
+      "exercises": [
+        "crunch"
+      ],
+      "variants": [
+        "crunch"
+      ]
+    },
+    "reason": "Merged into crunch / crunch; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Weighted_Crunches",
+    "replacedBy": {
+      "exercises": [
+        "crunch"
+      ],
+      "variants": [
+        "crunch"
+      ]
+    },
+    "reason": "Merged into crunch / crunch; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Crunch_-_Legs_On_Exercise_Ball",
+    "replacedBy": {
+      "exercises": [
+        "crunch"
+      ],
+      "variants": [
+        "crunch-legs-raised"
+      ]
+    },
+    "reason": "Merged into crunch / crunch-legs-raised; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Tuck_Crunch",
+    "replacedBy": {
+      "exercises": [
+        "crunch"
+      ],
+      "variants": [
+        "crunch-legs-raised"
+      ]
+    },
+    "reason": "Merged into crunch / crunch-legs-raised; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Toe_Touchers",
+    "replacedBy": {
+      "exercises": [
+        "crunch"
+      ],
+      "variants": [
+        "crunch-toe-touch"
+      ]
+    },
+    "reason": "Merged into crunch / crunch-toe-touch; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Exercise_Ball_Crunch",
+    "replacedBy": {
+      "exercises": [
+        "crunch"
+      ],
+      "variants": [
+        "crunch-ball"
+      ]
+    },
+    "reason": "Merged into crunch / crunch-ball; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Decline_Crunch",
+    "replacedBy": {
+      "exercises": [
+        "crunch"
+      ],
+      "variants": [
+        "crunch-decline"
+      ]
+    },
+    "reason": "Merged into crunch / crunch-decline; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Oblique_Crunches",
+    "replacedBy": {
+      "exercises": [
+        "crunch"
+      ],
+      "variants": [
+        "crunch-oblique"
+      ]
+    },
+    "reason": "Merged into crunch / crunch-oblique; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Oblique_Crunches_-_On_The_Floor",
+    "replacedBy": {
+      "exercises": [
+        "crunch"
+      ],
+      "variants": [
+        "crunch-oblique"
+      ]
+    },
+    "reason": "Merged into crunch / crunch-oblique; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Cross-Body_Crunch",
+    "replacedBy": {
+      "exercises": [
+        "crunch"
+      ],
+      "variants": [
+        "crunch-oblique"
+      ]
+    },
+    "reason": "Merged into crunch / crunch-oblique; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Decline_Oblique_Crunch",
+    "replacedBy": {
+      "exercises": [
+        "crunch"
+      ],
+      "variants": [
+        "crunch-oblique-decline"
+      ]
+    },
+    "reason": "Merged into crunch / crunch-oblique-decline; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Cable_Crunch",
+    "replacedBy": {
+      "exercises": [
+        "crunch"
+      ],
+      "variants": [
+        "crunch-kneeling-cable"
+      ]
+    },
+    "reason": "Merged into crunch / crunch-kneeling-cable; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Rope_Crunch",
+    "replacedBy": {
+      "exercises": [
+        "crunch"
+      ],
+      "variants": [
+        "crunch-kneeling-cable"
+      ]
+    },
+    "reason": "Merged into crunch / crunch-kneeling-cable; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Kneeling_Cable_Crunch_With_Alternating_Oblique_Twists",
+    "replacedBy": {
+      "exercises": [
+        "crunch"
+      ],
+      "variants": [
+        "crunch-kneeling-cable-oblique"
+      ]
+    },
+    "reason": "Merged into crunch / crunch-kneeling-cable-oblique; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Ab_Crunch_Machine",
+    "replacedBy": {
+      "exercises": [
+        "crunch"
+      ],
+      "variants": [
+        "crunch-seated"
+      ]
+    },
+    "reason": "Merged into crunch / crunch-seated; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Cable_Seated_Crunch",
+    "replacedBy": {
+      "exercises": [
+        "crunch"
+      ],
+      "variants": [
+        "crunch-seated"
+      ]
+    },
+    "reason": "Merged into crunch / crunch-seated; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Standing_Rope_Crunch",
+    "replacedBy": {
+      "exercises": [
+        "crunch"
+      ],
+      "variants": [
+        "crunch-standing-cable"
+      ]
+    },
+    "reason": "Merged into crunch / crunch-standing-cable; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Reverse_Crunch",
+    "replacedBy": {
+      "exercises": [
+        "reverse-crunch"
+      ],
+      "variants": [
+        "reverse-crunch"
+      ]
+    },
+    "reason": "Merged into reverse-crunch / reverse-crunch; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Bent-Knee_Hip_Raise",
+    "replacedBy": {
+      "exercises": [
+        "reverse-crunch"
+      ],
+      "variants": [
+        "reverse-crunch"
+      ]
+    },
+    "reason": "Merged into reverse-crunch / reverse-crunch; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Cable_Reverse_Crunch",
+    "replacedBy": {
+      "exercises": [
+        "reverse-crunch"
+      ],
+      "variants": [
+        "reverse-crunch"
+      ]
+    },
+    "reason": "Merged into reverse-crunch / reverse-crunch; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Suspended_Reverse_Crunch",
+    "replacedBy": {
+      "exercises": [
+        "reverse-crunch"
+      ],
+      "variants": [
+        "reverse-crunch"
+      ]
+    },
+    "reason": "Merged into reverse-crunch / reverse-crunch; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Decline_Reverse_Crunch",
+    "replacedBy": {
+      "exercises": [
+        "reverse-crunch"
+      ],
+      "variants": [
+        "reverse-crunch-decline"
+      ]
+    },
+    "reason": "Merged into reverse-crunch / reverse-crunch-decline; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Sit-Up",
+    "replacedBy": {
+      "exercises": [
+        "sit-up"
+      ],
+      "variants": [
+        "sit-up"
+      ]
+    },
+    "reason": "Merged into sit-up / sit-up; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "3_4_Sit-Up",
+    "replacedBy": {
+      "exercises": [
+        "sit-up"
+      ],
+      "variants": [
+        "sit-up-three-quarter"
+      ]
+    },
+    "reason": "Merged into sit-up / sit-up-three-quarter; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Weighted_Sit-Ups_-_With_Bands",
+    "replacedBy": {
+      "exercises": [
+        "sit-up"
+      ],
+      "variants": [
+        "sit-up-decline"
+      ]
+    },
+    "reason": "Merged into sit-up / sit-up-decline; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Frog_Sit-Ups",
+    "replacedBy": {
+      "exercises": [
+        "sit-up"
+      ],
+      "variants": [
+        "sit-up-frog"
+      ]
+    },
+    "reason": "Merged into sit-up / sit-up-frog; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Janda_Sit-Up",
+    "replacedBy": {
+      "exercises": [
+        "sit-up"
+      ],
+      "variants": [
+        "sit-up-janda"
+      ]
+    },
+    "reason": "Merged into sit-up / sit-up-janda; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Jackknife_Sit-Up",
+    "replacedBy": {
+      "exercises": [
+        "sit-up"
+      ],
+      "variants": [
+        "sit-up-jackknife"
+      ]
+    },
+    "reason": "Merged into sit-up / sit-up-jackknife; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Flat_Bench_Lying_Leg_Raise",
+    "replacedBy": {
+      "exercises": [
+        "leg-raise"
+      ],
+      "variants": [
+        "leg-raise"
+      ]
+    },
+    "reason": "Merged into leg-raise / leg-raise; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Hanging_Leg_Raise",
+    "replacedBy": {
+      "exercises": [
+        "leg-raise"
+      ],
+      "variants": [
+        "leg-raise-hanging"
+      ]
+    },
+    "reason": "Merged into leg-raise / leg-raise-hanging; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Knee_Hip_Raise_On_Parallel_Bars",
+    "replacedBy": {
+      "exercises": [
+        "leg-raise"
+      ],
+      "variants": [
+        "leg-raise-captains-chair"
+      ]
+    },
+    "reason": "Merged into leg-raise / leg-raise-captains-chair; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Dumbbell_Side_Bend",
+    "replacedBy": {
+      "exercises": [
+        "side-bend"
+      ],
+      "variants": [
+        "side-bend"
+      ]
+    },
+    "reason": "Merged into side-bend / side-bend; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Barbell_Side_Bend",
+    "replacedBy": {
+      "exercises": [
+        "side-bend"
+      ],
+      "variants": [
+        "side-bend"
+      ]
+    },
+    "reason": "Merged into side-bend / side-bend; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "One-Arm_High-Pulley_Cable_Side_Bends",
+    "replacedBy": {
+      "exercises": [
+        "side-bend"
+      ],
+      "variants": [
+        "side-bend-high-cable"
+      ]
+    },
+    "reason": "Merged into side-bend / side-bend-high-cable; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Weighted_Ball_Side_Bend",
+    "replacedBy": {
+      "exercises": [
+        "side-bend"
+      ],
+      "variants": [
+        "side-bend-ball"
+      ]
+    },
+    "reason": "Merged into side-bend / side-bend-ball; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Russian_Twist",
+    "replacedBy": {
+      "exercises": [
+        "russian-twist"
+      ],
+      "variants": [
+        "russian-twist"
+      ]
+    },
+    "reason": "Merged into russian-twist / russian-twist; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Plate_Twist",
+    "replacedBy": {
+      "exercises": [
+        "russian-twist"
+      ],
+      "variants": [
+        "russian-twist"
+      ]
+    },
+    "reason": "Merged into russian-twist / russian-twist; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Cable_Russian_Twists",
+    "replacedBy": {
+      "exercises": [
+        "russian-twist"
+      ],
+      "variants": [
+        "russian-twist-ball-cable"
+      ]
+    },
+    "reason": "Merged into russian-twist / russian-twist-ball-cable; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Ab_Roller",
+    "replacedBy": {
+      "exercises": [
+        "ab-rollout"
+      ],
+      "variants": [
+        "ab-rollout"
+      ]
+    },
+    "reason": "Merged into ab-rollout / ab-rollout; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Barbell_Ab_Rollout_-_On_Knees",
+    "replacedBy": {
+      "exercises": [
+        "ab-rollout"
+      ],
+      "variants": [
+        "ab-rollout"
+      ]
+    },
+    "reason": "Merged into ab-rollout / ab-rollout; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Barbell_Ab_Rollout",
+    "replacedBy": {
+      "exercises": [
+        "ab-rollout"
+      ],
+      "variants": [
+        "ab-rollout-standing"
+      ]
+    },
+    "reason": "Merged into ab-rollout / ab-rollout-standing; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Barbell_Rollout_from_Bench",
+    "replacedBy": {
+      "exercises": [
+        "ab-rollout"
+      ],
+      "variants": [
+        "ab-rollout-bench"
+      ]
+    },
+    "reason": "Merged into ab-rollout / ab-rollout-bench; user-approved family plan 2026-12-04, awaiting review."
   }
 ]

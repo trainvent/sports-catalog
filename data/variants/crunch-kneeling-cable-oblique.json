@@ -1,0 +1,51 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "crunch-kneeling-cable-oblique",
+  "exerciseId": "crunch",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Kneeling cable crunch with twist"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "description": {
+    "en": "Kneeling below a high pulley, turning to alternate sides."
+  },
+  "primaryMuscles": [
+    "abdominals"
+  ],
+  "secondaryMuscles": [],
+  "instructions": {
+    "en": [
+      "Connect a rope attachment to a high pulley cable and position a mat on the floor in front of it.",
+      "Grab the rope with both hands and kneel approximately two feet back from the tower.",
+      "Position the rope behind your head with your hands by your ears.",
+      "Keep your hands in the same place, contract your abs and pull downward on the rope in a crunching movement until your elbows reach your knees.",
+      "Pause briefly at the bottom and rise up in a slow and controlled manner until you reach the starting position.",
+      "Repeat the same downward movement until you're halfway down, at which time you'll begin rotating one of your elbows to the opposite knee.",
+      "Again, pause briefly at the bottom and rise up in a slow and controlled manner until you reach the starting position.",
+      "Repeat the same movement as before, but alternate the other elbow to the opposite knee.",
+      "Continue this series of movements to failure."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "source-cable",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Kneeling_Cable_Crunch_With_Alternating_Oblique_Twists",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into crunch-kneeling-cable-oblique (user-approved family plan); awaiting review."
+    }
+  ]
+}
