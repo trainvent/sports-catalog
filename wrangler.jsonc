@@ -36,7 +36,7 @@
     "GITHUB_API_URL": "https://api.github.com",
     "GITHUB_APP_ID": "",
     "GITHUB_INSTALLATION_ID": "",
-    "TRIAGE_REPO": "",
+    "TRIAGE_REPO": "trainvent/sports-catalog-triage",
     "ACCESS_TEAM_DOMAIN": "",
     "ACCESS_AUD": "",
     "ADMIN_EMAILS": "",

@@ -45,5 +45,8 @@ URL state, draft recovery, and a full submission with hCaptcha test keys
   labels, release `0.1.0` not cut. See `docs/dev/launch.md`.
 - `trnvnt.com` is active on Cloudflare (2026-12-04) with Email Routing on;
   `it@trainvent.com` is a verified alert destination.
+- GitHub: `trainvent/sports-catalog` (private until launch, not pushed) and the
+  private `trainvent/sports-catalog-triage` exist. The GitHub App is not created yet.
+- Cloudflare Zero Trust is not enabled on the account, so Access can't be set up yet.
 - Not done without a separate request: release cut, push, deploy, DNS, live
   issues, Sports workbook/vault migration.
