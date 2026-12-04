@@ -27,11 +27,12 @@ const entries = data.index
 const labels = Object.fromEntries([
   ...groups.flatMap((g) => g.options.map((o) => [`${g.key}:${o.value}`, `${g.label}: ${o.label}`])),
   ...regionOptions.map((o) => [`muscle:${o.value}`, `${t(locale, 'muscles.title')}: ${o.label}`]),
+  ...regionOptions.map((o) => [`region:${o.value}`, o.label]),
 ]);
 ---
 <Base locale={locale} title={t(locale, 'site.name')} description={t(locale, 'site.tagline')} section="catalogue">
   <h1>{t(locale, 'browse.title')}</h1>
-  <div class="browse" id="browse" data-count-template={t(locale, 'browse.count')} data-count-one={t(locale, 'browse.countOne')} data-remove-template={t(locale, 'muscles.remove')} data-more-template={t(locale, 'browse.showMore')} data-page-size={BROWSE_PAGE_SIZE}>
+  <div class="browse" id="browse" data-count-template={t(locale, 'browse.count')} data-count-one={t(locale, 'browse.countOne')} data-remove-template={t(locale, 'muscles.remove')} data-more-template={t(locale, 'browse.showMore')} data-secondary-template={t(locale, 'browse.secondaryMatch')} data-page-size={BROWSE_PAGE_SIZE}>
     <script type="application/json" id="filter-labels" set:html={JSON.stringify(labels)} />
     <aside class="sidebar" data-collapsed="true" aria-label={t(locale, 'browse.filters')}>
       <div class="search">
@@ -43,11 +44,6 @@ const labels = Object.fromEntries([
         <details open>
           <summary>{t(locale, 'muscles.title')}</summary>
           <MuscleMap locale={locale} interactive regionNames={names} />
-          <fieldset>
-            <legend class="visually-hidden">{t(locale, 'muscles.involvement')}</legend>
-            <label><input type="radio" name="involvement" value="primary" checked /> {t(locale, 'muscles.primaryOnly')}</label>
-            <label><input type="radio" name="involvement" value="all" /> {t(locale, 'muscles.primaryAndSecondary')}</label>
-          </fieldset>
           <fieldset class="muscle-list">
             <legend class="visually-hidden">{t(locale, 'muscles.title')}</legend>
             {regionOptions.map((o) => <label><input type="checkbox" name="muscle" value={o.value} /> {o.label}</label>)}
@@ -56,7 +52,7 @@ const labels = Object.fromEntries([
         {groups.map((g) => (
           <details open={g.open}>
             <summary>{g.label}</summary>
-            {g.common && <input type="search" class="option-search" placeholder={t(locale, 'filter.search', { group: g.label })} aria-label={t(locale, 'filter.search', { group: g.label })} autocomplete="off" />}
+            {g.common && <input type="search" class="option-search" placeholder={t(locale, 'filter.search')} aria-label={`${t(locale, 'filter.search')}: ${g.label}`} autocomplete="off" />}
             <fieldset class:list={{ long: g.common }} data-expanded="false">
               <legend class="visually-hidden">{g.label}</legend>
               {[...g.options].sort((a, b) => Number(g.common?.has(b.value) ?? 0) - Number(g.common?.has(a.value) ?? 0)).map((o) => (
@@ -88,6 +84,7 @@ const labels = Object.fromEntries([
                 <div class="meta">
                   {variants === 1 ? t(locale, 'browse.variant') : t(locale, 'browse.variants', { count: variants })}
                   {equipment.length > 0 && ` · ${equipment.join(', ')}`}
+                  <span class="match-note" hidden></span>
                 </div>
               </a>
             </li>
