@@ -1,0 +1,106 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "lying-triceps-extension",
+  "exerciseId": "lying-triceps-extension",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Lying triceps extension"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "description": {
+    "en": "Flat bench, the load lowered to the forehead."
+  },
+  "primaryMuscles": [
+    "triceps"
+  ],
+  "secondaryMuscles": [
+    "forearms"
+  ],
+  "instructions": {
+    "en": [
+      "Using a close grip, lift the EZ bar and hold it with your elbows in as you lie on the bench. Your arms should be perpendicular to the floor. This will be your starting position.",
+      "Keeping the upper arms stationary, lower the bar by allowing the elbows to flex. Inhale as you perform this portion of the movement. Pause once the bar is directly above the forehead.",
+      "Lift the bar back to the starting position by extending the elbow and exhaling.",
+      "Repeat."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "source-e-z-curl-bar",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "setupId": "source-dumbbell",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "setupId": "source-cable",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "setupId": "source-bands",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "setupId": "weight-bench-chains",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "EZ-Bar_Skullcrusher",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into lying-triceps-extension (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Lying_Triceps_Press",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into lying-triceps-extension (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Lying_Dumbbell_Tricep_Extension",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into lying-triceps-extension (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Dumbbell_Tricep_Extension_-Pronated_Grip",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into lying-triceps-extension (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Cable_Lying_Triceps_Extension",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into lying-triceps-extension (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Low_Cable_Triceps_Extension",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into lying-triceps-extension (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Band_Skull_Crusher",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into lying-triceps-extension (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Chain_Handle_Extension",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into lying-triceps-extension (user-approved family plan); awaiting review."
+    }
+  ]
+}

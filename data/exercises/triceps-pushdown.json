@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "triceps-pushdown",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Triceps pushdown"
+  },
+  "description": {
+    "en": "Standing at a high cable with the upper arms at the sides, pushing the handle down until the arms are straight."
+  },
+  "balance": null,
+  "static": false,
+  "sources": []
+}

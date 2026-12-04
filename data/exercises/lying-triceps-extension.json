@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "lying-triceps-extension",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Lying triceps extension"
+  },
+  "description": {
+    "en": "Lying on a bench with the upper arms pointing up, bending only the elbows to lower a load towards the head and straightening them again. Also called skull crusher."
+  },
+  "balance": null,
+  "static": false,
+  "sources": []
+}

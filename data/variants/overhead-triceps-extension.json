@@ -1,0 +1,93 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "overhead-triceps-extension",
+  "exerciseId": "overhead-triceps-extension",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Overhead triceps extension"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "description": {
+    "en": "Standing, both hands together."
+  },
+  "primaryMuscles": [
+    "triceps"
+  ],
+  "secondaryMuscles": [],
+  "instructions": {
+    "en": [
+      "To begin, stand up with a dumbbell held by both hands. Your feet should be about shoulder width apart from each other. Slowly use both hands to grab the dumbbell and lift it over your head until both arms are fully extended.",
+      "The resistance should be resting in the palms of your hands with your thumbs around it. The palm of the hands should be facing up towards the ceiling. This will be your starting position.",
+      "Keeping your upper arms close to your head with elbows in and perpendicular to the floor, lower the resistance in a semicircular motion behind your head until your forearms touch your biceps. Tip: The upper arms should remain stationary and only the forearms should move. Breathe in as you perform this step.",
+      "Go back to the starting position by using the triceps to raise the dumbbell. Breathe out as you perform this step.",
+      "Repeat for the recommended amount of repetitions."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "source-dumbbell",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "setupId": "source-barbell",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "setupId": "source-kettlebells",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "setupId": "source-cable",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "setupId": "source-bands",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Standing_Dumbbell_Triceps_Extension",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into overhead-triceps-extension (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Standing_Overhead_Barbell_Triceps_Extension",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into overhead-triceps-extension (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Kettlebell_Overhead_Triceps_Extension",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into overhead-triceps-extension (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Cable_Rope_Overhead_Triceps_Extension",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into overhead-triceps-extension (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Triceps_Overhead_Extension_with_Rope",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into overhead-triceps-extension (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Speed_Band_Overhead_Triceps",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into overhead-triceps-extension (user-approved family plan); awaiting review."
+    }
+  ]
+}

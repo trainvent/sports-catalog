@@ -1,0 +1,47 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "triceps-pushdown-reverse-grip",
+  "exerciseId": "triceps-pushdown",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Reverse-grip pushdown"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "description": {
+    "en": "Palms facing up."
+  },
+  "primaryMuscles": [
+    "triceps"
+  ],
+  "secondaryMuscles": [],
+  "instructions": {
+    "en": [
+      "Start by setting a bar attachment (straight or e-z) on a high pulley machine.",
+      "Facing the bar attachment, grab it with the palms facing up (supinated grip) at shoulder width. Lower the bar by using your lats until your arms are fully extended by your sides. Tip: Elbows should be in by your sides and your feet should be shoulder width apart from each other. This is the starting position.",
+      "Slowly elevate the bar attachment up as you inhale so it is aligned with your chest. Only the forearms should move and the elbows/upper arms should be stationary by your side at all times.",
+      "Then begin to lower the cable bar back down to the original staring position while exhaling and contracting the triceps hard.",
+      "Repeat for the recommended amount of repetitions."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "source-cable",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Reverse_Grip_Triceps_Pushdown",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into triceps-pushdown-reverse-grip (user-approved family plan); awaiting review."
+    }
+  ]
+}

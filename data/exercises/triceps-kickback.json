@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "triceps-kickback",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Triceps kickback"
+  },
+  "description": {
+    "en": "Bent forward with the upper arms along the body, straightening the elbows to move the weight backwards."
+  },
+  "balance": null,
+  "static": false,
+  "sources": []
+}

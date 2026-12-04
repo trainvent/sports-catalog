@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "jm-press",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "JM press"
+  },
+  "description": {
+    "en": "Lying on a bench with a close grip, lowering the bar towards the upper chest by bending the elbows forward, between a close-grip bench press and a lying triceps extension."
+  },
+  "balance": null,
+  "static": false,
+  "sources": []
+}

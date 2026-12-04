@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "overhead-triceps-extension",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Overhead triceps extension"
+  },
+  "description": {
+    "en": "With the upper arms next to the head, bending only the elbows to lower a load behind the head and straightening them again."
+  },
+  "balance": null,
+  "static": false,
+  "sources": []
+}

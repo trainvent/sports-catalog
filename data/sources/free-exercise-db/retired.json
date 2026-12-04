@@ -3070,5 +3070,473 @@
       ]
     },
     "reason": "Same movement as the guillotine bench press; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "EZ-Bar_Skullcrusher",
+    "replacedBy": {
+      "exercises": [
+        "lying-triceps-extension"
+      ],
+      "variants": [
+        "lying-triceps-extension"
+      ]
+    },
+    "reason": "Merged into lying-triceps-extension / lying-triceps-extension; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Lying_Triceps_Press",
+    "replacedBy": {
+      "exercises": [
+        "lying-triceps-extension"
+      ],
+      "variants": [
+        "lying-triceps-extension"
+      ]
+    },
+    "reason": "Merged into lying-triceps-extension / lying-triceps-extension; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Lying_Dumbbell_Tricep_Extension",
+    "replacedBy": {
+      "exercises": [
+        "lying-triceps-extension"
+      ],
+      "variants": [
+        "lying-triceps-extension"
+      ]
+    },
+    "reason": "Merged into lying-triceps-extension / lying-triceps-extension; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Dumbbell_Tricep_Extension_-Pronated_Grip",
+    "replacedBy": {
+      "exercises": [
+        "lying-triceps-extension"
+      ],
+      "variants": [
+        "lying-triceps-extension"
+      ]
+    },
+    "reason": "Merged into lying-triceps-extension / lying-triceps-extension; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Cable_Lying_Triceps_Extension",
+    "replacedBy": {
+      "exercises": [
+        "lying-triceps-extension"
+      ],
+      "variants": [
+        "lying-triceps-extension"
+      ]
+    },
+    "reason": "Merged into lying-triceps-extension / lying-triceps-extension; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Low_Cable_Triceps_Extension",
+    "replacedBy": {
+      "exercises": [
+        "lying-triceps-extension"
+      ],
+      "variants": [
+        "lying-triceps-extension"
+      ]
+    },
+    "reason": "Merged into lying-triceps-extension / lying-triceps-extension; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Band_Skull_Crusher",
+    "replacedBy": {
+      "exercises": [
+        "lying-triceps-extension"
+      ],
+      "variants": [
+        "lying-triceps-extension"
+      ]
+    },
+    "reason": "Merged into lying-triceps-extension / lying-triceps-extension; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Chain_Handle_Extension",
+    "replacedBy": {
+      "exercises": [
+        "lying-triceps-extension"
+      ],
+      "variants": [
+        "lying-triceps-extension"
+      ]
+    },
+    "reason": "Merged into lying-triceps-extension / lying-triceps-extension; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "One_Arm_Pronated_Dumbbell_Triceps_Extension",
+    "replacedBy": {
+      "exercises": [
+        "lying-triceps-extension"
+      ],
+      "variants": [
+        "lying-triceps-extension-one-arm"
+      ]
+    },
+    "reason": "Merged into lying-triceps-extension / lying-triceps-extension-one-arm; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "One_Arm_Supinated_Dumbbell_Triceps_Extension",
+    "replacedBy": {
+      "exercises": [
+        "lying-triceps-extension"
+      ],
+      "variants": [
+        "lying-triceps-extension-one-arm"
+      ]
+    },
+    "reason": "Merged into lying-triceps-extension / lying-triceps-extension-one-arm; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Lying_Close-Grip_Barbell_Triceps_Extension_Behind_The_Head",
+    "replacedBy": {
+      "exercises": [
+        "lying-triceps-extension"
+      ],
+      "variants": [
+        "lying-triceps-extension-behind-head"
+      ]
+    },
+    "reason": "Merged into lying-triceps-extension / lying-triceps-extension-behind-head; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Lying_Close-Grip_Barbell_Triceps_Press_To_Chin",
+    "replacedBy": {
+      "exercises": [
+        "lying-triceps-extension"
+      ],
+      "variants": [
+        "lying-triceps-extension-to-chin"
+      ]
+    },
+    "reason": "Merged into lying-triceps-extension / lying-triceps-extension-to-chin; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Incline_Barbell_Triceps_Extension",
+    "replacedBy": {
+      "exercises": [
+        "lying-triceps-extension"
+      ],
+      "variants": [
+        "lying-triceps-extension-incline"
+      ]
+    },
+    "reason": "Merged into lying-triceps-extension / lying-triceps-extension-incline; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Cable_Incline_Triceps_Extension",
+    "replacedBy": {
+      "exercises": [
+        "lying-triceps-extension"
+      ],
+      "variants": [
+        "lying-triceps-extension-incline"
+      ]
+    },
+    "reason": "Merged into lying-triceps-extension / lying-triceps-extension-incline; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Decline_EZ_Bar_Triceps_Extension",
+    "replacedBy": {
+      "exercises": [
+        "lying-triceps-extension"
+      ],
+      "variants": [
+        "lying-triceps-extension-decline"
+      ]
+    },
+    "reason": "Merged into lying-triceps-extension / lying-triceps-extension-decline; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Decline_Dumbbell_Triceps_Extension",
+    "replacedBy": {
+      "exercises": [
+        "lying-triceps-extension"
+      ],
+      "variants": [
+        "lying-triceps-extension-decline"
+      ]
+    },
+    "reason": "Merged into lying-triceps-extension / lying-triceps-extension-decline; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Body_Tricep_Press",
+    "replacedBy": {
+      "exercises": [
+        "lying-triceps-extension"
+      ],
+      "variants": [
+        "bodyweight-triceps-extension"
+      ]
+    },
+    "reason": "Merged into lying-triceps-extension / bodyweight-triceps-extension; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Standing_Dumbbell_Triceps_Extension",
+    "replacedBy": {
+      "exercises": [
+        "overhead-triceps-extension"
+      ],
+      "variants": [
+        "overhead-triceps-extension"
+      ]
+    },
+    "reason": "Merged into overhead-triceps-extension / overhead-triceps-extension; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Standing_Overhead_Barbell_Triceps_Extension",
+    "replacedBy": {
+      "exercises": [
+        "overhead-triceps-extension"
+      ],
+      "variants": [
+        "overhead-triceps-extension"
+      ]
+    },
+    "reason": "Merged into overhead-triceps-extension / overhead-triceps-extension; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Kettlebell_Overhead_Triceps_Extension",
+    "replacedBy": {
+      "exercises": [
+        "overhead-triceps-extension"
+      ],
+      "variants": [
+        "overhead-triceps-extension"
+      ]
+    },
+    "reason": "Merged into overhead-triceps-extension / overhead-triceps-extension; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Cable_Rope_Overhead_Triceps_Extension",
+    "replacedBy": {
+      "exercises": [
+        "overhead-triceps-extension"
+      ],
+      "variants": [
+        "overhead-triceps-extension"
+      ]
+    },
+    "reason": "Merged into overhead-triceps-extension / overhead-triceps-extension; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Triceps_Overhead_Extension_with_Rope",
+    "replacedBy": {
+      "exercises": [
+        "overhead-triceps-extension"
+      ],
+      "variants": [
+        "overhead-triceps-extension"
+      ]
+    },
+    "reason": "Merged into overhead-triceps-extension / overhead-triceps-extension; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Speed_Band_Overhead_Triceps",
+    "replacedBy": {
+      "exercises": [
+        "overhead-triceps-extension"
+      ],
+      "variants": [
+        "overhead-triceps-extension"
+      ]
+    },
+    "reason": "Merged into overhead-triceps-extension / overhead-triceps-extension; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Seated_Triceps_Press",
+    "replacedBy": {
+      "exercises": [
+        "overhead-triceps-extension"
+      ],
+      "variants": [
+        "overhead-triceps-extension-seated"
+      ]
+    },
+    "reason": "Merged into overhead-triceps-extension / overhead-triceps-extension-seated; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Kneeling_Cable_Triceps_Extension",
+    "replacedBy": {
+      "exercises": [
+        "overhead-triceps-extension"
+      ],
+      "variants": [
+        "overhead-triceps-extension-kneeling"
+      ]
+    },
+    "reason": "Merged into overhead-triceps-extension / overhead-triceps-extension-kneeling; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Dumbbell_One-Arm_Triceps_Extension",
+    "replacedBy": {
+      "exercises": [
+        "overhead-triceps-extension"
+      ],
+      "variants": [
+        "overhead-triceps-extension-one-arm"
+      ]
+    },
+    "reason": "Merged into overhead-triceps-extension / overhead-triceps-extension-one-arm; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Standing_One-Arm_Dumbbell_Triceps_Extension",
+    "replacedBy": {
+      "exercises": [
+        "overhead-triceps-extension"
+      ],
+      "variants": [
+        "overhead-triceps-extension-one-arm"
+      ]
+    },
+    "reason": "Merged into overhead-triceps-extension / overhead-triceps-extension-one-arm; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Standing_Low-Pulley_One-Arm_Triceps_Extension",
+    "replacedBy": {
+      "exercises": [
+        "overhead-triceps-extension"
+      ],
+      "variants": [
+        "overhead-triceps-extension-one-arm"
+      ]
+    },
+    "reason": "Merged into overhead-triceps-extension / overhead-triceps-extension-one-arm; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Triceps_Pushdown",
+    "replacedBy": {
+      "exercises": [
+        "triceps-pushdown"
+      ],
+      "variants": [
+        "triceps-pushdown"
+      ]
+    },
+    "reason": "Merged into triceps-pushdown / triceps-pushdown; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Triceps_Pushdown_-_V-Bar_Attachment",
+    "replacedBy": {
+      "exercises": [
+        "triceps-pushdown"
+      ],
+      "variants": [
+        "triceps-pushdown"
+      ]
+    },
+    "reason": "Merged into triceps-pushdown / triceps-pushdown; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Triceps_Pushdown_-_Rope_Attachment",
+    "replacedBy": {
+      "exercises": [
+        "triceps-pushdown"
+      ],
+      "variants": [
+        "triceps-pushdown-rope"
+      ]
+    },
+    "reason": "Merged into triceps-pushdown / triceps-pushdown-rope; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Reverse_Grip_Triceps_Pushdown",
+    "replacedBy": {
+      "exercises": [
+        "triceps-pushdown"
+      ],
+      "variants": [
+        "triceps-pushdown-reverse-grip"
+      ]
+    },
+    "reason": "Merged into triceps-pushdown / triceps-pushdown-reverse-grip; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Cable_One_Arm_Tricep_Extension",
+    "replacedBy": {
+      "exercises": [
+        "triceps-pushdown"
+      ],
+      "variants": [
+        "triceps-pushdown-one-arm"
+      ]
+    },
+    "reason": "Merged into triceps-pushdown / triceps-pushdown-one-arm; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Standing_Bent-Over_Two-Arm_Dumbbell_Triceps_Extension",
+    "replacedBy": {
+      "exercises": [
+        "triceps-kickback"
+      ],
+      "variants": [
+        "triceps-kickback"
+      ]
+    },
+    "reason": "Merged into triceps-kickback / triceps-kickback; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Tricep_Dumbbell_Kickback",
+    "replacedBy": {
+      "exercises": [
+        "triceps-kickback"
+      ],
+      "variants": [
+        "triceps-kickback-one-arm"
+      ]
+    },
+    "reason": "Merged into triceps-kickback / triceps-kickback-one-arm; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Standing_Bent-Over_One-Arm_Dumbbell_Triceps_Extension",
+    "replacedBy": {
+      "exercises": [
+        "triceps-kickback"
+      ],
+      "variants": [
+        "triceps-kickback-one-arm"
+      ]
+    },
+    "reason": "Merged into triceps-kickback / triceps-kickback-one-arm; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Seated_Bent-Over_Two-Arm_Dumbbell_Triceps_Extension",
+    "replacedBy": {
+      "exercises": [
+        "triceps-kickback"
+      ],
+      "variants": [
+        "triceps-kickback-seated"
+      ]
+    },
+    "reason": "Merged into triceps-kickback / triceps-kickback-seated; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Seated_Bent-Over_One-Arm_Dumbbell_Triceps_Extension",
+    "replacedBy": {
+      "exercises": [
+        "triceps-kickback"
+      ],
+      "variants": [
+        "triceps-kickback-seated"
+      ]
+    },
+    "reason": "Merged into triceps-kickback / triceps-kickback-seated; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "JM_Press",
+    "replacedBy": {
+      "exercises": [
+        "jm-press"
+      ],
+      "variants": [
+        "jm-press"
+      ]
+    },
+    "reason": "Merged into jm-press / jm-press; user-approved family plan 2026-12-04, awaiting review."
   }
 ]

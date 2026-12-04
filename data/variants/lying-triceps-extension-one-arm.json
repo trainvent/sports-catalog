@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "lying-triceps-extension-one-arm",
+  "exerciseId": "lying-triceps-extension",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "One-arm lying triceps extension"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "description": {
+    "en": "One dumbbell, one arm at a time."
+  },
+  "primaryMuscles": [
+    "triceps"
+  ],
+  "secondaryMuscles": [],
+  "instructions": {
+    "en": [
+      "Lie flat on a bench while holding a dumbbell at arms length. Your arm should be perpendicular to your body. The palm of your hand should be facing towards your feet as a pronated grip is required to perform this exercise.",
+      "Place your non lifting hand on your bicep for support.",
+      "Slowly begin to lower the dumbbell down as you breathe in.",
+      "Then, begin lifting the dumbbell upward as you contract the triceps. Remember to breathe out during the concentric (lifting part of the exercise).",
+      "Repeat until you have performed your set repetitions.",
+      "Switch arms and repeat the movement."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "source-dumbbell",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "One_Arm_Pronated_Dumbbell_Triceps_Extension",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into lying-triceps-extension-one-arm (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "One_Arm_Supinated_Dumbbell_Triceps_Extension",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into lying-triceps-extension-one-arm (user-approved family plan); awaiting review."
+    }
+  ]
+}
