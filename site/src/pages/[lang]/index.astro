@@ -2,8 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import MuscleMap from '../../components/MuscleMap.astro';
 import Name from '../../components/Name.astro';
+import UnreviewedMark from '../../components/UnreviewedMark.astro';
 import NameSwitch from '../../components/NameSwitch.astro';
-import Text from '../../components/Text.astro';
 import { siteData } from '../../lib/catalog.ts';
 import { cardAttributes, filterGroups, searchText } from '../../lib/browse.ts';
 import { equipmentLabel, regionNames } from '../../lib/format.ts';
@@ -14,7 +14,6 @@ export const getStaticPaths = localePaths;
 const locale = Astro.params.lang as Locale;
 const data = await siteData();
 const groups = filterGroups(locale, data);
-const LONG_FILTER = 12;
 const names = regionNames(locale, data);
 const regionOptions = data.catalog.vocabulary.regions
   .map((r) => ({ value: r.id, label: names.get(r.id)! }))
@@ -25,7 +24,6 @@ const entries = data.index
     Number(a.reviewStatus !== 'reviewed') - Number(b.reviewStatus !== 'reviewed') ||
     (a.name[locale] ?? a.name.en).localeCompare(b.name[locale] ?? b.name.en, locale),
   );
-const composites = data.catalog.composites.filter((c) => c.status === 'active');
 const labels = Object.fromEntries([
   ...groups.flatMap((g) => g.options.map((o) => [`${g.key}:${o.value}`, `${g.label}: ${o.label}`])),
   ...regionOptions.map((o) => [`muscle:${o.value}`, `${t(locale, 'muscles.title')}: ${o.label}`]),
@@ -58,10 +56,14 @@ const labels = Object.fromEntries([
         {groups.map((g) => (
           <details open={g.open}>
             <summary>{g.label}</summary>
-            <fieldset class:list={{ long: g.options.length > LONG_FILTER }}>
+            {g.common && <input type="search" class="option-search" placeholder={t(locale, 'filter.search', { group: g.label })} aria-label={t(locale, 'filter.search', { group: g.label })} autocomplete="off" />}
+            <fieldset class:list={{ long: g.common }} data-expanded="false">
               <legend class="visually-hidden">{g.label}</legend>
-              {g.options.map((o) => <label><input type="checkbox" name={g.key} value={o.value} /> {o.label}</label>)}
+              {[...g.options].sort((a, b) => Number(g.common?.has(b.value) ?? 0) - Number(g.common?.has(a.value) ?? 0)).map((o) => (
+                <label data-common={g.common ? String(g.common.has(o.value)) : undefined} data-text={o.label.toLowerCase()}><input type="checkbox" name={g.key} value={o.value} /> {o.label}</label>
+              ))}
             </fieldset>
+            {g.common && <button type="button" class="link-button show-all" data-all={t(locale, 'filter.showAll', { count: g.options.length })} data-fewer={t(locale, 'filter.showFewer')}>{t(locale, 'filter.showAll', { count: g.options.length })}</button>}
           </details>
         ))}
       </div>
@@ -82,10 +84,10 @@ const labels = Object.fromEntries([
             <li data-search={searchText(entry)} data-sort-local={entry.name[locale] ?? entry.name.en} data-sort-en={entry.name.en} data-reviewed={String(entry.reviewStatus === 'reviewed')} {...cardAttributes(data, entry)}>
               <a class="card result" href={path(locale, 'exercises', entry.id)}>
                 <Name locale={locale} value={entry.name} as="h3" />
+                {entry.reviewStatus === 'unreviewed' && <UnreviewedMark locale={locale} />}
                 <div class="meta">
                   {variants === 1 ? t(locale, 'browse.variant') : t(locale, 'browse.variants', { count: variants })}
                   {equipment.length > 0 && ` · ${equipment.join(', ')}`}
-                  {entry.reviewStatus === 'unreviewed' && <> <span class="badge unreviewed">{t(locale, 'review.unreviewed')}</span></>}
                 </div>
               </a>
             </li>
@@ -97,16 +99,6 @@ const labels = Object.fromEntries([
         <p>{t(locale, 'browse.empty')}</p>
         <a class="button secondary" href={path(locale, 'contribute') + '?kind=exercise'}>{t(locale, 'browse.suggest')}</a>
       </div>
-      {composites.length > 0 && (
-        <>
-          <h2>{t(locale, 'browse.workouts')}</h2>
-          <ul class="results">
-            {composites.map((c) => (
-              <li><a class="card result" href={path(locale, 'composites', c.id)}><Text locale={locale} value={c.name} as="h3" /></a></li>
-            ))}
-          </ul>
-        </>
-      )}
     </section>
   </div>
 </Base>

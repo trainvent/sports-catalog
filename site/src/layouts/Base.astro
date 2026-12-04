@@ -7,7 +7,7 @@ interface Props {
   locale: Locale;
   title: string;
   description?: string;
-  section?: 'catalogue' | 'equipment' | 'api' | 'contribute';
+  section?: 'catalogue' | 'workouts' | 'equipment' | 'api' | 'contribute';
   noindex?: boolean;
   /** English exercise or variant name, for the German site's name switch. */
   titleEn?: string;
@@ -16,6 +16,7 @@ const { locale, title, description, section, noindex, titleEn } = Astro.props;
 const current = Astro.url.pathname;
 const nav = [
   { key: 'catalogue', href: path(locale), label: t(locale, 'nav.catalogue') },
+  { key: 'workouts', href: path(locale, 'composites'), label: t(locale, 'browse.workouts') },
   { key: 'equipment', href: path(locale, 'equipment'), label: t(locale, 'nav.equipment') },
   { key: 'api', href: path(locale, 'api'), label: t(locale, 'nav.api') },
   { key: 'contribute', href: path(locale, 'contribute'), label: t(locale, 'nav.contribute') },

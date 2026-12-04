@@ -88,6 +88,30 @@ export function initBrowse() {
     return button;
   }
 
+  function updateOptions(details: Element) {
+    const fieldset = details.querySelector<HTMLElement>('fieldset.long');
+    if (!fieldset) return;
+    const term = details.querySelector<HTMLInputElement>('.option-search')!.value.trim().toLowerCase();
+    const expanded = fieldset.dataset.expanded === 'true';
+    for (const label of fieldset.querySelectorAll<HTMLElement>('label')) {
+      const checked = label.querySelector('input')!.checked;
+      const show = term ? label.dataset.text!.includes(term) : expanded || checked || label.dataset.common === 'true';
+      label.toggleAttribute('data-hidden', !show);
+    }
+    const toggle = details.querySelector<HTMLButtonElement>('.show-all')!;
+    toggle.hidden = term !== '';
+    toggle.textContent = expanded ? toggle.dataset.fewer! : toggle.dataset.all!;
+  }
+  const longGroups = [...root.querySelectorAll('.sidebar details')].filter((d) => d.querySelector('fieldset.long'));
+  for (const details of longGroups) {
+    details.querySelector('.option-search')!.addEventListener('input', () => updateOptions(details));
+    details.querySelector('.show-all')!.addEventListener('click', () => {
+      const fieldset = details.querySelector<HTMLElement>('fieldset.long')!;
+      fieldset.dataset.expanded = String(fieldset.dataset.expanded !== 'true');
+      updateOptions(details);
+    });
+  }
+
   function render({ keepLimit = false } = {}) {
     if (!keepLimit) limit = pageSize;
     const terms = state.q.toLowerCase().split(/\s+/).filter(Boolean);
@@ -109,6 +133,7 @@ export function initBrowse() {
     );
     clear.hidden = chips.childElementCount === 0 && !state.q;
     writeUrl(state);
+    for (const details of longGroups) updateOptions(details);
   }
 
   root.addEventListener('change', (event) => {

@@ -56,5 +56,8 @@ export const OPERATOR: Operator | null = {
 
 /** localStorage key for the German site's exercise-name language ('en' or absent). */
 export const BROWSE_PAGE_SIZE = 40;
+/** Filter groups longer than this get a search field and show only their most used options at first. */
+export const LONG_FILTER = 12;
+export const COMMON_FILTER_OPTIONS = 8;
 
 export const NAME_PREFERENCE_KEY = 'sports-catalog:exercise-names';

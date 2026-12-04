@@ -14,7 +14,7 @@ const locale = Astro.params.lang as Locale;
 const data = await siteData();
 const composite = data.composites.get(Astro.params.id!)!;
 ---
-<Base locale={locale} title={localized(locale, composite.name)!.text} section="catalogue">
+<Base locale={locale} title={localized(locale, composite.name)!.text} section="workouts">
   <article class="stack">
     <Text locale={locale} value={composite.name} as="h1" flag />
     <Text locale={locale} value={composite.description} as="p" />
