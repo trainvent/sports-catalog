@@ -46,3 +46,26 @@ next German review export.
 
 One family at a time, each as a table of what merges into what, approved before
 any change: squat, deadlift, bench press, curl, row, shoulder press, …
+
+## Built while the user was away (2026-12-04, not approved)
+
+The user asked me to go on alone. Each file lists the decisions I made under
+"Decisions to check"; everything is "not yet checked" and can be changed or
+undone, because none of these IDs is released.
+
+| Family | File | Open questions |
+|---|---|---|
+| Raises and flyes | [raise.md](families/raise.md) | reverse fly as one exercise, incline shoulder raise on its own |
+| Push-ups, lunges, shrugs, pulldowns, pullovers | [push-up-lunge-shrug-pulldown.md](families/push-up-lunge-shrug-pulldown.md) | straight-arm pulldown on its own |
+| Olympic lifts, kettlebell clean and jerk | [olympic-lifts.md](families/olympic-lifts.md) | rename *Double kettlebell snatch* to *Kettlebell snatch* so the one-arm snatches fit? |
+| Core | [core.md](families/core.md) | reverse crunch on its own |
+| Leg machines, bridges, back extensions | [legs-and-hips.md](families/legs-and-hips.md) | hip thrust as a glute bridge variant; add an exercise ball setup to the reviewed *Sliding hamstring curl* for Ball Leg Curl? |
+| Wrist curls and jumps | [wrist-and-jumps.md](families/wrist-and-jumps.md) | split jump as a split squat variant |
+
+Left for later: stretches and foam rolling (about 65 records, mostly one per
+muscle), strongman (see [strongman-mode.md](strongman-mode.md)) and single
+records with nothing to merge.
+
+German names for all new exercises and variants come after review: the German
+sheet only lists checked records. `tasks/german-review.md` was re-exported and
+now holds the interface lines (changed this session) and vocabulary terms.
