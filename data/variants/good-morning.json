@@ -1,0 +1,65 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "good-morning",
+  "exerciseId": "good-morning",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Good morning"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "intermediate",
+  "description": {
+    "en": "Standing, hinging forward until the torso is nearly parallel to the floor."
+  },
+  "primaryMuscles": [
+    "hamstrings"
+  ],
+  "secondaryMuscles": [
+    "abdominals",
+    "glutes",
+    "lower-back"
+  ],
+  "instructions": {
+    "en": [
+      "Begin with a bar on a rack at shoulder height. Rack the bar across the rear of your shoulders as you would a power squat, not on top of your shoulders. Keep your back tight, shoulder blades pinched together, and your knees slightly bent. Step back from the rack.",
+      "Begin by bending at the hips, moving them back as you bend over to near parallel. Keep your back arched and your cervical spine in proper alignment.",
+      "Reverse the motion by extending through the hips with your glutes and hamstrings. Continue until you have returned to the starting position."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "source-barbell",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "setupId": "source-bands",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Good_Morning",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into good-morning (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Band_Good_Morning",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into good-morning (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Stiff_Leg_Barbell_Good_Morning",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into good-morning (user-approved family plan); awaiting review."
+    }
+  ]
+}

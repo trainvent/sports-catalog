@@ -682,5 +682,401 @@
       ]
     },
     "reason": "Merged into split-squat / split-squat-rear-foot-elevated; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Barbell_Deadlift",
+    "replacedBy": {
+      "exercises": [
+        "deadlift"
+      ],
+      "variants": [
+        "deadlift"
+      ]
+    },
+    "reason": "Merged into deadlift / deadlift; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Deadlift_with_Bands",
+    "replacedBy": {
+      "exercises": [
+        "deadlift"
+      ],
+      "variants": [
+        "deadlift"
+      ]
+    },
+    "reason": "Merged into deadlift / deadlift; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Deadlift_with_Chains",
+    "replacedBy": {
+      "exercises": [
+        "deadlift"
+      ],
+      "variants": [
+        "deadlift"
+      ]
+    },
+    "reason": "Merged into deadlift / deadlift; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Reverse_Band_Deadlift",
+    "replacedBy": {
+      "exercises": [
+        "deadlift"
+      ],
+      "variants": [
+        "deadlift"
+      ]
+    },
+    "reason": "Merged into deadlift / deadlift; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Axle_Deadlift",
+    "replacedBy": {
+      "exercises": [
+        "deadlift"
+      ],
+      "variants": [
+        "deadlift"
+      ]
+    },
+    "reason": "Merged into deadlift / deadlift; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Cable_Deadlifts",
+    "replacedBy": {
+      "exercises": [
+        "deadlift"
+      ],
+      "variants": [
+        "deadlift"
+      ]
+    },
+    "reason": "Merged into deadlift / deadlift; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Leverage_Deadlift",
+    "replacedBy": {
+      "exercises": [
+        "deadlift"
+      ],
+      "variants": [
+        "deadlift"
+      ]
+    },
+    "reason": "Merged into deadlift / deadlift; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Trap_Bar_Deadlift",
+    "replacedBy": {
+      "exercises": [
+        "deadlift"
+      ],
+      "variants": [
+        "deadlift"
+      ]
+    },
+    "reason": "Merged into deadlift / deadlift; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Car_Deadlift",
+    "replacedBy": {
+      "exercises": [
+        "deadlift"
+      ],
+      "variants": [
+        "deadlift"
+      ]
+    },
+    "reason": "Merged into deadlift / deadlift; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Rickshaw_Deadlift",
+    "replacedBy": {
+      "exercises": [
+        "deadlift"
+      ],
+      "variants": [
+        "deadlift"
+      ]
+    },
+    "reason": "Merged into deadlift / deadlift; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Sumo_Deadlift",
+    "replacedBy": {
+      "exercises": [
+        "deadlift"
+      ],
+      "variants": [
+        "deadlift-sumo"
+      ]
+    },
+    "reason": "Merged into deadlift / deadlift-sumo; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Sumo_Deadlift_with_Bands",
+    "replacedBy": {
+      "exercises": [
+        "deadlift"
+      ],
+      "variants": [
+        "deadlift-sumo"
+      ]
+    },
+    "reason": "Merged into deadlift / deadlift-sumo; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Sumo_Deadlift_with_Chains",
+    "replacedBy": {
+      "exercises": [
+        "deadlift"
+      ],
+      "variants": [
+        "deadlift-sumo"
+      ]
+    },
+    "reason": "Merged into deadlift / deadlift-sumo; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Reverse_Band_Sumo_Deadlift",
+    "replacedBy": {
+      "exercises": [
+        "deadlift"
+      ],
+      "variants": [
+        "deadlift-sumo"
+      ]
+    },
+    "reason": "Merged into deadlift / deadlift-sumo; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Deficit_Deadlift",
+    "replacedBy": {
+      "exercises": [
+        "deadlift"
+      ],
+      "variants": [
+        "deadlift-deficit"
+      ]
+    },
+    "reason": "Merged into deadlift / deadlift-deficit; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Rack_Pulls",
+    "replacedBy": {
+      "exercises": [
+        "deadlift"
+      ],
+      "variants": [
+        "deadlift-rack-pull"
+      ]
+    },
+    "reason": "Merged into deadlift / deadlift-rack-pull; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Rack_Pull_with_Bands",
+    "replacedBy": {
+      "exercises": [
+        "deadlift"
+      ],
+      "variants": [
+        "deadlift-rack-pull"
+      ]
+    },
+    "reason": "Merged into deadlift / deadlift-rack-pull; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Clean_Deadlift",
+    "replacedBy": {
+      "exercises": [
+        "deadlift"
+      ],
+      "variants": [
+        "deadlift-clean-grip"
+      ]
+    },
+    "reason": "Merged into deadlift / deadlift-clean-grip; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Snatch_Deadlift",
+    "replacedBy": {
+      "exercises": [
+        "deadlift"
+      ],
+      "variants": [
+        "deadlift-snatch-grip"
+      ]
+    },
+    "reason": "Merged into deadlift / deadlift-snatch-grip; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "One-Arm_Side_Deadlift",
+    "replacedBy": {
+      "exercises": [
+        "deadlift"
+      ],
+      "variants": [
+        "deadlift-suitcase"
+      ]
+    },
+    "reason": "Merged into deadlift / deadlift-suitcase; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Romanian_Deadlift",
+    "replacedBy": {
+      "exercises": [
+        "romanian-deadlift"
+      ],
+      "variants": [
+        "romanian-deadlift"
+      ]
+    },
+    "reason": "Merged into romanian-deadlift / romanian-deadlift; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Romanian_Deadlift_from_Deficit",
+    "replacedBy": {
+      "exercises": [
+        "romanian-deadlift"
+      ],
+      "variants": [
+        "romanian-deadlift-deficit"
+      ]
+    },
+    "reason": "Merged into romanian-deadlift / romanian-deadlift-deficit; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Stiff-Legged_Barbell_Deadlift",
+    "replacedBy": {
+      "exercises": [
+        "romanian-deadlift"
+      ],
+      "variants": [
+        "stiff-legged-deadlift"
+      ]
+    },
+    "reason": "Merged into romanian-deadlift / stiff-legged-deadlift; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Stiff-Legged_Dumbbell_Deadlift",
+    "replacedBy": {
+      "exercises": [
+        "romanian-deadlift"
+      ],
+      "variants": [
+        "stiff-legged-deadlift"
+      ]
+    },
+    "reason": "Merged into romanian-deadlift / stiff-legged-deadlift; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Smith_Machine_Stiff-Legged_Deadlift",
+    "replacedBy": {
+      "exercises": [
+        "romanian-deadlift"
+      ],
+      "variants": [
+        "stiff-legged-deadlift"
+      ]
+    },
+    "reason": "Merged into romanian-deadlift / stiff-legged-deadlift; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Wide_Stance_Stiff_Legs",
+    "replacedBy": {
+      "exercises": [
+        "romanian-deadlift"
+      ],
+      "variants": [
+        "stiff-legged-deadlift-wide-stance"
+      ]
+    },
+    "reason": "Merged into romanian-deadlift / stiff-legged-deadlift-wide-stance; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Kettlebell_One-Legged_Deadlift",
+    "replacedBy": {
+      "exercises": [
+        "romanian-deadlift"
+      ],
+      "variants": [
+        "romanian-deadlift-single-leg"
+      ]
+    },
+    "reason": "Merged into romanian-deadlift / romanian-deadlift-single-leg; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Good_Morning",
+    "replacedBy": {
+      "exercises": [
+        "good-morning"
+      ],
+      "variants": [
+        "good-morning"
+      ]
+    },
+    "reason": "Merged into good-morning / good-morning; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Band_Good_Morning",
+    "replacedBy": {
+      "exercises": [
+        "good-morning"
+      ],
+      "variants": [
+        "good-morning"
+      ]
+    },
+    "reason": "Merged into good-morning / good-morning; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Stiff_Leg_Barbell_Good_Morning",
+    "replacedBy": {
+      "exercises": [
+        "good-morning"
+      ],
+      "variants": [
+        "good-morning"
+      ]
+    },
+    "reason": "Merged into good-morning / good-morning; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Good_Morning_off_Pins",
+    "replacedBy": {
+      "exercises": [
+        "good-morning"
+      ],
+      "variants": [
+        "good-morning-off-pins"
+      ]
+    },
+    "reason": "Merged into good-morning / good-morning-off-pins; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Hanging_Bar_Good_Morning",
+    "replacedBy": {
+      "exercises": [
+        "good-morning"
+      ],
+      "variants": [
+        "good-morning-off-pins"
+      ]
+    },
+    "reason": "Merged into good-morning / good-morning-off-pins; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Seated_Good_Mornings",
+    "replacedBy": {
+      "exercises": [
+        "good-morning"
+      ],
+      "variants": [
+        "good-morning-seated"
+      ]
+    },
+    "reason": "Merged into good-morning / good-morning-seated; user-approved family plan 2026-12-04, awaiting review."
   }
 ]

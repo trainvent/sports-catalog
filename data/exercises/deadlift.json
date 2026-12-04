@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "deadlift",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Deadlift"
+  },
+  "description": {
+    "en": "Lifting a load from the floor to standing by extending the hips and knees."
+  },
+  "balance": null,
+  "static": false,
+  "sources": []
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "romanian-deadlift",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Romanian deadlift"
+  },
+  "description": {
+    "en": "A hip hinge from standing with nearly straight legs, lowering the load along the legs."
+  },
+  "balance": null,
+  "static": false,
+  "sources": []
+}
