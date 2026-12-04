@@ -1,0 +1,58 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "biceps-curl-incline",
+  "exerciseId": "biceps-curl",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Incline biceps curl"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "description": {
+    "en": "Lying back on an incline bench with the arms hanging."
+  },
+  "primaryMuscles": [
+    "biceps"
+  ],
+  "secondaryMuscles": [],
+  "instructions": {
+    "en": [
+      "Sit back on an incline bench with a dumbbell in each hand held at arms length. Keep your elbows close to your torso and rotate the palms of your hands until they are facing forward. This will be your starting position.",
+      "While holding the upper arm stationary, curl the weights forward while contracting the biceps as you breathe out. Only the forearms should move. Continue the movement until your biceps are fully contracted and the dumbbells are at shoulder level. Hold the contracted position for a second.",
+      "Slowly begin to bring the dumbbells back to starting position as your breathe in.",
+      "Repeat for the recommended amount of repetitions."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "source-dumbbell",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Incline_Dumbbell_Curl",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into biceps-curl-incline (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Alternate_Incline_Dumbbell_Curl",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into biceps-curl-incline (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Flexor_Incline_Dumbbell_Curls",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into biceps-curl-incline (user-approved family plan); awaiting review."
+    }
+  ]
+}

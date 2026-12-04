@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "zottman-curl",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Zottman curl"
+  },
+  "description": {
+    "en": "Curling up with the palms up, turning them down at the top and lowering slowly."
+  },
+  "balance": null,
+  "static": false,
+  "sources": []
+}

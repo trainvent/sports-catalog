@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "hammer-curl",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Hammer curl"
+  },
+  "description": {
+    "en": "A curl with the palms facing each other."
+  },
+  "balance": null,
+  "static": false,
+  "sources": []
+}

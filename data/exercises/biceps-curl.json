@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "biceps-curl",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Biceps curl"
+  },
+  "description": {
+    "en": "Bending the elbows to curl a load up with the palms facing up."
+  },
+  "balance": null,
+  "static": false,
+  "sources": []
+}

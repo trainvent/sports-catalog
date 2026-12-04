@@ -201,7 +201,7 @@ describe('resolution', () => {
 
   it('derives difficulty from level with provenance and keeps missing values null', () => {
     const entries = resolveAssumptions(base);
-    const hammer = entries.find((e) => e.variantId === 'fedb-hammer-curls')!;
+    const hammer = entries.find((e) => e.variantId === 'hammer-curl')!;
     expect(hammer).toMatchObject({ defaultDifficulty: 2, weightFactor: null, difficultyProvenance: { kind: 'level-mapping', level: 'beginner' } });
     const bar = entries.find((e) => e.variantId === 'muscle-up-strict-overhand' && e.setupId === 'straight-bar')!;
     expect(bar).toMatchObject({ defaultDifficulty: 8, weightFactor: 0.04, difficultyProvenance: { kind: 'sports-reviewed', scope: 'variant' } });

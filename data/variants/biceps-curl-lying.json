@@ -1,0 +1,64 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "biceps-curl-lying",
+  "exerciseId": "biceps-curl",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Lying cable curl"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "intermediate",
+  "description": {
+    "en": "Lying on the back, curling towards the head."
+  },
+  "primaryMuscles": [
+    "biceps"
+  ],
+  "secondaryMuscles": [],
+  "instructions": {
+    "en": [
+      "Grab a straight bar or E-Z bar attachment that is attached to the low pulley with both hands, using an underhand (palms facing up) shoulder-width grip.",
+      "Lie flat on your back on top of an exercise mat in front of the weight stack with your feet flat against the frame of the pulley machine and your legs straight.",
+      "With your arms extended and your elbows close to your body slightly bend your arms. This will be your starting position.",
+      "While keeping your upper arms stationary and the elbows close to your body, curl the bar up slowly toward your chest as you breathe out and you squeeze the biceps.",
+      "After a second squeeze at the top of the movement, slowly return to the starting position.",
+      "Repeat for the recommended amount of repetitions."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "source-cable",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "setupId": "source-dumbbell",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Lying_Cable_Curl",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into biceps-curl-lying (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Lying_Supine_Dumbbell_Curl",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into biceps-curl-lying (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Lying_Close-Grip_Bar_Curl_On_High_Pulley",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into biceps-curl-lying (user-approved family plan); awaiting review."
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "biceps-curl-preacher",
+  "exerciseId": "biceps-curl",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Preacher curl"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "description": {
+    "en": "The upper arms rest on a preacher pad."
+  },
+  "primaryMuscles": [
+    "biceps"
+  ],
+  "secondaryMuscles": [],
+  "instructions": {
+    "en": [
+      "To perform this movement you will need a preacher bench and an E-Z bar. Grab the E-Z curl bar at the close inner handle (either have someone hand you the bar which is preferable or grab the bar from the front bar rest provided by most preacher benches). The palm of your hands should be facing forward and they should be slightly tilted inwards due to the shape of the bar.",
+      "With the upper arms positioned against the preacher bench pad and the chest against it, hold the E-Z Curl Bar at shoulder length. This will be your starting position.",
+      "As you breathe in, slowly lower the bar until your upper arm is extended and the biceps is fully stretched.",
+      "As you exhale, use the biceps to curl the weight up until your biceps is fully contracted and the bar is at shoulder height. Squeeze the biceps hard and hold this position for a second.",
+      "Repeat for the recommended amount of repetitions."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "source-barbell",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "setupId": "source-dumbbell",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "setupId": "source-cable",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "setupId": "arm-curl-machine",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Preacher_Curl",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into biceps-curl-preacher (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Two-Arm_Dumbbell_Preacher_Curl",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into biceps-curl-preacher (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "One_Arm_Dumbbell_Preacher_Curl",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into biceps-curl-preacher (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Cable_Preacher_Curl",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into biceps-curl-preacher (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Machine_Preacher_Curls",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into biceps-curl-preacher (user-approved family plan); awaiting review."
+    }
+  ]
+}

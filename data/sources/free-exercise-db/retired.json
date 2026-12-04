@@ -1570,5 +1570,605 @@
       ]
     },
     "reason": "Merged into chest-press / chest-press-decline; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Barbell_Curl",
+    "replacedBy": {
+      "exercises": [
+        "biceps-curl"
+      ],
+      "variants": [
+        "biceps-curl"
+      ]
+    },
+    "reason": "Merged into biceps-curl / biceps-curl; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "EZ-Bar_Curl",
+    "replacedBy": {
+      "exercises": [
+        "biceps-curl"
+      ],
+      "variants": [
+        "biceps-curl"
+      ]
+    },
+    "reason": "Merged into biceps-curl / biceps-curl; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Dumbbell_Bicep_Curl",
+    "replacedBy": {
+      "exercises": [
+        "biceps-curl"
+      ],
+      "variants": [
+        "biceps-curl"
+      ]
+    },
+    "reason": "Merged into biceps-curl / biceps-curl; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Standing_Biceps_Cable_Curl",
+    "replacedBy": {
+      "exercises": [
+        "biceps-curl"
+      ],
+      "variants": [
+        "biceps-curl"
+      ]
+    },
+    "reason": "Merged into biceps-curl / biceps-curl; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Machine_Bicep_Curl",
+    "replacedBy": {
+      "exercises": [
+        "biceps-curl"
+      ],
+      "variants": [
+        "biceps-curl"
+      ]
+    },
+    "reason": "Merged into biceps-curl / biceps-curl; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Dumbbell_Alternate_Bicep_Curl",
+    "replacedBy": {
+      "exercises": [
+        "biceps-curl"
+      ],
+      "variants": [
+        "biceps-curl-alternating"
+      ]
+    },
+    "reason": "Merged into biceps-curl / biceps-curl-alternating; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Standing_One-Arm_Cable_Curl",
+    "replacedBy": {
+      "exercises": [
+        "biceps-curl"
+      ],
+      "variants": [
+        "biceps-curl-one-arm"
+      ]
+    },
+    "reason": "Merged into biceps-curl / biceps-curl-one-arm; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Close-Grip_Standing_Barbell_Curl",
+    "replacedBy": {
+      "exercises": [
+        "biceps-curl"
+      ],
+      "variants": [
+        "biceps-curl-close-grip"
+      ]
+    },
+    "reason": "Merged into biceps-curl / biceps-curl-close-grip; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Close-Grip_EZ_Bar_Curl",
+    "replacedBy": {
+      "exercises": [
+        "biceps-curl"
+      ],
+      "variants": [
+        "biceps-curl-close-grip"
+      ]
+    },
+    "reason": "Merged into biceps-curl / biceps-curl-close-grip; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Close-Grip_EZ-Bar_Curl_with_Band",
+    "replacedBy": {
+      "exercises": [
+        "biceps-curl"
+      ],
+      "variants": [
+        "biceps-curl-close-grip"
+      ]
+    },
+    "reason": "Merged into biceps-curl / biceps-curl-close-grip; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Wide-Grip_Standing_Barbell_Curl",
+    "replacedBy": {
+      "exercises": [
+        "biceps-curl"
+      ],
+      "variants": [
+        "biceps-curl-wide-grip"
+      ]
+    },
+    "reason": "Merged into biceps-curl / biceps-curl-wide-grip; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Seated_Dumbbell_Curl",
+    "replacedBy": {
+      "exercises": [
+        "biceps-curl"
+      ],
+      "variants": [
+        "biceps-curl-seated"
+      ]
+    },
+    "reason": "Merged into biceps-curl / biceps-curl-seated; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Standing_Inner-Biceps_Curl",
+    "replacedBy": {
+      "exercises": [
+        "biceps-curl"
+      ],
+      "variants": [
+        "biceps-curl-inner"
+      ]
+    },
+    "reason": "Merged into biceps-curl / biceps-curl-inner; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Seated_Dumbbell_Inner_Biceps_Curl",
+    "replacedBy": {
+      "exercises": [
+        "biceps-curl"
+      ],
+      "variants": [
+        "biceps-curl-inner"
+      ]
+    },
+    "reason": "Merged into biceps-curl / biceps-curl-inner; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Incline_Inner_Biceps_Curl",
+    "replacedBy": {
+      "exercises": [
+        "biceps-curl"
+      ],
+      "variants": [
+        "biceps-curl-inner"
+      ]
+    },
+    "reason": "Merged into biceps-curl / biceps-curl-inner; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Incline_Dumbbell_Curl",
+    "replacedBy": {
+      "exercises": [
+        "biceps-curl"
+      ],
+      "variants": [
+        "biceps-curl-incline"
+      ]
+    },
+    "reason": "Merged into biceps-curl / biceps-curl-incline; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Alternate_Incline_Dumbbell_Curl",
+    "replacedBy": {
+      "exercises": [
+        "biceps-curl"
+      ],
+      "variants": [
+        "biceps-curl-incline"
+      ]
+    },
+    "reason": "Merged into biceps-curl / biceps-curl-incline; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Flexor_Incline_Dumbbell_Curls",
+    "replacedBy": {
+      "exercises": [
+        "biceps-curl"
+      ],
+      "variants": [
+        "biceps-curl-incline"
+      ]
+    },
+    "reason": "Merged into biceps-curl / biceps-curl-incline; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Preacher_Curl",
+    "replacedBy": {
+      "exercises": [
+        "biceps-curl"
+      ],
+      "variants": [
+        "biceps-curl-preacher"
+      ]
+    },
+    "reason": "Merged into biceps-curl / biceps-curl-preacher; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Two-Arm_Dumbbell_Preacher_Curl",
+    "replacedBy": {
+      "exercises": [
+        "biceps-curl"
+      ],
+      "variants": [
+        "biceps-curl-preacher"
+      ]
+    },
+    "reason": "Merged into biceps-curl / biceps-curl-preacher; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "One_Arm_Dumbbell_Preacher_Curl",
+    "replacedBy": {
+      "exercises": [
+        "biceps-curl"
+      ],
+      "variants": [
+        "biceps-curl-preacher"
+      ]
+    },
+    "reason": "Merged into biceps-curl / biceps-curl-preacher; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Cable_Preacher_Curl",
+    "replacedBy": {
+      "exercises": [
+        "biceps-curl"
+      ],
+      "variants": [
+        "biceps-curl-preacher"
+      ]
+    },
+    "reason": "Merged into biceps-curl / biceps-curl-preacher; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Machine_Preacher_Curls",
+    "replacedBy": {
+      "exercises": [
+        "biceps-curl"
+      ],
+      "variants": [
+        "biceps-curl-preacher"
+      ]
+    },
+    "reason": "Merged into biceps-curl / biceps-curl-preacher; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Spider_Curl",
+    "replacedBy": {
+      "exercises": [
+        "biceps-curl"
+      ],
+      "variants": [
+        "biceps-curl-spider"
+      ]
+    },
+    "reason": "Merged into biceps-curl / biceps-curl-spider; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Dumbbell_Prone_Incline_Curl",
+    "replacedBy": {
+      "exercises": [
+        "biceps-curl"
+      ],
+      "variants": [
+        "biceps-curl-spider"
+      ]
+    },
+    "reason": "Merged into biceps-curl / biceps-curl-spider; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Barbell_Curls_Lying_Against_An_Incline",
+    "replacedBy": {
+      "exercises": [
+        "biceps-curl"
+      ],
+      "variants": [
+        "biceps-curl-spider"
+      ]
+    },
+    "reason": "Merged into biceps-curl / biceps-curl-spider; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Lying_High_Bench_Barbell_Curl",
+    "replacedBy": {
+      "exercises": [
+        "biceps-curl"
+      ],
+      "variants": [
+        "biceps-curl-spider"
+      ]
+    },
+    "reason": "Merged into biceps-curl / biceps-curl-spider; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Standing_One-Arm_Dumbbell_Curl_Over_Incline_Bench",
+    "replacedBy": {
+      "exercises": [
+        "biceps-curl"
+      ],
+      "variants": [
+        "biceps-curl-spider"
+      ]
+    },
+    "reason": "Merged into biceps-curl / biceps-curl-spider; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Concentration_Curls",
+    "replacedBy": {
+      "exercises": [
+        "biceps-curl"
+      ],
+      "variants": [
+        "biceps-curl-concentration"
+      ]
+    },
+    "reason": "Merged into biceps-curl / biceps-curl-concentration; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Standing_Concentration_Curl",
+    "replacedBy": {
+      "exercises": [
+        "biceps-curl"
+      ],
+      "variants": [
+        "biceps-curl-concentration"
+      ]
+    },
+    "reason": "Merged into biceps-curl / biceps-curl-concentration; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Seated_Close-Grip_Concentration_Barbell_Curl",
+    "replacedBy": {
+      "exercises": [
+        "biceps-curl"
+      ],
+      "variants": [
+        "biceps-curl-concentration"
+      ]
+    },
+    "reason": "Merged into biceps-curl / biceps-curl-concentration; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Drag_Curl",
+    "replacedBy": {
+      "exercises": [
+        "biceps-curl"
+      ],
+      "variants": [
+        "biceps-curl-drag"
+      ]
+    },
+    "reason": "Merged into biceps-curl / biceps-curl-drag; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Lying_Cable_Curl",
+    "replacedBy": {
+      "exercises": [
+        "biceps-curl"
+      ],
+      "variants": [
+        "biceps-curl-lying"
+      ]
+    },
+    "reason": "Merged into biceps-curl / biceps-curl-lying; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Lying_Supine_Dumbbell_Curl",
+    "replacedBy": {
+      "exercises": [
+        "biceps-curl"
+      ],
+      "variants": [
+        "biceps-curl-lying"
+      ]
+    },
+    "reason": "Merged into biceps-curl / biceps-curl-lying; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Lying_Close-Grip_Bar_Curl_On_High_Pulley",
+    "replacedBy": {
+      "exercises": [
+        "biceps-curl"
+      ],
+      "variants": [
+        "biceps-curl-lying"
+      ]
+    },
+    "reason": "Merged into biceps-curl / biceps-curl-lying; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "High_Cable_Curls",
+    "replacedBy": {
+      "exercises": [
+        "biceps-curl"
+      ],
+      "variants": [
+        "biceps-curl-overhead-cable"
+      ]
+    },
+    "reason": "Merged into biceps-curl / biceps-curl-overhead-cable; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Overhead_Cable_Curl",
+    "replacedBy": {
+      "exercises": [
+        "biceps-curl"
+      ],
+      "variants": [
+        "biceps-curl-overhead-cable"
+      ]
+    },
+    "reason": "Merged into biceps-curl / biceps-curl-overhead-cable; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Hammer_Curls",
+    "replacedBy": {
+      "exercises": [
+        "hammer-curl"
+      ],
+      "variants": [
+        "hammer-curl"
+      ]
+    },
+    "reason": "Merged into hammer-curl / hammer-curl; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Cable_Hammer_Curls_-_Rope_Attachment",
+    "replacedBy": {
+      "exercises": [
+        "hammer-curl"
+      ],
+      "variants": [
+        "hammer-curl"
+      ]
+    },
+    "reason": "Merged into hammer-curl / hammer-curl; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Alternate_Hammer_Curl",
+    "replacedBy": {
+      "exercises": [
+        "hammer-curl"
+      ],
+      "variants": [
+        "hammer-curl-alternating"
+      ]
+    },
+    "reason": "Merged into hammer-curl / hammer-curl-alternating; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Cross_Body_Hammer_Curl",
+    "replacedBy": {
+      "exercises": [
+        "hammer-curl"
+      ],
+      "variants": [
+        "hammer-curl-cross-body"
+      ]
+    },
+    "reason": "Merged into hammer-curl / hammer-curl-cross-body; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Incline_Hammer_Curls",
+    "replacedBy": {
+      "exercises": [
+        "hammer-curl"
+      ],
+      "variants": [
+        "hammer-curl-incline"
+      ]
+    },
+    "reason": "Merged into hammer-curl / hammer-curl-incline; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Preacher_Hammer_Dumbbell_Curl",
+    "replacedBy": {
+      "exercises": [
+        "hammer-curl"
+      ],
+      "variants": [
+        "hammer-curl-preacher"
+      ]
+    },
+    "reason": "Merged into hammer-curl / hammer-curl-preacher; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Reverse_Barbell_Curl",
+    "replacedBy": {
+      "exercises": [
+        "reverse-curl"
+      ],
+      "variants": [
+        "reverse-curl"
+      ]
+    },
+    "reason": "Merged into reverse-curl / reverse-curl; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Standing_Dumbbell_Reverse_Curl",
+    "replacedBy": {
+      "exercises": [
+        "reverse-curl"
+      ],
+      "variants": [
+        "reverse-curl"
+      ]
+    },
+    "reason": "Merged into reverse-curl / reverse-curl; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Reverse_Cable_Curl",
+    "replacedBy": {
+      "exercises": [
+        "reverse-curl"
+      ],
+      "variants": [
+        "reverse-curl"
+      ]
+    },
+    "reason": "Merged into reverse-curl / reverse-curl; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Reverse_Plate_Curls",
+    "replacedBy": {
+      "exercises": [
+        "reverse-curl"
+      ],
+      "variants": [
+        "reverse-curl"
+      ]
+    },
+    "reason": "Merged into reverse-curl / reverse-curl; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Reverse_Barbell_Preacher_Curls",
+    "replacedBy": {
+      "exercises": [
+        "reverse-curl"
+      ],
+      "variants": [
+        "reverse-curl-preacher"
+      ]
+    },
+    "reason": "Merged into reverse-curl / reverse-curl-preacher; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Zottman_Curl",
+    "replacedBy": {
+      "exercises": [
+        "zottman-curl"
+      ],
+      "variants": [
+        "zottman-curl"
+      ]
+    },
+    "reason": "Merged into zottman-curl / zottman-curl; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Zottman_Preacher_Curl",
+    "replacedBy": {
+      "exercises": [
+        "zottman-curl"
+      ],
+      "variants": [
+        "zottman-curl-preacher"
+      ]
+    },
+    "reason": "Merged into zottman-curl / zottman-curl-preacher; user-approved family plan 2026-12-04, awaiting review."
   }
 ]
