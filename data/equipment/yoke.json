@@ -4,7 +4,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Yoke"
+    "en": "Yoke",
+    "de": "Joch"
   },
   "description": {
     "en": "A frame carried across the shoulders."

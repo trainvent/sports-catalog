@@ -4,7 +4,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Car deadlift frame"
+    "en": "Car deadlift frame",
+    "de": "Auto-Kreuzheben-Gestell"
   },
   "description": {
     "en": "A frame for lifting a car by its handles."

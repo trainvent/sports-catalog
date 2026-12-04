@@ -4,7 +4,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Log"
+    "en": "Log",
+    "de": "Balken"
   },
   "description": {
     "en": "A thick, cylindrical bar with neutral handles for pressing."

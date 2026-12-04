@@ -4,7 +4,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Rickshaw"
+    "en": "Rickshaw",
+    "de": "Rikscha"
   },
   "description": {
     "en": "A loaded frame with handles, lifted and carried or deadlifted from the centre."

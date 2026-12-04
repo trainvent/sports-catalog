@@ -4,7 +4,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Neck harness"
+    "en": "Neck harness",
+    "de": "Nackengeschirr"
   },
   "description": {
     "en": "A head strap that holds weight for neck training."

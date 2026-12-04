@@ -4,7 +4,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Balance board"
+    "en": "Balance board",
+    "de": "Balance Board"
   },
   "description": {
     "en": "An unstable board for balance training."

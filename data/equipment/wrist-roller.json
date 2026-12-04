@@ -4,7 +4,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Wrist roller"
+    "en": "Wrist roller",
+    "de": "Handgelenkroller"
   },
   "description": {
     "en": "A handle with a cord and weight that is rolled up and down."

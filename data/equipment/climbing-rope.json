@@ -4,7 +4,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Climbing rope"
+    "en": "Climbing rope",
+    "de": "Kletterseil"
   },
   "description": {
     "en": "A thick hanging rope for climbing."

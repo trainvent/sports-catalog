@@ -4,7 +4,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Suspension trainer"
+    "en": "Suspension trainer",
+    "de": "Schlingentrainer"
   },
   "description": {
     "en": "Adjustable hanging straps with handles."

@@ -4,7 +4,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Weight plate"
+    "en": "Weight plate",
+    "de": "Hantelscheibe"
   },
   "description": {
     "en": "A disc-shaped weight, also held on its own."

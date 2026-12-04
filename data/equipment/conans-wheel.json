@@ -4,7 +4,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Conan's wheel"
+    "en": "Conan's wheel",
+    "de": "Conan's Rad"
   },
   "description": {
     "en": "A loaded lever arm carried in a circle around its pivot."

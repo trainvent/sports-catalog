@@ -4,7 +4,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Circus dumbbell"
+    "en": "Circus dumbbell",
+    "de": "Zirkus-Kurzhantel"
   },
   "description": {
     "en": "An oversized dumbbell with a thick handle."

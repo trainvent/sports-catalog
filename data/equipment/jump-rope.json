@@ -4,7 +4,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Jump rope"
+    "en": "Jump rope",
+    "de": "Springseil"
   },
   "description": {
     "en": "A skipping rope."

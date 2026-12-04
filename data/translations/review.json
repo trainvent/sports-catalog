@@ -868,6 +868,268 @@
       ]
     },
     {
+      "id": "sheet-2026-12-04-1",
+      "kind": "entries",
+      "status": "approved",
+      "requestedOn": "2026-12-04",
+      "approvedOn": "2026-12-04",
+      "approval": "User edited and returned tasks/german-review.md ('ok made some changes') in the Claude Code session of 2026-12-04.",
+      "entries": [
+        {
+          "target": "equipment:ab-wheel",
+          "field": "name",
+          "en": "Ab wheel",
+          "de": "Bauchroller"
+        },
+        {
+          "target": "equipment:atlas-stone",
+          "field": "name",
+          "en": "Atlas stone",
+          "de": "Atlas Stein"
+        },
+        {
+          "target": "equipment:axle-bar",
+          "field": "name",
+          "en": "Axle bar",
+          "de": "Axle-Stange"
+        },
+        {
+          "target": "equipment:back-extension-bench",
+          "field": "name",
+          "en": "Back extension bench",
+          "de": "Hyperextensionbank"
+        },
+        {
+          "target": "equipment:balance-board",
+          "field": "name",
+          "en": "Balance board",
+          "de": "Balance Board"
+        },
+        {
+          "target": "equipment:battle-ropes",
+          "field": "name",
+          "en": "Battle ropes",
+          "de": "Battle Ropes"
+        },
+        {
+          "target": "equipment:bicycle",
+          "field": "name",
+          "en": "Bicycle",
+          "de": "Fahrrad"
+        },
+        {
+          "target": "equipment:car-deadlift-frame",
+          "field": "name",
+          "en": "Car deadlift frame",
+          "de": "Auto-Kreuzheben-Gestell"
+        },
+        {
+          "target": "equipment:chains",
+          "field": "name",
+          "en": "Chains",
+          "de": "Ketten"
+        },
+        {
+          "target": "equipment:chair",
+          "field": "name",
+          "en": "Chair",
+          "de": "Stuhl"
+        }
+      ]
+    },
+    {
+      "id": "sheet-2026-12-04-2",
+      "kind": "entries",
+      "status": "approved",
+      "requestedOn": "2026-12-04",
+      "approvedOn": "2026-12-04",
+      "approval": "User edited and returned tasks/german-review.md ('ok made some changes') in the Claude Code session of 2026-12-04.",
+      "entries": [
+        {
+          "target": "equipment:circus-dumbbell",
+          "field": "name",
+          "en": "Circus dumbbell",
+          "de": "Zirkus-Kurzhantel"
+        },
+        {
+          "target": "equipment:climbing-rope",
+          "field": "name",
+          "en": "Climbing rope",
+          "de": "Kletterseil"
+        },
+        {
+          "target": "equipment:conans-wheel",
+          "field": "name",
+          "en": "Conan's wheel",
+          "de": "Conan's Rad"
+        },
+        {
+          "target": "equipment:cone",
+          "field": "name",
+          "en": "Cone",
+          "de": "Hütchen"
+        },
+        {
+          "target": "equipment:farmers-walk-handles",
+          "field": "name",
+          "en": "Farmer's walk handles",
+          "de": "Bauerngang-Griffe"
+        },
+        {
+          "target": "equipment:heavy-bag",
+          "field": "name",
+          "en": "Heavy bag",
+          "de": "Boxsack"
+        },
+        {
+          "target": "equipment:hurdle",
+          "field": "name",
+          "en": "Hurdle",
+          "de": "Hürde"
+        },
+        {
+          "target": "equipment:jump-rope",
+          "field": "name",
+          "en": "Jump rope",
+          "de": "Springseil"
+        },
+        {
+          "target": "equipment:keg",
+          "field": "name",
+          "en": "Keg",
+          "de": "Fass"
+        },
+        {
+          "target": "equipment:knee-raise-station",
+          "field": "name",
+          "en": "Knee raise station",
+          "de": "Knieheberstation"
+        }
+      ]
+    },
+    {
+      "id": "sheet-2026-12-04-3",
+      "kind": "entries",
+      "status": "approved",
+      "requestedOn": "2026-12-04",
+      "approvedOn": "2026-12-04",
+      "approval": "User edited and returned tasks/german-review.md ('ok made some changes') in the Claude Code session of 2026-12-04.",
+      "entries": [
+        {
+          "target": "equipment:log",
+          "field": "name",
+          "en": "Log",
+          "de": "Balken"
+        },
+        {
+          "target": "equipment:massage-roller",
+          "field": "name",
+          "en": "Massage roller",
+          "de": "Massageroller"
+        },
+        {
+          "target": "equipment:neck-harness",
+          "field": "name",
+          "en": "Neck harness",
+          "de": "Nackengeschirr"
+        },
+        {
+          "target": "equipment:rickshaw",
+          "field": "name",
+          "en": "Rickshaw",
+          "de": "Rikscha"
+        },
+        {
+          "target": "equipment:roller-skates",
+          "field": "name",
+          "en": "Roller skates",
+          "de": "Rollschuhe"
+        },
+        {
+          "target": "equipment:sandbag",
+          "field": "name",
+          "en": "Sandbag",
+          "de": "Sandsack"
+        },
+        {
+          "target": "equipment:sled",
+          "field": "name",
+          "en": "Sled",
+          "de": "Schlitten"
+        },
+        {
+          "target": "equipment:sledgehammer",
+          "field": "name",
+          "en": "Sledgehammer",
+          "de": "Vorschlaghammer"
+        },
+        {
+          "target": "equipment:stick",
+          "field": "name",
+          "en": "Stick",
+          "de": "Gymnastikstab"
+        },
+        {
+          "target": "equipment:stretching-strap",
+          "field": "name",
+          "en": "Stretching strap",
+          "de": "Dehnungsgurt"
+        }
+      ]
+    },
+    {
+      "id": "sheet-2026-12-04-4",
+      "kind": "entries",
+      "status": "approved",
+      "requestedOn": "2026-12-04",
+      "approvedOn": "2026-12-04",
+      "approval": "User edited and returned tasks/german-review.md ('ok made some changes') in the Claude Code session of 2026-12-04.",
+      "entries": [
+        {
+          "target": "equipment:suspension-trainer",
+          "field": "name",
+          "en": "Suspension trainer",
+          "de": "Schlingentrainer"
+        },
+        {
+          "target": "equipment:tire",
+          "field": "name",
+          "en": "Tire",
+          "de": "Reifen"
+        },
+        {
+          "target": "equipment:trap-bar",
+          "field": "name",
+          "en": "Trap bar",
+          "de": "Trap-Bar"
+        },
+        {
+          "target": "equipment:weight-bench",
+          "field": "name",
+          "en": "Weight bench",
+          "de": "Hantelbank"
+        },
+        {
+          "target": "equipment:weight-plate",
+          "field": "name",
+          "en": "Weight plate",
+          "de": "Hantelscheibe"
+        },
+        {
+          "target": "equipment:wrist-roller",
+          "field": "name",
+          "en": "Wrist roller",
+          "de": "Handgelenkroller"
+        },
+        {
+          "target": "equipment:yoke",
+          "field": "name",
+          "en": "Yoke",
+          "de": "Joch"
+        }
+      ]
+    },
+    {
       "id": "ui-2026-12-04",
       "kind": "ui",
       "status": "approved",

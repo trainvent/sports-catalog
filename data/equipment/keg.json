@@ -4,7 +4,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Keg"
+    "en": "Keg",
+    "de": "Fass"
   },
   "description": {
     "en": "A weighted keg for loading and carrying."

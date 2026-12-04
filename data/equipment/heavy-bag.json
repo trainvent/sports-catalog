@@ -4,7 +4,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Heavy bag"
+    "en": "Heavy bag",
+    "de": "Boxsack"
   },
   "description": {
     "en": "A hanging punching bag."

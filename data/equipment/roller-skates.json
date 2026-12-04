@@ -4,7 +4,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Roller skates"
+    "en": "Roller skates",
+    "de": "Rollschuhe"
   },
   "description": {
     "en": "Skates for roller skating."

@@ -8,7 +8,7 @@ English for that entry. Keep `{placeholders}` in interface text as they are.
 | ID | English | Deutsch |
 |---|---|---|
 | ab-wheel | Ab wheel | Bauchroller |
-| atlas-stone | Atlas stone | Atlas Stone |
+| atlas-stone | Atlas stone | Atlas Stein |
 | axle-bar | Axle bar | Axle-Stange |
 | back-extension-bench | Back extension bench | Hyperextensionbank |
 | balance-board | Balance board | Balance Board |
@@ -17,20 +17,20 @@ English for that entry. Keep `{placeholders}` in interface text as they are.
 | car-deadlift-frame | Car deadlift frame | Auto-Kreuzheben-Gestell |
 | chains | Chains | Ketten |
 | chair | Chair | Stuhl |
-| circus-dumbbell | Circus dumbbell | Circus-Kurzhantel |
+| circus-dumbbell | Circus dumbbell | Zirkus-Kurzhantel |
 | climbing-rope | Climbing rope | Kletterseil |
-| conans-wheel | Conan's wheel | Conan's Wheel |
+| conans-wheel | Conan's wheel | Conan's Rad |
 | cone | Cone | Hütchen |
-| farmers-walk-handles | Farmer's walk handles | Farmer's-Walk-Griffe |
+| farmers-walk-handles | Farmer's walk handles | Bauerngang-Griffe |
 | heavy-bag | Heavy bag | Boxsack |
 | hurdle | Hurdle | Hürde |
 | jump-rope | Jump rope | Springseil |
 | keg | Keg | Fass |
-| knee-raise-station | Knee raise station | Beinheberstation |
-| log | Log | Log |
+| knee-raise-station | Knee raise station | Knieheberstation |
+| log | Log | Balken |
 | massage-roller | Massage roller | Massageroller |
 | neck-harness | Neck harness | Nackengeschirr |
-| rickshaw | Rickshaw | Rickshaw |
+| rickshaw | Rickshaw | Rikscha |
 | roller-skates | Roller skates | Rollschuhe |
 | sandbag | Sandbag | Sandsack |
 | sled | Sled | Schlitten |
@@ -43,4 +43,4 @@ English for that entry. Keep `{placeholders}` in interface text as they are.
 | weight-bench | Weight bench | Hantelbank |
 | weight-plate | Weight plate | Hantelscheibe |
 | wrist-roller | Wrist roller | Handgelenkroller |
-| yoke | Yoke | Yoke |
+| yoke | Yoke | Joch |

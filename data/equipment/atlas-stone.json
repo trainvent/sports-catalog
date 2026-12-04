@@ -4,7 +4,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Atlas stone"
+    "en": "Atlas stone",
+    "de": "Atlas Stein"
   },
   "description": {
     "en": "A round stone for lifting onto a platform or shoulder."

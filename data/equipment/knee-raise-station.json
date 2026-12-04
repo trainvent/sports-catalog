@@ -4,7 +4,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Knee raise station"
+    "en": "Knee raise station",
+    "de": "Knieheberstation"
   },
   "description": {
     "en": "A frame with forearm pads and handles for raising the knees or legs while supported."

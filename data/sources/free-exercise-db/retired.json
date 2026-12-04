@@ -1,1 +1,26 @@
-[]
+[
+  {
+    "sourceId": "Calf_Press_On_The_Leg_Press_Machine",
+    "replacedBy": {
+      "exercises": [
+        "fedb-calf-press"
+      ],
+      "variants": [
+        "fedb-calf-press"
+      ]
+    },
+    "reason": "Same movement and equipment as Calf_Press (calf press on the leg press); consolidated before publication, 2026-12-04."
+  },
+  {
+    "sourceId": "Decline_Smith_Press",
+    "replacedBy": {
+      "exercises": [
+        "fedb-smith-machine-decline-press"
+      ],
+      "variants": [
+        "fedb-smith-machine-decline-press"
+      ]
+    },
+    "reason": "Same movement and equipment as Smith_Machine_Decline_Press; consolidated before publication, 2026-12-04."
+  }
+]

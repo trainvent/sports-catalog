@@ -4,7 +4,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Sandbag"
+    "en": "Sandbag",
+    "de": "Sandsack"
   },
   "description": {
     "en": "A filled bag for lifting, loading and carrying."

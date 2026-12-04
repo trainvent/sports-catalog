@@ -4,7 +4,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Ab wheel"
+    "en": "Ab wheel",
+    "de": "Bauchroller"
   },
   "description": {
     "en": "A wheel with handles rolled out from the knees or feet."

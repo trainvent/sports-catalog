@@ -4,7 +4,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Chair"
+    "en": "Chair",
+    "de": "Stuhl"
   },
   "description": {
     "en": "An ordinary chair."

@@ -4,7 +4,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Axle bar"
+    "en": "Axle bar",
+    "de": "Axle-Stange"
   },
   "description": {
     "en": "A thick, non-rotating bar."

@@ -4,7 +4,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Sled"
+    "en": "Sled",
+    "de": "Schlitten"
   },
   "description": {
     "en": "A weighted sled for pushing or dragging, including push sleds."

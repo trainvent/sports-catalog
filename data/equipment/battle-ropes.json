@@ -4,7 +4,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Battle ropes"
+    "en": "Battle ropes",
+    "de": "Battle Ropes"
   },
   "description": {
     "en": "Heavy ropes anchored in the middle, swung in waves."

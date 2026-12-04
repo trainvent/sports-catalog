@@ -4,7 +4,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Hurdle"
+    "en": "Hurdle",
+    "de": "Hürde"
   },
   "description": {
     "en": "A low hurdle for hops and drills."

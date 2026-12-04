@@ -4,7 +4,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Sledgehammer"
+    "en": "Sledgehammer",
+    "de": "Vorschlaghammer"
   },
   "description": {
     "en": "A heavy hammer for swinging, usually onto a tire."

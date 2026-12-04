@@ -4,7 +4,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Bicycle"
+    "en": "Bicycle",
+    "de": "Fahrrad"
   },
   "description": {
     "en": "A road or outdoor bike."

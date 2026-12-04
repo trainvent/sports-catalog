@@ -4,7 +4,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Trap bar"
+    "en": "Trap bar",
+    "de": "Trap-Bar"
   },
   "description": {
     "en": "A hexagonal bar the lifter stands inside."
