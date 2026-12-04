@@ -3,6 +3,8 @@ import Base from '../../../layouts/Base.astro';
 import Balance from '../../../components/Balance.astro';
 import MuscleMap from '../../../components/MuscleMap.astro';
 import Sources from '../../../components/Sources.astro';
+import AltName from '../../../components/AltName.astro';
+import Name from '../../../components/Name.astro';
 import Text from '../../../components/Text.astro';
 import { LOCALES } from '../../../../../lib/config.ts';
 import { resolveInstructions, resolveMetadata } from '../../../../../lib/model/resolve.ts';
@@ -27,15 +29,17 @@ const enumLabel = (prefix: string, value: string) => (value === 'unknown' || val
 const composites = data.catalog.composites.filter((c) => c.stations.some((s) => s.variantId === variant.id));
 const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 3 });
 const name = localized(locale, variant.name)!.text;
+const variantOf = t(locale, 'variant.of', { exercise: '\u0000' }).split('\u0000');
 ---
-<Base locale={locale} title={name} section="catalogue" noindex={variant.status !== 'active'}>
+<Base locale={locale} title={name} section="catalogue" titleEn={variant.name.en} noindex={variant.status !== 'active'}>
   <div class="detail">
     <article class="stack">
-      <p class="muted"><a href={path(locale, 'exercises', exercise.id)}>{t(locale, 'variant.of', { exercise: localized(locale, exercise.name)!.text })}</a></p>
-      <Text locale={locale} value={variant.name} as="h1" flag />
+      <p class="muted"><a href={path(locale, 'exercises', exercise.id)}>{variantOf[0]}<Name locale={locale} value={exercise.name} />{variantOf[1]}</a></p>
+      <Name locale={locale} value={variant.name} as="h1" flag />
+      <AltName locale={locale} value={variant.name} />
       {variant.status === 'deprecated' && (
         <p class="notice">{t(locale, 'status.deprecated')}. {t(locale, 'status.replacedBy')}:
-          {variant.replacedBy?.map((id, i) => <>{i > 0 && ', '}<a href={path(locale, 'variants', id)}><Text locale={locale} value={data.variants.get(id)?.name} /></a></>)}
+          {variant.replacedBy?.map((id, i) => <>{i > 0 && ', '}<a href={path(locale, 'variants', id)}><Name locale={locale} value={data.variants.get(id)!.name} /></a></>)}
         </p>
       )}
       {variant.reviewStatus === 'unreviewed' && <p class="notice">{t(locale, 'review.unreviewedNote')}</p>}

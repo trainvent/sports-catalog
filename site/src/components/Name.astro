@@ -1,0 +1,18 @@
+---
+import type { LocalizedText } from '../../../lib/model/types.ts';
+import { type Locale } from '../lib/i18n.ts';
+import Text from './Text.astro';
+
+/** An exercise or variant name. On German pages with an approved German name, both are rendered and the name switch picks one. */
+interface Props {
+  locale: Locale;
+  value: LocalizedText;
+  as?: 'span' | 'h1' | 'h3';
+  flag?: boolean;
+}
+const { locale, value, as: Tag = 'span', flag = false } = Astro.props;
+const own = locale === 'en' ? undefined : value[locale];
+---
+{own
+  ? <Tag><span class="n-local">{own}</span><span class="n-en" lang="en">{value.en}</span></Tag>
+  : <Text locale={locale} value={value} as={Tag} flag={flag} />}

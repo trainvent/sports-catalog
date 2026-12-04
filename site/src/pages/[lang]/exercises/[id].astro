@@ -3,6 +3,8 @@ import Base from '../../../layouts/Base.astro';
 import Balance from '../../../components/Balance.astro';
 import MuscleMap from '../../../components/MuscleMap.astro';
 import Sources from '../../../components/Sources.astro';
+import AltName from '../../../components/AltName.astro';
+import Name from '../../../components/Name.astro';
 import Text from '../../../components/Text.astro';
 import { API_BASE, LOCALES } from '../../../../../lib/config.ts';
 import { gripFacet } from '../../../../../lib/export/build.ts';
@@ -29,13 +31,14 @@ const forceText = [force.dynamic ?? 'unknown', ...(force.static === true ? ['sta
 const related = data.related(exercise.id);
 const name = localized(locale, exercise.name)!.text;
 ---
-<Base locale={locale} title={name} description={localized(locale, exercise.description)?.text} section="catalogue" noindex={exercise.status !== 'active'}>
+<Base locale={locale} title={name} description={localized(locale, exercise.description)?.text} section="catalogue" titleEn={exercise.name.en} noindex={exercise.status !== 'active'}>
   <div class="detail">
     <article class="stack">
-      <Text locale={locale} value={exercise.name} as="h1" flag />
+      <Name locale={locale} value={exercise.name} as="h1" flag />
+      <AltName locale={locale} value={exercise.name} />
       {exercise.status === 'deprecated' && (
         <p class="notice">{t(locale, 'status.deprecated')}. {t(locale, 'status.replacedBy')}:
-          {exercise.replacedBy?.map((id, i) => <>{i > 0 && ', '}<a href={path(locale, 'exercises', id)}><Text locale={locale} value={data.exercises.get(id)?.name} /></a></>)}
+          {exercise.replacedBy?.map((id, i) => <>{i > 0 && ', '}<a href={path(locale, 'exercises', id)}><Name locale={locale} value={data.exercises.get(id)!.name} /></a></>)}
         </p>
       )}
       {exercise.reviewStatus === 'unreviewed' && <p class="notice">{t(locale, 'review.unreviewedNote')}</p>}
@@ -59,7 +62,7 @@ const name = localized(locale, exercise.name)!.text;
           }))];
           return (
             <a class="card result" href={path(locale, 'variants', v.id)}>
-              <Text locale={locale} value={v.name} as="h3" />
+              <Name locale={locale} value={v.name} as="h3" />
               <div class="meta">
                 {[
                   v.execution !== 'unknown' && v.execution !== 'inapplicable' ? termLabel(locale, data, v.execution) : null,
@@ -81,7 +84,7 @@ const name = localized(locale, exercise.name)!.text;
           <ul>
             {related.map((r) => (
               <li>
-                <a href={path(locale, 'exercises', r.exercise.id)}><Text locale={locale} value={r.exercise.name} /></a>
+                <a href={path(locale, 'exercises', r.exercise.id)}><Name locale={locale} value={r.exercise.name} /></a>
                 <span class="muted"> · {[
                   r.tags.length ? t(locale, 'exercise.relatedSameTag', { tags: r.tags.map((tag) => termLabel(locale, data, tag)).join(', ') }) : null,
                   r.muscles.length ? t(locale, 'exercise.relatedSameMuscles', { muscles: muscleNames(locale, data, r.muscles) }) : null,

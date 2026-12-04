@@ -1,6 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import MuscleMap from '../../components/MuscleMap.astro';
+import Name from '../../components/Name.astro';
+import NameSwitch from '../../components/NameSwitch.astro';
 import Text from '../../components/Text.astro';
 import { siteData } from '../../lib/catalog.ts';
 import { cardAttributes, filterGroups, searchText } from '../../lib/browse.ts';
@@ -67,16 +69,17 @@ const labels = Object.fromEntries([
         <strong id="result-count" aria-live="polite">{t(locale, 'browse.count', { count: entries.length })}</strong>
         <div class="chips" id="chips"></div>
         <button type="button" class="chip" id="clear" hidden>{t(locale, 'browse.clear')}</button>
+        <NameSwitch locale={locale} />
       </div>
-      {locale !== 'en' && <p class="hint">{t(locale, 'browse.untranslatedNote')}</p>}
+      {locale !== 'en' && <p class="hint n-local">{t(locale, 'browse.untranslatedNote')}</p>}
       <ul class="results" id="results">
         {entries.map((entry) => {
           const equipment = entry.facets.equipment.filter((e) => e !== 'unknown').map((e) => equipmentLabel(locale, data, e));
           const variants = entry.variantIds.length;
           return (
-            <li data-search={searchText(entry)} {...cardAttributes(data, entry)}>
+            <li data-search={searchText(entry)} data-sort-local={entry.name[locale] ?? entry.name.en} data-sort-en={entry.name.en} data-reviewed={String(entry.reviewStatus === 'reviewed')} {...cardAttributes(data, entry)}>
               <a class="card result" href={path(locale, 'exercises', entry.id)}>
-                <Text locale={locale} value={entry.name} as="h3" />
+                <Name locale={locale} value={entry.name} as="h3" />
                 <div class="meta">
                   {variants === 1 ? t(locale, 'browse.variant') : t(locale, 'browse.variants', { count: variants })}
                   {equipment.length > 0 && ` · ${equipment.join(', ')}`}

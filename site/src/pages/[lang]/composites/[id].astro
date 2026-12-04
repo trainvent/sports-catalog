@@ -1,5 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import Name from '../../../components/Name.astro';
 import Text from '../../../components/Text.astro';
 import { LOCALES } from '../../../../../lib/config.ts';
 import { siteData } from '../../../lib/catalog.ts';
@@ -25,7 +26,7 @@ const composite = data.composites.get(Astro.params.id!)!;
     <ol class="variant-list">
       {composite.stations.map((s) => (
         <li class="card">
-          <a href={path(locale, 'variants', s.variantId)}><Text locale={locale} value={data.variants.get(s.variantId)!.name} /></a>
+          <a href={path(locale, 'variants', s.variantId)}><Name locale={locale} value={data.variants.get(s.variantId)!.name} /></a>
           <span class="muted"> · <a href={path(locale, 'setups', s.setupId)}><Text locale={locale} value={data.setups.get(s.setupId)!.name} /></a></span>
           <div class="meta">{t(locale, 'composite.work', { seconds: s.workSeconds })} · {t(locale, 'composite.rest', { seconds: s.restSeconds })}</div>
           <Text locale={locale} value={s.repetitionRule} as="p" />

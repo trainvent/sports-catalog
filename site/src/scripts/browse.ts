@@ -1,3 +1,5 @@
+import { nameMode } from './names.ts';
+
 const GROUPS = ['equipment', 'force', 'level', 'execution', 'range', 'grip', 'resistance', 'review'] as const;
 
 interface State {
@@ -137,6 +139,18 @@ export function initBrowse() {
     sidebar.dataset.collapsed = String(!collapsed);
     toggle.setAttribute('aria-expanded', String(collapsed));
   });
+
+  const list = document.getElementById('results')!;
+  const collator = new Intl.Collator(document.documentElement.lang);
+  const sortBy = (mode: 'local' | 'en') => {
+    const key = mode === 'en' ? 'sortEn' : 'sortLocal';
+    const sorted = cards.slice().sort(
+      (a, b) => Number(b.dataset.reviewed === 'true') - Number(a.dataset.reviewed === 'true') || collator.compare(a.dataset[key] ?? '', b.dataset[key] ?? ''),
+    );
+    list.append(...sorted);
+  };
+  document.addEventListener('namechange', (event) => sortBy((event as CustomEvent<'local' | 'en'>).detail));
+  if (nameMode() === 'en') sortBy('en');
 
   syncInputs();
   render();

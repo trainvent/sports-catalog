@@ -1,0 +1,18 @@
+---
+import type { LocalizedText } from '../../../lib/model/types.ts';
+import { t, type Locale } from '../lib/i18n.ts';
+
+/** The other-language name under a detail page title, so either name can be looked up. */
+interface Props {
+  locale: Locale;
+  value: LocalizedText;
+}
+const { locale, value } = Astro.props;
+const own = locale === 'en' ? undefined : value[locale];
+---
+{own && own !== value.en && (
+  <p class="muted alt-name">
+    <span class="n-local">{t(locale, 'names.altEnglish', { name: '' })}<span lang="en">{value.en}</span></span>
+    <span class="n-en">{t(locale, 'names.altGerman', { name: '' })}<span lang={locale}>{own}</span></span>
+  </p>
+)}

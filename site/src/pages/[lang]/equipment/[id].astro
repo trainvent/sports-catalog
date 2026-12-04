@@ -1,5 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import Name from '../../../components/Name.astro';
 import Text from '../../../components/Text.astro';
 import { LOCALES } from '../../../../../lib/config.ts';
 import { siteData } from '../../../lib/catalog.ts';
@@ -25,6 +26,6 @@ const variants = sortByName(locale, [...new Set(setups.flatMap((s) => data.varia
       {setups.map((s) => <li><a href={path(locale, 'setups', s.id)}><Text locale={locale} value={s.name} /></a> <span class="muted">· {resistanceLabel(locale, data, s.resistance)}</span></li>)}
     </ul>
     <h2>{t(locale, 'equipment.variants')} <span class="muted">({variants.length})</span></h2>
-    <ul>{variants.map((v) => <li><a href={path(locale, 'variants', v.id)}><Text locale={locale} value={v.name} /></a></li>)}</ul>
+    <ul>{variants.map((v) => <li><a href={path(locale, 'variants', v.id)}><Name locale={locale} value={v.name} /></a></li>)}</ul>
   </article>
 </Base>

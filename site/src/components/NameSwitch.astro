@@ -1,0 +1,19 @@
+---
+import { t, type Locale } from '../lib/i18n.ts';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+---
+{locale !== 'en' && (
+  <div class="name-switch" role="group" aria-label={t(locale, 'names.label')}>
+    <span class="muted">{t(locale, 'names.label')}:</span>
+    <button type="button" data-names="local">{t(locale, 'names.german')}</button>
+    <button type="button" data-names="en">{t(locale, 'names.english')}</button>
+  </div>
+)}
+<script>
+  import { initNameSwitch } from '../scripts/names.ts';
+  initNameSwitch();
+</script>

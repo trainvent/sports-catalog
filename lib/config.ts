@@ -33,3 +33,6 @@ export const HCAPTCHA_SCRIPT_URL = 'https://js.hcaptcha.com/1/api.js';
 
 /** Legal operator for the imprint; null until provided, which blocks launch. */
 export const OPERATOR: { name: string; address: string[]; email: string } | null = null;
+
+/** localStorage key for the German site's exercise-name language ('en' or absent). */
+export const NAME_PREFERENCE_KEY = 'sports-catalog:exercise-names';

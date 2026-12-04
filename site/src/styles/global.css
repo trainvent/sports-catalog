@@ -80,6 +80,13 @@ dl.facts dd { margin: 0; }
 .sidebar summary { cursor: pointer; font-weight: 600; }
 .sidebar fieldset { border: 0; margin: 0.4rem 0 0; padding: 0; }
 .sidebar label { display: flex; gap: 0.45rem; align-items: baseline; font-size: 0.95rem; }
+.n-en { display: none; }
+html[data-names='en'] .n-local { display: none; }
+html[data-names='en'] .n-en { display: inline; }
+.alt-name { margin-top: -0.4rem; }
+.name-switch { display: flex; gap: 0.35rem; align-items: center; font-size: 0.9rem; margin-left: auto; }
+.name-switch button { font: inherit; border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 6px; padding: 0.1rem 0.55rem; cursor: pointer; }
+.name-switch button[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
 .muscle-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 0.5rem; }
 fieldset.field { border: 0; padding: 0; margin: 0 0 1rem; }
 .table-scroll { overflow-x: auto; }

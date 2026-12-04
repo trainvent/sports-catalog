@@ -21,6 +21,7 @@
 - Pullups = ordinary pull-up (standard range); chest-to-bar is the harder range.
 - Bar muscle-up: strict, overhand. Sports entries grouped where the movement is obvious.
 - German batches 1 and 2 (all nineteen core names) approved.
+- German pages show German exercise names by default, with a switch to English names (2026-12-04).
 
 ## Checks run
 

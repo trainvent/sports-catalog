@@ -177,5 +177,10 @@
   "privacy.suggestionsText": "Suggestions are stored in a private repository for review. An optional email address is stored separately, used only for a possible reply and deleted no later than 30 days after submission. hCaptcha is used to prevent abuse.",
   "exercise.tags": "Tags",
   "browse.untranslatedNote": "Names without a translation are shown in English.",
-  "browse.countOne": "1 exercise"
+  "browse.countOne": "1 exercise",
+  "names.label": "Exercise names",
+  "names.german": "German",
+  "names.english": "English",
+  "names.altEnglish": "English: {name}",
+  "names.altGerman": "German: {name}"
 }

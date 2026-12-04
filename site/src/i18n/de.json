@@ -177,5 +177,10 @@
   "privacy.suggestionsText": "Vorschläge werden zur Prüfung in einem privaten Repository gespeichert. Eine freiwillig angegebene E-Mail-Adresse wird getrennt davon gespeichert, nur für eine mögliche Antwort genutzt und spätestens 30 Tage nach dem Absenden gelöscht. Zum Schutz vor Missbrauch wird hCaptcha verwendet.",
   "exercise.tags": "Tags",
   "browse.untranslatedNote": "Namen ohne Übersetzung werden auf Englisch angezeigt.",
-  "browse.countOne": "1 Übung"
+  "browse.countOne": "1 Übung",
+  "names.label": "Übungsnamen",
+  "names.german": "Deutsch",
+  "names.english": "Englisch",
+  "names.altEnglish": "Englisch: {name}",
+  "names.altGerman": "Deutsch: {name}"
 }

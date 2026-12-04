@@ -740,6 +740,13 @@ available and its ID stable; do not silently substitute English and make it appe
 translated. Preserve original-language source text separately for reference and
 curation. Translation completeness must not block importing the whole dataset.
 
+Exercise-name language (decided 2026-12-04): German pages show approved German
+exercise and variant names by default. A switch, remembered on the device, shows
+the English names instead, because German exercise terms are often hard to search
+for. Detail pages show the other-language name beneath the title when both exist.
+Equipment, muscle and interface text stay German, search matches either name, and
+approved German core names remain a launch requirement.
+
 - Browse and search exercises by translated name and aliases.
 - Filter by equipment, execution, range, grip, resistance-device/effect, force, level and muscles.
 - Open an exercise page showing its shared description and available variants.

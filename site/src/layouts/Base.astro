@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { LOCALES, PUBLIC_REPOSITORY_URL, SPORTS_SITE_URL } from '../../../lib/config.ts';
+import { LOCALES, NAME_PREFERENCE_KEY, PUBLIC_REPOSITORY_URL, SPORTS_SITE_URL } from '../../../lib/config.ts';
 import { absolute, otherLocalePath, path, t, type Locale } from '../lib/i18n.ts';
 
 interface Props {
@@ -9,8 +9,10 @@ interface Props {
   description?: string;
   section?: 'catalogue' | 'equipment' | 'api' | 'contribute';
   noindex?: boolean;
+  /** English exercise or variant name, for the German site's name switch. */
+  titleEn?: string;
 }
-const { locale, title, description, section, noindex } = Astro.props;
+const { locale, title, description, section, noindex, titleEn } = Astro.props;
 const current = Astro.url.pathname;
 const nav = [
   { key: 'catalogue', href: path(locale), label: t(locale, 'nav.catalogue') },
@@ -19,13 +21,25 @@ const nav = [
   { key: 'contribute', href: path(locale, 'contribute'), label: t(locale, 'nav.contribute') },
 ] as const;
 const siteName = t(locale, 'site.name');
+const fullTitle = (name: string) => (name === siteName ? name : `${name} · ${siteName}`);
+const switchable = locale !== 'en' && titleEn !== undefined && titleEn !== title;
 ---
 <!doctype html>
-<html lang={locale}>
+<html lang={locale} data-title-local={switchable ? fullTitle(title) : undefined} data-title-en={switchable ? fullTitle(titleEn!) : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title === siteName ? title : `${title} · ${siteName}`}</title>
+    <title>{fullTitle(title)}</title>
+    {locale !== 'en' && (
+      <script is:inline define:vars={{ key: NAME_PREFERENCE_KEY }}>
+        try {
+          if (localStorage.getItem(key) === 'en') {
+            document.documentElement.dataset.names = 'en';
+            if (document.documentElement.dataset.titleEn) document.title = document.documentElement.dataset.titleEn;
+          }
+        } catch {}
+      </script>
+    )}
     {description && <meta name="description" content={description} />}
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={absolute(current)} />
