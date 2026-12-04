@@ -5,8 +5,8 @@ needs a decision or credentials from the maintainer:
 
 1. Reviewed privacy text. The imprint uses `OPERATOR` in `lib/config.ts`; keep it
    in step with https://next.trainvent.com/de/imprint/.
-2. Production hCaptcha sitekey in `lib/config.ts` and `wrangler.jsonc`, and the
-   secret via `wrangler secret put HCAPTCHA_SECRET`.
+2. The hCaptcha secret for the production sitekey, via
+   `wrangler secret put HCAPTCHA_SECRET`.
 3. GitHub App ID, installation ID and private triage repository (`vars`), plus
    `wrangler secret put GITHUB_APP_PRIVATE_KEY` (PKCS#8).
 4. Cloudflare Access application for `trnvnt.com/api/admin*`; `ACCESS_TEAM_DOMAIN`,

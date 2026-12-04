@@ -26,9 +26,9 @@ export const MAX_STATIC_ASSET_BYTES = 25 * 1024 * 1024;
 
 export const SUPPORTED_READ_METHODS = ['GET', 'HEAD', 'OPTIONS'] as const;
 
-// hCaptcha's public test sitekey; the production sitekey is a launch blocker.
+// hCaptcha's public test sitekey, used by the tests.
 export const HCAPTCHA_TEST_SITEKEY = '10000000-ffff-ffff-ffff-000000000001';
-export const HCAPTCHA_SITEKEY = HCAPTCHA_TEST_SITEKEY;
+export const HCAPTCHA_SITEKEY: string = '81967706-0a96-437e-ab8e-a0e2945eecd6';
 export const HCAPTCHA_SCRIPT_URL = 'https://js.hcaptcha.com/1/api.js';
 
 export interface Operator {
