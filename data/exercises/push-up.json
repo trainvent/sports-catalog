@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "push-up",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Push-up"
+  },
+  "description": {
+    "en": "From a plank on the hands and toes, lowering the chest to the floor by bending the elbows and pushing back up."
+  },
+  "balance": null,
+  "static": false,
+  "sources": []
+}

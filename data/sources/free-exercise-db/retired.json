@@ -4150,5 +4150,521 @@
       ]
     },
     "reason": "Merged into incline-shoulder-raise / incline-shoulder-raise; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Pushups",
+    "replacedBy": {
+      "exercises": [
+        "push-up"
+      ],
+      "variants": [
+        "push-up"
+      ]
+    },
+    "reason": "Merged into push-up / push-up; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Suspended_Push-Up",
+    "replacedBy": {
+      "exercises": [
+        "push-up"
+      ],
+      "variants": [
+        "push-up"
+      ]
+    },
+    "reason": "Merged into push-up / push-up; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Push-Up_Wide",
+    "replacedBy": {
+      "exercises": [
+        "push-up"
+      ],
+      "variants": [
+        "push-up-wide"
+      ]
+    },
+    "reason": "Merged into push-up / push-up-wide; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Push-Ups_-_Close_Triceps_Position",
+    "replacedBy": {
+      "exercises": [
+        "push-up"
+      ],
+      "variants": [
+        "push-up-close"
+      ]
+    },
+    "reason": "Merged into push-up / push-up-close; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Close-Grip_Push-Up_off_of_a_Dumbbell",
+    "replacedBy": {
+      "exercises": [
+        "push-up"
+      ],
+      "variants": [
+        "push-up-close"
+      ]
+    },
+    "reason": "Merged into push-up / push-up-close; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Incline_Push-Up",
+    "replacedBy": {
+      "exercises": [
+        "push-up"
+      ],
+      "variants": [
+        "push-up-incline"
+      ]
+    },
+    "reason": "Merged into push-up / push-up-incline; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Incline_Push-Up_Medium",
+    "replacedBy": {
+      "exercises": [
+        "push-up"
+      ],
+      "variants": [
+        "push-up-incline"
+      ]
+    },
+    "reason": "Merged into push-up / push-up-incline; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Incline_Push-Up_Close-Grip",
+    "replacedBy": {
+      "exercises": [
+        "push-up"
+      ],
+      "variants": [
+        "push-up-incline-close"
+      ]
+    },
+    "reason": "Merged into push-up / push-up-incline-close; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Incline_Push-Up_Wide",
+    "replacedBy": {
+      "exercises": [
+        "push-up"
+      ],
+      "variants": [
+        "push-up-incline-wide"
+      ]
+    },
+    "reason": "Merged into push-up / push-up-incline-wide; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Incline_Push-Up_Reverse_Grip",
+    "replacedBy": {
+      "exercises": [
+        "push-up"
+      ],
+      "variants": [
+        "push-up-incline-reverse-grip"
+      ]
+    },
+    "reason": "Merged into push-up / push-up-incline-reverse-grip; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Decline_Push-Up",
+    "replacedBy": {
+      "exercises": [
+        "push-up"
+      ],
+      "variants": [
+        "push-up-decline"
+      ]
+    },
+    "reason": "Merged into push-up / push-up-decline; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Push-Ups_With_Feet_Elevated",
+    "replacedBy": {
+      "exercises": [
+        "push-up"
+      ],
+      "variants": [
+        "push-up-decline"
+      ]
+    },
+    "reason": "Merged into push-up / push-up-decline; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Push-Ups_With_Feet_On_An_Exercise_Ball",
+    "replacedBy": {
+      "exercises": [
+        "push-up"
+      ],
+      "variants": [
+        "push-up-decline"
+      ]
+    },
+    "reason": "Merged into push-up / push-up-decline; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Single-Arm_Push-Up",
+    "replacedBy": {
+      "exercises": [
+        "push-up"
+      ],
+      "variants": [
+        "push-up-one-arm"
+      ]
+    },
+    "reason": "Merged into push-up / push-up-one-arm; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Plyo_Push-up",
+    "replacedBy": {
+      "exercises": [
+        "push-up"
+      ],
+      "variants": [
+        "push-up-plyometric"
+      ]
+    },
+    "reason": "Merged into push-up / push-up-plyometric; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Plyo_Kettlebell_Pushups",
+    "replacedBy": {
+      "exercises": [
+        "push-up"
+      ],
+      "variants": [
+        "push-up-plyometric"
+      ]
+    },
+    "reason": "Merged into push-up / push-up-plyometric; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Dumbbell_Lunges",
+    "replacedBy": {
+      "exercises": [
+        "lunge"
+      ],
+      "variants": [
+        "lunge"
+      ]
+    },
+    "reason": "Merged into lunge / lunge; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Barbell_Lunge",
+    "replacedBy": {
+      "exercises": [
+        "lunge"
+      ],
+      "variants": [
+        "lunge"
+      ]
+    },
+    "reason": "Merged into lunge / lunge; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Barbell_Walking_Lunge",
+    "replacedBy": {
+      "exercises": [
+        "lunge"
+      ],
+      "variants": [
+        "lunge-walking"
+      ]
+    },
+    "reason": "Merged into lunge / lunge-walking; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Bodyweight_Walking_Lunge",
+    "replacedBy": {
+      "exercises": [
+        "lunge"
+      ],
+      "variants": [
+        "lunge-walking"
+      ]
+    },
+    "reason": "Merged into lunge / lunge-walking; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Dumbbell_Rear_Lunge",
+    "replacedBy": {
+      "exercises": [
+        "lunge"
+      ],
+      "variants": [
+        "lunge-reverse"
+      ]
+    },
+    "reason": "Merged into lunge / lunge-reverse; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Elevated_Back_Lunge",
+    "replacedBy": {
+      "exercises": [
+        "lunge"
+      ],
+      "variants": [
+        "lunge-reverse-deficit"
+      ]
+    },
+    "reason": "Merged into lunge / lunge-reverse-deficit; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Barbell_Shrug",
+    "replacedBy": {
+      "exercises": [
+        "shrug"
+      ],
+      "variants": [
+        "shrug"
+      ]
+    },
+    "reason": "Merged into shrug / shrug; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Dumbbell_Shrug",
+    "replacedBy": {
+      "exercises": [
+        "shrug"
+      ],
+      "variants": [
+        "shrug"
+      ]
+    },
+    "reason": "Merged into shrug / shrug; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Cable_Shrugs",
+    "replacedBy": {
+      "exercises": [
+        "shrug"
+      ],
+      "variants": [
+        "shrug"
+      ]
+    },
+    "reason": "Merged into shrug / shrug; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Calf-Machine_Shoulder_Shrug",
+    "replacedBy": {
+      "exercises": [
+        "shrug"
+      ],
+      "variants": [
+        "shrug"
+      ]
+    },
+    "reason": "Merged into shrug / shrug; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Leverage_Shrug",
+    "replacedBy": {
+      "exercises": [
+        "shrug"
+      ],
+      "variants": [
+        "shrug"
+      ]
+    },
+    "reason": "Merged into shrug / shrug; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Barbell_Shrug_Behind_The_Back",
+    "replacedBy": {
+      "exercises": [
+        "shrug"
+      ],
+      "variants": [
+        "shrug-behind-back"
+      ]
+    },
+    "reason": "Merged into shrug / shrug-behind-back; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Smith_Machine_Behind_the_Back_Shrug",
+    "replacedBy": {
+      "exercises": [
+        "shrug"
+      ],
+      "variants": [
+        "shrug-behind-back"
+      ]
+    },
+    "reason": "Merged into shrug / shrug-behind-back; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Wide-Grip_Lat_Pulldown",
+    "replacedBy": {
+      "exercises": [
+        "lat-pulldown"
+      ],
+      "variants": [
+        "lat-pulldown"
+      ]
+    },
+    "reason": "Merged into lat-pulldown / lat-pulldown; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Close-Grip_Front_Lat_Pulldown",
+    "replacedBy": {
+      "exercises": [
+        "lat-pulldown"
+      ],
+      "variants": [
+        "lat-pulldown-close"
+      ]
+    },
+    "reason": "Merged into lat-pulldown / lat-pulldown-close; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "V-Bar_Pulldown",
+    "replacedBy": {
+      "exercises": [
+        "lat-pulldown"
+      ],
+      "variants": [
+        "lat-pulldown-neutral"
+      ]
+    },
+    "reason": "Merged into lat-pulldown / lat-pulldown-neutral; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Underhand_Cable_Pulldowns",
+    "replacedBy": {
+      "exercises": [
+        "lat-pulldown"
+      ],
+      "variants": [
+        "lat-pulldown-underhand"
+      ]
+    },
+    "reason": "Merged into lat-pulldown / lat-pulldown-underhand; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Wide-Grip_Pulldown_Behind_The_Neck",
+    "replacedBy": {
+      "exercises": [
+        "lat-pulldown"
+      ],
+      "variants": [
+        "lat-pulldown-behind-neck"
+      ]
+    },
+    "reason": "Merged into lat-pulldown / lat-pulldown-behind-neck; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "One_Arm_Lat_Pulldown",
+    "replacedBy": {
+      "exercises": [
+        "lat-pulldown"
+      ],
+      "variants": [
+        "lat-pulldown-one-arm"
+      ]
+    },
+    "reason": "Merged into lat-pulldown / lat-pulldown-one-arm; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Full_Range-Of-Motion_Lat_Pulldown",
+    "replacedBy": {
+      "exercises": [
+        "lat-pulldown"
+      ],
+      "variants": [
+        "lat-pulldown-crossed"
+      ]
+    },
+    "reason": "Merged into lat-pulldown / lat-pulldown-crossed; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Straight-Arm_Pulldown",
+    "replacedBy": {
+      "exercises": [
+        "straight-arm-pulldown"
+      ],
+      "variants": [
+        "straight-arm-pulldown"
+      ]
+    },
+    "reason": "Merged into straight-arm-pulldown / straight-arm-pulldown; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Rope_Straight-Arm_Pulldown",
+    "replacedBy": {
+      "exercises": [
+        "straight-arm-pulldown"
+      ],
+      "variants": [
+        "straight-arm-pulldown-rope"
+      ]
+    },
+    "reason": "Merged into straight-arm-pulldown / straight-arm-pulldown-rope; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Straight-Arm_Dumbbell_Pullover",
+    "replacedBy": {
+      "exercises": [
+        "pullover"
+      ],
+      "variants": [
+        "pullover"
+      ]
+    },
+    "reason": "Merged into pullover / pullover; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Bent-Arm_Barbell_Pullover",
+    "replacedBy": {
+      "exercises": [
+        "pullover"
+      ],
+      "variants": [
+        "pullover-bent-arm"
+      ]
+    },
+    "reason": "Merged into pullover / pullover-bent-arm; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Bent-Arm_Dumbbell_Pullover",
+    "replacedBy": {
+      "exercises": [
+        "pullover"
+      ],
+      "variants": [
+        "pullover-bent-arm"
+      ]
+    },
+    "reason": "Merged into pullover / pullover-bent-arm; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Wide-Grip_Decline_Barbell_Pullover",
+    "replacedBy": {
+      "exercises": [
+        "pullover"
+      ],
+      "variants": [
+        "pullover-decline"
+      ]
+    },
+    "reason": "Merged into pullover / pullover-decline; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Cable_Incline_Pushdown",
+    "replacedBy": {
+      "exercises": [
+        "pullover"
+      ],
+      "variants": [
+        "pullover-cable"
+      ]
+    },
+    "reason": "Merged into pullover / pullover-cable; user-approved family plan 2026-12-04, awaiting review."
   }
 ]

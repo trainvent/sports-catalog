@@ -1,0 +1,50 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "push-up-incline-close",
+  "exerciseId": "push-up",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Incline close-grip push-up"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "description": {
+    "en": "Hands raised and close together."
+  },
+  "primaryMuscles": [
+    "triceps"
+  ],
+  "secondaryMuscles": [
+    "chest",
+    "shoulders"
+  ],
+  "instructions": {
+    "en": [
+      "Stand facing a Smith machine bar or sturdy elevated platform at an appropriate height.",
+      "Place your hands next to one another on the bar.",
+      "Position your feet back from the bar with arms and body straight. This will be your starting position.",
+      "Keeping your body straight, lower your chest to the bar by bending the arms.",
+      "Return to the starting position by extending the elbows, pressing yourself back up."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "source-body-only",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Incline_Push-Up_Close-Grip",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into push-up-incline-close (user-approved family plan); awaiting review."
+    }
+  ]
+}

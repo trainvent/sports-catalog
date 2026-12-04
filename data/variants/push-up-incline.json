@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "push-up-incline",
+  "exerciseId": "push-up",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Incline push-up"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "description": {
+    "en": "Hands raised on a bench or bar."
+  },
+  "primaryMuscles": [
+    "chest"
+  ],
+  "secondaryMuscles": [
+    "shoulders",
+    "triceps"
+  ],
+  "instructions": {
+    "en": [
+      "Stand facing bench or sturdy elevated platform. Place hands on edge of bench or platform, slightly wider than shoulder width.",
+      "Position forefoot back from bench or platform with arms and body straight. Arms should be perpendicular to body. Keeping body straight, lower chest to edge of box or platform by bending arms.",
+      "Push body up until arms are extended. Repeat."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "source-body-only",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Incline_Push-Up",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into push-up-incline (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Incline_Push-Up_Medium",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into push-up-incline (user-approved family plan); awaiting review."
+    }
+  ]
+}

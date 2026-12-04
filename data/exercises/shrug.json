@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "shrug",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Shrug"
+  },
+  "description": {
+    "en": "Raising the shoulders towards the ears with straight arms and lowering them again."
+  },
+  "balance": null,
+  "static": false,
+  "sources": []
+}

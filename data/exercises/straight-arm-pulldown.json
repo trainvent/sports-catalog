@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "straight-arm-pulldown",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Straight-arm pulldown"
+  },
+  "description": {
+    "en": "Standing at a high pulley, pulling the bar or rope down to the thighs with straight arms."
+  },
+  "balance": null,
+  "static": false,
+  "sources": []
+}

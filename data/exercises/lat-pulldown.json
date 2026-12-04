@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "lat-pulldown",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Lat pulldown"
+  },
+  "description": {
+    "en": "Seated at a high pulley, pulling the bar down to the upper chest."
+  },
+  "balance": null,
+  "static": false,
+  "sources": []
+}

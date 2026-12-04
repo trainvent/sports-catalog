@@ -1,0 +1,69 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "push-up-decline",
+  "exerciseId": "push-up",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Decline push-up"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "description": {
+    "en": "Feet raised on a bench or ball."
+  },
+  "primaryMuscles": [
+    "chest"
+  ],
+  "secondaryMuscles": [
+    "shoulders",
+    "triceps"
+  ],
+  "instructions": {
+    "en": [
+      "Lie on the floor face down and place your hands about 36 inches apart while holding your torso up at arms length. Move your feet up to a box or bench. This will be your starting position.",
+      "Next, lower yourself downward until your chest almost touches the floor as you inhale.",
+      "Now breathe out and press your upper body back up to the starting position while squeezing your chest.",
+      "After a brief pause at the top contracted position, you can begin to lower yourself downward again for as many repetitions as needed."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "weight-bench",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "setupId": "source-body-only",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "setupId": "source-exercise-ball",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Decline_Push-Up",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into push-up-decline (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Push-Ups_With_Feet_Elevated",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into push-up-decline (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Push-Ups_With_Feet_On_An_Exercise_Ball",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into push-up-decline (user-approved family plan); awaiting review."
+    }
+  ]
+}

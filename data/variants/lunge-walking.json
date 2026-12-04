@@ -1,0 +1,60 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "lunge-walking",
+  "exerciseId": "lunge",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Walking lunge"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "description": {
+    "en": "Stepping forward with each repetition, alternating legs."
+  },
+  "primaryMuscles": [
+    "quadriceps"
+  ],
+  "secondaryMuscles": [
+    "calves",
+    "glutes",
+    "hamstrings"
+  ],
+  "instructions": {
+    "en": [
+      "Begin standing with your feet shoulder width apart and a barbell across your upper back.",
+      "Step forward with one leg, flexing the knees to drop your hips. Descend until your rear knee nearly touches the ground. Your posture should remain upright, and your front knee should stay above the front foot.",
+      "Drive through the heel of your lead foot and extend both knees to raise yourself back up.",
+      "Step forward with your rear foot, repeating the lunge on the opposite leg."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "source-barbell",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "setupId": "no-equipment",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Barbell_Walking_Lunge",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into lunge-walking (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Bodyweight_Walking_Lunge",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into lunge-walking (user-approved family plan); awaiting review."
+    }
+  ]
+}

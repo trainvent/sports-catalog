@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "lunge",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Lunge"
+  },
+  "description": {
+    "en": "Stepping forward or back into a split stance, lowering the back knee towards the floor and pushing back up."
+  },
+  "balance": null,
+  "static": false,
+  "sources": []
+}
