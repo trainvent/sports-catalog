@@ -57,11 +57,17 @@ async function build(): Promise<SiteData> {
   const terms = new Map<string, Term>([...v.executions, ...v.ranges, ...v.tags, ...v.muscles, ...v.regions].map((term) => [term.id, term]));
   const facets = new Map(index.map((entry) => [entry.id, entry.facets]));
 
-  /** Derived from explicit tags and resolved primary muscles; never a progression. */
+  const known = (values: string[]) => values.filter((v) => v !== 'unknown' && v !== 'none');
+  const overlap = (own: Set<string>, other: string[]) => other.filter((v) => own.has(v)).length;
+
+  /** Candidates share explicit tags or primary muscles; similar names, equipment and secondary muscles rank first. Never a progression. */
   function related(exerciseId: string): Related[] {
     const own = facets.get(exerciseId)!;
     const ownTags = new Set(own.tags);
     const ownMuscles = new Set(own.primaryMuscles.filter((m) => m !== 'unknown'));
+    const ownWords = new Set(nameWords(exercises.get(exerciseId)!.name.en));
+    const ownEquipment = new Set(known(own.equipment));
+    const ownSecondary = new Set(known(own.secondaryMuscles));
     const scored: (Related & { score: number })[] = [];
     for (const entry of index) {
       if (entry.id === exerciseId || entry.status !== 'active') continue;
@@ -70,7 +76,13 @@ async function build(): Promise<SiteData> {
       const sameMuscles = ownMuscles.size > 0 && primary.length === ownMuscles.size && primary.every((m) => ownMuscles.has(m));
       if (!tags.length && !sameMuscles) continue;
       const exercise = exercises.get(entry.id)!;
-      const score = tags.length * 2 + (sameMuscles ? 3 : 0) + (exercise.reviewStatus === 'reviewed' ? 1 : 0);
+      const score =
+        tags.length * 2 +
+        (sameMuscles ? 3 : 0) +
+        (exercise.reviewStatus === 'reviewed' ? 1 : 0) +
+        overlap(ownWords, nameWords(exercise.name.en)) * 3 +
+        overlap(ownEquipment, known(entry.facets.equipment)) * 2 +
+        overlap(ownSecondary, known(entry.facets.secondaryMuscles));
       scored.push({ exercise, tags, muscles: sameMuscles ? primary : [], score });
     }
     return scored
@@ -79,4 +91,16 @@ async function build(): Promise<SiteData> {
   }
 
   return { catalog, exercises, variants, setups, equipment, composites, variantsByExercise, variantsBySetup, setupsByEquipment, index, assumptions, terms, related };
+}
+
+const STOP_WORDS = new Set(['with', 'the', 'and', 'on', 'to', 'a', 'of', 'in', 'one', 'arm', 'leg', 'alternating', 'single']);
+
+/** Lower-case word stems of an English name, for ranking related exercises. */
+function nameWords(name: string): string[] {
+  return name
+    .toLowerCase()
+    .replace(/-/g, '')
+    .split(/[^a-z0-9]+/)
+    .map((w) => w.replace(/s$/, ''))
+    .filter((w) => w.length > 2 && !STOP_WORDS.has(w));
 }

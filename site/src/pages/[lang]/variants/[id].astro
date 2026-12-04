@@ -24,11 +24,19 @@ const meta = resolveMetadata(exercise, variant);
 const instructions = localizedList(locale, resolveInstructions(exercise, variant).value ?? undefined);
 const primary = meta.primaryMuscles.value;
 const secondary = meta.secondaryMuscles.value;
-const known = (value: string) => value !== 'unknown';
+const known = (value: string) => value !== 'unknown' && value !== 'inapplicable';
 const enumLabel = (prefix: string, value: string) => (value === 'unknown' || value === 'inapplicable' ? t(locale, value) : t(locale, `${prefix}.${value}` as Key));
 const composites = data.catalog.composites.filter((c) => c.stations.some((s) => s.variantId === variant.id));
 const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 3 });
 const name = localized(locale, variant.name)!.text;
+const rows = variant.setups.map((pair) => ({
+  pair,
+  setup: data.setups.get(pair.setupId)!,
+  assumption: data.assumptions.get(`${variant.id}|${pair.setupId}`),
+}));
+const showResistance = rows.some((r) => r.setup.resistance !== 'unknown');
+const showDifficulty = rows.some((r) => r.assumption?.defaultDifficulty != null);
+const showWeightFactor = rows.some((r) => r.assumption?.weightFactor != null);
 const variantOf = t(locale, 'variant.of', { exercise: '\u0000' }).split('\u0000');
 ---
 <Base locale={locale} title={name} section="catalogue" titleEn={variant.name.en} noindex={variant.status !== 'active'}>
@@ -43,45 +51,47 @@ const variantOf = t(locale, 'variant.of', { exercise: '\u0000' }).split('\u0000'
         </p>
       )}
       {variant.reviewStatus === 'unreviewed' && <p class="notice">{t(locale, 'review.unreviewedNote')}</p>}
-      <Text locale={locale} value={variant.description} as="p" flag />
+      <Text locale={locale} value={variant.description} as="p" />
       <dl class="facts">
-        <dt>{t(locale, 'variant.execution')}</dt><dd>{termLabel(locale, data, variant.execution)}</dd>
-        <dt>{t(locale, 'variant.range')}</dt><dd>{termLabel(locale, data, variant.range)}{known(variant.range) && variant.range !== 'inapplicable' && <span class="muted"> – <Text locale={locale} value={data.terms.get(variant.range)?.description} /></span>}</dd>
-        <dt>{t(locale, 'variant.grip')}</dt><dd>{gripLabel(locale, variant.grip)}</dd>
-        <dt>{t(locale, 'variant.level')}</dt><dd>{levelLabel(locale, meta.level.value)}</dd>
-        <dt>{t(locale, 'variant.unit')}</dt><dd>{enumLabel('unit', variant.unit)}</dd>
-        <dt>{t(locale, 'variant.count')}</dt><dd>{enumLabel('count', variant.countBasis)}</dd>
-        <dt>{t(locale, 'variant.load')}</dt><dd>{enumLabel('load', variant.loadConvention)}</dd>
-        <dt>{t(locale, 'exercise.balance')}</dt><dd><Balance locale={locale} balance={meta.balance.value} /></dd>
+        {known(variant.execution) && <><dt>{t(locale, 'variant.execution')}</dt><dd>{termLabel(locale, data, variant.execution)}</dd></>}
+        {known(variant.range) && <><dt>{t(locale, 'variant.range')}</dt><dd>{termLabel(locale, data, variant.range)}<span class="muted"> – <Text locale={locale} value={data.terms.get(variant.range)?.description} /></span></dd></>}
+        {typeof variant.grip === 'object' && <><dt>{t(locale, 'variant.grip')}</dt><dd>{gripLabel(locale, variant.grip)}</dd></>}
+        {known(meta.level.value) && <><dt>{t(locale, 'variant.level')}</dt><dd>{levelLabel(locale, meta.level.value)}</dd></>}
+        {known(variant.unit) && <><dt>{t(locale, 'variant.unit')}</dt><dd>{enumLabel('unit', variant.unit)}</dd></>}
+        {known(variant.countBasis) && <><dt>{t(locale, 'variant.count')}</dt><dd>{enumLabel('count', variant.countBasis)}</dd></>}
+        {known(variant.loadConvention) && <><dt>{t(locale, 'variant.load')}</dt><dd>{enumLabel('load', variant.loadConvention)}</dd></>}
+        {meta.balance.value !== null && <><dt>{t(locale, 'exercise.balance')}</dt><dd><Balance locale={locale} balance={meta.balance.value} /></dd></>}
       </dl>
 
       <h2>{t(locale, 'variant.setups')}</h2>
       <div class="table-scroll"><table>
-        <thead><tr><th>{t(locale, 'setup.equipment')}</th><th>{t(locale, 'setup.resistance')}</th><th>{t(locale, 'variant.difficulty')}</th><th>{t(locale, 'variant.weightFactor')}</th></tr></thead>
+        <thead><tr>
+          <th>{t(locale, 'setup.equipment')}</th>
+          {showResistance && <th>{t(locale, 'setup.resistance')}</th>}
+          {showDifficulty && <th>{t(locale, 'variant.difficulty')}</th>}
+          {showWeightFactor && <th>{t(locale, 'variant.weightFactor')}</th>}
+        </tr></thead>
         <tbody>
-          {variant.setups.map((pair) => {
-            const setup = data.setups.get(pair.setupId)!;
-            const a = data.assumptions.get(`${variant.id}|${pair.setupId}`);
+          {rows.map(({ pair, setup, assumption: a }) => {
             return (
               <tr>
                 <td><a href={path(locale, 'setups', setup.id)}><Text locale={locale} value={setup.name} /></a>
                   {pair.reviewStatus === 'unreviewed' && <> <span class="badge unreviewed">{t(locale, 'review.unreviewed')}</span></>}
                 </td>
-                <td>{resistanceLabel(locale, data, setup.resistance)}</td>
-                <td>{a?.defaultDifficulty == null ? <span class="muted">{t(locale, 'variant.notRated')}</span> : <>{number.format(a.defaultDifficulty)}{a.difficultyProvenance.kind === 'level-mapping' && <span class="muted"> ({t(locale, 'variant.fromLevel')})</span>}</>}</td>
-                <td>{a?.weightFactor == null ? <span class="muted">{t(locale, 'variant.notRated')}</span> : t(locale, 'variant.perKg', { value: number.format(a.weightFactor) })}</td>
+                {showResistance && <td>{resistanceLabel(locale, data, setup.resistance)}</td>}
+                {showDifficulty && <td>{a?.defaultDifficulty == null ? <span class="muted">{t(locale, 'variant.notRated')}</span> : <>{number.format(a.defaultDifficulty)}{a.difficultyProvenance.kind === 'level-mapping' && <span class="muted"> ({t(locale, 'variant.fromLevel')})</span>}</>}</td>}
+                {showWeightFactor && <td>{a?.weightFactor == null ? <span class="muted">{t(locale, 'variant.notRated')}</span> : t(locale, 'variant.perKg', { value: number.format(a.weightFactor) })}</td>}
               </tr>
             );
           })}
         </tbody>
       </table></div>
-      <p class="hint">{t(locale, 'variant.sportsDefaults')}</p>
+      {(showDifficulty || showWeightFactor) && <p class="hint">{t(locale, 'variant.sportsDefaults')}</p>}
 
       <h2>{t(locale, 'variant.instructions')}</h2>
       {instructions && instructions.items.length > 0
         ? <ol lang={instructions.lang === locale ? undefined : instructions.lang}>{instructions.items.map((step) => <li>{step}</li>)}</ol>
         : <p class="muted">{t(locale, 'variant.noInstructions')}</p>}
-      {instructions?.missing && <p><span class="missing">{t(locale, 'missing.translation')}</span></p>}
 
       {composites.length > 0 && (
         <>
@@ -99,9 +109,13 @@ const variantOf = t(locale, 'variant.of', { exercise: '\u0000' }).split('\u0000'
         ? <p class="muted">{t(locale, 'muscles.unknown')}</p>
         : <>
             <MuscleMap locale={locale} states={regionStates(data, primary, secondary)} regionNames={regionNames(locale, data)} />
+            <div class="legend">
+              <span><span class="swatch" style="background: var(--accent)"></span>{t(locale, 'muscles.primary')}</span>
+              <span><span class="swatch" style="background: var(--accent-soft)"></span>{t(locale, 'muscles.secondary')}</span>
+            </div>
             <dl class="facts">
               <dt>{t(locale, 'muscles.primary')}</dt><dd>{muscleNames(locale, data, primary)}</dd>
-              <dt>{t(locale, 'muscles.secondary')}</dt><dd>{muscleNames(locale, data, secondary)}</dd>
+              {secondary !== 'unknown' && secondary.length > 0 && <><dt>{t(locale, 'muscles.secondary')}</dt><dd>{muscleNames(locale, data, secondary)}</dd></>}
             </dl>
             <p class="hint">{t(locale, 'muscles.legend')}</p>
           </>}

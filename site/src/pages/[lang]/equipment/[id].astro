@@ -20,7 +20,7 @@ const variants = sortByName(locale, [...new Set(setups.flatMap((s) => data.varia
 <Base locale={locale} title={localized(locale, item.name)!.text} section="equipment">
   <article class="stack">
     <Text locale={locale} value={item.name} as="h1" flag />
-    <Text locale={locale} value={item.description} as="p" flag />
+    <Text locale={locale} value={item.description} as="p" />
     <h2>{t(locale, 'equipment.setups')}</h2>
     <ul>
       {setups.map((s) => <li><a href={path(locale, 'setups', s.id)}><Text locale={locale} value={s.name} /></a> <span class="muted">· {resistanceLabel(locale, data, s.resistance)}</span></li>)}

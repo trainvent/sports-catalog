@@ -27,7 +27,9 @@ const primary = entry.facets.primaryMuscles.filter((m) => m !== 'unknown');
 const secondary = entry.facets.secondaryMuscles.filter((m) => m !== 'unknown' && !primary.includes(m));
 const musclesKnown = !entry.facets.primaryMuscles.includes('unknown') || primary.length > 0;
 const force = forceFrom(exercise.balance, exercise.static);
-const forceText = [force.dynamic ?? 'unknown', ...(force.static === true ? ['static'] : [])].map((f) => forceLabel(locale, f)).join(', ');
+const forces = [...(force.dynamic ? [force.dynamic] : []), ...(force.static === true ? ['static'] : [])];
+const forceText = forces.map((f) => forceLabel(locale, f)).join(', ');
+const hasTags = (exercise.tags?.length ?? 0) > 0;
 const related = data.related(exercise.id);
 const name = localized(locale, exercise.name)!.text;
 ---
@@ -43,14 +45,14 @@ const name = localized(locale, exercise.name)!.text;
       )}
       {exercise.reviewStatus === 'unreviewed' && <p class="notice">{t(locale, 'review.unreviewedNote')}</p>}
       {aliases && aliases.items.length > 0 && <p class="muted">{t(locale, 'exercise.aliases')}: <span lang={aliases.lang}>{aliases.items.join(', ')}</span></p>}
-      <Text locale={locale} value={exercise.description} as="p" flag />
-      <dl class="facts">
-        <dt>{t(locale, 'filter.force')}</dt>
-        <dd>{forceText}</dd>
-        <dt>{t(locale, 'exercise.balance')}</dt>
-        <dd><Balance locale={locale} balance={exercise.balance} /></dd>
-        {exercise.tags && exercise.tags.length > 0 && <><dt>{t(locale, 'exercise.tags')}</dt><dd>{exercise.tags.map((tag) => termLabel(locale, data, tag)).join(', ')}</dd></>}
-      </dl>
+      <Text locale={locale} value={exercise.description} as="p" />
+      {(forces.length > 0 || exercise.balance !== null || hasTags) && (
+        <dl class="facts">
+          {forces.length > 0 && <><dt>{t(locale, 'filter.force')}</dt><dd>{forceText}</dd></>}
+          {exercise.balance !== null && <><dt>{t(locale, 'exercise.balance')}</dt><dd><Balance locale={locale} balance={exercise.balance} /></dd></>}
+          {hasTags && <><dt>{t(locale, 'exercise.tags')}</dt><dd>{exercise.tags!.map((tag) => termLabel(locale, data, tag)).join(', ')}</dd></>}
+        </dl>
+      )}
 
       <h2>{t(locale, 'exercise.variants')}</h2>
       <div class="variant-list">

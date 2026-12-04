@@ -19,7 +19,7 @@ const variants = sortByName(locale, (data.variantsBySetup.get(setup.id) ?? []).f
 <Base locale={locale} title={localized(locale, setup.name)!.text} section="equipment">
   <article class="stack">
     <Text locale={locale} value={setup.name} as="h1" flag />
-    <Text locale={locale} value={setup.description} as="p" flag />
+    <Text locale={locale} value={setup.description} as="p" />
     <dl class="facts">
       <dt>{t(locale, 'setup.equipment')}</dt>
       <dd>

@@ -66,7 +66,7 @@
   "device.unknown": "Nicht näher bestimmtes Hilfsmittel",
   "review.reviewed": "Geprüft",
   "review.unreviewed": "Noch nicht geprüft",
-  "review.unreviewedNote": "Aus der Quelle importiert und noch nicht eingeordnet. Unbekannte Angaben sind als unbekannt markiert.",
+  "review.unreviewedNote": "Aus der Quelle importiert und noch nicht geprüft.",
   "status.deprecated": "Nicht mehr aktuell",
   "status.replacedBy": "Ersetzt durch",
   "unit.reps": "Wiederholungen",

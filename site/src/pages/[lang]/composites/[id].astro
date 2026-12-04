@@ -17,7 +17,7 @@ const composite = data.composites.get(Astro.params.id!)!;
 <Base locale={locale} title={localized(locale, composite.name)!.text} section="catalogue">
   <article class="stack">
     <Text locale={locale} value={composite.name} as="h1" flag />
-    <Text locale={locale} value={composite.description} as="p" flag />
+    <Text locale={locale} value={composite.description} as="p" />
     <dl class="facts">
       <dt>{t(locale, 'composite.rounds')}</dt>
       <dd>{composite.rounds === 'per-session' ? t(locale, 'composite.roundsPerSession') : composite.rounds}</dd>
