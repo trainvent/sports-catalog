@@ -3,9 +3,6 @@
   "id": "barbell-squat-rack",
   "status": "active",
   "reviewStatus": "reviewed",
-  "name": {
-    "en": "Barbell in a squat rack"
-  },
   "equipment": [
     "barbell",
     "squat-rack"

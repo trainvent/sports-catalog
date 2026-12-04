@@ -3,9 +3,6 @@
   "id": "leg-extension-machine",
   "status": "active",
   "reviewStatus": "reviewed",
-  "name": {
-    "en": "Leg extension machine"
-  },
   "equipment": [
     "leg-extension-machine"
   ],

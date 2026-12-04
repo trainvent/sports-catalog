@@ -3,9 +3,6 @@
   "id": "glute-ham-bench",
   "status": "active",
   "reviewStatus": "reviewed",
-  "name": {
-    "en": "Glute-ham bench"
-  },
   "equipment": [
     "glute-ham-bench"
   ],

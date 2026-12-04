@@ -3,9 +3,6 @@
   "id": "sliders",
   "status": "active",
   "reviewStatus": "reviewed",
-  "name": {
-    "en": "Sliders"
-  },
   "equipment": [
     "sliders"
   ],

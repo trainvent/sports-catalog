@@ -3,9 +3,6 @@
   "id": "wall",
   "status": "active",
   "reviewStatus": "reviewed",
-  "name": {
-    "en": "Wall"
-  },
   "equipment": [
     "wall"
   ],

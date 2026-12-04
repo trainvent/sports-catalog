@@ -3,9 +3,6 @@
   "id": "apparatus-unspecified",
   "status": "active",
   "reviewStatus": "reviewed",
-  "name": {
-    "en": "Apparatus not specified"
-  },
   "equipment": "unknown",
   "resistance": {
     "device": null,

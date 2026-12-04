@@ -3,9 +3,6 @@
   "id": "source-other",
   "status": "active",
   "reviewStatus": "unreviewed",
-  "name": {
-    "en": "Other equipment (source)"
-  },
   "equipment": "unknown",
   "resistance": "unknown",
   "sourceTerms": [

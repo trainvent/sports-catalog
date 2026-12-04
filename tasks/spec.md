@@ -237,6 +237,12 @@ treadmill, never brand names), and English names without the machine words
 ("Smith Machine Squat" becomes "Squat" on the Smith machine setup). The source
 name stays as an alias. Overrides refine a record; they do not review or merge it.
 
+Setup names are generated from the setup's equipment list (decided 2026-12-04):
+"Barbell, squat rack", "Straight bar, resistance band", "2 × Kettlebell". Only
+equipment names need translation; German appears once every part has approved
+German. Body position (feet on a box) and bar height belong to the variant, not
+the setup.
+
 Before first publication, provisional IDs can be consolidated through an audited
 mapping. After publication, regroup using preserved IDs and explicit deprecation/
 replacement records, retaining old references and immutable release snapshots.

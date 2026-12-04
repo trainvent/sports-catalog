@@ -263,7 +263,7 @@ function checkTranslations(catalog: Catalog): ValidationIssue[] {
   const kinds = {
     exercise: catalog.exercises,
     variant: catalog.variants,
-    setup: catalog.setups,
+    // Setup names are generated from approved equipment names.
     equipment: catalog.equipment,
     composite: catalog.composites,
   } as const;

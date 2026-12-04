@@ -3,9 +3,6 @@
   "id": "source-body-only",
   "status": "active",
   "reviewStatus": "unreviewed",
-  "name": {
-    "en": "Body only (source)"
-  },
   "equipment": [],
   "resistance": "unknown",
   "sourceTerms": [

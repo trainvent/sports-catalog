@@ -4,47 +4,130 @@
   "title": "Controlled vocabularies",
   "type": "object",
   "additionalProperties": false,
-  "required": ["muscles", "regions", "executions", "ranges", "tags"],
+  "required": [
+    "muscles",
+    "regions",
+    "executions",
+    "ranges",
+    "tags",
+    "labels"
+  ],
   "properties": {
-    "$schema": { "type": "string" },
+    "$schema": {
+      "type": "string"
+    },
     "muscles": {
       "type": "array",
       "items": {
-        "allOf": [{ "$ref": "#/$defs/term" }],
-        "required": ["region", "sourceTerms"],
+        "allOf": [
+          {
+            "$ref": "#/$defs/term"
+          }
+        ],
+        "required": [
+          "region",
+          "sourceTerms"
+        ],
         "properties": {
-          "region": { "oneOf": [{ "$ref": "common.schema.json#/$defs/id" }, { "type": "null" }] },
-          "sourceTerms": { "type": "array", "items": { "type": "string" } }
+          "region": {
+            "oneOf": [
+              {
+                "$ref": "common.schema.json#/$defs/id"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sourceTerms": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
         }
       }
     },
     "regions": {
       "type": "array",
       "items": {
-        "allOf": [{ "$ref": "#/$defs/term" }],
-        "required": ["views"],
-        "properties": { "views": { "type": "array", "minItems": 1, "items": { "enum": ["front", "back"] } } }
+        "allOf": [
+          {
+            "$ref": "#/$defs/term"
+          }
+        ],
+        "required": [
+          "views"
+        ],
+        "properties": {
+          "views": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "enum": [
+                "front",
+                "back"
+              ]
+            }
+          }
+        }
       }
     },
-    "executions": { "type": "array", "items": { "$ref": "#/$defs/term" } },
+    "executions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/term"
+      }
+    },
     "ranges": {
       "type": "array",
       "items": {
-        "allOf": [{ "$ref": "#/$defs/term" }],
-        "required": ["description"],
-        "properties": { "exerciseIds": { "$ref": "common.schema.json#/$defs/ids" } }
+        "allOf": [
+          {
+            "$ref": "#/$defs/term"
+          }
+        ],
+        "required": [
+          "description"
+        ],
+        "properties": {
+          "exerciseIds": {
+            "$ref": "common.schema.json#/$defs/ids"
+          }
+        }
       }
     },
-    "tags": { "type": "array", "items": { "$ref": "#/$defs/term" } }
+    "tags": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/term"
+      }
+    },
+    "labels": {
+      "description": "Fixed catalogue labels, such as the name of a setup without equipment.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/term"
+      }
+    }
   },
   "$defs": {
     "term": {
       "type": "object",
-      "required": ["id", "name"],
+      "required": [
+        "id",
+        "name"
+      ],
       "properties": {
-        "id": { "$ref": "common.schema.json#/$defs/id" },
-        "name": { "$ref": "common.schema.json#/$defs/localizedText" },
-        "description": { "$ref": "common.schema.json#/$defs/localizedText" },
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "name": {
+          "$ref": "common.schema.json#/$defs/localizedText"
+        },
+        "description": {
+          "$ref": "common.schema.json#/$defs/localizedText"
+        },
         "region": true,
         "sourceTerms": true,
         "views": true,

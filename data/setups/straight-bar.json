@@ -3,9 +3,6 @@
   "id": "straight-bar",
   "status": "active",
   "reviewStatus": "reviewed",
-  "name": {
-    "en": "Straight bar"
-  },
   "equipment": [
     "straight-bar"
   ],

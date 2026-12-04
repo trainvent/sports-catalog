@@ -3,9 +3,6 @@
   "id": "box-counterweight",
   "status": "active",
   "reviewStatus": "reviewed",
-  "name": {
-    "en": "Box, counterweight"
-  },
   "equipment": [
     "box",
     "counterweight"

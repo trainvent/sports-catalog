@@ -108,6 +108,7 @@ export interface Vocabulary {
   executions: Term[];
   ranges: (Term & { description: LocalizedText; exerciseIds?: string[] })[];
   tags: Term[];
+  labels: Term[];
 }
 
 export interface AssumptionEntry {

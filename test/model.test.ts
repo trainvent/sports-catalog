@@ -139,6 +139,21 @@ describe('source overrides', () => {
   });
 });
 
+describe('setup names', () => {
+  const setup = (id: string) => base.setups.find((s) => s.id === id)!;
+  it('are generated from the equipment list, counting repeats', () => {
+    expect(setup('barbell-squat-rack').name.en).toBe('Barbell, squat rack');
+    expect(setup('two-kettlebells').name.en).toBe('2 × Kettlebell');
+    expect(setup('no-equipment').name.en).toBe('No equipment');
+    expect(setup('support-assisted').name.en).toBe('Equipment not specified');
+  });
+
+  it('are German only when every part has a German name', () => {
+    expect(setup('straight-bar-band-assisted').name.de).toBe('Gerade Stange, Widerstandsband');
+    expect(setup('barbell-squat-rack').name.de).toBeUndefined();
+  });
+});
+
 describe('provisional IDs', () => {
   it('are deterministic and disambiguate case-only collisions', () => {
     const ids = provisionalIds('fedb-', ['Push_Up', 'push-up', '3_4_Sit-Up']);

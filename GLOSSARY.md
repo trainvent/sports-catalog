@@ -24,7 +24,8 @@ _Avoid_: A session weight, a complete equipment setup.
 
 **Setup profile**:
 A reusable choice of apparatus and resistance device with its assisting or
-resisting effect, independent of the amount used in a session.
+resisting effect, independent of the amount used in a session. It may combine
+several pieces of equipment; its name is generated from them.
 _Avoid_: A sixth variant category, a new exercise family.
 
 **Execution**:

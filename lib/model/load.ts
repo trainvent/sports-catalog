@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { setupName } from './setup-name.ts';
 import type {
   Catalog,
   Composite,
@@ -123,6 +124,9 @@ export async function loadCatalog(dataDir = DATA_DIR): Promise<Catalog> {
     sportsMapping,
     accounting: [],
   };
+  const equipmentById = new Map(equipment.map((e) => [e.id, e]));
+  const labels = new Map(vocabulary.labels.map((l) => [l.id, l]));
+  for (const setup of setups) setup.name = setupName(setup, equipmentById, labels);
   addProvisionalImports(catalog, overrides);
   return catalog;
 }

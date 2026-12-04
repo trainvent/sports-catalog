@@ -596,5 +596,21 @@
         "de": "Bewegt eine Last explosiv durch die ganze Bewegung."
       }
     }
+  ],
+  "labels": [
+    {
+      "id": "no-equipment",
+      "name": {
+        "en": "No equipment",
+        "de": "Ohne Ausrüstung"
+      }
+    },
+    {
+      "id": "equipment-not-specified",
+      "name": {
+        "en": "Equipment not specified",
+        "de": "Ausrüstung nicht angegeben"
+      }
+    }
   ]
 }

@@ -3,9 +3,6 @@
   "id": "arm-curl-machine",
   "status": "active",
   "reviewStatus": "reviewed",
-  "name": {
-    "en": "Arm curl machine"
-  },
   "equipment": [
     "arm-curl-machine"
   ],

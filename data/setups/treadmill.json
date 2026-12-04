@@ -3,9 +3,6 @@
   "id": "treadmill",
   "status": "active",
   "reviewStatus": "reviewed",
-  "name": {
-    "en": "Treadmill"
-  },
   "equipment": [
     "treadmill"
   ],

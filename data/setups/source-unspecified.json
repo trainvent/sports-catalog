@@ -3,9 +3,6 @@
   "id": "source-unspecified",
   "status": "active",
   "reviewStatus": "unreviewed",
-  "name": {
-    "en": "Equipment not specified (source)"
-  },
   "equipment": "unknown",
   "resistance": "unknown",
   "sourceTerms": [

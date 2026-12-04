@@ -3,9 +3,6 @@
   "id": "rowing-machine",
   "status": "active",
   "reviewStatus": "reviewed",
-  "name": {
-    "en": "Rowing machine"
-  },
   "equipment": [
     "rowing-machine"
   ],

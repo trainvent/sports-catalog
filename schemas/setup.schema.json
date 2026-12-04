@@ -8,7 +8,6 @@
     "id",
     "status",
     "reviewStatus",
-    "name",
     "equipment",
     "resistance",
     "sources"
@@ -35,16 +34,20 @@
       "$ref": "common.schema.json#/$defs/reviewStatus"
     },
     "name": {
-      "$ref": "common.schema.json#/$defs/localizedText"
+      "$ref": "common.schema.json#/$defs/localizedText",
+      "description": "Generated from the equipment list; not stored in source records."
     },
     "description": {
       "$ref": "common.schema.json#/$defs/localizedText"
     },
     "equipment": {
-      "description": "Apparatus used; [] means none (bodyweight context).",
+      "description": "Apparatus used; [] means none. Repeat an ID for several of the same item.",
       "oneOf": [
         {
-          "$ref": "common.schema.json#/$defs/ids"
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/id"
+          }
         },
         {
           "const": "unknown"

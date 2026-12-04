@@ -3,9 +3,6 @@
   "id": "source-bands",
   "status": "active",
   "reviewStatus": "unreviewed",
-  "name": {
-    "en": "Bands (source)"
-  },
   "equipment": [
     "resistance-band"
   ],

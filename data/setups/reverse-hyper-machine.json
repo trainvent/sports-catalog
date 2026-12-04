@@ -3,9 +3,6 @@
   "id": "reverse-hyper-machine",
   "status": "active",
   "reviewStatus": "reviewed",
-  "name": {
-    "en": "Reverse hyper machine"
-  },
   "equipment": [
     "reverse-hyper-machine"
   ],

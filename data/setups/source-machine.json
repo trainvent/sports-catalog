@@ -3,9 +3,6 @@
   "id": "source-machine",
   "status": "active",
   "reviewStatus": "unreviewed",
-  "name": {
-    "en": "Machine (source)"
-  },
   "equipment": [
     "machine"
   ],

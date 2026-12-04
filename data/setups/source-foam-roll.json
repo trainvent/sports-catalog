@@ -3,9 +3,6 @@
   "id": "source-foam-roll",
   "status": "active",
   "reviewStatus": "unreviewed",
-  "name": {
-    "en": "Foam roll (source)"
-  },
   "equipment": [
     "foam-roller"
   ],

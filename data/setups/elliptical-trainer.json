@@ -3,9 +3,6 @@
   "id": "elliptical-trainer",
   "status": "active",
   "reviewStatus": "reviewed",
-  "name": {
-    "en": "Elliptical trainer"
-  },
   "equipment": [
     "elliptical-trainer"
   ],

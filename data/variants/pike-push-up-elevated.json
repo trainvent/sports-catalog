@@ -1,0 +1,42 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "pike-push-up-elevated",
+  "exerciseId": "pike-push-up",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Elevated pike push-up"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "reps",
+  "countBasis": "bilateral",
+  "loadConvention": "added",
+  "level": "unknown",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "triceps",
+    "chest"
+  ],
+  "setups": [
+    {
+      "setupId": "box",
+      "reviewStatus": "reviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "sports",
+      "sourceId": "local:elevated_pike_push_up",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "templates/exercise-references.json"
+    }
+  ],
+  "description": {
+    "en": "A pike push-up with the feet raised on a box, shifting more weight onto the hands."
+  }
+}

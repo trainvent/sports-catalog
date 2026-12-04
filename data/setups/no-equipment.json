@@ -3,9 +3,6 @@
   "id": "no-equipment",
   "status": "active",
   "reviewStatus": "reviewed",
-  "name": {
-    "en": "No equipment"
-  },
   "equipment": [],
   "resistance": {
     "device": null,

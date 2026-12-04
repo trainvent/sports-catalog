@@ -14,73 +14,24 @@ English for that entry. Keep `{placeholders}` in interface text as they are.
 | dip-machine | Dip machine | Dipmaschine |
 | elliptical-trainer | Elliptical trainer | Crosstrainer |
 | exercise-bike | Exercise bike | Fahrradergometer |
-| fly-machine | Fly machine | Butterfly-Maschine |
-| glute-ham-bench | Glute-ham bench | Glute-Ham-Bank |
+| fly-machine | Fly machine | Schmetterling-Maschine |
+| glute-ham-bench | Glute-ham bench | Gesäß-Trainings-Bank |
 | hack-squat-machine | Hack squat machine | Hackenschmidt-Maschine |
 | hip-abductor-adductor-machine | Hip abductor/adductor machine | Abduktoren-/Adduktorenmaschine |
 | leg-curl-machine | Leg curl machine | Beinbeugermaschine |
 | leg-extension-machine | Leg extension machine | Beinstrecker |
 | leg-press | Leg press | Beinpresse |
 | plate-loaded-lever-machine | Plate-loaded lever machine | Hebelmaschine mit Hantelscheiben |
-| reverse-hyper-machine | Reverse hyper machine | Reverse-Hyper-Maschine |
+| reverse-hyper-machine | Reverse hyper machine | Umgekehrte Hyper-Maschine |
 | row-machine | Row machine | Rudermaschine |
 | rowing-machine | Rowing machine | Ruderergometer |
 | shoulder-press-machine | Shoulder press machine | Schulterpresse |
-| smith-machine | Smith machine | Multipresse |
+| smith-machine | Smith machine | Smith-Maschine |
 | squat-rack | Squat rack | Kniebeugenständer |
 | stair-climber | Stair climber | Treppensteiger |
 | t-bar-row-machine | T-bar row machine | T-Bar-Rudermaschine |
 | treadmill | Treadmill | Laufband |
 | triceps-extension-machine | Triceps extension machine | Trizepsmaschine |
-
-## Setups
-
-| ID | English | Deutsch |
-|---|---|---|
-| ab-crunch-machine | Ab crunch machine | Bauchmaschine |
-| apparatus-unspecified | Apparatus not specified | Gerät nicht angegeben |
-| arm-curl-machine | Arm curl machine | Bizepsmaschine |
-| assisted-pull-up-machine | Assisted pull-up machine | Klimmzugmaschine mit Unterstützung |
-| barbell-squat-rack | Barbell in a squat rack | Langhantel im Kniebeugenständer |
-| box-counterweight | Box, counterweight | Box, Gegengewicht |
-| box-feet-elevated | Feet on a box | Füße auf einer Box |
-| box | Box | Box |
-| calf-raise-machine | Calf raise machine | Wadenmaschine |
-| chest-press-machine | Chest press machine | Brustpresse |
-| counterweight | Counterweight | Gegengewicht |
-| dip-machine | Dip machine | Dipmaschine |
-| elliptical-trainer | Elliptical trainer | Crosstrainer |
-| exercise-bike | Exercise bike | Fahrradergometer |
-| fixed-bar-low | Low fixed bar | Niedrige feste Stange |
-| fly-machine | Fly machine | Butterfly-Maschine |
-| glute-ham-bench | Glute-ham bench | Glute-Ham-Bank |
-| gymnastic-rings | Gymnastic rings | Turnringe |
-| hack-squat-machine | Hack squat machine | Hackenschmidt-Maschine |
-| hip-abductor-adductor-machine | Hip abductor/adductor machine | Abduktoren-/Adduktorenmaschine |
-| leg-curl-machine | Leg curl machine | Beinbeugermaschine |
-| leg-extension-machine | Leg extension machine | Beinstrecker |
-| leg-press | Leg press | Beinpresse |
-| no-equipment | No equipment | Ohne Ausrüstung |
-| parallel-bars | Parallel bars | Barren |
-| plate-loaded-lever-machine | Plate-loaded lever machine | Hebelmaschine mit Hantelscheiben |
-| reverse-hyper-machine | Reverse hyper machine | Reverse-Hyper-Maschine |
-| row-machine | Row machine | Rudermaschine |
-| rowing-machine | Rowing machine | Ruderergometer |
-| shoulder-press-machine | Shoulder press machine | Schulterpresse |
-| sliders | Sliders | Gleitscheiben |
-| smith-machine | Smith machine | Multipresse |
-| squat-rack | Squat rack | Kniebeugenständer |
-| stair-climber | Stair climber | Treppensteiger |
-| straight-bar-band-assisted | Straight bar, band assistance | Gerade Stange, mit Bandunterstützung |
-| straight-bar-dip-belt | Straight bar, dip belt | Gerade Stange, Dipgürtel |
-| straight-bar-weighted-vest | Straight bar, weighted vest | Gerade Stange, Gewichtsweste |
-| straight-bar | Straight bar | Gerade Stange |
-| support-assisted | Support assistance (unspecified) | Mit Unterstützung (nicht näher bestimmt) |
-| t-bar-row-machine | T-bar row machine | T-Bar-Rudermaschine |
-| treadmill | Treadmill | Laufband |
-| triceps-extension-machine | Triceps extension machine | Trizepsmaschine |
-| two-kettlebells | Two kettlebells | Zwei Kettlebells |
-| wall | Wall | Wand |
 
 ## Variants
 
@@ -100,14 +51,15 @@ English for that entry. Keep `{placeholders}` in interface text as they are.
 | inverted-row | Bar row | Rudern an der Stange |
 | mike-tyson-push-up | Mike Tyson push-up | Mike-Tyson-Liegestütz |
 | muscle-up-jumping | Jumping muscle-up | Muscle-up mit Sprung |
-| muscle-up-kipping-false-grip | Kipping ring muscle-up (false grip) | Ring-Muscle-up mit Kipp (False Grip) |
-| muscle-up-strict-false-grip | Strict ring muscle-up (false grip) | Strikter Ring-Muscle-up (False Grip) |
+| muscle-up-kipping-false-grip | Kipping ring muscle-up (false grip) | Ring-Muscle-up mit Kipp (Falschgriff) |
+| muscle-up-strict-false-grip | Strict ring muscle-up (false grip) | Strikter Ring-Muscle-up (Falschgriff) |
 | muscle-up-strict-overhand | Strict bar muscle-up | Strikter Muscle-up an der Stange |
 | muscle-up-transition | Band-assisted transition | Übergang mit Band |
 | muscle-up-transition-band-drill | Band transition drill | Übergangsübung mit Band |
 | muscle-up-transition-low-bar | Low-bar transition | Übergang an der niedrigen Stange |
 | pike-push-up | Pike push-up | Pike-Liegestütz |
 | pike-push-up-deficit | Deficit pike push-up | Pike-Liegestütz mit Defizit |
+| pike-push-up-elevated | Elevated pike push-up | Erhöhter Pike-Liegestütz |
 | pistol-squat | Pistol squat | Pistol Squat |
 | pistol-squat-controlled | Smooth pistol squat | Kontrollierter Pistol Squat |
 | pistol-squat-full-depth | Full-depth pistol squat | Pistol Squat in voller Tiefe |
@@ -196,6 +148,8 @@ English for that entry. Keep `{placeholders}` in interface text as they are.
 | tags/inverted#description | Performed upside down. | Kopfüber ausgeführt. |
 | tags/ballistic | Ballistic | Ballistisch |
 | tags/ballistic#description | Moves a load explosively through the full motion. | Bewegt eine Last explosiv durch die ganze Bewegung. |
+| labels/no-equipment | No equipment | Ohne Ausrüstung |
+| labels/equipment-not-specified | Equipment not specified | Ausrüstung nicht angegeben |
 
 ## Interface
 

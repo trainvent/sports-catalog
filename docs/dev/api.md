@@ -21,6 +21,8 @@ The site's API page lists the files; this page records the rules behind them.
 - **Balance.** 0 to 1 in 0.1 steps on the exercise (0 pull, 1 push, between is
   mixed and appears in all three filters). Upstream force labels stay in
   `sourceForce` and never become a balance.
+- **Setup names** are generated from the equipment list, in each language
+  where every part has a name.
 - **German.** A `de` value appears only after approval in
   `data/translations/review.json`.
 - **Sports assumptions.** Planning conventions with provenance per value, not

@@ -3,9 +3,6 @@
   "id": "straight-bar-dip-belt",
   "status": "active",
   "reviewStatus": "reviewed",
-  "name": {
-    "en": "Straight bar, dip belt"
-  },
   "equipment": [
     "straight-bar",
     "dip-belt"

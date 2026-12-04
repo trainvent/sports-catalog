@@ -25,10 +25,6 @@
     {
       "setupId": "no-equipment",
       "reviewStatus": "reviewed"
-    },
-    {
-      "setupId": "box-feet-elevated",
-      "reviewStatus": "reviewed"
     }
   ],
   "sources": [
@@ -39,14 +35,6 @@
       "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
       "path": "templates/exercise-references.json",
       "note": "Grouped per user decision 2026-12-03."
-    },
-    {
-      "source": "sports",
-      "sourceId": "local:elevated_pike_push_up",
-      "relation": "local-definition",
-      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
-      "path": "templates/exercise-references.json",
-      "note": "Feet elevation is the box setup."
     }
   ]
 }

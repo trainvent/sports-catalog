@@ -9,7 +9,7 @@ export const UI_DICTIONARY = 'site/src/i18n/de.json';
 export async function uiTranslationDigest(root = '.', vocabulary?: Vocabulary): Promise<string> {
   const dictionary = await readFile(join(root, UI_DICTIONARY), 'utf8');
   const vocab = vocabulary ?? (JSON.parse(await readFile(join(root, 'data/vocabulary/vocabulary.json'), 'utf8')) as Vocabulary);
-  const labels = [...vocab.regions, ...vocab.muscles, ...vocab.executions, ...vocab.ranges, ...vocab.tags].map((term) => [
+  const labels = [...vocab.regions, ...vocab.muscles, ...vocab.executions, ...vocab.ranges, ...vocab.tags, ...vocab.labels].map((term) => [
     term.id,
     term.name.de ?? null,
     term.description?.de ?? null,

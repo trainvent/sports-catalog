@@ -24,17 +24,6 @@
   "equipment:stair-climber": "Treppensteiger",
   "equipment:squat-rack": "Kniebeugenständer",
   "equipment:plate-loaded-lever-machine": "Hebelmaschine mit Hantelscheiben",
-  "setup:apparatus-unspecified": "Gerät nicht angegeben",
-  "setup:barbell-squat-rack": "Langhantel im Kniebeugenständer",
-  "setup:box-counterweight": "Box, Gegengewicht",
-  "setup:box-feet-elevated": "Füße auf einer Box",
-  "setup:fixed-bar-low": "Niedrige feste Stange",
-  "setup:no-equipment": "Ohne Ausrüstung",
-  "setup:straight-bar-band-assisted": "Gerade Stange, mit Bandunterstützung",
-  "setup:straight-bar-dip-belt": "Gerade Stange, Dipgürtel",
-  "setup:straight-bar-weighted-vest": "Gerade Stange, Gewichtsweste",
-  "setup:support-assisted": "Mit Unterstützung (nicht näher bestimmt)",
-  "setup:two-kettlebells": "Zwei Kettlebells",
   "variant:bear-crawl": "Bärengang",
   "variant:dip-straight-bar": "Dip an der geraden Stange",
   "variant:dip-upright": "Barrendip (aufrechter Oberkörper)",
@@ -69,5 +58,6 @@
   "variant:sliding-hamstring-curl": "Gleitender Beinbeuger",
   "variant:wall-handstand-chest-to-wall": "Handstand mit Brust zur Wand",
   "variant:wall-handstand": "Handstand an der Wand",
-  "variant:wrist-shoulder-mobility": "Hand- und Schultermobilität"
+  "variant:wrist-shoulder-mobility": "Hand- und Schultermobilität",
+  "variant:pike-push-up-elevated": "Erhöhter Pike-Liegestütz"
 }

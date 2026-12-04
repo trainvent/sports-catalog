@@ -3,9 +3,6 @@
   "id": "source-exercise-ball",
   "status": "active",
   "reviewStatus": "unreviewed",
-  "name": {
-    "en": "Exercise ball (source)"
-  },
   "equipment": [
     "exercise-ball"
   ],

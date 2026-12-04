@@ -160,8 +160,8 @@
       "status": "mapped",
       "targets": [
         {
-          "variantId": "pike-push-up",
-          "setupId": "box-feet-elevated"
+          "variantId": "pike-push-up-elevated",
+          "setupId": "box"
         }
       ]
     },
@@ -300,7 +300,7 @@
       "targets": [
         {
           "variantId": "inverted-row",
-          "setupId": "fixed-bar-low"
+          "setupId": "straight-bar"
         }
       ]
     },
@@ -344,7 +344,7 @@
       "targets": [
         {
           "variantId": "muscle-up-transition-low-bar",
-          "setupId": "fixed-bar-low"
+          "setupId": "straight-bar"
         }
       ]
     },

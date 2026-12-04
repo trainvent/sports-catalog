@@ -15,17 +15,16 @@ const REVIEW = join(DATA_DIR, 'translations/review.json');
 const VOCABULARY = join(DATA_DIR, 'vocabulary/vocabulary.json');
 const MAX_BATCH = 10;
 
-type Kind = 'equipment' | 'setup' | 'variant';
-const DIRS: Record<Kind, string> = { equipment: 'equipment', setup: 'setups', variant: 'variants' };
+type Kind = 'equipment' | 'variant';
+const DIRS: Record<Kind, string> = { equipment: 'equipment', variant: 'variants' };
 const SECTIONS = {
   equipment: 'Equipment',
-  setup: 'Setups',
   variant: 'Variants',
   terms: 'Muscles and movement terms',
   ui: 'Interface',
 } as const;
 type Section = keyof typeof SECTIONS;
-const VOCAB_GROUPS = ['regions', 'muscles', 'executions', 'ranges', 'tags'] as const;
+const VOCAB_GROUPS = ['regions', 'muscles', 'executions', 'ranges', 'tags', 'labels'] as const;
 
 interface Row {
   id: string;
@@ -47,15 +46,9 @@ async function write(path: string, value: unknown) {
 async function exportSheet() {
   const catalog = await loadCatalog();
   const drafts = await json<Record<string, string>>(DRAFTS);
-  const equipmentDe = (id: string) => catalog.equipment.find((e) => e.id === id)?.name.de ?? drafts[`equipment:${id}`] ?? '';
-  const rows: Record<Section, Row[]> = { equipment: [], setup: [], variant: [], terms: [], ui: [] };
+  const rows: Record<Section, Row[]> = { equipment: [], variant: [], terms: [], ui: [] };
 
   for (const e of catalog.equipment) if (!e.name.de && e.reviewStatus === 'reviewed') rows.equipment.push({ id: e.id, en: e.name.en, de: drafts[`equipment:${e.id}`] ?? '' });
-  for (const s of catalog.setups) {
-    if (s.name.de || s.id.startsWith('source-')) continue;
-    const single = Array.isArray(s.equipment) && s.equipment.length === 1 ? equipmentDe(s.equipment[0]!) : '';
-    rows.setup.push({ id: s.id, en: s.name.en, de: drafts[`setup:${s.id}`] ?? single });
-  }
   for (const v of catalog.variants) if (!v.name.de && v.reviewStatus === 'reviewed') rows.variant.push({ id: v.id, en: v.name.en, de: drafts[`variant:${v.id}`] ?? '' });
   for (const group of VOCAB_GROUPS) {
     for (const term of catalog.vocabulary[group] as Term[]) {
@@ -82,7 +75,7 @@ async function exportSheet() {
 }
 
 function parseSheet(text: string): Record<Section, Row[]> {
-  const rows: Record<Section, Row[]> = { equipment: [], setup: [], variant: [], terms: [], ui: [] };
+  const rows: Record<Section, Row[]> = { equipment: [], variant: [], terms: [], ui: [] };
   const byTitle = new Map<string, Section>(Object.entries(SECTIONS).map(([k, v]) => [v, k as Section]));
   let section: Section | undefined;
   for (const line of text.split('\n')) {
@@ -102,7 +95,7 @@ async function importSheet(date: string, approval: string) {
   const review = await json<TranslationReview & { $schema?: string }>(REVIEW);
   const entries: ReviewEntry[] = [];
 
-  for (const kind of ['equipment', 'setup', 'variant'] as Kind[]) {
+  for (const kind of ['equipment', 'variant'] as Kind[]) {
     for (const row of rows[kind]) {
       if (!row.de) continue;
       const path = join(DATA_DIR, DIRS[kind], `${row.id}.json`);

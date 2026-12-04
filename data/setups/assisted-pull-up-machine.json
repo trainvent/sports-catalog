@@ -3,9 +3,6 @@
   "id": "assisted-pull-up-machine",
   "status": "active",
   "reviewStatus": "reviewed",
-  "name": {
-    "en": "Assisted pull-up machine"
-  },
   "equipment": [
     "assisted-pull-up-machine"
   ],

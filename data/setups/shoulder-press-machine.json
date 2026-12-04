@@ -3,9 +3,6 @@
   "id": "shoulder-press-machine",
   "status": "active",
   "reviewStatus": "reviewed",
-  "name": {
-    "en": "Shoulder press machine"
-  },
   "equipment": [
     "shoulder-press-machine"
   ],
