@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "weight-plate",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Weight plate"
+  },
+  "description": {
+    "en": "A disc-shaped weight, also held on its own."
+  },
+  "sources": []
+}

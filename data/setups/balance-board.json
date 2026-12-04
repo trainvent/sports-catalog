@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "balance-board",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "equipment": [
+    "balance-board"
+  ],
+  "resistance": "unknown",
+  "sources": []
+}

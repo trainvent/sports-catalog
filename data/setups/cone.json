@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "cone",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "equipment": [
+    "cone"
+  ],
+  "resistance": "unknown",
+  "sources": []
+}

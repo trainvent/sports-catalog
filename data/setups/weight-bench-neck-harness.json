@@ -1,0 +1,12 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "weight-bench-neck-harness",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "equipment": [
+    "weight-bench",
+    "neck-harness"
+  ],
+  "resistance": "unknown",
+  "sources": []
+}

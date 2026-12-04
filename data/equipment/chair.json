@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "chair",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Chair"
+  },
+  "description": {
+    "en": "An ordinary chair."
+  },
+  "sources": []
+}

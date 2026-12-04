@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "stretching-strap",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "equipment": [
+    "stretching-strap"
+  ],
+  "resistance": "unknown",
+  "sources": []
+}

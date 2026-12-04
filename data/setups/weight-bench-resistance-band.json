@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "weight-bench-resistance-band",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "equipment": [
+    "weight-bench",
+    "resistance-band"
+  ],
+  "resistance": {
+    "device": "resistance-band",
+    "effect": "resisting"
+  },
+  "sources": []
+}

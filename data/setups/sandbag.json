@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "sandbag",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "equipment": [
+    "sandbag"
+  ],
+  "resistance": "unknown",
+  "sources": []
+}

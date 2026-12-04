@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "chains",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Chains"
+  },
+  "description": {
+    "en": "Heavy chains added to increase load through the movement."
+  },
+  "sources": []
+}

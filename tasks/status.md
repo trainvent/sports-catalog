@@ -23,6 +23,12 @@
 - German batches 1 and 2 (all nineteen core names) approved.
 - German pages show German exercise names by default, with a switch to English names (2026-12-04).
 
+## Imported equipment (2026-12-04)
+
+All imported exercises have specific equipment except two (Atlas Stone
+Trainer, Power Stairs), via `data/sources/free-exercise-db/overrides.json`.
+New equipment German names await review in `tasks/german-review.md`.
+
 ## Checks run
 
 `npm run check` passes: typecheck (root, Worker, site), validate, 28 Node and 24

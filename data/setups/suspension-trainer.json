@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "suspension-trainer",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "equipment": [
+    "suspension-trainer"
+  ],
+  "resistance": "unknown",
+  "sources": []
+}

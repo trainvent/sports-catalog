@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "hurdle",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "equipment": [
+    "hurdle"
+  ],
+  "resistance": "unknown",
+  "sources": []
+}

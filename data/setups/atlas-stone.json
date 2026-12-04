@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "atlas-stone",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "equipment": [
+    "atlas-stone"
+  ],
+  "resistance": "unknown",
+  "sources": []
+}

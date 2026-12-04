@@ -1,6 +1,6 @@
 {
   "$schema": "../../../schemas/source-overrides.schema.json",
-  "note": "Reviewed refinements of provisional imports (user decisions 2026-12-04): a specific setup where the source only says \"machine\", and names without the machine words. The source name is kept as an alias.",
+  "note": "Reviewed refinements of provisional imports (user decisions 2026-12-04): a specific setup where the source only says \"machine\", and names without the machine words. The source name is kept as an alias. Exercises the source lists as \"other\" or without equipment get the equipment their instructions name (2026-12-04, at the user's request without per-item review); partner stretches count as no equipment.",
   "entries": [
     {
       "sourceId": "Ab_Crunch_Machine",
@@ -8,9 +8,93 @@
       "name": "Ab Crunch"
     },
     {
+      "sourceId": "Ab_Roller",
+      "setupId": "ab-wheel"
+    },
+    {
+      "sourceId": "Adductor_Groin",
+      "setupId": "no-equipment"
+    },
+    {
+      "sourceId": "Alternate_Leg_Diagonal_Bound",
+      "setupId": "no-equipment"
+    },
+    {
+      "sourceId": "Ankle_Circles",
+      "setupId": "no-equipment"
+    },
+    {
+      "sourceId": "Ankle_On_The_Knee",
+      "setupId": "no-equipment"
+    },
+    {
+      "sourceId": "Anterior_Tibialis-SMR",
+      "setupId": "massage-roller"
+    },
+    {
+      "sourceId": "Arm_Circles",
+      "setupId": "no-equipment"
+    },
+    {
+      "sourceId": "Atlas_Stones",
+      "setupId": "atlas-stone"
+    },
+    {
+      "sourceId": "Axle_Deadlift",
+      "setupId": "axle-bar"
+    },
+    {
+      "sourceId": "Backward_Drag",
+      "setupId": "sled"
+    },
+    {
+      "sourceId": "Balance_Board",
+      "setupId": "balance-board"
+    },
+    {
+      "sourceId": "Band_Assisted_Pull-Up",
+      "setupId": "straight-bar-band-assisted"
+    },
+    {
+      "sourceId": "Battling_Ropes",
+      "setupId": "battle-ropes"
+    },
+    {
+      "sourceId": "Bear_Crawl_Sled_Drags",
+      "setupId": "sled"
+    },
+    {
+      "sourceId": "Behind_Head_Chest_Stretch",
+      "setupId": "no-equipment"
+    },
+    {
+      "sourceId": "Bench_Sprint",
+      "setupId": "box"
+    },
+    {
+      "sourceId": "Bicycling",
+      "setupId": "bicycle"
+    },
+    {
       "sourceId": "Bicycling_Stationary",
       "setupId": "exercise-bike",
       "name": "Bicycling"
+    },
+    {
+      "sourceId": "Bodyweight_Mid_Row",
+      "setupId": "straight-bar"
+    },
+    {
+      "sourceId": "Bodyweight_Walking_Lunge",
+      "setupId": "no-equipment"
+    },
+    {
+      "sourceId": "Box_Jump_Multiple_Response",
+      "setupId": "box"
+    },
+    {
+      "sourceId": "Box_Skip",
+      "setupId": "box"
     },
     {
       "sourceId": "Butterfly",
@@ -31,8 +115,84 @@
       "name": "Calf Press"
     },
     {
+      "sourceId": "Calf_Stretch_Elbows_Against_Wall",
+      "setupId": "wall"
+    },
+    {
+      "sourceId": "Calf_Stretch_Hands_Against_Wall",
+      "setupId": "wall"
+    },
+    {
+      "sourceId": "Car_Deadlift",
+      "setupId": "car-deadlift-frame"
+    },
+    {
+      "sourceId": "Carioca_Quick_Step",
+      "setupId": "no-equipment"
+    },
+    {
+      "sourceId": "Cat_Stretch",
+      "setupId": "no-equipment"
+    },
+    {
+      "sourceId": "Chain_Handle_Extension",
+      "setupId": "weight-bench-chains"
+    },
+    {
+      "sourceId": "Chain_Press",
+      "setupId": "weight-bench-chains"
+    },
+    {
+      "sourceId": "Chair_Leg_Extended_Stretch",
+      "setupId": "chair"
+    },
+    {
+      "sourceId": "Chair_Lower_Back_Stretch",
+      "setupId": "chair"
+    },
+    {
       "sourceId": "Chair_Squat",
       "setupId": "barbell-squat-rack"
+    },
+    {
+      "sourceId": "Chair_Upper_Body_Stretch",
+      "setupId": "chair"
+    },
+    {
+      "sourceId": "Chest_And_Front_Of_Shoulder_Stretch",
+      "setupId": "stick"
+    },
+    {
+      "sourceId": "Childs_Pose",
+      "setupId": "no-equipment"
+    },
+    {
+      "sourceId": "Chin_To_Chest_Stretch",
+      "setupId": "no-equipment"
+    },
+    {
+      "sourceId": "Circus_Bell",
+      "setupId": "circus-dumbbell"
+    },
+    {
+      "sourceId": "Conans_Wheel",
+      "setupId": "conans-wheel"
+    },
+    {
+      "sourceId": "Crossover_Reverse_Lunge",
+      "setupId": "no-equipment"
+    },
+    {
+      "sourceId": "Crucifix",
+      "setupId": "source-dumbbell"
+    },
+    {
+      "sourceId": "Dancers_Stretch",
+      "setupId": "no-equipment"
+    },
+    {
+      "sourceId": "Decline_Push-Up",
+      "setupId": "weight-bench"
     },
     {
       "sourceId": "Decline_Smith_Press",
@@ -40,26 +200,178 @@
       "name": "Decline Press"
     },
     {
+      "sourceId": "Depth_Jump_Leap",
+      "setupId": "two-boxes"
+    },
+    {
       "sourceId": "Dip_Machine",
       "setupId": "dip-machine",
       "name": "Seated Dip"
+    },
+    {
+      "sourceId": "Dips_-_Chest_Version",
+      "setupId": "parallel-bars"
+    },
+    {
+      "sourceId": "Donkey_Calf_Raises",
+      "setupId": "calf-raise-machine"
+    },
+    {
+      "sourceId": "Drop_Push",
+      "setupId": "two-boxes"
+    },
+    {
+      "sourceId": "Dynamic_Back_Stretch",
+      "setupId": "no-equipment"
+    },
+    {
+      "sourceId": "Dynamic_Chest_Stretch",
+      "setupId": "no-equipment"
+    },
+    {
+      "sourceId": "Elbow_Circles",
+      "setupId": "no-equipment"
+    },
+    {
+      "sourceId": "Elbows_Back",
+      "setupId": "no-equipment"
     },
     {
       "sourceId": "Elliptical_Trainer",
       "setupId": "elliptical-trainer"
     },
     {
+      "sourceId": "Farmers_Walk",
+      "setupId": "farmers-walk-handles"
+    },
+    {
+      "sourceId": "Floor_Glute-Ham_Raise",
+      "setupId": "no-equipment"
+    },
+    {
+      "sourceId": "Foot-SMR",
+      "setupId": "massage-roller"
+    },
+    {
+      "sourceId": "Forward_Drag_with_Press",
+      "setupId": "sled"
+    },
+    {
+      "sourceId": "Frog_Hops",
+      "setupId": "no-equipment"
+    },
+    {
+      "sourceId": "Front_Box_Jump",
+      "setupId": "box"
+    },
+    {
+      "sourceId": "Front_Cone_Hops_or_hurdle_hops",
+      "setupId": "cone"
+    },
+    {
+      "sourceId": "Front_Plate_Raise",
+      "setupId": "weight-plate"
+    },
+    {
+      "sourceId": "Gironda_Sternum_Chins",
+      "setupId": "straight-bar"
+    },
+    {
       "sourceId": "Glute_Ham_Raise",
       "setupId": "glute-ham-bench"
+    },
+    {
+      "sourceId": "Groin_and_Back_Stretch",
+      "setupId": "no-equipment"
     },
     {
       "sourceId": "Hack_Squat",
       "setupId": "hack-squat-machine"
     },
     {
+      "sourceId": "Hamstring_Stretch",
+      "setupId": "no-equipment"
+    },
+    {
+      "sourceId": "Heavy_Bag_Thrust",
+      "setupId": "heavy-bag"
+    },
+    {
+      "sourceId": "Hug_Knees_To_Chest",
+      "setupId": "no-equipment"
+    },
+    {
+      "sourceId": "Hurdle_Hops",
+      "setupId": "hurdle"
+    },
+    {
+      "sourceId": "Hyperextensions_Back_Extensions",
+      "setupId": "back-extension-bench"
+    },
+    {
+      "sourceId": "IT_Band_and_Glute_Stretch",
+      "setupId": "stretching-strap"
+    },
+    {
+      "sourceId": "Incline_Push-Up_Depth_Jump",
+      "setupId": "box"
+    },
+    {
+      "sourceId": "Intermediate_Groin_Stretch",
+      "setupId": "stretching-strap"
+    },
+    {
+      "sourceId": "Intermediate_Hip_Flexor_and_Quad_Stretch",
+      "setupId": "stretching-strap"
+    },
+    {
+      "sourceId": "Inverted_Row_with_Straps",
+      "setupId": "suspension-trainer"
+    },
+    {
+      "sourceId": "Iron_Crosses_stretch",
+      "setupId": "no-equipment"
+    },
+    {
       "sourceId": "Jogging_Treadmill",
       "setupId": "treadmill",
       "name": "Jogging"
+    },
+    {
+      "sourceId": "Keg_Load",
+      "setupId": "keg"
+    },
+    {
+      "sourceId": "Knee_Across_The_Body",
+      "setupId": "no-equipment"
+    },
+    {
+      "sourceId": "Knee_Hip_Raise_On_Parallel_Bars",
+      "setupId": "knee-raise-station"
+    },
+    {
+      "sourceId": "Kneeling_Arm_Drill",
+      "setupId": "no-equipment"
+    },
+    {
+      "sourceId": "Kneeling_Forearm_Stretch",
+      "setupId": "no-equipment"
+    },
+    {
+      "sourceId": "Kneeling_Hip_Flexor",
+      "setupId": "no-equipment"
+    },
+    {
+      "sourceId": "Lateral_Box_Jump",
+      "setupId": "box"
+    },
+    {
+      "sourceId": "Lateral_Cone_Hops",
+      "setupId": "cone"
+    },
+    {
+      "sourceId": "Leg-Up_Hamstring_Stretch",
+      "setupId": "no-equipment"
     },
     {
       "sourceId": "Leg_Extensions",
@@ -110,8 +422,48 @@
       "name": "Shrug"
     },
     {
+      "sourceId": "Linear_3-Part_Start_Technique",
+      "setupId": "no-equipment"
+    },
+    {
+      "sourceId": "Linear_Acceleration_Wall_Drill",
+      "setupId": "wall"
+    },
+    {
+      "sourceId": "Linear_Depth_Jump",
+      "setupId": "two-boxes"
+    },
+    {
+      "sourceId": "Log_Lift",
+      "setupId": "log"
+    },
+    {
+      "sourceId": "London_Bridges",
+      "setupId": "climbing-rope-smith-machine"
+    },
+    {
+      "sourceId": "Looking_At_Ceiling",
+      "setupId": "no-equipment"
+    },
+    {
       "sourceId": "Lunge_Sprint",
       "setupId": "smith-machine"
+    },
+    {
+      "sourceId": "Lying_Bent_Leg_Groin",
+      "setupId": "no-equipment"
+    },
+    {
+      "sourceId": "Lying_Face_Down_Plate_Neck_Resistance",
+      "setupId": "weight-bench-weight-plate"
+    },
+    {
+      "sourceId": "Lying_Face_Up_Plate_Neck_Resistance",
+      "setupId": "weight-bench-weight-plate"
+    },
+    {
+      "sourceId": "Lying_Hamstring",
+      "setupId": "no-equipment"
     },
     {
       "sourceId": "Lying_Leg_Curls",
@@ -152,12 +504,116 @@
       "name": "Triceps Extension"
     },
     {
+      "sourceId": "Middle_Back_Stretch",
+      "setupId": "no-equipment"
+    },
+    {
+      "sourceId": "Mixed_Grip_Chin",
+      "setupId": "straight-bar"
+    },
+    {
+      "sourceId": "Mountain_Climbers",
+      "setupId": "no-equipment"
+    },
+    {
+      "sourceId": "Moving_Claw_Series",
+      "setupId": "no-equipment"
+    },
+    {
       "sourceId": "Narrow_Stance_Hack_Squats",
       "setupId": "hack-squat-machine"
     },
     {
       "sourceId": "Narrow_Stance_Leg_Press",
       "setupId": "leg-press"
+    },
+    {
+      "sourceId": "Neck-SMR",
+      "setupId": "massage-roller"
+    },
+    {
+      "sourceId": "On-Your-Back_Quad_Stretch",
+      "setupId": "weight-bench"
+    },
+    {
+      "sourceId": "On_Your_Side_Quad_Stretch",
+      "setupId": "no-equipment"
+    },
+    {
+      "sourceId": "One_Arm_Against_Wall",
+      "setupId": "wall"
+    },
+    {
+      "sourceId": "One_Arm_Chin-Up",
+      "setupId": "straight-bar"
+    },
+    {
+      "sourceId": "One_Half_Locust",
+      "setupId": "no-equipment"
+    },
+    {
+      "sourceId": "One_Handed_Hang",
+      "setupId": "straight-bar"
+    },
+    {
+      "sourceId": "One_Knee_To_Chest",
+      "setupId": "no-equipment"
+    },
+    {
+      "sourceId": "Otis-Up",
+      "setupId": "weight-plate"
+    },
+    {
+      "sourceId": "Overhead_Lat",
+      "setupId": "no-equipment"
+    },
+    {
+      "sourceId": "Overhead_Stretch",
+      "setupId": "no-equipment"
+    },
+    {
+      "sourceId": "Parallel_Bar_Dip",
+      "setupId": "parallel-bars"
+    },
+    {
+      "sourceId": "Pelvic_Tilt_Into_Bridge",
+      "setupId": "no-equipment"
+    },
+    {
+      "sourceId": "Peroneals_Stretch",
+      "setupId": "stretching-strap"
+    },
+    {
+      "sourceId": "Plate_Pinch",
+      "setupId": "weight-plate"
+    },
+    {
+      "sourceId": "Plate_Twist",
+      "setupId": "weight-plate"
+    },
+    {
+      "sourceId": "Platform_Hamstring_Slides",
+      "setupId": "sliders"
+    },
+    {
+      "sourceId": "Posterior_Tibialis_Stretch",
+      "setupId": "stretching-strap"
+    },
+    {
+      "sourceId": "Prone_Manual_Hamstring",
+      "setupId": "no-equipment"
+    },
+    {
+      "sourceId": "Prowler_Sprint",
+      "setupId": "sled"
+    },
+    {
+      "sourceId": "Quad_Stretch",
+      "setupId": "stretching-strap"
+    },
+    {
+      "sourceId": "Quick_Leap",
+      "setupId": "box"
     },
     {
       "sourceId": "Recumbent_Bike",
@@ -173,9 +629,45 @@
       "name": "Reverse Flyes"
     },
     {
+      "sourceId": "Reverse_Plate_Curls",
+      "setupId": "weight-plate"
+    },
+    {
+      "sourceId": "Rickshaw_Carry",
+      "setupId": "rickshaw"
+    },
+    {
+      "sourceId": "Rickshaw_Deadlift",
+      "setupId": "rickshaw"
+    },
+    {
+      "sourceId": "Ring_Dips",
+      "setupId": "gymnastic-rings"
+    },
+    {
+      "sourceId": "Rocky_Pull-Ups_Pulldowns",
+      "setupId": "straight-bar"
+    },
+    {
+      "sourceId": "Rope_Climb",
+      "setupId": "climbing-rope"
+    },
+    {
+      "sourceId": "Rope_Jumping",
+      "setupId": "jump-rope"
+    },
+    {
+      "sourceId": "Round_The_World_Shoulder_Stretch",
+      "setupId": "stick"
+    },
+    {
       "sourceId": "Rowing_Stationary",
       "setupId": "rowing-machine",
       "name": "Rowing"
+    },
+    {
+      "sourceId": "Runners_Stretch",
+      "setupId": "no-equipment"
     },
     {
       "sourceId": "Running_Treadmill",
@@ -183,16 +675,152 @@
       "name": "Running"
     },
     {
+      "sourceId": "Sandbag_Load",
+      "setupId": "sandbag"
+    },
+    {
+      "sourceId": "Seated_Band_Hamstring_Curl",
+      "setupId": "weight-bench-resistance-band"
+    },
+    {
       "sourceId": "Seated_Calf_Raise",
       "setupId": "calf-raise-machine"
+    },
+    {
+      "sourceId": "Seated_Calf_Stretch",
+      "setupId": "stretching-strap"
+    },
+    {
+      "sourceId": "Seated_Floor_Hamstring_Stretch",
+      "setupId": "no-equipment"
+    },
+    {
+      "sourceId": "Seated_Hamstring",
+      "setupId": "no-equipment"
+    },
+    {
+      "sourceId": "Seated_Hamstring_and_Calf_Stretch",
+      "setupId": "stretching-strap"
+    },
+    {
+      "sourceId": "Seated_Head_Harness_Neck_Resistance",
+      "setupId": "weight-bench-neck-harness"
     },
     {
       "sourceId": "Seated_Leg_Curl",
       "setupId": "leg-curl-machine"
     },
     {
+      "sourceId": "Seated_Overhead_Stretch",
+      "setupId": "no-equipment"
+    },
+    {
+      "sourceId": "Shoulder_Circles",
+      "setupId": "no-equipment"
+    },
+    {
+      "sourceId": "Shoulder_Raise",
+      "setupId": "no-equipment"
+    },
+    {
+      "sourceId": "Shoulder_Stretch",
+      "setupId": "no-equipment"
+    },
+    {
+      "sourceId": "Side-Lying_Floor_Stretch",
+      "setupId": "no-equipment"
+    },
+    {
+      "sourceId": "Side_Hop-Sprint",
+      "setupId": "cone"
+    },
+    {
+      "sourceId": "Side_Lying_Groin_Stretch",
+      "setupId": "no-equipment"
+    },
+    {
+      "sourceId": "Side_Neck_Stretch",
+      "setupId": "no-equipment"
+    },
+    {
+      "sourceId": "Side_Standing_Long_Jump",
+      "setupId": "no-equipment"
+    },
+    {
+      "sourceId": "Side_To_Side_Chins",
+      "setupId": "straight-bar"
+    },
+    {
+      "sourceId": "Side_Wrist_Pull",
+      "setupId": "no-equipment"
+    },
+    {
+      "sourceId": "Side_to_Side_Box_Shuffle",
+      "setupId": "box"
+    },
+    {
+      "sourceId": "Single-Cone_Sprint_Drill",
+      "setupId": "cone"
+    },
+    {
+      "sourceId": "Single-Leg_High_Box_Squat",
+      "setupId": "box"
+    },
+    {
+      "sourceId": "Single-Leg_Hop_Progression",
+      "setupId": "cone"
+    },
+    {
+      "sourceId": "Single-Leg_Lateral_Hop",
+      "setupId": "cone"
+    },
+    {
       "sourceId": "Single-Leg_Leg_Extension",
       "setupId": "leg-extension-machine"
+    },
+    {
+      "sourceId": "Single-Leg_Stride_Jump",
+      "setupId": "box"
+    },
+    {
+      "sourceId": "Single_Leg_Push-off",
+      "setupId": "box"
+    },
+    {
+      "sourceId": "Sit_Squats",
+      "setupId": "no-equipment"
+    },
+    {
+      "sourceId": "Skating",
+      "setupId": "roller-skates"
+    },
+    {
+      "sourceId": "Sled_Drag_-_Harness",
+      "setupId": "sled"
+    },
+    {
+      "sourceId": "Sled_Overhead_Backward_Walk",
+      "setupId": "sled"
+    },
+    {
+      "sourceId": "Sled_Overhead_Triceps_Extension",
+      "setupId": "sled"
+    },
+    {
+      "sourceId": "Sled_Push",
+      "setupId": "sled"
+    },
+    {
+      "sourceId": "Sled_Reverse_Flye",
+      "setupId": "sled"
+    },
+    {
+      "sourceId": "Sled_Row",
+      "setupId": "sled"
+    },
+    {
+      "sourceId": "Sledgehammer_Swings",
+      "setupId": "sledgehammer-tire"
     },
     {
       "sourceId": "Smith_Machine_Behind_the_Back_Shrug",
@@ -285,20 +913,100 @@
       "name": "Single-Leg Split Squat"
     },
     {
+      "sourceId": "Spinal_Stretch",
+      "setupId": "chair"
+    },
+    {
+      "sourceId": "Split_Squats",
+      "setupId": "no-equipment"
+    },
+    {
       "sourceId": "Stairmaster",
       "setupId": "stair-climber"
+    },
+    {
+      "sourceId": "Standing_Biceps_Stretch",
+      "setupId": "no-equipment"
     },
     {
       "sourceId": "Standing_Calf_Raises",
       "setupId": "calf-raise-machine"
     },
     {
+      "sourceId": "Standing_Elevated_Quad_Stretch",
+      "setupId": "weight-bench"
+    },
+    {
+      "sourceId": "Standing_Gastrocnemius_Calf_Stretch",
+      "setupId": "no-equipment"
+    },
+    {
+      "sourceId": "Standing_Hamstring_and_Calf_Stretch",
+      "setupId": "stretching-strap"
+    },
+    {
+      "sourceId": "Standing_Hip_Flexors",
+      "setupId": "no-equipment"
+    },
+    {
+      "sourceId": "Standing_Lateral_Stretch",
+      "setupId": "no-equipment"
+    },
+    {
       "sourceId": "Standing_Leg_Curl",
       "setupId": "leg-curl-machine"
     },
     {
+      "sourceId": "Standing_Olympic_Plate_Hand_Squeeze",
+      "setupId": "weight-plate"
+    },
+    {
+      "sourceId": "Standing_Pelvic_Tilt",
+      "setupId": "no-equipment"
+    },
+    {
+      "sourceId": "Standing_Soleus_And_Achilles_Stretch",
+      "setupId": "no-equipment"
+    },
+    {
+      "sourceId": "Standing_Toe_Touches",
+      "setupId": "no-equipment"
+    },
+    {
       "sourceId": "Step_Mill",
       "setupId": "stair-climber"
+    },
+    {
+      "sourceId": "Stride_Jump_Crossover",
+      "setupId": "box"
+    },
+    {
+      "sourceId": "Suspended_Fallout",
+      "setupId": "suspension-trainer"
+    },
+    {
+      "sourceId": "Suspended_Push-Up",
+      "setupId": "suspension-trainer"
+    },
+    {
+      "sourceId": "Suspended_Reverse_Crunch",
+      "setupId": "suspension-trainer"
+    },
+    {
+      "sourceId": "Suspended_Row",
+      "setupId": "suspension-trainer"
+    },
+    {
+      "sourceId": "Suspended_Split_Squat",
+      "setupId": "suspension-trainer"
+    },
+    {
+      "sourceId": "Svend_Press",
+      "setupId": "weight-plate"
+    },
+    {
+      "sourceId": "The_Straddle",
+      "setupId": "no-equipment"
     },
     {
       "sourceId": "Thigh_Abductor",
@@ -309,9 +1017,73 @@
       "setupId": "hip-abductor-adductor-machine"
     },
     {
+      "sourceId": "Tire_Flip",
+      "setupId": "tire"
+    },
+    {
+      "sourceId": "Trail_Running_Walking",
+      "setupId": "no-equipment"
+    },
+    {
+      "sourceId": "Trap_Bar_Deadlift",
+      "setupId": "trap-bar"
+    },
+    {
+      "sourceId": "Tricep_Side_Stretch",
+      "setupId": "no-equipment"
+    },
+    {
+      "sourceId": "Triceps_Stretch",
+      "setupId": "no-equipment"
+    },
+    {
+      "sourceId": "Upper_Back-Leg_Grab",
+      "setupId": "no-equipment"
+    },
+    {
+      "sourceId": "Upper_Back_Stretch",
+      "setupId": "no-equipment"
+    },
+    {
+      "sourceId": "Upward_Stretch",
+      "setupId": "no-equipment"
+    },
+    {
       "sourceId": "Walking_Treadmill",
       "setupId": "treadmill",
       "name": "Walking"
+    },
+    {
+      "sourceId": "Weighted_Bench_Dip",
+      "setupId": "two-weight-benches-weight-plate"
+    },
+    {
+      "sourceId": "Weighted_Pull_Ups",
+      "setupId": "straight-bar-dip-belt"
+    },
+    {
+      "sourceId": "Weighted_Sit-Ups_-_With_Bands",
+      "setupId": "weight-bench-resistance-band"
+    },
+    {
+      "sourceId": "Weighted_Squat",
+      "setupId": "two-weight-benches-dip-belt"
+    },
+    {
+      "sourceId": "Windmills",
+      "setupId": "no-equipment"
+    },
+    {
+      "sourceId": "Worlds_Greatest_Stretch",
+      "setupId": "no-equipment"
+    },
+    {
+      "sourceId": "Wrist_Roller",
+      "setupId": "wrist-roller"
+    },
+    {
+      "sourceId": "Yoke_Walk",
+      "setupId": "yoke"
     }
   ]
 }

@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "balance-board",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Balance board"
+  },
+  "description": {
+    "en": "An unstable board for balance training."
+  },
+  "sources": []
+}

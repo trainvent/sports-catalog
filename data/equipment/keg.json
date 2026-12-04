@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "keg",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Keg"
+  },
+  "description": {
+    "en": "A weighted keg for loading and carrying."
+  },
+  "sources": []
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "trap-bar",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Trap bar"
+  },
+  "description": {
+    "en": "A hexagonal bar the lifter stands inside."
+  },
+  "sources": []
+}

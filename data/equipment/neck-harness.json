@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "neck-harness",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Neck harness"
+  },
+  "description": {
+    "en": "A head strap that holds weight for neck training."
+  },
+  "sources": []
+}

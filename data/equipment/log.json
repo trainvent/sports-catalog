@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "log",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Log"
+  },
+  "description": {
+    "en": "A thick, cylindrical bar with neutral handles for pressing."
+  },
+  "sources": []
+}

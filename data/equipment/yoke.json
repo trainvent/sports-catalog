@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "yoke",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Yoke"
+  },
+  "description": {
+    "en": "A frame carried across the shoulders."
+  },
+  "sources": []
+}

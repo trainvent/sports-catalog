@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "roller-skates",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "equipment": [
+    "roller-skates"
+  ],
+  "resistance": "unknown",
+  "sources": []
+}

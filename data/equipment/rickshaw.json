@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "rickshaw",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Rickshaw"
+  },
+  "description": {
+    "en": "A loaded frame with handles, lifted and carried or deadlifted from the centre."
+  },
+  "sources": []
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "sledgehammer",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "equipment": [
+    "sledgehammer"
+  ],
+  "resistance": "unknown",
+  "sources": []
+}

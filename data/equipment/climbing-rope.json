@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "climbing-rope",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Climbing rope"
+  },
+  "description": {
+    "en": "A thick hanging rope for climbing."
+  },
+  "sources": []
+}

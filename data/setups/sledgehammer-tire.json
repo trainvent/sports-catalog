@@ -1,0 +1,12 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "sledgehammer-tire",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "equipment": [
+    "sledgehammer",
+    "tire"
+  ],
+  "resistance": "unknown",
+  "sources": []
+}

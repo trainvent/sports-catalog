@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "conans-wheel",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Conan's wheel"
+  },
+  "description": {
+    "en": "A loaded lever arm carried in a circle around its pivot."
+  },
+  "sources": []
+}

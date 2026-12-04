@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "car-deadlift-frame",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "equipment": [
+    "car-deadlift-frame"
+  ],
+  "resistance": "unknown",
+  "sources": []
+}

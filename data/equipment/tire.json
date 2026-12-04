@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "tire",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Tire"
+  },
+  "description": {
+    "en": "A large tire for flipping or striking."
+  },
+  "sources": []
+}

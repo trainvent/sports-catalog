@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "heavy-bag",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Heavy bag"
+  },
+  "description": {
+    "en": "A hanging punching bag."
+  },
+  "sources": []
+}

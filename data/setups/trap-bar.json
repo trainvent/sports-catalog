@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "trap-bar",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "equipment": [
+    "trap-bar"
+  ],
+  "resistance": "unknown",
+  "sources": []
+}

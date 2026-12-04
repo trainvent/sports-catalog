@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "suspension-trainer",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Suspension trainer"
+  },
+  "description": {
+    "en": "Adjustable hanging straps with handles."
+  },
+  "sources": []
+}

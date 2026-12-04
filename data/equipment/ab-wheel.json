@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "ab-wheel",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Ab wheel"
+  },
+  "description": {
+    "en": "A wheel with handles rolled out from the knees or feet."
+  },
+  "sources": []
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "massage-roller",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "equipment": [
+    "massage-roller"
+  ],
+  "resistance": "unknown",
+  "sources": []
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "sledgehammer",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Sledgehammer"
+  },
+  "description": {
+    "en": "A heavy hammer for swinging, usually onto a tire."
+  },
+  "sources": []
+}

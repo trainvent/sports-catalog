@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "stick",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Stick"
+  },
+  "description": {
+    "en": "A light pole or broomstick."
+  },
+  "sources": []
+}

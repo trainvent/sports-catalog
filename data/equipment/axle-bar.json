@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "axle-bar",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Axle bar"
+  },
+  "description": {
+    "en": "A thick, non-rotating bar."
+  },
+  "sources": []
+}

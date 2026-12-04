@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "wrist-roller",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "equipment": [
+    "wrist-roller"
+  ],
+  "resistance": "unknown",
+  "sources": []
+}

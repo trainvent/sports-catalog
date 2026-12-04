@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "sandbag",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Sandbag"
+  },
+  "description": {
+    "en": "A filled bag for lifting, loading and carrying."
+  },
+  "sources": []
+}

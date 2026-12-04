@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "stretching-strap",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Stretching strap"
+  },
+  "description": {
+    "en": "A strap, belt or band looped around a limb to assist a stretch."
+  },
+  "sources": []
+}

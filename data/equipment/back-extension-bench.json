@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "back-extension-bench",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Back extension bench"
+  },
+  "description": {
+    "en": "A bench with foot pads for lifting the trunk from a hip hinge."
+  },
+  "sources": []
+}

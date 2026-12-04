@@ -1,0 +1,12 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "climbing-rope-smith-machine",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "equipment": [
+    "climbing-rope",
+    "smith-machine"
+  ],
+  "resistance": "unknown",
+  "sources": []
+}

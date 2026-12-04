@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "conans-wheel",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "equipment": [
+    "conans-wheel"
+  ],
+  "resistance": "unknown",
+  "sources": []
+}

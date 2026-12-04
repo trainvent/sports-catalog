@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "farmers-walk-handles",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Farmer's walk handles"
+  },
+  "description": {
+    "en": "A pair of loaded handles for carrying at the sides."
+  },
+  "sources": []
+}

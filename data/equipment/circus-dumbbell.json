@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "circus-dumbbell",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Circus dumbbell"
+  },
+  "description": {
+    "en": "An oversized dumbbell with a thick handle."
+  },
+  "sources": []
+}

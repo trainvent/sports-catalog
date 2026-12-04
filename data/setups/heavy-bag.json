@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "heavy-bag",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "equipment": [
+    "heavy-bag"
+  ],
+  "resistance": "unknown",
+  "sources": []
+}

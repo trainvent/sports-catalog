@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "two-weight-benches-dip-belt",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "equipment": [
+    "weight-bench",
+    "weight-bench",
+    "dip-belt"
+  ],
+  "resistance": {
+    "device": "dip-belt",
+    "effect": "resisting"
+  },
+  "sources": []
+}

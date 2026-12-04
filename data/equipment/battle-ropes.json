@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "battle-ropes",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Battle ropes"
+  },
+  "description": {
+    "en": "Heavy ropes anchored in the middle, swung in waves."
+  },
+  "sources": []
+}

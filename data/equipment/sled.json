@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "sled",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Sled"
+  },
+  "description": {
+    "en": "A weighted sled for pushing or dragging, including push sleds."
+  },
+  "sources": []
+}

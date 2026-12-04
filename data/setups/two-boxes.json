@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "two-boxes",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "equipment": [
+    "box",
+    "box"
+  ],
+  "resistance": {
+    "device": null,
+    "effect": "none"
+  },
+  "sources": []
+}

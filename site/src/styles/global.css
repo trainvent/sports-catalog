@@ -79,6 +79,7 @@ dl.facts dd { margin: 0; }
 .sidebar details { border-top: 1px solid var(--line); padding: 0.5rem 0; }
 .sidebar summary { cursor: pointer; font-weight: 600; }
 .sidebar fieldset { border: 0; margin: 0.4rem 0 0; padding: 0; }
+.sidebar fieldset.long { max-height: 15rem; overflow-y: auto; }
 .sidebar label { display: flex; gap: 0.45rem; align-items: baseline; font-size: 0.95rem; }
 .n-en { display: none; }
 html[data-names='en'] .n-local { display: none; }

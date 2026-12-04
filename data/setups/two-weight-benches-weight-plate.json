@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "two-weight-benches-weight-plate",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "equipment": [
+    "weight-bench",
+    "weight-bench",
+    "weight-plate"
+  ],
+  "resistance": "unknown",
+  "sources": []
+}

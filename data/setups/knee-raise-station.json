@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "knee-raise-station",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "equipment": [
+    "knee-raise-station"
+  ],
+  "resistance": "unknown",
+  "sources": []
+}

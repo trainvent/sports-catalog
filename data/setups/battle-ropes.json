@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "battle-ropes",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "equipment": [
+    "battle-ropes"
+  ],
+  "resistance": "unknown",
+  "sources": []
+}

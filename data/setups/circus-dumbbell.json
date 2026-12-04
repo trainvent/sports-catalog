@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "circus-dumbbell",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "equipment": [
+    "circus-dumbbell"
+  ],
+  "resistance": "unknown",
+  "sources": []
+}

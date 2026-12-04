@@ -126,6 +126,11 @@ describe('source overrides', () => {
     expect(base.variants.find((v) => v.id === 'fedb-chair-squat')!.setups[0]!.setupId).toBe('barbell-squat-rack');
   });
 
+  it('leaves only the two genuinely unclear imports without specific equipment', () => {
+    const vague = base.variants.filter((v) => v.setups.some((p) => ['source-other', 'source-unspecified'].includes(p.setupId))).map((v) => v.id);
+    expect(vague.sort()).toEqual(['fedb-atlas-stone-trainer', 'fedb-power-stairs']);
+  });
+
   it('leaves no imported exercise on the unspecified machine', () => {
     expect(base.variants.filter((v) => v.setups.some((p) => p.setupId === 'source-machine'))).toEqual([]);
   });

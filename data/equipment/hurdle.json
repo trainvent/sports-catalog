@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "hurdle",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Hurdle"
+  },
+  "description": {
+    "en": "A low hurdle for hops and drills."
+  },
+  "sources": []
+}

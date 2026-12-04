@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "back-extension-bench",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "equipment": [
+    "back-extension-bench"
+  ],
+  "resistance": "unknown",
+  "sources": []
+}

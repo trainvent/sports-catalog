@@ -13,6 +13,7 @@ export const getStaticPaths = localePaths;
 const locale = Astro.params.lang as Locale;
 const data = await siteData();
 const groups = filterGroups(locale, data);
+const LONG_FILTER = 12;
 const names = regionNames(locale, data);
 const regionOptions = data.catalog.vocabulary.regions
   .map((r) => ({ value: r.id, label: names.get(r.id)! }))
@@ -56,7 +57,7 @@ const labels = Object.fromEntries([
         {groups.map((g) => (
           <details open={g.open}>
             <summary>{g.label}</summary>
-            <fieldset>
+            <fieldset class:list={{ long: g.options.length > LONG_FILTER }}>
               <legend class="visually-hidden">{g.label}</legend>
               {g.options.map((o) => <label><input type="checkbox" name={g.key} value={o.value} /> {o.label}</label>)}
             </fieldset>

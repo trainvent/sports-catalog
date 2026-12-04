@@ -50,7 +50,10 @@ async function exportSheet() {
 
   for (const e of catalog.equipment) if (!e.name.de && e.reviewStatus === 'reviewed') rows.equipment.push({ id: e.id, en: e.name.en, de: drafts[`equipment:${e.id}`] ?? '' });
   for (const v of catalog.variants) if (!v.name.de && v.reviewStatus === 'reviewed') rows.variant.push({ id: v.id, en: v.name.en, de: drafts[`variant:${v.id}`] ?? '' });
-  for (const group of VOCAB_GROUPS) {
+  const review = await json<TranslationReview>(REVIEW);
+  const digest = await uiTranslationDigest('.', catalog.vocabulary);
+  const interfaceApproved = review.batches.some((b) => b.kind === 'ui' && b.status === 'approved' && b.uiDictionarySha256 === digest);
+  if (!interfaceApproved) for (const group of VOCAB_GROUPS) {
     for (const term of catalog.vocabulary[group] as Term[]) {
       rows.terms.push({ id: `${group}/${term.id}`, en: term.name.en, de: term.name.de ?? '' });
       if (term.description) rows.terms.push({ id: `${group}/${term.id}#description`, en: term.description.en, de: term.description.de ?? '' });
@@ -58,7 +61,7 @@ async function exportSheet() {
   }
   const en = await json<Record<string, string>>('site/src/i18n/en.json');
   const de = await json<Record<string, string>>(UI_DICTIONARY);
-  for (const key of Object.keys(en)) rows.ui.push({ id: key, en: en[key]!, de: de[key] ?? '' });
+  if (!interfaceApproved) for (const key of Object.keys(en)) rows.ui.push({ id: key, en: en[key]!, de: de[key] ?? '' });
 
   const lines = [
     '# German review',
@@ -67,6 +70,7 @@ async function exportSheet() {
     'English for that entry. Keep `{placeholders}` in interface text as they are.',
   ];
   for (const section of Object.keys(SECTIONS) as Section[]) {
+    if (rows[section].length === 0) continue;
     lines.push('', `## ${SECTIONS[section]}`, '', '| ID | English | Deutsch |', '|---|---|---|');
     for (const row of rows[section]) lines.push(`| ${cell(row.id)} | ${cell(row.en)} | ${cell(row.de)} |`);
   }
@@ -142,8 +146,9 @@ async function importSheet(date: string, approval: string) {
   const ui = review.batches.filter((b) => b.kind === 'ui');
   const others = review.batches.filter((b) => b.kind !== 'ui');
   const digest = await uiTranslationDigest('.');
+  const interfaceReviewed = rows.ui.length > 0;
   const approvedUi: ReviewBatch = { id: `ui-${date}`, kind: 'ui', status: 'approved', requestedOn: date, approvedOn: date, approval, uiDictionarySha256: digest, entries: [] };
-  review.batches = [...others, ...batches, ...ui.filter((b) => b.status === 'approved'), approvedUi];
+  review.batches = [...others, ...batches, ...ui.filter((b) => b.status === 'approved'), ...(interfaceReviewed ? [approvedUi] : [])];
   await write(REVIEW, review);
   console.log(`Recorded ${entries.length} names in ${batches.length} batches, ${rows.terms.length} terms and ${rows.ui.length} interface strings.`);
 }

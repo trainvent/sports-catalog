@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "cone",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Cone"
+  },
+  "description": {
+    "en": "A small marker cone for drills and hops."
+  },
+  "sources": []
+}

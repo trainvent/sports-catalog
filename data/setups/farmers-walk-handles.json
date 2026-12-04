@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "farmers-walk-handles",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "equipment": [
+    "farmers-walk-handles"
+  ],
+  "resistance": "unknown",
+  "sources": []
+}

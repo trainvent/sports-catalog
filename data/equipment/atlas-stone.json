@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "atlas-stone",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Atlas stone"
+  },
+  "description": {
+    "en": "A round stone for lifting onto a platform or shoulder."
+  },
+  "sources": []
+}

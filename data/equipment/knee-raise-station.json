@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "knee-raise-station",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Knee raise station"
+  },
+  "description": {
+    "en": "A frame with forearm pads and handles for raising the knees or legs while supported."
+  },
+  "sources": []
+}

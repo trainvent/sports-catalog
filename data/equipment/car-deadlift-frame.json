@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "car-deadlift-frame",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Car deadlift frame"
+  },
+  "description": {
+    "en": "A frame for lifting a car by its handles."
+  },
+  "sources": []
+}
