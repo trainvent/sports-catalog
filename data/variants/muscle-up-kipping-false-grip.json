@@ -5,7 +5,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Kipping ring muscle-up (false grip)"
+    "en": "Kipping ring muscle-up (false grip)",
+    "de": "Ring-Muscle-up mit Kipp (Falschgriff)"
   },
   "execution": "kipping",
   "range": "muscle-up-full",

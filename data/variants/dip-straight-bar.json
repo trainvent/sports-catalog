@@ -5,7 +5,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Straight-bar dip"
+    "en": "Straight-bar dip",
+    "de": "Dip an der geraden Stange"
   },
   "execution": "unknown",
   "range": "unknown",

@@ -4,7 +4,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Fly machine"
+    "en": "Fly machine",
+    "de": "Schmetterling-Maschine"
   },
   "description": {
     "en": "A pec deck: a seated machine whose arms swing together in front of the chest or apart behind it."

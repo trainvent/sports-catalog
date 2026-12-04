@@ -5,7 +5,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Deficit pike push-up"
+    "en": "Deficit pike push-up",
+    "de": "Pike-Liegestütz mit Defizit"
   },
   "execution": "unknown",
   "range": "pike-push-up-deficit",

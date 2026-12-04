@@ -4,7 +4,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Glute-ham bench"
+    "en": "Glute-ham bench",
+    "de": "Gesäß-Trainings-Bank"
   },
   "description": {
     "en": "A bench with a knee pad and foot hooks for hip and knee extension from a horizontal position."

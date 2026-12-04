@@ -5,7 +5,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Bar row"
+    "en": "Bar row",
+    "de": "Rudern an der Stange"
   },
   "execution": "unknown",
   "range": "unknown",

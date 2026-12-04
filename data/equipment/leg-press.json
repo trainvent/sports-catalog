@@ -4,7 +4,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Leg press"
+    "en": "Leg press",
+    "de": "Beinpresse"
   },
   "description": {
     "en": "A machine where the legs push a weighted sled or platform away from a seat."

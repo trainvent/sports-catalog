@@ -5,7 +5,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Strict handstand walk"
+    "en": "Strict handstand walk",
+    "de": "Striktes Handstand-Gehen"
   },
   "execution": "straight-body",
   "range": "inapplicable",

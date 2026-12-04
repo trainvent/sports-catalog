@@ -1,5 +1,6 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { loadCatalog, provisionalIds } from '../lib/model/load.ts';
+import { setupName } from '../lib/model/setup-name.ts';
 import { validateCatalog, checkRetainedIds } from '../lib/model/validate.ts';
 import { adjustDifficulty, forceFrom, resolveAssumptions, resolveMetadata } from '../lib/model/resolve.ts';
 import type { Catalog } from '../lib/model/types.ts';
@@ -97,15 +98,15 @@ describe('validation failures', () => {
 
   it('rejects German wording that the user has not approved', async () => {
     const c = fresh();
-    const variant = c.variants.find((v) => v.id === 'dip-straight-bar')!;
-    variant.name.de = 'Dip an der geraden Stange';
-    expect(await messages(c)).toContain('variant:dip-straight-bar: German name has no approved review entry');
-    c.review.batches.push({ id: 'x', kind: 'entries', status: 'pending', requestedOn: '2026-12-03', entries: [{ target: 'variant:dip-straight-bar', field: 'name', en: 'Straight-bar dip', de: 'Dip an der geraden Stange' }] });
-    expect(await messages(c)).toContain('variant:dip-straight-bar: German name has no approved review entry');
+    const variant = c.variants.find((v) => v.id === 'fedb-leg-press')!;
+    variant.name.de = 'Beinpresse';
+    expect(await messages(c)).toContain('variant:fedb-leg-press: German name has no approved review entry');
+    c.review.batches.push({ id: 'x', kind: 'entries', status: 'pending', requestedOn: '2026-12-03', entries: [{ target: 'variant:fedb-leg-press', field: 'name', en: 'Leg Press', de: 'Beinpresse' }] });
+    expect(await messages(c)).toContain('variant:fedb-leg-press: German name has no approved review entry');
     c.review.batches.at(-1)!.status = 'approved';
     c.review.batches.at(-1)!.approvedOn = '2026-12-03';
     expect(await messages(c)).toEqual([]);
-    variant.name.de = 'Stangendip';
+    variant.name.de = 'Beinpressen';
     expect((await messages(c)).some((m) => m.includes('differs from the approved wording'))).toBe(true);
   });
 
@@ -149,8 +150,12 @@ describe('setup names', () => {
   });
 
   it('are German only when every part has a German name', () => {
-    expect(setup('straight-bar-band-assisted').name.de).toBe('Gerade Stange, Widerstandsband');
-    expect(setup('barbell-squat-rack').name.de).toBeUndefined();
+    const equipment = new Map(base.equipment.map((e) => [e.id, structuredClone(e)]));
+    const labels = new Map(base.vocabulary.labels.map((l) => [l.id, l]));
+    const rack = setup('barbell-squat-rack');
+    expect(setupName(rack, equipment, labels).de).toBe(`${equipment.get('barbell')!.name.de}, ${equipment.get('squat-rack')!.name.de}`);
+    delete equipment.get('squat-rack')!.name.de;
+    expect(setupName(rack, equipment, labels)).toEqual({ en: 'Barbell, squat rack' });
   });
 });
 

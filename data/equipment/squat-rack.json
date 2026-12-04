@@ -4,7 +4,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Squat rack"
+    "en": "Squat rack",
+    "de": "Kniebeugenständer"
   },
   "description": {
     "en": "A rack with adjustable hooks for unracking and re-racking a barbell, often with safety bars."

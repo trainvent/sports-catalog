@@ -5,7 +5,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Smooth pistol squat"
+    "en": "Smooth pistol squat",
+    "de": "Kontrollierter Pistol Squat"
   },
   "execution": "controlled",
   "range": "unknown",

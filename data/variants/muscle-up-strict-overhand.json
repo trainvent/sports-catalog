@@ -5,7 +5,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Strict bar muscle-up"
+    "en": "Strict bar muscle-up",
+    "de": "Strikter Muscle-up an der Stange"
   },
   "execution": "strict",
   "range": "muscle-up-full",

@@ -5,7 +5,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Jumping muscle-up"
+    "en": "Jumping muscle-up",
+    "de": "Muscle-up mit Sprung"
   },
   "execution": "jumping",
   "range": "muscle-up-full",

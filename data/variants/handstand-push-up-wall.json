@@ -5,7 +5,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Wall handstand push-up (back to wall)"
+    "en": "Wall handstand push-up (back to wall)",
+    "de": "Handstand-Liegestütz an der Wand (Rücken zur Wand)"
   },
   "execution": "unknown",
   "range": "handstand-push-up-head-to-floor",

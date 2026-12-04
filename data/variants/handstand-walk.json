@@ -5,7 +5,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Handstand walk"
+    "en": "Handstand walk",
+    "de": "Handstand-Gehen"
   },
   "execution": "unknown",
   "range": "inapplicable",

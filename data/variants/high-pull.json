@@ -5,7 +5,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "High pull"
+    "en": "High pull",
+    "de": "Hoher Zug"
   },
   "execution": "unknown",
   "range": "unknown",

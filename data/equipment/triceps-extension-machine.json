@@ -4,7 +4,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Triceps extension machine"
+    "en": "Triceps extension machine",
+    "de": "Trizepsmaschine"
   },
   "description": {
     "en": "A seated machine for straightening the elbows against resistance."

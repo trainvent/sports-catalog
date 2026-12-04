@@ -5,7 +5,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Sliding hamstring curl"
+    "en": "Sliding hamstring curl",
+    "de": "Gleitender Beinbeuger"
   },
   "execution": "unknown",
   "range": "unknown",

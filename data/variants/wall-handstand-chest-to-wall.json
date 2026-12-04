@@ -5,7 +5,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Chest-to-wall handstand"
+    "en": "Chest-to-wall handstand",
+    "de": "Handstand mit Brust zur Wand"
   },
   "execution": "unknown",
   "range": "inapplicable",

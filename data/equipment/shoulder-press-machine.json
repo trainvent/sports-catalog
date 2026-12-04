@@ -4,7 +4,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Shoulder press machine"
+    "en": "Shoulder press machine",
+    "de": "Schulterpresse"
   },
   "description": {
     "en": "A seated machine for pressing handles overhead."

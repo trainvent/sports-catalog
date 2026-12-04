@@ -4,7 +4,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Leg extension machine"
+    "en": "Leg extension machine",
+    "de": "Beinstrecker"
   },
   "description": {
     "en": "A seated machine for straightening the knees against a pad at the shins."

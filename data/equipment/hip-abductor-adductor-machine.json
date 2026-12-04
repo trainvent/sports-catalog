@@ -4,7 +4,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Hip abductor/adductor machine"
+    "en": "Hip abductor/adductor machine",
+    "de": "Abduktoren-/Adduktorenmaschine"
   },
   "description": {
     "en": "A seated machine for pressing the legs apart or squeezing them together."

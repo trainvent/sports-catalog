@@ -5,7 +5,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Band-assisted transition"
+    "en": "Band-assisted transition",
+    "de": "Übergang mit Band"
   },
   "execution": "unknown",
   "range": "unknown",

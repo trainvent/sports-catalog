@@ -5,7 +5,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Wrist/shoulder mobility"
+    "en": "Wrist/shoulder mobility",
+    "de": "Hand- und Schultermobilität"
   },
   "execution": "unknown",
   "range": "unknown",

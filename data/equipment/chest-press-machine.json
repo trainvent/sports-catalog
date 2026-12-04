@@ -4,7 +4,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Chest press machine"
+    "en": "Chest press machine",
+    "de": "Brustpresse"
   },
   "description": {
     "en": "A seated or lying machine for pressing handles forward from the chest, including incline and decline versions."

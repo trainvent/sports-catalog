@@ -4,7 +4,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Hack squat machine"
+    "en": "Hack squat machine",
+    "de": "Hackenschmidt-Maschine"
   },
   "description": {
     "en": "A machine with shoulder pads on an angled sled; the user squats with the back against the pad."

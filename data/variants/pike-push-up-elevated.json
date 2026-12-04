@@ -5,7 +5,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Elevated pike push-up"
+    "en": "Elevated pike push-up",
+    "de": "Erhöhter Pike-Liegestütz"
   },
   "execution": "unknown",
   "range": "unknown",

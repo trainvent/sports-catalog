@@ -5,7 +5,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Pike push-up"
+    "en": "Pike push-up",
+    "de": "Pike-Liegestütz"
   },
   "execution": "unknown",
   "range": "unknown",

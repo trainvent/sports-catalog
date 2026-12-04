@@ -5,7 +5,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Wall handstand"
+    "en": "Wall handstand",
+    "de": "Handstand an der Wand"
   },
   "execution": "unknown",
   "range": "inapplicable",

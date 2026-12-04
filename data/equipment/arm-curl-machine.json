@@ -4,7 +4,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Arm curl machine"
+    "en": "Arm curl machine",
+    "de": "Bizepsmaschine"
   },
   "description": {
     "en": "A seated machine with an arm pad for curling handles towards the shoulders."

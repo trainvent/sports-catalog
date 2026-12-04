@@ -5,7 +5,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Parallel-bar dip (upright torso)"
+    "en": "Parallel-bar dip (upright torso)",
+    "de": "Barrendip (aufrechter Oberkörper)"
   },
   "execution": "unknown",
   "range": "unknown",

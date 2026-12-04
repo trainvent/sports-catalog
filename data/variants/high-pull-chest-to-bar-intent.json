@@ -5,7 +5,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "High pull (chest-to-bar intent)"
+    "en": "High pull (chest-to-bar intent)",
+    "de": "Hoher Zug (Brust zur Stange)"
   },
   "execution": "unknown",
   "range": "unknown",

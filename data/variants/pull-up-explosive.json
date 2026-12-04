@@ -5,7 +5,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Explosive pull-up"
+    "en": "Explosive pull-up",
+    "de": "Explosiver Klimmzug"
   },
   "execution": "explosive",
   "range": "unknown",

@@ -5,7 +5,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Inverted ring pike"
+    "en": "Inverted ring pike",
+    "de": "Invertierter Pike an den Ringen"
   },
   "execution": "unknown",
   "range": "inverted-pike-straight-to-90",

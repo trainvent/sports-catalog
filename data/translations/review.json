@@ -432,10 +432,448 @@
       ]
     },
     {
-      "id": "ui-1",
+      "id": "sheet-2026-12-04-1",
+      "kind": "entries",
+      "status": "approved",
+      "requestedOn": "2026-12-04",
+      "approvedOn": "2026-12-04",
+      "approval": "User returned tasks/german-review.md as final ('its fine') in the Claude Code session of 2026-12-04.",
+      "entries": [
+        {
+          "target": "equipment:ab-crunch-machine",
+          "field": "name",
+          "en": "Ab crunch machine",
+          "de": "Bauchmaschine"
+        },
+        {
+          "target": "equipment:arm-curl-machine",
+          "field": "name",
+          "en": "Arm curl machine",
+          "de": "Bizepsmaschine"
+        },
+        {
+          "target": "equipment:calf-raise-machine",
+          "field": "name",
+          "en": "Calf raise machine",
+          "de": "Wadenmaschine"
+        },
+        {
+          "target": "equipment:chest-press-machine",
+          "field": "name",
+          "en": "Chest press machine",
+          "de": "Brustpresse"
+        },
+        {
+          "target": "equipment:dip-machine",
+          "field": "name",
+          "en": "Dip machine",
+          "de": "Dipmaschine"
+        },
+        {
+          "target": "equipment:elliptical-trainer",
+          "field": "name",
+          "en": "Elliptical trainer",
+          "de": "Crosstrainer"
+        },
+        {
+          "target": "equipment:exercise-bike",
+          "field": "name",
+          "en": "Exercise bike",
+          "de": "Fahrradergometer"
+        },
+        {
+          "target": "equipment:fly-machine",
+          "field": "name",
+          "en": "Fly machine",
+          "de": "Schmetterling-Maschine"
+        },
+        {
+          "target": "equipment:glute-ham-bench",
+          "field": "name",
+          "en": "Glute-ham bench",
+          "de": "Gesäß-Trainings-Bank"
+        },
+        {
+          "target": "equipment:hack-squat-machine",
+          "field": "name",
+          "en": "Hack squat machine",
+          "de": "Hackenschmidt-Maschine"
+        }
+      ]
+    },
+    {
+      "id": "sheet-2026-12-04-2",
+      "kind": "entries",
+      "status": "approved",
+      "requestedOn": "2026-12-04",
+      "approvedOn": "2026-12-04",
+      "approval": "User returned tasks/german-review.md as final ('its fine') in the Claude Code session of 2026-12-04.",
+      "entries": [
+        {
+          "target": "equipment:hip-abductor-adductor-machine",
+          "field": "name",
+          "en": "Hip abductor/adductor machine",
+          "de": "Abduktoren-/Adduktorenmaschine"
+        },
+        {
+          "target": "equipment:leg-curl-machine",
+          "field": "name",
+          "en": "Leg curl machine",
+          "de": "Beinbeugermaschine"
+        },
+        {
+          "target": "equipment:leg-extension-machine",
+          "field": "name",
+          "en": "Leg extension machine",
+          "de": "Beinstrecker"
+        },
+        {
+          "target": "equipment:leg-press",
+          "field": "name",
+          "en": "Leg press",
+          "de": "Beinpresse"
+        },
+        {
+          "target": "equipment:plate-loaded-lever-machine",
+          "field": "name",
+          "en": "Plate-loaded lever machine",
+          "de": "Hebelmaschine mit Hantelscheiben"
+        },
+        {
+          "target": "equipment:reverse-hyper-machine",
+          "field": "name",
+          "en": "Reverse hyper machine",
+          "de": "Umgekehrte Hyper-Maschine"
+        },
+        {
+          "target": "equipment:row-machine",
+          "field": "name",
+          "en": "Row machine",
+          "de": "Rudermaschine"
+        },
+        {
+          "target": "equipment:rowing-machine",
+          "field": "name",
+          "en": "Rowing machine",
+          "de": "Ruderergometer"
+        },
+        {
+          "target": "equipment:shoulder-press-machine",
+          "field": "name",
+          "en": "Shoulder press machine",
+          "de": "Schulterpresse"
+        },
+        {
+          "target": "equipment:smith-machine",
+          "field": "name",
+          "en": "Smith machine",
+          "de": "Smith-Maschine"
+        }
+      ]
+    },
+    {
+      "id": "sheet-2026-12-04-3",
+      "kind": "entries",
+      "status": "approved",
+      "requestedOn": "2026-12-04",
+      "approvedOn": "2026-12-04",
+      "approval": "User returned tasks/german-review.md as final ('its fine') in the Claude Code session of 2026-12-04.",
+      "entries": [
+        {
+          "target": "equipment:squat-rack",
+          "field": "name",
+          "en": "Squat rack",
+          "de": "Kniebeugenständer"
+        },
+        {
+          "target": "equipment:stair-climber",
+          "field": "name",
+          "en": "Stair climber",
+          "de": "Treppensteiger"
+        },
+        {
+          "target": "equipment:t-bar-row-machine",
+          "field": "name",
+          "en": "T-bar row machine",
+          "de": "T-Bar-Rudermaschine"
+        },
+        {
+          "target": "equipment:treadmill",
+          "field": "name",
+          "en": "Treadmill",
+          "de": "Laufband"
+        },
+        {
+          "target": "equipment:triceps-extension-machine",
+          "field": "name",
+          "en": "Triceps extension machine",
+          "de": "Trizepsmaschine"
+        },
+        {
+          "target": "variant:bear-crawl",
+          "field": "name",
+          "en": "Bear crawl",
+          "de": "Bärengang"
+        },
+        {
+          "target": "variant:dip-straight-bar",
+          "field": "name",
+          "en": "Straight-bar dip",
+          "de": "Dip an der geraden Stange"
+        },
+        {
+          "target": "variant:dip-upright",
+          "field": "name",
+          "en": "Parallel-bar dip (upright torso)",
+          "de": "Barrendip (aufrechter Oberkörper)"
+        },
+        {
+          "target": "variant:double-kettlebell-snatch",
+          "field": "name",
+          "en": "Double kettlebell snatch",
+          "de": "Doppelter Kettlebell-Snatch"
+        },
+        {
+          "target": "variant:handstand-push-up-wall",
+          "field": "name",
+          "en": "Wall handstand push-up (back to wall)",
+          "de": "Handstand-Liegestütz an der Wand (Rücken zur Wand)"
+        }
+      ]
+    },
+    {
+      "id": "sheet-2026-12-04-4",
+      "kind": "entries",
+      "status": "approved",
+      "requestedOn": "2026-12-04",
+      "approvedOn": "2026-12-04",
+      "approval": "User returned tasks/german-review.md as final ('its fine') in the Claude Code session of 2026-12-04.",
+      "entries": [
+        {
+          "target": "variant:handstand-push-up-wall-deeper",
+          "field": "name",
+          "en": "Deeper wall handstand push-up",
+          "de": "Tieferer Handstand-Liegestütz an der Wand"
+        },
+        {
+          "target": "variant:handstand-walk",
+          "field": "name",
+          "en": "Handstand walk",
+          "de": "Handstand-Gehen"
+        },
+        {
+          "target": "variant:handstand-walk-strict",
+          "field": "name",
+          "en": "Strict handstand walk",
+          "de": "Striktes Handstand-Gehen"
+        },
+        {
+          "target": "variant:high-pull",
+          "field": "name",
+          "en": "High pull",
+          "de": "Hoher Zug"
+        },
+        {
+          "target": "variant:high-pull-chest-to-bar-intent",
+          "field": "name",
+          "en": "High pull (chest-to-bar intent)",
+          "de": "Hoher Zug (Brust zur Stange)"
+        },
+        {
+          "target": "variant:inverted-ring-pike",
+          "field": "name",
+          "en": "Inverted ring pike",
+          "de": "Invertierter Pike an den Ringen"
+        },
+        {
+          "target": "variant:inverted-row",
+          "field": "name",
+          "en": "Bar row",
+          "de": "Rudern an der Stange"
+        },
+        {
+          "target": "variant:mike-tyson-push-up",
+          "field": "name",
+          "en": "Mike Tyson push-up",
+          "de": "Mike-Tyson-Liegestütz"
+        },
+        {
+          "target": "variant:muscle-up-jumping",
+          "field": "name",
+          "en": "Jumping muscle-up",
+          "de": "Muscle-up mit Sprung"
+        },
+        {
+          "target": "variant:muscle-up-kipping-false-grip",
+          "field": "name",
+          "en": "Kipping ring muscle-up (false grip)",
+          "de": "Ring-Muscle-up mit Kipp (Falschgriff)"
+        }
+      ]
+    },
+    {
+      "id": "sheet-2026-12-04-5",
+      "kind": "entries",
+      "status": "approved",
+      "requestedOn": "2026-12-04",
+      "approvedOn": "2026-12-04",
+      "approval": "User returned tasks/german-review.md as final ('its fine') in the Claude Code session of 2026-12-04.",
+      "entries": [
+        {
+          "target": "variant:muscle-up-strict-false-grip",
+          "field": "name",
+          "en": "Strict ring muscle-up (false grip)",
+          "de": "Strikter Ring-Muscle-up (Falschgriff)"
+        },
+        {
+          "target": "variant:muscle-up-strict-overhand",
+          "field": "name",
+          "en": "Strict bar muscle-up",
+          "de": "Strikter Muscle-up an der Stange"
+        },
+        {
+          "target": "variant:muscle-up-transition",
+          "field": "name",
+          "en": "Band-assisted transition",
+          "de": "Übergang mit Band"
+        },
+        {
+          "target": "variant:muscle-up-transition-band-drill",
+          "field": "name",
+          "en": "Band transition drill",
+          "de": "Übergangsübung mit Band"
+        },
+        {
+          "target": "variant:muscle-up-transition-low-bar",
+          "field": "name",
+          "en": "Low-bar transition",
+          "de": "Übergang an der niedrigen Stange"
+        },
+        {
+          "target": "variant:pike-push-up",
+          "field": "name",
+          "en": "Pike push-up",
+          "de": "Pike-Liegestütz"
+        },
+        {
+          "target": "variant:pike-push-up-deficit",
+          "field": "name",
+          "en": "Deficit pike push-up",
+          "de": "Pike-Liegestütz mit Defizit"
+        },
+        {
+          "target": "variant:pike-push-up-elevated",
+          "field": "name",
+          "en": "Elevated pike push-up",
+          "de": "Erhöhter Pike-Liegestütz"
+        },
+        {
+          "target": "variant:pistol-squat",
+          "field": "name",
+          "en": "Pistol squat",
+          "de": "Pistol Squat"
+        },
+        {
+          "target": "variant:pistol-squat-controlled",
+          "field": "name",
+          "en": "Smooth pistol squat",
+          "de": "Kontrollierter Pistol Squat"
+        }
+      ]
+    },
+    {
+      "id": "sheet-2026-12-04-6",
+      "kind": "entries",
+      "status": "approved",
+      "requestedOn": "2026-12-04",
+      "approvedOn": "2026-12-04",
+      "approval": "User returned tasks/german-review.md as final ('its fine') in the Claude Code session of 2026-12-04.",
+      "entries": [
+        {
+          "target": "variant:pistol-squat-full-depth",
+          "field": "name",
+          "en": "Full-depth pistol squat",
+          "de": "Pistol Squat in voller Tiefe"
+        },
+        {
+          "target": "variant:pistol-squat-to-box",
+          "field": "name",
+          "en": "Box pistol",
+          "de": "Pistol Squat auf eine Box"
+        },
+        {
+          "target": "variant:pistol-squat-to-target",
+          "field": "name",
+          "en": "Pistol squat to target",
+          "de": "Pistol Squat bis zum Ziel"
+        },
+        {
+          "target": "variant:pull-up",
+          "field": "name",
+          "en": "Pull-up",
+          "de": "Klimmzug"
+        },
+        {
+          "target": "variant:pull-up-chest-to-bar",
+          "field": "name",
+          "en": "Chest-to-bar pull-up",
+          "de": "Klimmzug Brust zur Stange"
+        },
+        {
+          "target": "variant:pull-up-explosive",
+          "field": "name",
+          "en": "Explosive pull-up",
+          "de": "Explosiver Klimmzug"
+        },
+        {
+          "target": "variant:scapular-pull-up",
+          "field": "name",
+          "en": "Scapular pull-up",
+          "de": "Schulterblatt-Klimmzug"
+        },
+        {
+          "target": "variant:sliding-hamstring-curl",
+          "field": "name",
+          "en": "Sliding hamstring curl",
+          "de": "Gleitender Beinbeuger"
+        },
+        {
+          "target": "variant:wall-handstand",
+          "field": "name",
+          "en": "Wall handstand",
+          "de": "Handstand an der Wand"
+        },
+        {
+          "target": "variant:wall-handstand-chest-to-wall",
+          "field": "name",
+          "en": "Chest-to-wall handstand",
+          "de": "Handstand mit Brust zur Wand"
+        }
+      ]
+    },
+    {
+      "id": "sheet-2026-12-04-7",
+      "kind": "entries",
+      "status": "approved",
+      "requestedOn": "2026-12-04",
+      "approvedOn": "2026-12-04",
+      "approval": "User returned tasks/german-review.md as final ('its fine') in the Claude Code session of 2026-12-04.",
+      "entries": [
+        {
+          "target": "variant:wrist-shoulder-mobility",
+          "field": "name",
+          "en": "Wrist/shoulder mobility",
+          "de": "Hand- und Schultermobilität"
+        }
+      ]
+    },
+    {
+      "id": "ui-2026-12-04",
       "kind": "ui",
-      "status": "pending",
-      "requestedOn": "2026-12-03",
+      "status": "approved",
+      "requestedOn": "2026-12-04",
+      "approvedOn": "2026-12-04",
+      "approval": "User returned tasks/german-review.md as final ('its fine') in the Claude Code session of 2026-12-04.",
       "uiDictionarySha256": "3dd6218fee6fc305213b9404c36e21fd56d18fd791c51488b4516e3e01ed5f94",
       "entries": []
     }

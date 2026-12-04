@@ -5,7 +5,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Deeper wall handstand push-up"
+    "en": "Deeper wall handstand push-up",
+    "de": "Tieferer Handstand-Liegestütz an der Wand"
   },
   "execution": "unknown",
   "range": "handstand-push-up-deeper",

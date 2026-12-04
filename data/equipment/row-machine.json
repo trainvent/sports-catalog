@@ -4,7 +4,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Row machine"
+    "en": "Row machine",
+    "de": "Rudermaschine"
   },
   "description": {
     "en": "A chest-supported or seated machine for pulling handles towards the body."

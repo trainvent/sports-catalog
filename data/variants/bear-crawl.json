@@ -5,7 +5,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Bear crawl"
+    "en": "Bear crawl",
+    "de": "Bärengang"
   },
   "execution": "unknown",
   "range": "unknown",

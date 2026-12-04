@@ -4,7 +4,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Elliptical trainer"
+    "en": "Elliptical trainer",
+    "de": "Crosstrainer"
   },
   "description": {
     "en": "A stationary machine whose pedals move in an elliptical path."

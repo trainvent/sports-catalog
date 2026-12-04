@@ -4,7 +4,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Exercise bike"
+    "en": "Exercise bike",
+    "de": "Fahrradergometer"
   },
   "description": {
     "en": "A stationary bike, upright or recumbent."

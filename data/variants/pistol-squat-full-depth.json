@@ -5,7 +5,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Full-depth pistol squat"
+    "en": "Full-depth pistol squat",
+    "de": "Pistol Squat in voller Tiefe"
   },
   "execution": "unknown",
   "range": "pistol-full-depth",

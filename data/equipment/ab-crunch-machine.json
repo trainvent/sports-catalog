@@ -4,7 +4,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Ab crunch machine"
+    "en": "Ab crunch machine",
+    "de": "Bauchmaschine"
   },
   "description": {
     "en": "A seated machine for curling the trunk forward against resistance."

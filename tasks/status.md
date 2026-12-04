@@ -33,7 +33,7 @@ URL state, draft recovery, and a full submission with hCaptcha test keys
 
 ## Open
 
-- German review: the interface text (`ui-1`, pending). Core names: batches 1 and 2 approved.
+- German review: done 2026-12-04 (core names, equipment, variants, terms, interface; see `archive/german-review-2026-12-04.md`).
 - Launch blockers from `npm run check:launch`: repository URL, operator
   details, production hCaptcha keys, GitHub App and triage repo, Cloudflare
   Access, alert addresses, release `0.1.0` not cut. See `docs/dev/launch.md`.

@@ -4,7 +4,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Treadmill"
+    "en": "Treadmill",
+    "de": "Laufband"
   },
   "description": {
     "en": "A moving belt for walking or running in place."

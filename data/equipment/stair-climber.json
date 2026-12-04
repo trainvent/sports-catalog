@@ -4,7 +4,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Stair climber"
+    "en": "Stair climber",
+    "de": "Treppensteiger"
   },
   "description": {
     "en": "A stationary machine for climbing steps, with pedals or a revolving staircase."
