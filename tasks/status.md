@@ -43,9 +43,7 @@ URL state, draft recovery, and a full submission with hCaptcha test keys
 - Launch blockers from `npm run check:launch`: hCaptcha secret in Cloudflare, GitHub
   App and triage repo, Cloudflare Access, approval of the new German imprint
   labels, release `0.1.0` not cut. See `docs/dev/launch.md`.
-- `trnvnt.com` was added to Cloudflare on 2026-12-04 and is pending until the
-  registrar (Above.com) uses `carol.ns.cloudflare.com` and `olof.ns.cloudflare.com`.
-  Then: `wrangler email routing enable trnvnt.com`. The `it@trainvent.com`
-  destination was created and needs its verification link clicked.
+- `trnvnt.com` is active on Cloudflare (2026-12-04) with Email Routing on;
+  `it@trainvent.com` is a verified alert destination.
 - Not done without a separate request: release cut, push, deploy, DNS, live
   issues, Sports workbook/vault migration.
