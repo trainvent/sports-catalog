@@ -1148,6 +1148,16 @@
       "approval": "User approved the six imprint labels (Inhaber, E-Mail, Telefon, Handelsregister, Unternehmensnummer (UNR.S), Verantwortlich nach § 18 Abs. 2 MStV) in the Claude Code session of 2026-12-04 ('approve the german labels').",
       "uiDictionarySha256": "b20ef53e0354ea93d5530d3f2d179fdee229e624379a48400ca4097e3e482fdf",
       "entries": []
+    },
+    {
+      "id": "ui-2026-12-04-privacy",
+      "kind": "ui",
+      "status": "approved",
+      "requestedOn": "2026-12-04",
+      "approvedOn": "2026-12-04",
+      "approval": "User approved the privacy text and the interface without the two old privacy strings in the Claude Code session of 2026-12-04 ('privacy text is fine, approve it and launch').",
+      "uiDictionarySha256": "bb9c0602c857a034e0d06b54b34f73c4927fb060e2ebdf1defc4210b19d01aa9",
+      "entries": []
     }
   ]
 }
