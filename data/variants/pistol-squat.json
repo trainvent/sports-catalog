@@ -43,6 +43,10 @@
     {
       "setupId": "counterweight",
       "reviewStatus": "reviewed"
+    },
+    {
+      "setupId": "smith-machine",
+      "reviewStatus": "unreviewed"
     }
   ],
   "sources": [
@@ -97,6 +101,12 @@
       "sourceId": "Smith_Machine_Pistol_Squat",
       "relation": "related",
       "note": "Loaded Smith bar; not equivalent."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Kettlebell_Pistol_Squat",
+      "relation": "exact",
+      "note": "User decision 2026-12-04: the pistol squat with a kettlebell held in front as counterweight; setup counterweight."
     }
   ]
 }

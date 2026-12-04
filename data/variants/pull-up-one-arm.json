@@ -1,0 +1,55 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "pull-up-one-arm",
+  "exerciseId": "pull-up",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "One-arm chin-up"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": {
+    "orientation": 0
+  },
+  "unit": "reps",
+  "countBasis": "per-side",
+  "loadConvention": "added",
+  "level": "expert",
+  "description": {
+    "en": "A chin-up pulled by one arm; the other hand may hold a towel hung from the bar for help."
+  },
+  "primaryMuscles": [
+    "lats"
+  ],
+  "secondaryMuscles": [
+    "biceps",
+    "middle-back",
+    "forearms"
+  ],
+  "instructions": {
+    "en": [
+      "For this exercise, start out by placing a towel around a chin up bar.",
+      "Grab the chin-up bar with your palm facing you. One hand will be grabbing the chin-up bar and the other will be grabbing the towel.",
+      "Bring your torso back around 30 degrees or so while creating a curvature on your lower back and sticking your chest out. This is your starting position.v",
+      "Pull your torso up until the bar touches your upper chest by drawing the shoulders and the upper arms down and back. Exhale as you perform this portion of the movement. Tip: Concentrate on squeezing the back muscles once you reach the full contracted position. The upper torso should remain stationary as it moves through space and only the arms should move. The forearms should do no other work other than hold the bar.",
+      "After a second on the contracted position, start to inhale and slowly lower your torso back to the starting position when your arms are fully extended and the lats are fully stretched.",
+      "Repeat this motion for the prescribed amount of repetitions.",
+      "Switch arms and repeat the movement."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "straight-bar",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "One_Arm_Chin-Up",
+      "relation": "exact",
+      "note": "Drafted 2026-12-04 from the source record; awaiting the user's review. Muscles aligned with the pull-up: the source lists middle back as primary."
+    }
+  ]
+}

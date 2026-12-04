@@ -77,7 +77,7 @@ const labels = Object.fromEntries([
           const equipment = entry.facets.equipment.filter((e) => e !== 'unknown').map((e) => equipmentLabel(locale, data, e));
           const variants = entry.variantIds.length;
           return (
-            <li data-search={searchText(entry)} data-sort-local={entry.name[locale] ?? entry.name.en} data-sort-en={entry.name.en} data-reviewed={String(entry.reviewStatus === 'reviewed')} {...cardAttributes(data, entry)}>
+            <li data-search={searchText(data, entry)} data-sort-local={entry.name[locale] ?? entry.name.en} data-sort-en={entry.name.en} data-reviewed={String(entry.reviewStatus === 'reviewed')} {...cardAttributes(data, entry)}>
               <a class="card result" href={path(locale, 'exercises', entry.id)}>
                 <Name locale={locale} value={entry.name} as="h3" />
                 {entry.reviewStatus === 'unreviewed' && <UnreviewedMark locale={locale} />}

@@ -34,6 +34,10 @@
     {
       "setupId": "straight-bar",
       "reviewStatus": "reviewed"
+    },
+    {
+      "setupId": "suspension-trainer",
+      "reviewStatus": "unreviewed"
     }
   ],
   "sources": [
@@ -48,6 +52,12 @@
       "relation": "local-definition",
       "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
       "path": "templates/exercise-references.json"
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Inverted_Row_with_Straps",
+      "relation": "exact",
+      "note": "Drafted 2026-12-04: the same variant on setup suspension-trainer; the setup pairing awaits the user's review."
     }
   ]
 }

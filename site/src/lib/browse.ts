@@ -82,7 +82,10 @@ export function cardAttributes(data: SiteData, entry: IndexEntry): Record<string
   };
 }
 
-export function searchText(entry: IndexEntry): string {
-  const names = [...Object.values(entry.name), ...Object.values(entry.aliases ?? {}).flat()];
-  return names.join(' ').toLowerCase();
+/** Exercise, alias, variant and equipment names in every language, matched from word starts by the browse script. */
+export function searchText(data: SiteData, entry: IndexEntry): string {
+  const variants = entry.variantIds.map((id) => data.variants.get(id)!).filter((v) => v.status === 'active');
+  const equipment = entry.facets.equipment.map((id) => data.equipment.get(id)?.name).filter((n) => n !== undefined);
+  const names = [entry.name, ...variants.map((v) => v.name), ...equipment].flatMap((n) => Object.values(n));
+  return [...new Set([...names, ...Object.values(entry.aliases ?? {}).flat()])].join(' ').toLowerCase();
 }

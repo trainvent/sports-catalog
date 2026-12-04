@@ -68,6 +68,18 @@
       "sourceId": "Pullups",
       "relation": "exact",
       "note": "User decision 2026-12-03: the ordinary pull-up; range is the distinguishing property, chest-to-bar is the separate harder range."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Band_Assisted_Pull-Up",
+      "relation": "exact",
+      "note": "User decision 2026-12-04: the pull-up on the band-assisted straight-bar setup; setup straight-bar-band-assisted."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Weighted_Pull_Ups",
+      "relation": "exact",
+      "note": "User decision 2026-12-04: the pull-up on the straight bar with a dip belt; setup straight-bar-dip-belt."
     }
   ]
 }

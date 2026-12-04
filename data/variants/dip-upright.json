@@ -38,6 +38,10 @@
     {
       "setupId": "parallel-bars",
       "reviewStatus": "reviewed"
+    },
+    {
+      "setupId": "gymnastic-rings",
+      "reviewStatus": "unreviewed"
     }
   ],
   "sources": [
@@ -53,6 +57,18 @@
       "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
       "path": "templates/exercise-references.json",
       "note": "Approved: upright torso, elbows close."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Parallel_Bar_Dip",
+      "relation": "exact",
+      "note": "User decision 2026-12-04: the upright dip on parallel bars; setup parallel-bars."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Ring_Dips",
+      "relation": "exact",
+      "note": "Drafted 2026-12-04: the same variant on setup gymnastic-rings; the setup pairing awaits the user's review."
     }
   ]
 }

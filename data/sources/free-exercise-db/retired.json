@@ -22,5 +22,161 @@
       ]
     },
     "reason": "Same movement and equipment as Smith_Machine_Decline_Press; consolidated before publication, 2026-12-04."
+  },
+  {
+    "sourceId": "Band_Assisted_Pull-Up",
+    "replacedBy": {
+      "exercises": [
+        "pull-up"
+      ],
+      "variants": [
+        "pull-up"
+      ]
+    },
+    "reason": "Same movement as the pull-up on the band-assisted straight-bar setup (setup straight-bar-band-assisted); user decision 2026-12-04."
+  },
+  {
+    "sourceId": "Weighted_Pull_Ups",
+    "replacedBy": {
+      "exercises": [
+        "pull-up"
+      ],
+      "variants": [
+        "pull-up"
+      ]
+    },
+    "reason": "Same movement as the pull-up on the straight bar with a dip belt (setup straight-bar-dip-belt); user decision 2026-12-04."
+  },
+  {
+    "sourceId": "Parallel_Bar_Dip",
+    "replacedBy": {
+      "exercises": [
+        "dip"
+      ],
+      "variants": [
+        "dip-upright"
+      ]
+    },
+    "reason": "Same movement as the upright dip on parallel bars (setup parallel-bars); user decision 2026-12-04."
+  },
+  {
+    "sourceId": "Kettlebell_Pistol_Squat",
+    "replacedBy": {
+      "exercises": [
+        "pistol-squat"
+      ],
+      "variants": [
+        "pistol-squat"
+      ]
+    },
+    "reason": "Same movement as the pistol squat with a kettlebell held in front as counterweight (setup counterweight); user decision 2026-12-04."
+  },
+  {
+    "sourceId": "Chin-Up",
+    "replacedBy": {
+      "exercises": [
+        "pull-up"
+      ],
+      "variants": [
+        "pull-up-underhand"
+      ]
+    },
+    "reason": "Same movement as the pull-up variant pull-up-underhand; user decision 2026-12-04 (drafted variant awaiting review)."
+  },
+  {
+    "sourceId": "V-Bar_Pullup",
+    "replacedBy": {
+      "exercises": [
+        "pull-up"
+      ],
+      "variants": [
+        "pull-up-neutral"
+      ]
+    },
+    "reason": "Same movement as the pull-up variant pull-up-neutral; user decision 2026-12-04 (drafted variant awaiting review)."
+  },
+  {
+    "sourceId": "Mixed_Grip_Chin",
+    "replacedBy": {
+      "exercises": [
+        "pull-up"
+      ],
+      "variants": [
+        "pull-up-mixed-grip"
+      ]
+    },
+    "reason": "Same movement as the pull-up variant pull-up-mixed-grip; user decision 2026-12-04 (drafted variant awaiting review)."
+  },
+  {
+    "sourceId": "Wide-Grip_Rear_Pull-Up",
+    "replacedBy": {
+      "exercises": [
+        "pull-up"
+      ],
+      "variants": [
+        "pull-up-behind-neck"
+      ]
+    },
+    "reason": "Same movement as the pull-up variant pull-up-behind-neck; user decision 2026-12-04 (drafted variant awaiting review)."
+  },
+  {
+    "sourceId": "One_Arm_Chin-Up",
+    "replacedBy": {
+      "exercises": [
+        "pull-up"
+      ],
+      "variants": [
+        "pull-up-one-arm"
+      ]
+    },
+    "reason": "Same movement as the pull-up variant pull-up-one-arm; user decision 2026-12-04 (drafted variant awaiting review)."
+  },
+  {
+    "sourceId": "Dips_-_Chest_Version",
+    "replacedBy": {
+      "exercises": [
+        "dip"
+      ],
+      "variants": [
+        "dip-forward-lean"
+      ]
+    },
+    "reason": "Same movement as the dip variant dip-forward-lean; user decision 2026-12-04 (drafted variant awaiting review)."
+  },
+  {
+    "sourceId": "Ring_Dips",
+    "replacedBy": {
+      "exercises": [
+        "dip"
+      ],
+      "variants": [
+        "dip-upright"
+      ]
+    },
+    "reason": "Same movement as dip-upright on setup gymnastic-rings; user decision 2026-12-04 (drafted variant awaiting review)."
+  },
+  {
+    "sourceId": "Inverted_Row_with_Straps",
+    "replacedBy": {
+      "exercises": [
+        "inverted-row"
+      ],
+      "variants": [
+        "inverted-row"
+      ]
+    },
+    "reason": "Same movement as inverted-row on setup suspension-trainer; user decision 2026-12-04 (drafted variant awaiting review)."
+  },
+  {
+    "sourceId": "Smith_Machine_Pistol_Squat",
+    "replacedBy": {
+      "exercises": [
+        "pistol-squat"
+      ],
+      "variants": [
+        "pistol-squat"
+      ]
+    },
+    "reason": "Same movement as pistol-squat on setup smith-machine; user decision 2026-12-04 (drafted variant awaiting review)."
   }
 ]

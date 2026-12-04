@@ -35,9 +35,19 @@ function secondaryOnly(card: HTMLElement, state: State): string[] {
   return words(card.dataset.secondary).filter((r) => state.muscle.has(r));
 }
 
+const WORD_SEPARATORS = /[\s\-/(),.]+/;
+const searchTerms = (query: string) => query.toLowerCase().split(WORD_SEPARATORS).filter(Boolean);
+
+const searchable = new WeakMap<HTMLElement, string>();
+
 function matches(card: HTMLElement, state: State, terms: string[]): boolean {
-  const search = card.dataset.search ?? '';
-  if (!terms.every((term) => search.includes(term))) return false;
+  if (!searchable.has(card)) {
+    const text = card.dataset.search ?? '';
+    const joined = text.split(/\s+/).filter((w) => w.includes('-')).map((w) => w.replaceAll('-', ''));
+    searchable.set(card, ` ${[...searchTerms(text), ...joined].join(' ')}`);
+  }
+  const text = searchable.get(card)!;
+  if (!terms.every((term) => text.includes(` ${term}`))) return false;
   for (const [key, selected] of state.facets) {
     if (selected.size && !words(card.dataset[key]).some((v) => selected.has(v))) return false;
   }
@@ -117,7 +127,7 @@ export function initBrowse() {
 
   function render({ keepLimit = false } = {}) {
     if (!keepLimit) limit = pageSize;
-    const terms = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+    const terms = searchTerms(state.q);
     let visible = 0;
     const secondary = new Map(ordered.map((card) => [card, state.muscle.size ? secondaryOnly(card, state) : []]));
     const ranked = ordered.slice().sort((a, b) => Number(secondary.get(a)!.length > 0) - Number(secondary.get(b)!.length > 0));

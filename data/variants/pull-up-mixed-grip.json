@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "pull-up-mixed-grip",
+  "exerciseId": "pull-up",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Mixed-grip pull-up"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": {
+    "description": {
+      "en": "One palm faces forward, the other faces you."
+    }
+  },
+  "unit": "reps",
+  "countBasis": "bilateral",
+  "loadConvention": "added",
+  "level": "expert",
+  "description": {
+    "en": "A pull-up with one hand overhand and the other underhand, slightly wider than shoulder width."
+  },
+  "primaryMuscles": [
+    "lats"
+  ],
+  "secondaryMuscles": [
+    "biceps",
+    "middle-back"
+  ],
+  "instructions": {
+    "en": [
+      "Using a spacing that is just about 1 inch wider than shoulder width, grab a pull-up bar with the palms of one hand facing forward and the palms of the other hand facing towards you. This will be your starting position.",
+      "Now start to pull yourself up as you exhale. Tip: With the arm that has the palms facing up concentrate on using the back muscles in order to perform the movement. The elbow of that arm should remain close to the torso. With the other arm that has the palms facing forward, the elbows will be away but in line with the torso. You will concentrate on using the lats to pull your body up.",
+      "After a second contraction at the top, start to slowly come down as you inhale.",
+      "Repeat for the recommended amount of repetitions.",
+      "On the following set, switch grips; so if you had the right hand with the palms facing you and the left one with the palms facing forward, on the next set you will have the palms facing forward for the right hand and facing you for the left."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "straight-bar",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Mixed_Grip_Chin",
+      "relation": "exact",
+      "note": "Drafted 2026-12-04 from the source record; awaiting the user's review. Muscles aligned with the pull-up: the source lists middle back as primary."
+    }
+  ]
+}

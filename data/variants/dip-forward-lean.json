@@ -1,0 +1,49 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "dip-forward-lean",
+  "exerciseId": "dip",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Parallel-bar dip (forward lean)"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "reps",
+  "countBasis": "bilateral",
+  "loadConvention": "added",
+  "level": "intermediate",
+  "description": {
+    "en": "The torso leans forward about 30 degrees and the elbows flare slightly, shifting the work towards the chest."
+  },
+  "primaryMuscles": [
+    "chest"
+  ],
+  "secondaryMuscles": [
+    "shoulders",
+    "triceps"
+  ],
+  "instructions": {
+    "en": [
+      "For this exercise you will need access to parallel bars. To get yourself into the starting position, hold your body at arms length (arms locked) above the bars.",
+      "While breathing in, lower yourself slowly with your torso leaning forward around 30 degrees or so and your elbows flared out slightly until you feel a slight stretch in the chest.",
+      "Once you feel the stretch, use your chest to bring your body back to the starting position as you breathe out. Tip: Remember to squeeze the chest at the top of the movement for a second.",
+      "Repeat the movement for the prescribed amount of repetitions."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "parallel-bars",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Dips_-_Chest_Version",
+      "relation": "exact",
+      "note": "Drafted 2026-12-04 from the source record; awaiting the user's review."
+    }
+  ]
+}
