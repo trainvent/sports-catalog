@@ -40,13 +40,14 @@ URL state, draft recovery, and a full submission with hCaptcha test keys
 ## Open
 
 - German review: done 2026-12-04 (core names, equipment, variants, terms, interface; see `archive/german-review-2026-12-04.md`).
-- Launch blockers from `npm run check:launch`: hCaptcha secret in Cloudflare, GitHub
-  App IDs, Cloudflare Access (Zero Trust not enabled yet),
-  release `0.1.0` not cut. See `docs/dev/launch.md`.
+- Launch blockers from `npm run check:launch`: hCaptcha secret in
+  Cloudflare, Cloudflare Access (Zero Trust not enabled yet), release `0.1.0` not cut. See `docs/dev/launch.md`.
 - `trnvnt.com` is active on Cloudflare (2026-12-04) with Email Routing on;
   `it@trainvent.com` is a verified alert destination.
 - GitHub: `trainvent/sports-catalog` (private until launch, not pushed) and the
-  private `trainvent/sports-catalog-triage` exist. The GitHub App is not created yet.
+  private `trainvent/sports-catalog-triage` exist. The GitHub App "Sports Catalog"
+  (ID 6058711) is installed on the triage repository only; its PKCS#8 key is in
+  `~/.config/trainvent/sports-catalog/github-app.pem`, to be set as a secret on deploy.
 - Cloudflare Zero Trust is not enabled on the account, so Access can't be set up yet.
 - Not done without a separate request: release cut, push, deploy, DNS, live
   issues, Sports workbook/vault migration.
