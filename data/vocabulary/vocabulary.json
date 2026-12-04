@@ -364,7 +364,8 @@
         "de": "Kontrolliert"
       },
       "description": {
-        "en": "Performed smoothly at a steady pace, without bouncing."
+        "en": "Performed smoothly at a steady pace, without bouncing.",
+        "de": "Gleichmäßig und ohne Federn ausgeführt."
       }
     },
     {
@@ -374,7 +375,8 @@
         "de": "Explosiv"
       },
       "description": {
-        "en": "Moving with maximal intended speed."
+        "en": "Moving with maximal intended speed.",
+        "de": "Mit größtmöglicher beabsichtigter Geschwindigkeit."
       }
     },
     {
@@ -384,7 +386,8 @@
         "de": "Mit Sprung"
       },
       "description": {
-        "en": "A jump from the floor supplies momentum."
+        "en": "A jump from the floor supplies momentum.",
+        "de": "Ein Absprung vom Boden liefert Schwung."
       }
     },
     {
@@ -394,7 +397,8 @@
         "de": "Mit Kipp"
       },
       "description": {
-        "en": "Uses a deliberate swing of the legs and hips to generate momentum."
+        "en": "Uses a deliberate swing of the legs and hips to generate momentum.",
+        "de": "Ein bewusster Schwung aus Beinen und Hüfte erzeugt Schwung."
       }
     },
     {
@@ -404,7 +408,8 @@
         "de": "Gestreckter Körper"
       },
       "description": {
-        "en": "The body is kept straight throughout, without arching or piking."
+        "en": "The body is kept straight throughout, without arching or piking.",
+        "de": "Der Körper bleibt durchgehend gestreckt, ohne Hohlkreuz oder Abknicken in der Hüfte."
       }
     },
     {
@@ -414,7 +419,8 @@
         "de": "Strikt"
       },
       "description": {
-        "en": "Performed without a kip or swing to generate momentum."
+        "en": "Performed without a kip or swing to generate momentum.",
+        "de": "Ohne Kipp oder Schwung ausgeführt."
       }
     }
   ],
@@ -426,7 +432,8 @@
         "de": "Tiefer als Kopf zum Boden"
       },
       "description": {
-        "en": "Lowering further than the standard head-to-floor range."
+        "en": "Lowering further than the standard head-to-floor range.",
+        "de": "Tiefer als der übliche Bewegungsumfang bis zum Kopf auf dem Boden."
       },
       "exerciseIds": [
         "handstand-push-up"
@@ -439,7 +446,8 @@
         "de": "Kopf zum Boden"
       },
       "description": {
-        "en": "From straight arms in a handstand, lowering until the head nearly touches the floor, then pressing back to straight arms."
+        "en": "From straight arms in a handstand, lowering until the head nearly touches the floor, then pressing back to straight arms.",
+        "de": "Aus gestreckten Armen im Handstand absenken, bis der Kopf fast den Boden berührt, dann zurück in gestreckte Arme drücken."
       },
       "exerciseIds": [
         "handstand-push-up"
@@ -452,7 +460,8 @@
         "de": "Gestreckt bis 90° Hüfte"
       },
       "description": {
-        "en": "Arms straight with the torso inverted; the hips fold from straight to 90° and return."
+        "en": "Arms straight with the torso inverted; the hips fold from straight to 90° and return.",
+        "de": "Gestreckte Arme, Oberkörper kopfüber; die Hüfte beugt sich von gestreckt bis 90° und zurück."
       },
       "exerciseIds": [
         "inverted-ring-pike"
@@ -465,7 +474,8 @@
         "de": "Voller Muscle-up"
       },
       "description": {
-        "en": "From a straight-arm hang, through the transition, to straight-arm support above the apparatus."
+        "en": "From a straight-arm hang, through the transition, to straight-arm support above the apparatus.",
+        "de": "Aus dem Hang mit gestreckten Armen über den Übergang bis in den Stütz mit gestreckten Armen über dem Gerät."
       },
       "exerciseIds": [
         "muscle-up"
@@ -478,7 +488,8 @@
         "de": "Defizit"
       },
       "description": {
-        "en": "Hands raised so the head can lower below hand level."
+        "en": "Hands raised so the head can lower below hand level.",
+        "de": "Hände erhöht, sodass der Kopf unter Handhöhe sinken kann."
       },
       "exerciseIds": [
         "pike-push-up"
@@ -491,7 +502,8 @@
         "de": "Volle Tiefe"
       },
       "description": {
-        "en": "Lowering to the bottom of the single-leg squat."
+        "en": "Lowering to the bottom of the single-leg squat.",
+        "de": "Bis zum tiefsten Punkt der einbeinigen Kniebeuge absenken."
       },
       "exerciseIds": [
         "pistol-squat"
@@ -504,7 +516,8 @@
         "de": "Bis zur Box"
       },
       "description": {
-        "en": "Lowering until seated on a box; its height is recorded per session."
+        "en": "Lowering until seated on a box; its height is recorded per session.",
+        "de": "Absenken, bis man auf einer Box sitzt; die Höhe wird je Einheit festgehalten."
       },
       "exerciseIds": [
         "pistol-squat"
@@ -517,7 +530,8 @@
         "de": "Bis zum Ziel"
       },
       "description": {
-        "en": "Lowering to a set target depth, recorded per session."
+        "en": "Lowering to a set target depth, recorded per session.",
+        "de": "Bis zu einer festgelegten Zieltiefe absenken, je Einheit festgehalten."
       },
       "exerciseIds": [
         "pistol-squat"
@@ -530,7 +544,8 @@
         "de": "Brust zur Stange"
       },
       "description": {
-        "en": "From a straight-arm hang until the chest touches the bar."
+        "en": "From a straight-arm hang until the chest touches the bar.",
+        "de": "Aus dem Hang mit gestreckten Armen, bis die Brust die Stange berührt."
       },
       "exerciseIds": [
         "pull-up"
@@ -543,7 +558,8 @@
         "de": "Standard"
       },
       "description": {
-        "en": "From a straight-arm hang until the chin is above the bar."
+        "en": "From a straight-arm hang until the chin is above the bar.",
+        "de": "Aus dem Hang mit gestreckten Armen, bis das Kinn über der Stange ist."
       },
       "exerciseIds": [
         "pull-up"
@@ -565,7 +581,8 @@
         "de": "Kopfüber"
       },
       "description": {
-        "en": "Performed upside down."
+        "en": "Performed upside down.",
+        "de": "Kopfüber ausgeführt."
       }
     },
     {
@@ -575,7 +592,8 @@
         "de": "Ballistisch"
       },
       "description": {
-        "en": "Moves a load explosively through the full motion."
+        "en": "Moves a load explosively through the full motion.",
+        "de": "Bewegt eine Last explosiv durch die ganze Bewegung."
       }
     }
   ]

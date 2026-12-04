@@ -19,6 +19,7 @@ npm run dev                      # build, then wrangler dev on http://localhost:
 | `npm run check:releases` | Released snapshots are unchanged and IDs are retained. Pass `-- --base <ref>` to compare against another commit (default `HEAD`). |
 | `npm run check:routing` | Starts wrangler dev and checks the assets-first routing matrix. |
 | `npm run check:launch` | Lists launch blockers; exits non-zero while any remain. |
+| `node scripts/german-sheet.ts export` | Writes pending German suggestions to `tasks/german-review.md` for the maintainer to edit. `import <date> "<approval>"` records the returned file. |
 | `npm run release:cut` | Freezes `DATA_RELEASE` into `releases/<version>/`. |
 | `npm run check` | Everything above except the launch check and cutting a release. |
 
