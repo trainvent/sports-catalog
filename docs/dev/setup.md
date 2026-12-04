@@ -4,9 +4,16 @@ Requires Node 24 or newer, which runs the TypeScript scripts directly.
 
 ```sh
 npm install
-cp .dev.vars.example .dev.vars   # hCaptcha test keys; never commit .dev.vars
+npm run dev-vars                 # .dev.vars from Bitwarden; or: cp .dev.vars.example .dev.vars
 npm run dev                      # build, then wrangler dev on http://localhost:8787
 ```
+
+Local secrets live in the Bitwarden item `sports-catalog .dev.vars`, one hidden
+field per variable. `npm run dev-vars` writes `.dev.vars` from `.dev.vars.example`
+plus those fields; it needs an unlocked vault (`BW_SESSION`). After changing a
+secret in `.dev.vars`, run `npm run dev-vars -- store` to save every value that
+differs from the example back to the item. Without Bitwarden, copy the example:
+it has the hCaptcha test keys and leaves GitHub delivery off.
 
 ## Commands
 

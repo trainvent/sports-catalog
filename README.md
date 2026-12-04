@@ -17,7 +17,7 @@ the site is not published yet ([launch checklist](docs/dev/launch.md)).
 
 ```sh
 npm install
-cp .dev.vars.example .dev.vars
+npm run dev-vars # .dev.vars from Bitwarden, see docs/dev/setup.md
 npm run dev      # http://localhost:8787
 npm run check    # typecheck, validate, tests, build, routing
 ```

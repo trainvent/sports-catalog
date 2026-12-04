@@ -1,4 +1,4 @@
-# Copy to .dev.vars for `npm run dev` (local Wrangler). Never commit .dev.vars.
+# Template for .dev.vars (`npm run dev-vars` fills in secrets from Bitwarden). Never commit .dev.vars.
 # hCaptcha publishes these test keys; they always pass with the test response.
 # wrangler dev rewrites an Origin matching its own address to the route host, so the
 # site's own form arrives as http://trnvnt.com (local scheme, route host).
