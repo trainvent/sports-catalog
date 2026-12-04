@@ -25,6 +25,14 @@
     "triceps",
     "abdominals"
   ],
+  "instructions": {
+    "en": [
+      "Start in a push-up position with the feet against the wall.",
+      "Walk the feet up the wall and the hands towards it until the chest faces the wall.",
+      "Hold with straight arms and a straight body for the planned time.",
+      "Walk the hands out and the feet down to come down."
+    ]
+  },
   "setups": [
     {
       "setupId": "wall",

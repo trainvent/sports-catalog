@@ -22,6 +22,14 @@
     "glutes",
     "calves"
   ],
+  "instructions": {
+    "en": [
+      "Lie on your back with the heels on sliders and the legs straight.",
+      "Lift the hips so the body forms a straight line from shoulders to heels.",
+      "Curl the heels towards the hips while keeping the hips up.",
+      "Slide the heels back out under control."
+    ]
+  },
   "setups": [
     {
       "setupId": "sliders",

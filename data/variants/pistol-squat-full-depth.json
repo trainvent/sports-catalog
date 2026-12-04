@@ -23,6 +23,13 @@
     "hamstrings",
     "calves"
   ],
+  "instructions": {
+    "en": [
+      "Stand on one leg next to a support, with the other leg held in front of you.",
+      "Lower all the way to the bottom of the squat, keeping the heel on the floor.",
+      "Stand back up without putting the free foot down, using the support only as needed."
+    ]
+  },
   "setups": [
     {
       "setupId": "support-assisted",

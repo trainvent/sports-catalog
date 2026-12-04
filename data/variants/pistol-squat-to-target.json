@@ -23,6 +23,13 @@
     "hamstrings",
     "calves"
   ],
+  "instructions": {
+    "en": [
+      "Stand on one leg with the other leg held in front of you.",
+      "Lower to the set target depth, for example until you touch a marker.",
+      "Stand back up without putting the free foot down; note the target depth."
+    ]
+  },
   "setups": [
     {
       "setupId": "no-equipment",

@@ -23,6 +23,14 @@
     "chest",
     "triceps"
   ],
+  "instructions": {
+    "en": [
+      "Loop a resistance band over the bar and place the knees or feet in it.",
+      "Start at the top of a pull with the bar close to the chest.",
+      "Lean forwards over the bar and turn the wrists to move into the bottom of a dip.",
+      "Press to support, then lower back to the top of the pull."
+    ]
+  },
   "setups": [
     {
       "setupId": "straight-bar-band-assisted",

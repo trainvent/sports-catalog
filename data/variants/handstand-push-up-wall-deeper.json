@@ -21,6 +21,14 @@
   "secondaryMuscles": [
     "triceps"
   ],
+  "instructions": {
+    "en": [
+      "Place two stable blocks shoulder-width apart in front of a wall, so the head can pass below hand level.",
+      "Kick up into a handstand on the blocks with the heels resting against the wall.",
+      "Lower under control until the head is below the level of the hands.",
+      "Press back up to straight arms."
+    ]
+  },
   "setups": [
     {
       "setupId": "wall",

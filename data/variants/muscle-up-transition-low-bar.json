@@ -26,6 +26,14 @@
     "chest",
     "triceps"
   ],
+  "instructions": {
+    "en": [
+      "Take hold of a low bar with the feet on the floor beneath it.",
+      "Pull the chest to the bar, using the legs only as much as needed.",
+      "Lean forwards over the bar and turn the wrists to move into the bottom of a dip.",
+      "Press to support, then return to the start."
+    ]
+  },
   "setups": [
     {
       "setupId": "straight-bar",

@@ -15,6 +15,13 @@
   "countBasis": "unknown",
   "loadConvention": "added",
   "level": "unknown",
+  "instructions": {
+    "en": [
+      "Hang from the rings with straight arms and turn upside down so the body is inverted and straight.",
+      "Keeping the arms straight, fold at the hips until they are bent to about 90°.",
+      "Return to the straight inverted position under control."
+    ]
+  },
   "setups": [
     {
       "setupId": "gymnastic-rings",

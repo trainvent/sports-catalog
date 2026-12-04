@@ -15,11 +15,18 @@ const REVIEW = join(DATA_DIR, 'translations/review.json');
 const VOCABULARY = join(DATA_DIR, 'vocabulary/vocabulary.json');
 const MAX_BATCH = 10;
 
-type Kind = 'equipment' | 'variant';
-const DIRS: Record<Kind, string> = { equipment: 'equipment', variant: 'variants' };
+type Kind = 'exercise' | 'equipment' | 'variant' | 'composite';
+const DIRS: Record<Kind, string> = { exercise: 'exercises', equipment: 'equipment', variant: 'variants', composite: 'composites' };
+const NAME_KINDS = ['equipment', 'variant'] as const;
+const DESCRIPTION_KINDS = ['exercise', 'variant', 'equipment', 'composite'] as const;
+type DescriptionSection = `${(typeof DESCRIPTION_KINDS)[number]}Description`;
 const SECTIONS = {
   equipment: 'Equipment',
   variant: 'Variants',
+  exerciseDescription: 'Exercise descriptions',
+  variantDescription: 'Variant descriptions',
+  equipmentDescription: 'Equipment descriptions',
+  compositeDescription: 'Workout descriptions',
   terms: 'Muscles and movement terms',
   ui: 'Interface',
 } as const;
@@ -46,8 +53,16 @@ async function write(path: string, value: unknown) {
 async function exportSheet() {
   const catalog = await loadCatalog();
   const drafts = await json<Record<string, string>>(DRAFTS);
-  const rows: Record<Section, Row[]> = { equipment: [], variant: [], terms: [], ui: [] };
+  const rows = emptyRows();
 
+  const records = { exercise: catalog.exercises, variant: catalog.variants, equipment: catalog.equipment, composite: catalog.composites };
+  for (const kind of DESCRIPTION_KINDS) {
+    for (const r of records[kind] as { id: string; reviewStatus: string; description?: LocalizedText }[]) {
+      if (r.reviewStatus === 'reviewed' && r.description?.en && !r.description.de) {
+        rows[`${kind}Description`].push({ id: r.id, en: r.description.en, de: drafts[`${kind}:${r.id}#description`] ?? '' });
+      }
+    }
+  }
   for (const e of catalog.equipment) if (!e.name.de && e.reviewStatus === 'reviewed') rows.equipment.push({ id: e.id, en: e.name.en, de: drafts[`equipment:${e.id}`] ?? '' });
   for (const v of catalog.variants) if (!v.name.de && v.reviewStatus === 'reviewed') rows.variant.push({ id: v.id, en: v.name.en, de: drafts[`variant:${v.id}`] ?? '' });
   const review = await json<TranslationReview>(REVIEW);
@@ -78,8 +93,12 @@ async function exportSheet() {
   console.log(`Wrote ${SHEET}: ${Object.entries(rows).map(([k, r]) => `${r.length} ${k}`).join(', ')}.`);
 }
 
+function emptyRows(): Record<Section, Row[]> {
+  return Object.fromEntries(Object.keys(SECTIONS).map((k) => [k, []])) as unknown as Record<Section, Row[]>;
+}
+
 function parseSheet(text: string): Record<Section, Row[]> {
-  const rows: Record<Section, Row[]> = { equipment: [], variant: [], terms: [], ui: [] };
+  const rows = emptyRows();
   const byTitle = new Map<string, Section>(Object.entries(SECTIONS).map(([k, v]) => [v, k as Section]));
   let section: Section | undefined;
   for (const line of text.split('\n')) {
@@ -99,15 +118,20 @@ async function importSheet(date: string, approval: string) {
   const review = await json<TranslationReview & { $schema?: string }>(REVIEW);
   const entries: ReviewEntry[] = [];
 
-  for (const kind of ['equipment', 'variant'] as Kind[]) {
-    for (const row of rows[kind]) {
+  const fields: [Kind, Section, 'name' | 'description'][] = [
+    ...NAME_KINDS.map((k) => [k, k, 'name'] as [Kind, Section, 'name']),
+    ...DESCRIPTION_KINDS.map((k) => [k, `${k}Description` as DescriptionSection, 'description'] as [Kind, Section, 'description']),
+  ];
+  for (const [kind, section, field] of fields) {
+    for (const row of rows[section]) {
       if (!row.de) continue;
       const path = join(DATA_DIR, DIRS[kind], `${row.id}.json`);
-      const record = await json<{ name: LocalizedText }>(path);
-      if (record.name.en !== row.en) throw new Error(`${kind}:${row.id}: English changed since export ("${record.name.en}")`);
-      record.name.de = row.de;
+      const record = await json<Record<'name' | 'description', LocalizedText | undefined>>(path);
+      const text = record[field];
+      if (text?.en !== row.en) throw new Error(`${kind}:${row.id}: English ${field} changed since export ("${text?.en}")`);
+      text.de = row.de;
       await write(path, record);
-      entries.push({ target: `${kind}:${row.id}`, field: 'name', en: row.en, de: row.de });
+      entries.push({ target: `${kind}:${row.id}`, field, en: row.en, de: row.de });
     }
   }
 
@@ -132,7 +156,7 @@ async function importSheet(date: string, approval: string) {
   await write(UI_DICTIONARY, de);
 
   const batches: ReviewBatch[] = [];
-  for (let i = 0; i < entries.length; i += MAX_BATCH) {
+  for (const group of byTargets(entries, MAX_BATCH)) {
     batches.push({
       id: `sheet-${date}-${batches.length + 1}`,
       kind: 'entries',
@@ -140,7 +164,7 @@ async function importSheet(date: string, approval: string) {
       requestedOn: date,
       approvedOn: date,
       approval,
-      entries: entries.slice(i, i + MAX_BATCH),
+      entries: group,
     });
   }
   const ui = review.batches.filter((b) => b.kind === 'ui');
@@ -151,6 +175,22 @@ async function importSheet(date: string, approval: string) {
   review.batches = [...others, ...batches, ...ui.filter((b) => b.status === 'approved'), ...(interfaceReviewed ? [approvedUi] : [])];
   await write(REVIEW, review);
   console.log(`Recorded ${entries.length} names in ${batches.length} batches, ${rows.terms.length} terms and ${rows.ui.length} interface strings.`);
+}
+
+/** Splits entries into groups covering at most `max` targets each. */
+function byTargets(entries: ReviewEntry[], max: number): ReviewEntry[][] {
+  const groups: ReviewEntry[][] = [];
+  let targets = new Set<string>();
+  for (const entry of entries) {
+    if (!targets.has(entry.target) && targets.size === max) {
+      groups.push([]);
+      targets = new Set();
+    }
+    if (groups.length === 0) groups.push([]);
+    targets.add(entry.target);
+    groups[groups.length - 1]!.push(entry);
+  }
+  return groups;
 }
 
 const [command, ...args] = process.argv.slice(2);

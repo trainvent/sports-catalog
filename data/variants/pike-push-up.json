@@ -22,6 +22,13 @@
     "triceps",
     "chest"
   ],
+  "instructions": {
+    "en": [
+      "Start in a push-up position, then walk the feet towards the hands and raise the hips into a pike.",
+      "Bend the elbows to lower the head towards the floor in front of the hands.",
+      "Press back up to straight arms, keeping the hips high."
+    ]
+  },
   "setups": [
     {
       "setupId": "no-equipment",

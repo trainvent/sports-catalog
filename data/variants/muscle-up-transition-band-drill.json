@@ -23,6 +23,13 @@
     "chest",
     "triceps"
   ],
+  "instructions": {
+    "en": [
+      "Loop a resistance band over the bar so it supports you at the top of the pull.",
+      "From the top of the pull, practise moving the chest over the bar and turning the wrists into the dip position.",
+      "Return to the top of the pull and repeat the transition."
+    ]
+  },
   "setups": [
     {
       "setupId": "straight-bar-band-assisted",

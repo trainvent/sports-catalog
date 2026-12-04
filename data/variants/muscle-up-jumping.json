@@ -23,6 +23,14 @@
     "chest",
     "triceps"
   ],
+  "instructions": {
+    "en": [
+      "Stand below the bar or rings and take hold of them.",
+      "Jump to gain momentum and pull towards the apparatus.",
+      "Turn the wrists over the apparatus and bring the chest above it.",
+      "Press to straight-arm support, then lower back to the floor."
+    ]
+  },
   "setups": [
     {
       "setupId": "apparatus-unspecified",

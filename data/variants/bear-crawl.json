@@ -23,6 +23,14 @@
     "triceps",
     "quadriceps"
   ],
+  "instructions": {
+    "en": [
+      "Start on hands and knees with the hands under the shoulders and the knees under the hips.",
+      "Lift the knees a few centimetres off the floor, keeping the back flat.",
+      "Crawl forwards in small steps, moving the opposite hand and foot together.",
+      "Keep the knees low and the hips level throughout."
+    ]
+  },
   "setups": [
     {
       "setupId": "no-equipment",

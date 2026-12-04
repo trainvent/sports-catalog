@@ -23,6 +23,13 @@
     "hamstrings",
     "calves"
   ],
+  "instructions": {
+    "en": [
+      "Stand on one leg in front of a box, with the other leg held in front of you.",
+      "Lower until you sit on the box, then stand back up on the same leg.",
+      "Note the box height, so progress can be compared."
+    ]
+  },
   "setups": [
     {
       "setupId": "box",

@@ -22,6 +22,13 @@
   "secondaryMuscles": [
     "shoulders"
   ],
+  "instructions": {
+    "en": [
+      "Jump or press into support on top of a straight bar, arms straight and the bar in front of the hips.",
+      "Lean the shoulders slightly forwards and lower by bending the elbows until they reach about 90°.",
+      "Press back up to straight arms."
+    ]
+  },
   "setups": [
     {
       "setupId": "straight-bar",

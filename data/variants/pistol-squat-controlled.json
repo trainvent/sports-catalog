@@ -23,6 +23,13 @@
     "hamstrings",
     "calves"
   ],
+  "instructions": {
+    "en": [
+      "Stand on one leg next to a support, with the other leg held in front of you.",
+      "Lower smoothly at a steady pace, using the support only for balance.",
+      "Stand back up at the same pace, without bouncing at the bottom."
+    ]
+  },
   "setups": [
     {
       "setupId": "support-assisted",

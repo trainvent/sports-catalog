@@ -27,6 +27,14 @@
     "shoulders",
     "abdominals"
   ],
+  "instructions": {
+    "en": [
+      "Hang from the bar with an overhand grip and straight arms.",
+      "Pull without kipping or swinging, bringing the bar towards the lower chest.",
+      "Lean forwards over the bar and turn the wrists to move into the bottom of a dip.",
+      "Press to straight-arm support above the bar, then lower under control to the hang."
+    ]
+  },
   "setups": [
     {
       "setupId": "straight-bar",

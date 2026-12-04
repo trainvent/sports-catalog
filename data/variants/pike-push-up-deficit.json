@@ -22,6 +22,14 @@
     "triceps",
     "chest"
   ],
+  "instructions": {
+    "en": [
+      "Place the hands on raised surfaces, such as blocks, so the head can lower below hand level.",
+      "Walk the feet in and raise the hips into a pike.",
+      "Bend the elbows and lower the head below the level of the hands.",
+      "Press back up to straight arms, keeping the hips high."
+    ]
+  },
   "setups": [
     {
       "setupId": "no-equipment",

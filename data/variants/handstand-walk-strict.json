@@ -22,6 +22,14 @@
     "triceps",
     "abdominals"
   ],
+  "instructions": {
+    "en": [
+      "Kick up into a freestanding handstand on a clear, flat surface.",
+      "Take small steps with the hands while keeping the body straight, without arching the back or bending at the hips.",
+      "Keep the arms straight throughout.",
+      "Step down when the body position can no longer be held; the distance covered is the result."
+    ]
+  },
   "setups": [
     {
       "setupId": "no-equipment",

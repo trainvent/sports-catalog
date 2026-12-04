@@ -23,6 +23,14 @@
     "hamstrings",
     "calves"
   ],
+  "instructions": {
+    "en": [
+      "Stand on one leg with the other leg held straight in front of you.",
+      "Sit back and down on the standing leg, keeping the heel on the floor.",
+      "Lower as far as you can control, then stand back up without putting the free foot down.",
+      "Hold a support or a counterweight in front of you if you need help with balance."
+    ]
+  },
   "setups": [
     {
       "setupId": "no-equipment",
