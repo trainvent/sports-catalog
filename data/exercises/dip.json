@@ -9,7 +9,8 @@
     "de": "Dip"
   },
   "description": {
-    "en": "A vertical press from support between two bars, lowering until the elbows bend and pressing back up."
+    "en": "A vertical press from support between two bars, lowering until the elbows bend and pressing back up.",
+    "de": "Vertikales Drücken aus dem Stütz zwischen zwei Holmen: absenken, bis die Ellbogen gebeugt sind, und wieder hochdrücken."
   },
   "balance": 1,
   "static": false,

@@ -8,7 +8,8 @@
     "de": "Auto-Kreuzheben-Gestell"
   },
   "description": {
-    "en": "A frame for lifting a car by its handles."
+    "en": "A frame for lifting a car by its handles.",
+    "de": "Ein Gestell, an dessen Griffen ein Auto angehoben wird."
   },
   "sources": []
 }

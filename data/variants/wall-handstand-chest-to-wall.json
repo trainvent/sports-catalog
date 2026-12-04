@@ -16,7 +16,8 @@
   "loadConvention": "added",
   "level": "unknown",
   "description": {
-    "en": "Facing the wall, chest towards it."
+    "en": "Facing the wall, chest towards it.",
+    "de": "Mit dem Gesicht zur Wand, die Brust zur Wand gerichtet."
   },
   "primaryMuscles": [
     "shoulders"

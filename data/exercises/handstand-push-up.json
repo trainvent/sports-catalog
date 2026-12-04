@@ -9,7 +9,8 @@
     "de": "Handstand-Liegestütz"
   },
   "description": {
-    "en": "A vertical press in a handstand."
+    "en": "A vertical press in a handstand.",
+    "de": "Vertikales Drücken im Handstand."
   },
   "balance": 1,
   "static": false,

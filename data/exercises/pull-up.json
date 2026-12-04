@@ -9,7 +9,8 @@
     "de": "Klimmzug"
   },
   "description": {
-    "en": "A vertical pull from a straight-arm hang towards the bar."
+    "en": "A vertical pull from a straight-arm hang towards the bar.",
+    "de": "Vertikales Ziehen aus dem Hang mit gestreckten Armen zur Stange."
   },
   "balance": 0,
   "static": false,

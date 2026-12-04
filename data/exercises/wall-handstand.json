@@ -9,7 +9,8 @@
     "de": "Handstand an der Wand"
   },
   "description": {
-    "en": "A handstand hold using a wall for balance."
+    "en": "A handstand hold using a wall for balance.",
+    "de": "Ein gehaltener Handstand mit der Wand als Gleichgewichtshilfe."
   },
   "balance": null,
   "static": true,

@@ -9,7 +9,8 @@
     "de": "Mike-Tyson-Liegestütz"
   },
   "description": {
-    "en": "A push-up with an added rocking movement; a standard push-up omits the rocking."
+    "en": "A push-up with an added rocking movement; a standard push-up omits the rocking.",
+    "de": "Ein Liegestütz mit zusätzlicher Schaukelbewegung; der normale Liegestütz hat sie nicht."
   },
   "balance": 1,
   "static": false,

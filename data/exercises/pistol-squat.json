@@ -9,7 +9,8 @@
     "de": "Pistol Squat"
   },
   "description": {
-    "en": "A single-leg squat with the free leg held in front."
+    "en": "A single-leg squat with the free leg held in front.",
+    "de": "Eine einbeinige Kniebeuge, das freie Bein nach vorn gestreckt."
   },
   "balance": 1,
   "static": false,

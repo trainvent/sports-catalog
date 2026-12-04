@@ -1130,6 +1130,682 @@
       ]
     },
     {
+      "id": "sheet-2026-12-04-1",
+      "kind": "entries",
+      "status": "approved",
+      "requestedOn": "2026-12-04",
+      "approvedOn": "2026-12-04",
+      "approval": "User confirmed tasks/german-review.md is done in chat, 2026-12-04",
+      "entries": [
+        {
+          "target": "exercise:bear-crawl",
+          "field": "description",
+          "en": "Crawling forwards on hands and feet with the knees held just above the floor.",
+          "de": "Vorwärtskrabbeln auf Händen und Füßen, die Knie knapp über dem Boden."
+        },
+        {
+          "target": "exercise:dip",
+          "field": "description",
+          "en": "A vertical press from support between two bars, lowering until the elbows bend and pressing back up.",
+          "de": "Vertikales Drücken aus dem Stütz zwischen zwei Holmen: absenken, bis die Ellbogen gebeugt sind, und wieder hochdrücken."
+        },
+        {
+          "target": "exercise:double-kettlebell-snatch",
+          "field": "description",
+          "en": "Two kettlebells swung from between the legs and locked out overhead together in one motion.",
+          "de": "Zwei Kettlebells werden zwischen den Beinen geschwungen und in einer Bewegung gemeinsam über Kopf ausgestreckt."
+        },
+        {
+          "target": "exercise:handstand-push-up",
+          "field": "description",
+          "en": "A vertical press in a handstand.",
+          "de": "Vertikales Drücken im Handstand."
+        },
+        {
+          "target": "exercise:handstand-walk",
+          "field": "description",
+          "en": "Walking on the hands in a freestanding handstand.",
+          "de": "Gehen auf den Händen im freien Handstand."
+        },
+        {
+          "target": "exercise:high-pull",
+          "field": "description",
+          "en": "A pull on a bar aiming to bring the body as high as possible.",
+          "de": "Ein Zug an der Stange mit dem Ziel, den Körper so hoch wie möglich zu bringen."
+        },
+        {
+          "target": "exercise:inverted-ring-pike",
+          "field": "description",
+          "en": "Hanging from rings with straight arms and the torso inverted, the hips fold from straight to 90° and return.",
+          "de": "Mit gestreckten Armen an den Ringen hängend und kopfüber, beugen sich die Hüften von gestreckt auf 90° und zurück."
+        },
+        {
+          "target": "exercise:inverted-row",
+          "field": "description",
+          "en": "A horizontal pull with the heels on the floor, hanging beneath a fixed bar.",
+          "de": "Horizontales Ziehen unter einer festen Stange, die Fersen am Boden."
+        },
+        {
+          "target": "exercise:mike-tyson-push-up",
+          "field": "description",
+          "en": "A push-up with an added rocking movement; a standard push-up omits the rocking.",
+          "de": "Ein Liegestütz mit zusätzlicher Schaukelbewegung; der normale Liegestütz hat sie nicht."
+        },
+        {
+          "target": "exercise:muscle-up",
+          "field": "description",
+          "en": "A pull from a hang that transitions into a dip, finishing in straight-arm support above the bar or rings.",
+          "de": "Ein Zug aus dem Hang, der in einen Dip übergeht und im Stütz mit gestreckten Armen über Stange oder Ringen endet."
+        }
+      ]
+    },
+    {
+      "id": "sheet-2026-12-04-2",
+      "kind": "entries",
+      "status": "approved",
+      "requestedOn": "2026-12-04",
+      "approvedOn": "2026-12-04",
+      "approval": "User confirmed tasks/german-review.md is done in chat, 2026-12-04",
+      "entries": [
+        {
+          "target": "exercise:muscle-up-transition",
+          "field": "description",
+          "en": "The transition from the top of the pull into support, practised on its own; not a complete muscle-up.",
+          "de": "Der Übergang vom oberen Punkt des Zugs in den Stütz, einzeln geübt; kein vollständiger Muscle-up."
+        },
+        {
+          "target": "exercise:pike-push-up",
+          "field": "description",
+          "en": "A push-up with the hips raised into a pike, pressing towards the floor overhead.",
+          "de": "Ein Liegestütz mit angehobener Hüfte in der Hechtposition, gedrückt Richtung Boden über Kopf."
+        },
+        {
+          "target": "exercise:pistol-squat",
+          "field": "description",
+          "en": "A single-leg squat with the free leg held in front.",
+          "de": "Eine einbeinige Kniebeuge, das freie Bein nach vorn gestreckt."
+        },
+        {
+          "target": "exercise:pull-up",
+          "field": "description",
+          "en": "A vertical pull from a straight-arm hang towards the bar.",
+          "de": "Vertikales Ziehen aus dem Hang mit gestreckten Armen zur Stange."
+        },
+        {
+          "target": "exercise:scapular-pull-up",
+          "field": "description",
+          "en": "From a hang, the body rises a few centimetres by depressing the shoulder blades, keeping the arms straight.",
+          "de": "Aus dem Hang hebt sich der Körper um wenige Zentimeter, indem die Schulterblätter nach unten gezogen werden; die Arme bleiben gestreckt."
+        },
+        {
+          "target": "exercise:sliding-hamstring-curl",
+          "field": "description",
+          "en": "Lying on the back with heels on sliders, curling the heels towards the hips.",
+          "de": "In Rückenlage mit den Fersen auf Gleitscheiben werden die Fersen zur Hüfte gezogen."
+        },
+        {
+          "target": "exercise:wall-handstand",
+          "field": "description",
+          "en": "A handstand hold using a wall for balance.",
+          "de": "Ein gehaltener Handstand mit der Wand als Gleichgewichtshilfe."
+        },
+        {
+          "target": "exercise:wrist-shoulder-mobility",
+          "field": "description",
+          "en": "A combined mobility block for the wrists and shoulders.",
+          "de": "Ein kombinierter Mobilitätsblock für Handgelenke und Schultern."
+        },
+        {
+          "target": "variant:dip-upright",
+          "field": "description",
+          "en": "Upright torso with the elbows kept close to the body.",
+          "de": "Aufrechter Oberkörper, die Ellbogen nah am Körper."
+        },
+        {
+          "target": "variant:high-pull-chest-to-bar-intent",
+          "field": "description",
+          "en": "Aiming for the chest to reach the bar; reaching it is not required.",
+          "de": "Ziel ist, mit der Brust die Stange zu erreichen; erreichen muss man sie nicht."
+        }
+      ]
+    },
+    {
+      "id": "sheet-2026-12-04-3",
+      "kind": "entries",
+      "status": "approved",
+      "requestedOn": "2026-12-04",
+      "approvedOn": "2026-12-04",
+      "approval": "User confirmed tasks/german-review.md is done in chat, 2026-12-04",
+      "entries": [
+        {
+          "target": "variant:muscle-up-transition-low-bar",
+          "field": "description",
+          "en": "Feet stay supported on the floor beneath a low bar.",
+          "de": "Die Füße bleiben unter einer niedrigen Stange am Boden abgestützt."
+        },
+        {
+          "target": "variant:pike-push-up-elevated",
+          "field": "description",
+          "en": "A pike push-up with the feet raised on a box, shifting more weight onto the hands.",
+          "de": "Ein Pike-Liegestütz mit den Füßen auf einer Box, sodass mehr Gewicht auf den Händen liegt."
+        },
+        {
+          "target": "variant:wall-handstand-chest-to-wall",
+          "field": "description",
+          "en": "Facing the wall, chest towards it.",
+          "de": "Mit dem Gesicht zur Wand, die Brust zur Wand gerichtet."
+        },
+        {
+          "target": "equipment:ab-crunch-machine",
+          "field": "description",
+          "en": "A seated machine for curling the trunk forward against resistance.",
+          "de": "Eine Sitzmaschine, an der der Rumpf gegen Widerstand nach vorn eingerollt wird."
+        },
+        {
+          "target": "equipment:ab-wheel",
+          "field": "description",
+          "en": "A wheel with handles rolled out from the knees or feet.",
+          "de": "Ein Rad mit Griffen, das aus den Knien oder Füßen nach vorn gerollt wird."
+        },
+        {
+          "target": "equipment:arm-curl-machine",
+          "field": "description",
+          "en": "A seated machine with an arm pad for curling handles towards the shoulders.",
+          "de": "Eine Sitzmaschine mit Armauflage, an der Griffe zu den Schultern gebeugt werden."
+        },
+        {
+          "target": "equipment:assisted-pull-up-machine",
+          "field": "description",
+          "en": "A machine whose counterweight platform supports part of the body weight.",
+          "de": "Eine Maschine, deren Plattform mit Gegengewicht einen Teil des Körpergewichts trägt."
+        },
+        {
+          "target": "equipment:atlas-stone",
+          "field": "description",
+          "en": "A round stone for lifting onto a platform or shoulder.",
+          "de": "Ein runder Stein zum Heben auf eine Plattform oder die Schulter."
+        },
+        {
+          "target": "equipment:axle-bar",
+          "field": "description",
+          "en": "A thick, non-rotating bar.",
+          "de": "Eine dicke Stange, die sich nicht dreht."
+        },
+        {
+          "target": "equipment:back-extension-bench",
+          "field": "description",
+          "en": "A bench with foot pads for lifting the trunk from a hip hinge.",
+          "de": "Eine Bank mit Fußpolstern, auf der der Rumpf aus der Hüftbeuge angehoben wird."
+        }
+      ]
+    },
+    {
+      "id": "sheet-2026-12-04-4",
+      "kind": "entries",
+      "status": "approved",
+      "requestedOn": "2026-12-04",
+      "approvedOn": "2026-12-04",
+      "approval": "User confirmed tasks/german-review.md is done in chat, 2026-12-04",
+      "entries": [
+        {
+          "target": "equipment:balance-board",
+          "field": "description",
+          "en": "An unstable board for balance training.",
+          "de": "Ein instabiles Brett für Gleichgewichtstraining."
+        },
+        {
+          "target": "equipment:battle-ropes",
+          "field": "description",
+          "en": "Heavy ropes anchored in the middle, swung in waves.",
+          "de": "Schwere, in der Mitte befestigte Seile, die in Wellen geschwungen werden."
+        },
+        {
+          "target": "equipment:bicycle",
+          "field": "description",
+          "en": "A road or outdoor bike.",
+          "de": "Ein Straßen- oder Outdoor-Fahrrad."
+        },
+        {
+          "target": "equipment:box",
+          "field": "description",
+          "en": "A stable box or bench used as a depth target or support.",
+          "de": "Eine stabile Box oder Bank als Tiefenziel oder Stütze."
+        },
+        {
+          "target": "equipment:calf-raise-machine",
+          "field": "description",
+          "en": "A seated or standing machine that loads the body through shoulder or knee pads for raising the heels.",
+          "de": "Eine Sitz- oder Stehmaschine, die über Schulter- oder Kniepolster belastet und an der die Fersen angehoben werden."
+        },
+        {
+          "target": "equipment:car-deadlift-frame",
+          "field": "description",
+          "en": "A frame for lifting a car by its handles.",
+          "de": "Ein Gestell, an dessen Griffen ein Auto angehoben wird."
+        },
+        {
+          "target": "equipment:chains",
+          "field": "description",
+          "en": "Heavy chains added to increase load through the movement.",
+          "de": "Schwere Ketten, die die Last im Verlauf der Bewegung erhöhen."
+        },
+        {
+          "target": "equipment:chair",
+          "field": "description",
+          "en": "An ordinary chair.",
+          "de": "Ein gewöhnlicher Stuhl."
+        },
+        {
+          "target": "equipment:chest-press-machine",
+          "field": "description",
+          "en": "A seated or lying machine for pressing handles forward from the chest, including incline and decline versions.",
+          "de": "Eine Maschine im Sitzen oder Liegen, an der Griffe von der Brust nach vorn gedrückt werden, auch in Schräg- und Negativversion."
+        },
+        {
+          "target": "equipment:circus-dumbbell",
+          "field": "description",
+          "en": "An oversized dumbbell with a thick handle.",
+          "de": "Eine übergroße Kurzhantel mit dickem Griff."
+        }
+      ]
+    },
+    {
+      "id": "sheet-2026-12-04-5",
+      "kind": "entries",
+      "status": "approved",
+      "requestedOn": "2026-12-04",
+      "approvedOn": "2026-12-04",
+      "approval": "User confirmed tasks/german-review.md is done in chat, 2026-12-04",
+      "entries": [
+        {
+          "target": "equipment:climbing-rope",
+          "field": "description",
+          "en": "A thick hanging rope for climbing.",
+          "de": "Ein dickes, hängendes Seil zum Klettern."
+        },
+        {
+          "target": "equipment:conans-wheel",
+          "field": "description",
+          "en": "A loaded lever arm carried in a circle around its pivot.",
+          "de": "Ein beladener Hebelarm, der im Kreis um seinen Drehpunkt getragen wird."
+        },
+        {
+          "target": "equipment:cone",
+          "field": "description",
+          "en": "A small marker cone for drills and hops.",
+          "de": "Ein kleines Markierungshütchen für Drills und Sprünge."
+        },
+        {
+          "target": "equipment:counterweight",
+          "field": "description",
+          "en": "A weight held out in front to counterbalance the body.",
+          "de": "Ein Gewicht, das vor dem Körper gehalten wird, um ihn auszubalancieren."
+        },
+        {
+          "target": "equipment:dip-belt",
+          "field": "description",
+          "en": "A belt for hanging added weight from the hips.",
+          "de": "Ein Gürtel, an dem Zusatzgewicht an der Hüfte hängt."
+        },
+        {
+          "target": "equipment:dip-machine",
+          "field": "description",
+          "en": "A seated machine for pressing handles down beside the body; it adds load, unlike an assisted dip.",
+          "de": "Eine Sitzmaschine, an der Griffe neben dem Körper nach unten gedrückt werden; sie fügt Last hinzu, anders als ein unterstützter Dip."
+        },
+        {
+          "target": "equipment:elliptical-trainer",
+          "field": "description",
+          "en": "A stationary machine whose pedals move in an elliptical path.",
+          "de": "Ein stationäres Gerät, dessen Pedale sich auf einer elliptischen Bahn bewegen."
+        },
+        {
+          "target": "equipment:exercise-bike",
+          "field": "description",
+          "en": "A stationary bike, upright or recumbent.",
+          "de": "Ein stationäres Fahrrad, aufrecht oder liegend."
+        },
+        {
+          "target": "equipment:farmers-walk-handles",
+          "field": "description",
+          "en": "A pair of loaded handles for carrying at the sides.",
+          "de": "Ein Paar beladener Griffe zum Tragen an den Seiten."
+        },
+        {
+          "target": "equipment:fly-machine",
+          "field": "description",
+          "en": "A pec deck: a seated machine whose arms swing together in front of the chest or apart behind it.",
+          "de": "Ein Butterfly-Gerät: eine Sitzmaschine, deren Arme vor der Brust zusammen- oder nach hinten auseinanderschwingen."
+        }
+      ]
+    },
+    {
+      "id": "sheet-2026-12-04-6",
+      "kind": "entries",
+      "status": "approved",
+      "requestedOn": "2026-12-04",
+      "approvedOn": "2026-12-04",
+      "approval": "User confirmed tasks/german-review.md is done in chat, 2026-12-04",
+      "entries": [
+        {
+          "target": "equipment:glute-ham-bench",
+          "field": "description",
+          "en": "A bench with a knee pad and foot hooks for hip and knee extension from a horizontal position.",
+          "de": "Eine Bank mit Kniepolster und Fußhaken für Hüft- und Kniestreckung aus der Waagerechten."
+        },
+        {
+          "target": "equipment:gymnastic-rings",
+          "field": "description",
+          "en": "A pair of freely hanging rings.",
+          "de": "Ein Paar frei hängender Ringe."
+        },
+        {
+          "target": "equipment:hack-squat-machine",
+          "field": "description",
+          "en": "A machine with shoulder pads on an angled sled; the user squats with the back against the pad.",
+          "de": "Eine Maschine mit Schulterpolstern auf einem schrägen Schlitten; man beugt die Knie mit dem Rücken am Polster."
+        },
+        {
+          "target": "equipment:heavy-bag",
+          "field": "description",
+          "en": "A hanging punching bag.",
+          "de": "Ein hängender Boxsack."
+        },
+        {
+          "target": "equipment:hip-abductor-adductor-machine",
+          "field": "description",
+          "en": "A seated machine for pressing the legs apart or squeezing them together.",
+          "de": "Eine Sitzmaschine, an der die Beine auseinandergedrückt oder zusammengedrückt werden."
+        },
+        {
+          "target": "equipment:hurdle",
+          "field": "description",
+          "en": "A low hurdle for hops and drills.",
+          "de": "Eine niedrige Hürde für Sprünge und Drills."
+        },
+        {
+          "target": "equipment:jump-rope",
+          "field": "description",
+          "en": "A skipping rope.",
+          "de": "Ein Springseil."
+        },
+        {
+          "target": "equipment:keg",
+          "field": "description",
+          "en": "A weighted keg for loading and carrying.",
+          "de": "Ein beschwertes Fass zum Laden und Tragen."
+        },
+        {
+          "target": "equipment:knee-raise-station",
+          "field": "description",
+          "en": "A frame with forearm pads and handles for raising the knees or legs while supported.",
+          "de": "Ein Gestell mit Unterarmpolstern und Griffen, an dem Knie oder Beine im Stütz angehoben werden."
+        },
+        {
+          "target": "equipment:leg-curl-machine",
+          "field": "description",
+          "en": "A lying, seated or standing machine for bending the knees against a pad at the lower legs.",
+          "de": "Eine Maschine im Liegen, Sitzen oder Stehen, an der die Knie gegen ein Polster an den Unterschenkeln gebeugt werden."
+        }
+      ]
+    },
+    {
+      "id": "sheet-2026-12-04-7",
+      "kind": "entries",
+      "status": "approved",
+      "requestedOn": "2026-12-04",
+      "approvedOn": "2026-12-04",
+      "approval": "User confirmed tasks/german-review.md is done in chat, 2026-12-04",
+      "entries": [
+        {
+          "target": "equipment:leg-extension-machine",
+          "field": "description",
+          "en": "A seated machine for straightening the knees against a pad at the shins.",
+          "de": "Eine Sitzmaschine, an der die Knie gegen ein Polster an den Schienbeinen gestreckt werden."
+        },
+        {
+          "target": "equipment:leg-press",
+          "field": "description",
+          "en": "A machine where the legs push a weighted sled or platform away from a seat.",
+          "de": "Eine Maschine, an der die Beine einen beschwerten Schlitten oder eine Plattform vom Sitz wegdrücken."
+        },
+        {
+          "target": "equipment:log",
+          "field": "description",
+          "en": "A thick, cylindrical bar with neutral handles for pressing.",
+          "de": "Eine dicke, zylindrische Stange mit neutralen Griffen zum Drücken."
+        },
+        {
+          "target": "equipment:massage-roller",
+          "field": "description",
+          "en": "A handheld or foot roller for self-massage.",
+          "de": "Eine Rolle für Hand oder Fuß zur Selbstmassage."
+        },
+        {
+          "target": "equipment:neck-harness",
+          "field": "description",
+          "en": "A head strap that holds weight for neck training.",
+          "de": "Ein Kopfgurt, der Gewicht für Nackentraining hält."
+        },
+        {
+          "target": "equipment:parallel-bars",
+          "field": "description",
+          "en": "Two parallel horizontal bars at hip height or higher.",
+          "de": "Zwei parallele, waagerechte Holme auf Hüfthöhe oder höher."
+        },
+        {
+          "target": "equipment:plate-loaded-lever-machine",
+          "field": "description",
+          "en": "A machine with lever handles loaded with weight plates, used standing between the handles for deadlifts and shrugs.",
+          "de": "Eine Maschine mit Hebelgriffen, die mit Hantelscheiben beladen wird; man steht zwischen den Griffen für Kreuzheben und Schulterheben."
+        },
+        {
+          "target": "equipment:resistance-band",
+          "field": "description",
+          "en": "An elastic band. Whether it assists or resists depends on the setup.",
+          "de": "Ein elastisches Band. Ob es unterstützt oder Widerstand gibt, hängt vom Aufbau ab."
+        },
+        {
+          "target": "equipment:reverse-hyper-machine",
+          "field": "description",
+          "en": "A machine for lifting the legs behind the body while the trunk lies on a pad.",
+          "de": "Eine Maschine, an der die Beine hinter dem Körper angehoben werden, während der Rumpf auf einem Polster liegt."
+        },
+        {
+          "target": "equipment:rickshaw",
+          "field": "description",
+          "en": "A loaded frame with handles, lifted and carried or deadlifted from the centre.",
+          "de": "Ein beladenes Gestell mit Griffen, das aus der Mitte angehoben und getragen oder gehoben wird."
+        }
+      ]
+    },
+    {
+      "id": "sheet-2026-12-04-8",
+      "kind": "entries",
+      "status": "approved",
+      "requestedOn": "2026-12-04",
+      "approvedOn": "2026-12-04",
+      "approval": "User confirmed tasks/german-review.md is done in chat, 2026-12-04",
+      "entries": [
+        {
+          "target": "equipment:roller-skates",
+          "field": "description",
+          "en": "Skates for roller skating.",
+          "de": "Rollschuhe zum Rollschuhlaufen."
+        },
+        {
+          "target": "equipment:row-machine",
+          "field": "description",
+          "en": "A chest-supported or seated machine for pulling handles towards the body.",
+          "de": "Eine Maschine mit Brustauflage oder im Sitzen, an der Griffe zum Körper gezogen werden."
+        },
+        {
+          "target": "equipment:rowing-machine",
+          "field": "description",
+          "en": "A stationary rower with a sliding seat and a pull handle.",
+          "de": "Ein Rudergerät mit Rollsitz und Zuggriff."
+        },
+        {
+          "target": "equipment:sandbag",
+          "field": "description",
+          "en": "A filled bag for lifting, loading and carrying.",
+          "de": "Ein gefüllter Sack zum Heben, Laden und Tragen."
+        },
+        {
+          "target": "equipment:shoulder-press-machine",
+          "field": "description",
+          "en": "A seated machine for pressing handles overhead.",
+          "de": "Eine Sitzmaschine, an der Griffe über Kopf gedrückt werden."
+        },
+        {
+          "target": "equipment:sled",
+          "field": "description",
+          "en": "A weighted sled for pushing or dragging, including push sleds.",
+          "de": "Ein beschwerter Schlitten zum Schieben oder Ziehen, auch Schiebeschlitten."
+        },
+        {
+          "target": "equipment:sledgehammer",
+          "field": "description",
+          "en": "A heavy hammer for swinging, usually onto a tire.",
+          "de": "Ein schwerer Hammer zum Schwingen, meist auf einen Reifen."
+        },
+        {
+          "target": "equipment:sliders",
+          "field": "description",
+          "en": "Low-friction discs that slide along the floor.",
+          "de": "Reibungsarme Scheiben, die über den Boden gleiten."
+        },
+        {
+          "target": "equipment:smith-machine",
+          "field": "description",
+          "en": "A barbell fixed in vertical guide rails, with hooks to rack it at any height.",
+          "de": "Eine Langhantel in senkrechten Führungsschienen, mit Haken zum Ablegen in jeder Höhe."
+        },
+        {
+          "target": "equipment:squat-rack",
+          "field": "description",
+          "en": "A rack with adjustable hooks for unracking and re-racking a barbell, often with safety bars.",
+          "de": "Ein Gestell mit verstellbaren Haken zum Aufnehmen und Ablegen einer Langhantel, oft mit Sicherheitsablagen."
+        }
+      ]
+    },
+    {
+      "id": "sheet-2026-12-04-9",
+      "kind": "entries",
+      "status": "approved",
+      "requestedOn": "2026-12-04",
+      "approvedOn": "2026-12-04",
+      "approval": "User confirmed tasks/german-review.md is done in chat, 2026-12-04",
+      "entries": [
+        {
+          "target": "equipment:stair-climber",
+          "field": "description",
+          "en": "A stationary machine for climbing steps, with pedals or a revolving staircase.",
+          "de": "Ein stationäres Gerät zum Treppensteigen, mit Pedalen oder einer umlaufenden Treppe."
+        },
+        {
+          "target": "equipment:stick",
+          "field": "description",
+          "en": "A light pole or broomstick.",
+          "de": "Ein leichter Stab oder Besenstiel."
+        },
+        {
+          "target": "equipment:straight-bar",
+          "field": "description",
+          "en": "A fixed horizontal bar, such as a pull-up bar.",
+          "de": "Eine feste, waagerechte Stange, etwa eine Klimmzugstange."
+        },
+        {
+          "target": "equipment:stretching-strap",
+          "field": "description",
+          "en": "A strap, belt or band looped around a limb to assist a stretch.",
+          "de": "Ein Gurt, Gürtel oder Band, das um eine Gliedmaße gelegt wird, um eine Dehnung zu unterstützen."
+        },
+        {
+          "target": "equipment:suspension-trainer",
+          "field": "description",
+          "en": "Adjustable hanging straps with handles.",
+          "de": "Verstellbare hängende Gurte mit Griffen."
+        },
+        {
+          "target": "equipment:t-bar-row-machine",
+          "field": "description",
+          "en": "A chest-supported machine with a lever arm, loaded at one end, for rowing.",
+          "de": "Eine Maschine mit Brustauflage und einem an einem Ende beladenen Hebelarm zum Rudern."
+        },
+        {
+          "target": "equipment:tire",
+          "field": "description",
+          "en": "A large tire for flipping or striking.",
+          "de": "Ein großer Reifen zum Umdrehen oder Schlagen."
+        },
+        {
+          "target": "equipment:trap-bar",
+          "field": "description",
+          "en": "A hexagonal bar the lifter stands inside.",
+          "de": "Eine sechseckige Stange, in der man steht."
+        },
+        {
+          "target": "equipment:treadmill",
+          "field": "description",
+          "en": "A moving belt for walking or running in place.",
+          "de": "Ein Laufband zum Gehen oder Laufen auf der Stelle."
+        },
+        {
+          "target": "equipment:triceps-extension-machine",
+          "field": "description",
+          "en": "A seated machine for straightening the elbows against resistance.",
+          "de": "Eine Sitzmaschine, an der die Ellbogen gegen Widerstand gestreckt werden."
+        }
+      ]
+    },
+    {
+      "id": "sheet-2026-12-04-10",
+      "kind": "entries",
+      "status": "approved",
+      "requestedOn": "2026-12-04",
+      "approvedOn": "2026-12-04",
+      "approval": "User confirmed tasks/german-review.md is done in chat, 2026-12-04",
+      "entries": [
+        {
+          "target": "equipment:wall",
+          "field": "description",
+          "en": "A solid wall used for support or balance.",
+          "de": "Eine feste Wand als Stütze oder Gleichgewichtshilfe."
+        },
+        {
+          "target": "equipment:weight-bench",
+          "field": "description",
+          "en": "A flat or adjustable training bench.",
+          "de": "Eine flache oder verstellbare Trainingsbank."
+        },
+        {
+          "target": "equipment:weight-plate",
+          "field": "description",
+          "en": "A disc-shaped weight, also held on its own.",
+          "de": "Eine scheibenförmige Hantelscheibe, auch allein gehalten."
+        },
+        {
+          "target": "equipment:wrist-roller",
+          "field": "description",
+          "en": "A handle with a cord and weight that is rolled up and down.",
+          "de": "Ein Griff mit Schnur und Gewicht, das auf- und abgerollt wird."
+        },
+        {
+          "target": "equipment:yoke",
+          "field": "description",
+          "en": "A frame carried across the shoulders.",
+          "de": "Ein Gestell, das über den Schultern getragen wird."
+        },
+        {
+          "target": "composite:cal-intervals",
+          "field": "description",
+          "en": "A four-station circuit: 30 seconds of work and 20 seconds of rest per station. The number of rounds is set per session.",
+          "de": "Ein Zirkel mit vier Stationen: 30 Sekunden Arbeit und 20 Sekunden Pause je Station. Die Zahl der Runden wird pro Einheit festgelegt."
+        }
+      ]
+    },
+    {
       "id": "ui-2026-12-04",
       "kind": "ui",
       "status": "approved",
@@ -1157,6 +1833,16 @@
       "approvedOn": "2026-12-04",
       "approval": "User approved the privacy text and the interface without the two old privacy strings in the Claude Code session of 2026-12-04 ('privacy text is fine, approve it and launch').",
       "uiDictionarySha256": "bb9c0602c857a034e0d06b54b34f73c4927fb060e2ebdf1defc4210b19d01aa9",
+      "entries": []
+    },
+    {
+      "id": "ui-2026-12-04",
+      "kind": "ui",
+      "status": "approved",
+      "requestedOn": "2026-12-04",
+      "approvedOn": "2026-12-04",
+      "approval": "User confirmed tasks/german-review.md is done in chat, 2026-12-04",
+      "uiDictionarySha256": "e719483b0c73b1dc910da921476977165e7c6f50ef315d74b841041bd5dff06e",
       "entries": []
     }
   ]

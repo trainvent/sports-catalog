@@ -8,7 +8,8 @@
     "de": "Cal-Intervals"
   },
   "description": {
-    "en": "A four-station circuit: 30 seconds of work and 20 seconds of rest per station. The number of rounds is set per session."
+    "en": "A four-station circuit: 30 seconds of work and 20 seconds of rest per station. The number of rounds is set per session.",
+    "de": "Ein Zirkel mit vier Stationen: 30 Sekunden Arbeit und 20 Sekunden Pause je Station. Die Zahl der Runden wird pro Einheit festgelegt."
   },
   "rounds": "per-session",
   "stations": [

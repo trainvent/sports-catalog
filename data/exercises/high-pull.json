@@ -9,7 +9,8 @@
     "de": "Hoher Zug"
   },
   "description": {
-    "en": "A pull on a bar aiming to bring the body as high as possible."
+    "en": "A pull on a bar aiming to bring the body as high as possible.",
+    "de": "Ein Zug an der Stange mit dem Ziel, den Körper so hoch wie möglich zu bringen."
   },
   "balance": null,
   "static": false,

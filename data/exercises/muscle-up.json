@@ -9,7 +9,8 @@
     "de": "Muscle-up"
   },
   "description": {
-    "en": "A pull from a hang that transitions into a dip, finishing in straight-arm support above the bar or rings."
+    "en": "A pull from a hang that transitions into a dip, finishing in straight-arm support above the bar or rings.",
+    "de": "Ein Zug aus dem Hang, der in einen Dip übergeht und im Stütz mit gestreckten Armen über Stange oder Ringen endet."
   },
   "balance": 0.3,
   "static": false,

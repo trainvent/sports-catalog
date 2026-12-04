@@ -16,7 +16,8 @@
   "loadConvention": "added",
   "level": "unknown",
   "description": {
-    "en": "Feet stay supported on the floor beneath a low bar."
+    "en": "Feet stay supported on the floor beneath a low bar.",
+    "de": "Die Füße bleiben unter einer niedrigen Stange am Boden abgestützt."
   },
   "primaryMuscles": [
     "lats"

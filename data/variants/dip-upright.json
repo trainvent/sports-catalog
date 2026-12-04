@@ -16,7 +16,8 @@
   "loadConvention": "added",
   "level": "beginner",
   "description": {
-    "en": "Upright torso with the elbows kept close to the body."
+    "en": "Upright torso with the elbows kept close to the body.",
+    "de": "Aufrechter Oberkörper, die Ellbogen nah am Körper."
   },
   "primaryMuscles": [
     "triceps"

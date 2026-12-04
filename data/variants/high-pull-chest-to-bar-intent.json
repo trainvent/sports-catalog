@@ -16,7 +16,8 @@
   "loadConvention": "added",
   "level": "unknown",
   "description": {
-    "en": "Aiming for the chest to reach the bar; reaching it is not required."
+    "en": "Aiming for the chest to reach the bar; reaching it is not required.",
+    "de": "Ziel ist, mit der Brust die Stange zu erreichen; erreichen muss man sie nicht."
   },
   "primaryMuscles": [
     "lats"

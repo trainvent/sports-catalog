@@ -8,7 +8,8 @@
     "de": "Widerstandsband"
   },
   "description": {
-    "en": "An elastic band. Whether it assists or resists depends on the setup."
+    "en": "An elastic band. Whether it assists or resists depends on the setup.",
+    "de": "Ein elastisches Band. Ob es unterstützt oder Widerstand gibt, hängt vom Aufbau ab."
   },
   "sourceTerms": [
     "bands"

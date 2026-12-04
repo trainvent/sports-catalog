@@ -9,7 +9,8 @@
     "de": "Rudern an der Stange"
   },
   "description": {
-    "en": "A horizontal pull with the heels on the floor, hanging beneath a fixed bar."
+    "en": "A horizontal pull with the heels on the floor, hanging beneath a fixed bar.",
+    "de": "Horizontales Ziehen unter einer festen Stange, die Fersen am Boden."
   },
   "balance": 0,
   "static": false,
