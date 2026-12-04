@@ -37,8 +37,8 @@
     "GITHUB_APP_ID": "6058711",
     "GITHUB_INSTALLATION_ID": "189021659",
     "TRIAGE_REPO": "trainvent/sports-catalog-triage",
-    "ACCESS_TEAM_DOMAIN": "",
-    "ACCESS_AUD": "",
+    "ACCESS_TEAM_DOMAIN": "holy-king-b301.cloudflareaccess.com",
+    "ACCESS_AUD": "ae7ca55395009ad9781d76de426a92751b0b8f5ff4bac2b5aa34b94619e242e5",
     "ALERT_FROM": "alerts@trnvnt.com",
     "ALERT_TO": "it@trainvent.com"
   },
