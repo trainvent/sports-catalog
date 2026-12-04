@@ -20,7 +20,7 @@
 - Layout B. Pull/push balance from 0 to 1 in 0.1 steps (values in the exercise records).
 - Pullups = ordinary pull-up (standard range); chest-to-bar is the harder range.
 - Bar muscle-up: strict, overhand. Sports entries grouped where the movement is obvious.
-- German batch 1 (ten core names) approved.
+- German batches 1 and 2 (all nineteen core names) approved.
 
 ## Checks run
 
@@ -32,7 +32,7 @@ URL state, draft recovery, and a full submission with hCaptcha test keys
 
 ## Open
 
-- German review: nine core names (batch 2) and the interface text (`ui-1`, pending).
+- German review: the interface text (`ui-1`, pending). Core names: batches 1 and 2 approved.
 - Launch blockers from `npm run check:launch`: repository URL, operator
   details, production hCaptcha keys, GitHub App and triage repo, Cloudflare
   Access, alert addresses, release `0.1.0` not cut. See `docs/dev/launch.md`.

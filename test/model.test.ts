@@ -97,14 +97,15 @@ describe('validation failures', () => {
 
   it('rejects German wording that the user has not approved', async () => {
     const c = fresh();
-    c.exercises.find((e) => e.id === 'dip')!.name.de = 'Dip';
-    expect(await messages(c)).toContain('exercise:dip: German name has no approved review entry');
-    c.review.batches.push({ id: 'x', kind: 'entries', status: 'pending', requestedOn: '2026-12-03', entries: [{ target: 'exercise:dip', field: 'name', en: 'Dip', de: 'Dip' }] });
-    expect(await messages(c)).toContain('exercise:dip: German name has no approved review entry');
+    const variant = c.variants.find((v) => v.id === 'dip-straight-bar')!;
+    variant.name.de = 'Dip an der geraden Stange';
+    expect(await messages(c)).toContain('variant:dip-straight-bar: German name has no approved review entry');
+    c.review.batches.push({ id: 'x', kind: 'entries', status: 'pending', requestedOn: '2026-12-03', entries: [{ target: 'variant:dip-straight-bar', field: 'name', en: 'Straight-bar dip', de: 'Dip an der geraden Stange' }] });
+    expect(await messages(c)).toContain('variant:dip-straight-bar: German name has no approved review entry');
     c.review.batches.at(-1)!.status = 'approved';
     c.review.batches.at(-1)!.approvedOn = '2026-12-03';
     expect(await messages(c)).toEqual([]);
-    c.exercises.find((e) => e.id === 'dip')!.name.de = 'Barrendip';
+    variant.name.de = 'Stangendip';
     expect((await messages(c)).some((m) => m.includes('differs from the approved wording'))).toBe(true);
   });
 
