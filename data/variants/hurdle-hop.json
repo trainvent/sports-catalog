@@ -1,0 +1,62 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "hurdle-hop",
+  "exerciseId": "hurdle-hop",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Hurdle hop"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "description": {
+    "en": "Forwards."
+  },
+  "primaryMuscles": [
+    "hamstrings"
+  ],
+  "secondaryMuscles": [
+    "abductors",
+    "adductors",
+    "calves",
+    "glutes",
+    "hamstrings"
+  ],
+  "instructions": {
+    "en": [
+      "Set up a row of hurdles or other small barriers, placing them a few feet apart.",
+      "Stand in front of the first hurdle with your feet shoulder width apart. This will be your starting position.",
+      "Begin by jumping with both feet over the first hurdle, swinging both arms as you jump.",
+      "Absorb the impact of landing by bending the knees, rebounding out of the first leap by jumping over the next hurdle. Continue until you have jumped over all of the hurdles."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "hurdle",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "setupId": "cone",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Hurdle_Hops",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into hurdle-hop (family plan drafted while the user was away); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Front_Cone_Hops_or_hurdle_hops",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into hurdle-hop (family plan drafted while the user was away); awaiting review."
+    }
+  ]
+}

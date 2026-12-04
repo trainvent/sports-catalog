@@ -49,19 +49,19 @@
       "source": "free-exercise-db",
       "sourceId": "Dumbbell_Flyes",
       "relation": "exact",
-      "note": "Merged 2026-12-04 into chest-fly (user-approved family plan); awaiting review."
+      "note": "Merged 2026-12-04 into chest-fly (family plan drafted while the user was away); awaiting review."
     },
     {
       "source": "free-exercise-db",
       "sourceId": "Flat_Bench_Cable_Flyes",
       "relation": "exact",
-      "note": "Merged 2026-12-04 into chest-fly (user-approved family plan); awaiting review."
+      "note": "Merged 2026-12-04 into chest-fly (family plan drafted while the user was away); awaiting review."
     },
     {
       "source": "free-exercise-db",
       "sourceId": "Butterfly",
       "relation": "exact",
-      "note": "Merged 2026-12-04 into chest-fly (user-approved family plan); awaiting review."
+      "note": "Merged 2026-12-04 into chest-fly (family plan drafted while the user was away); awaiting review."
     }
   ]
 }

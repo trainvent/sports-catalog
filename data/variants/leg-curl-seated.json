@@ -45,13 +45,13 @@
       "source": "free-exercise-db",
       "sourceId": "Seated_Leg_Curl",
       "relation": "exact",
-      "note": "Merged 2026-12-04 into leg-curl-seated (user-approved family plan); awaiting review."
+      "note": "Merged 2026-12-04 into leg-curl-seated (family plan drafted while the user was away); awaiting review."
     },
     {
       "source": "free-exercise-db",
       "sourceId": "Seated_Band_Hamstring_Curl",
       "relation": "exact",
-      "note": "Merged 2026-12-04 into leg-curl-seated (user-approved family plan); awaiting review."
+      "note": "Merged 2026-12-04 into leg-curl-seated (family plan drafted while the user was away); awaiting review."
     }
   ]
 }

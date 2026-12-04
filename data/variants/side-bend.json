@@ -44,13 +44,13 @@
       "source": "free-exercise-db",
       "sourceId": "Dumbbell_Side_Bend",
       "relation": "exact",
-      "note": "Merged 2026-12-04 into side-bend (user-approved family plan); awaiting review."
+      "note": "Merged 2026-12-04 into side-bend (family plan drafted while the user was away); awaiting review."
     },
     {
       "source": "free-exercise-db",
       "sourceId": "Barbell_Side_Bend",
       "relation": "exact",
-      "note": "Merged 2026-12-04 into side-bend (user-approved family plan); awaiting review."
+      "note": "Merged 2026-12-04 into side-bend (family plan drafted while the user was away); awaiting review."
     }
   ]
 }

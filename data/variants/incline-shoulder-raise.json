@@ -46,19 +46,19 @@
       "source": "free-exercise-db",
       "sourceId": "Barbell_Incline_Shoulder_Raise",
       "relation": "exact",
-      "note": "Merged 2026-12-04 into incline-shoulder-raise (user-approved family plan); awaiting review."
+      "note": "Merged 2026-12-04 into incline-shoulder-raise (family plan drafted while the user was away); awaiting review."
     },
     {
       "source": "free-exercise-db",
       "sourceId": "Dumbbell_Incline_Shoulder_Raise",
       "relation": "exact",
-      "note": "Merged 2026-12-04 into incline-shoulder-raise (user-approved family plan); awaiting review."
+      "note": "Merged 2026-12-04 into incline-shoulder-raise (family plan drafted while the user was away); awaiting review."
     },
     {
       "source": "free-exercise-db",
       "sourceId": "Smith_Incline_Shoulder_Raise",
       "relation": "exact",
-      "note": "Merged 2026-12-04 into incline-shoulder-raise (user-approved family plan); awaiting review."
+      "note": "Merged 2026-12-04 into incline-shoulder-raise (family plan drafted while the user was away); awaiting review."
     }
   ]
 }

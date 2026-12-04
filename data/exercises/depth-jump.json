@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "depth-jump",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Depth jump"
+  },
+  "description": {
+    "en": "Stepping off a box and jumping as soon as the feet touch the ground."
+  },
+  "balance": null,
+  "static": false,
+  "sources": []
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "wrist-curl",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Wrist curl"
+  },
+  "description": {
+    "en": "With the forearms supported and the palms up, curling the weight up by bending the wrists."
+  },
+  "balance": null,
+  "static": false,
+  "sources": []
+}

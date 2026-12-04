@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "broad-jump",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Broad jump"
+  },
+  "description": {
+    "en": "Jumping as far as possible from a standing start."
+  },
+  "balance": null,
+  "static": false,
+  "sources": []
+}

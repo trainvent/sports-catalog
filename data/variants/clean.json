@@ -53,13 +53,13 @@
       "source": "free-exercise-db",
       "sourceId": "Clean",
       "relation": "exact",
-      "note": "Merged 2026-12-04 into clean (user-approved family plan); awaiting review."
+      "note": "Merged 2026-12-04 into clean (family plan drafted while the user was away); awaiting review."
     },
     {
       "source": "free-exercise-db",
       "sourceId": "Dumbbell_Clean",
       "relation": "exact",
-      "note": "Merged 2026-12-04 into clean (user-approved family plan); awaiting review."
+      "note": "Merged 2026-12-04 into clean (family plan drafted while the user was away); awaiting review."
     }
   ]
 }

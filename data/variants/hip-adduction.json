@@ -51,19 +51,19 @@
       "source": "free-exercise-db",
       "sourceId": "Thigh_Adductor",
       "relation": "exact",
-      "note": "Merged 2026-12-04 into hip-adduction (user-approved family plan); awaiting review."
+      "note": "Merged 2026-12-04 into hip-adduction (family plan drafted while the user was away); awaiting review."
     },
     {
       "source": "free-exercise-db",
       "sourceId": "Cable_Hip_Adduction",
       "relation": "exact",
-      "note": "Merged 2026-12-04 into hip-adduction (user-approved family plan); awaiting review."
+      "note": "Merged 2026-12-04 into hip-adduction (family plan drafted while the user was away); awaiting review."
     },
     {
       "source": "free-exercise-db",
       "sourceId": "Band_Hip_Adductions",
       "relation": "exact",
-      "note": "Merged 2026-12-04 into hip-adduction (user-approved family plan); awaiting review."
+      "note": "Merged 2026-12-04 into hip-adduction (family plan drafted while the user was away); awaiting review."
     }
   ]
 }

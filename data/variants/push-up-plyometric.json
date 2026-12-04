@@ -49,13 +49,13 @@
       "source": "free-exercise-db",
       "sourceId": "Plyo_Push-up",
       "relation": "exact",
-      "note": "Merged 2026-12-04 into push-up-plyometric (user-approved family plan); awaiting review."
+      "note": "Merged 2026-12-04 into push-up-plyometric (family plan drafted while the user was away); awaiting review."
     },
     {
       "source": "free-exercise-db",
       "sourceId": "Plyo_Kettlebell_Pushups",
       "relation": "exact",
-      "note": "Merged 2026-12-04 into push-up-plyometric (user-approved family plan); awaiting review."
+      "note": "Merged 2026-12-04 into push-up-plyometric (family plan drafted while the user was away); awaiting review."
     }
   ]
 }

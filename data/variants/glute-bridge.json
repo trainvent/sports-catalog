@@ -49,19 +49,19 @@
       "source": "free-exercise-db",
       "sourceId": "Butt_Lift_Bridge",
       "relation": "exact",
-      "note": "Merged 2026-12-04 into glute-bridge (user-approved family plan); awaiting review."
+      "note": "Merged 2026-12-04 into glute-bridge (family plan drafted while the user was away); awaiting review."
     },
     {
       "source": "free-exercise-db",
       "sourceId": "Barbell_Glute_Bridge",
       "relation": "exact",
-      "note": "Merged 2026-12-04 into glute-bridge (user-approved family plan); awaiting review."
+      "note": "Merged 2026-12-04 into glute-bridge (family plan drafted while the user was away); awaiting review."
     },
     {
       "source": "free-exercise-db",
       "sourceId": "Hip_Lift_with_Band",
       "relation": "exact",
-      "note": "Merged 2026-12-04 into glute-bridge (user-approved family plan); awaiting review."
+      "note": "Merged 2026-12-04 into glute-bridge (family plan drafted while the user was away); awaiting review."
     }
   ]
 }

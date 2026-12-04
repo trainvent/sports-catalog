@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "reverse-wrist-curl",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Reverse wrist curl"
+  },
+  "description": {
+    "en": "With the forearms supported and the palms down, raising the back of the hands by bending the wrists."
+  },
+  "balance": null,
+  "static": false,
+  "sources": []
+}

@@ -48,13 +48,13 @@
       "source": "free-exercise-db",
       "sourceId": "Natural_Glute_Ham_Raise",
       "relation": "exact",
-      "note": "Merged 2026-12-04 into glute-ham-raise-natural (user-approved family plan); awaiting review."
+      "note": "Merged 2026-12-04 into glute-ham-raise-natural (family plan drafted while the user was away); awaiting review."
     },
     {
       "source": "free-exercise-db",
       "sourceId": "Floor_Glute-Ham_Raise",
       "relation": "exact",
-      "note": "Merged 2026-12-04 into glute-ham-raise-natural (user-approved family plan); awaiting review."
+      "note": "Merged 2026-12-04 into glute-ham-raise-natural (family plan drafted while the user was away); awaiting review."
     }
   ]
 }

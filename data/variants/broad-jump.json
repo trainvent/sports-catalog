@@ -1,0 +1,50 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "broad-jump",
+  "exerciseId": "broad-jump",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Broad jump"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "description": {
+    "en": "Forwards."
+  },
+  "primaryMuscles": [
+    "quadriceps"
+  ],
+  "secondaryMuscles": [
+    "calves",
+    "glutes",
+    "hamstrings"
+  ],
+  "instructions": {
+    "en": [
+      "This drill is best done in sand or other soft landing surface. Ensure that you are able to measure distance. Stand in a partial squat stance with feet shoulder width apart.",
+      "Utilizing a big arm swing and a countermovement of the legs, jump forward as far as you can.",
+      "Attempt to land with your feet out in front you, reaching as far as possible with your legs.",
+      "Measure the distance from your landing point to the starting point and track results."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "source-body-only",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Standing_Long_Jump",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into broad-jump (family plan drafted while the user was away); awaiting review."
+    }
+  ]
+}

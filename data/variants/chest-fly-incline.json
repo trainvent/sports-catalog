@@ -48,19 +48,19 @@
       "source": "free-exercise-db",
       "sourceId": "Incline_Dumbbell_Flyes",
       "relation": "exact",
-      "note": "Merged 2026-12-04 into chest-fly-incline (user-approved family plan); awaiting review."
+      "note": "Merged 2026-12-04 into chest-fly-incline (family plan drafted while the user was away); awaiting review."
     },
     {
       "source": "free-exercise-db",
       "sourceId": "Incline_Cable_Flye",
       "relation": "exact",
-      "note": "Merged 2026-12-04 into chest-fly-incline (user-approved family plan); awaiting review."
+      "note": "Merged 2026-12-04 into chest-fly-incline (family plan drafted while the user was away); awaiting review."
     },
     {
       "source": "free-exercise-db",
       "sourceId": "Incline_Dumbbell_Flyes_-_With_A_Twist",
       "relation": "exact",
-      "note": "Merged 2026-12-04 into chest-fly-incline (user-approved family plan); awaiting review."
+      "note": "Merged 2026-12-04 into chest-fly-incline (family plan drafted while the user was away); awaiting review."
     }
   ]
 }

@@ -47,13 +47,13 @@
       "source": "free-exercise-db",
       "sourceId": "Pushups",
       "relation": "exact",
-      "note": "Merged 2026-12-04 into push-up (user-approved family plan); awaiting review."
+      "note": "Merged 2026-12-04 into push-up (family plan drafted while the user was away); awaiting review."
     },
     {
       "source": "free-exercise-db",
       "sourceId": "Suspended_Push-Up",
       "relation": "exact",
-      "note": "Merged 2026-12-04 into push-up (user-approved family plan); awaiting review."
+      "note": "Merged 2026-12-04 into push-up (family plan drafted while the user was away); awaiting review."
     }
   ]
 }

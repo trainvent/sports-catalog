@@ -48,13 +48,13 @@
       "source": "free-exercise-db",
       "sourceId": "Barbell_Walking_Lunge",
       "relation": "exact",
-      "note": "Merged 2026-12-04 into lunge-walking (user-approved family plan); awaiting review."
+      "note": "Merged 2026-12-04 into lunge-walking (family plan drafted while the user was away); awaiting review."
     },
     {
       "source": "free-exercise-db",
       "sourceId": "Bodyweight_Walking_Lunge",
       "relation": "exact",
-      "note": "Merged 2026-12-04 into lunge-walking (user-approved family plan); awaiting review."
+      "note": "Merged 2026-12-04 into lunge-walking (family plan drafted while the user was away); awaiting review."
     }
   ]
 }

@@ -51,19 +51,19 @@
       "source": "free-exercise-db",
       "sourceId": "Decline_Push-Up",
       "relation": "exact",
-      "note": "Merged 2026-12-04 into push-up-decline (user-approved family plan); awaiting review."
+      "note": "Merged 2026-12-04 into push-up-decline (family plan drafted while the user was away); awaiting review."
     },
     {
       "source": "free-exercise-db",
       "sourceId": "Push-Ups_With_Feet_Elevated",
       "relation": "exact",
-      "note": "Merged 2026-12-04 into push-up-decline (user-approved family plan); awaiting review."
+      "note": "Merged 2026-12-04 into push-up-decline (family plan drafted while the user was away); awaiting review."
     },
     {
       "source": "free-exercise-db",
       "sourceId": "Push-Ups_With_Feet_On_An_Exercise_Ball",
       "relation": "exact",
-      "note": "Merged 2026-12-04 into push-up-decline (user-approved family plan); awaiting review."
+      "note": "Merged 2026-12-04 into push-up-decline (family plan drafted while the user was away); awaiting review."
     }
   ]
 }

@@ -42,13 +42,13 @@
       "source": "free-exercise-db",
       "sourceId": "Incline_Push-Up",
       "relation": "exact",
-      "note": "Merged 2026-12-04 into push-up-incline (user-approved family plan); awaiting review."
+      "note": "Merged 2026-12-04 into push-up-incline (family plan drafted while the user was away); awaiting review."
     },
     {
       "source": "free-exercise-db",
       "sourceId": "Incline_Push-Up_Medium",
       "relation": "exact",
-      "note": "Merged 2026-12-04 into push-up-incline (user-approved family plan); awaiting review."
+      "note": "Merged 2026-12-04 into push-up-incline (family plan drafted while the user was away); awaiting review."
     }
   ]
 }

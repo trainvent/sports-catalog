@@ -50,13 +50,13 @@
       "source": "free-exercise-db",
       "sourceId": "Bent-Arm_Barbell_Pullover",
       "relation": "exact",
-      "note": "Merged 2026-12-04 into pullover-bent-arm (user-approved family plan); awaiting review."
+      "note": "Merged 2026-12-04 into pullover-bent-arm (family plan drafted while the user was away); awaiting review."
     },
     {
       "source": "free-exercise-db",
       "sourceId": "Bent-Arm_Dumbbell_Pullover",
       "relation": "exact",
-      "note": "Merged 2026-12-04 into pullover-bent-arm (user-approved family plan); awaiting review."
+      "note": "Merged 2026-12-04 into pullover-bent-arm (family plan drafted while the user was away); awaiting review."
     }
   ]
 }

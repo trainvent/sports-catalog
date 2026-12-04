@@ -1,0 +1,50 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "box-jump-seated",
+  "exerciseId": "box-jump",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Seated box jump"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "intermediate",
+  "description": {
+    "en": "Jumping from a seated start."
+  },
+  "primaryMuscles": [
+    "quadriceps"
+  ],
+  "secondaryMuscles": [
+    "calves",
+    "glutes",
+    "hamstrings"
+  ],
+  "instructions": {
+    "en": [
+      "Position a box a couple feet to the side of a bench. Hold a dumbbell to your chest with both hands and seat yourself on the bench facing the box. This will be your starting position.",
+      "Plant your feet firmly on the ground as you lean forward, extending through the hips and knees to jump up and forward.",
+      "Land on the box with both feet, absorbing the impact by allowing the hips and knees to bend.",
+      "Step down and return to the starting position."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "source-dumbbell",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Dumbbell_Seated_Box_Jump",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into box-jump-seated (family plan drafted while the user was away); awaiting review."
+    }
+  ]
+}

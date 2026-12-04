@@ -1,0 +1,57 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "split-squat-jump",
+  "exerciseId": "split-squat",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Split jump"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "description": {
+    "en": "Jumping from the split stance and switching legs in the air."
+  },
+  "primaryMuscles": [
+    "quadriceps"
+  ],
+  "secondaryMuscles": [
+    "calves",
+    "glutes",
+    "hamstrings"
+  ],
+  "instructions": {
+    "en": [
+      "Assume a lunge stance position with one foot forward with the knee bent, and the rear knee nearly touching the ground.",
+      "Ensure that the front knee is over the midline of the foot.",
+      "Extending through both legs, jump as high as possible, swinging your arms to gain lift.",
+      "As you jump, bring your feet together, and move them back to their initial positions as you land.",
+      "Absorb the impact by reverting back to the starting position."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "source-body-only",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Split_Jump",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into split-squat-jump (family plan drafted while the user was away); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Scissors_Jump",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into split-squat-jump (family plan drafted while the user was away); awaiting review."
+    }
+  ]
+}

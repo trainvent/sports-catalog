@@ -45,13 +45,13 @@
       "source": "free-exercise-db",
       "sourceId": "Standing_Dumbbell_Straight-Arm_Front_Delt_Raise_Above_Head",
       "relation": "exact",
-      "note": "Merged 2026-12-04 into front-raise-overhead (user-approved family plan); awaiting review."
+      "note": "Merged 2026-12-04 into front-raise-overhead (family plan drafted while the user was away); awaiting review."
     },
     {
       "source": "free-exercise-db",
       "sourceId": "Standing_Front_Barbell_Raise_Over_Head",
       "relation": "exact",
-      "note": "Merged 2026-12-04 into front-raise-overhead (user-approved family plan); awaiting review."
+      "note": "Merged 2026-12-04 into front-raise-overhead (family plan drafted while the user was away); awaiting review."
     }
   ]
 }

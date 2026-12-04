@@ -56,31 +56,31 @@
       "source": "free-exercise-db",
       "sourceId": "Barbell_Shrug",
       "relation": "exact",
-      "note": "Merged 2026-12-04 into shrug (user-approved family plan); awaiting review."
+      "note": "Merged 2026-12-04 into shrug (family plan drafted while the user was away); awaiting review."
     },
     {
       "source": "free-exercise-db",
       "sourceId": "Dumbbell_Shrug",
       "relation": "exact",
-      "note": "Merged 2026-12-04 into shrug (user-approved family plan); awaiting review."
+      "note": "Merged 2026-12-04 into shrug (family plan drafted while the user was away); awaiting review."
     },
     {
       "source": "free-exercise-db",
       "sourceId": "Cable_Shrugs",
       "relation": "exact",
-      "note": "Merged 2026-12-04 into shrug (user-approved family plan); awaiting review."
+      "note": "Merged 2026-12-04 into shrug (family plan drafted while the user was away); awaiting review."
     },
     {
       "source": "free-exercise-db",
       "sourceId": "Calf-Machine_Shoulder_Shrug",
       "relation": "exact",
-      "note": "Merged 2026-12-04 into shrug (user-approved family plan); awaiting review."
+      "note": "Merged 2026-12-04 into shrug (family plan drafted while the user was away); awaiting review."
     },
     {
       "source": "free-exercise-db",
       "sourceId": "Leverage_Shrug",
       "relation": "exact",
-      "note": "Merged 2026-12-04 into shrug (user-approved family plan); awaiting review."
+      "note": "Merged 2026-12-04 into shrug (family plan drafted while the user was away); awaiting review."
     }
   ]
 }

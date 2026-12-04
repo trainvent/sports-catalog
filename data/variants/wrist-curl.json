@@ -1,0 +1,85 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "wrist-curl",
+  "exerciseId": "wrist-curl",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Wrist curl"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "description": {
+    "en": "Both hands, forearms on the thighs or a bench."
+  },
+  "primaryMuscles": [
+    "forearms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": {
+    "en": [
+      "Hold a barbell with both hands and your palms facing up; hands spaced about shoulder width.",
+      "Place your feet flat on the floor, at a distance that is slightly wider than shoulder width apart.",
+      "Lean forward and place your forearms on top of your upper thighs with your palms up. Tip: Make sure that the front of the wrists lay on top of your knees. This will be your starting position.",
+      "Lower the bar as far as possible while inhaling and keeping a tight grip.",
+      "Now curl bar up as high as possible while flexing the forearms and exhaling. Hold the contraction at the top for a second and Tip: Only the wrist should move."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "source-barbell",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "setupId": "source-dumbbell",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "setupId": "source-cable",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Seated_Palm-Up_Barbell_Wrist_Curl",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into wrist-curl (family plan drafted while the user was away); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Seated_Dumbbell_Palms-Up_Wrist_Curl",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into wrist-curl (family plan drafted while the user was away); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Palms-Up_Barbell_Wrist_Curl_Over_A_Bench",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into wrist-curl (family plan drafted while the user was away); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Palms-Up_Dumbbell_Wrist_Curl_Over_A_Bench",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into wrist-curl (family plan drafted while the user was away); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Cable_Wrist_Curl",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into wrist-curl (family plan drafted while the user was away); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Seated_Two-Arm_Palms-Up_Low-Pulley_Wrist_Curl",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into wrist-curl (family plan drafted while the user was away); awaiting review."
+    }
+  ]
+}

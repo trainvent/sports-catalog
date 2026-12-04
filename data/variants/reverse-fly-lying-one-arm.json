@@ -43,13 +43,13 @@
       "source": "free-exercise-db",
       "sourceId": "Dumbbell_Lying_One-Arm_Rear_Lateral_Raise",
       "relation": "exact",
-      "note": "Merged 2026-12-04 into reverse-fly-lying-one-arm (user-approved family plan); awaiting review."
+      "note": "Merged 2026-12-04 into reverse-fly-lying-one-arm (family plan drafted while the user was away); awaiting review."
     },
     {
       "source": "free-exercise-db",
       "sourceId": "Lying_One-Arm_Lateral_Raise",
       "relation": "exact",
-      "note": "Merged 2026-12-04 into reverse-fly-lying-one-arm (user-approved family plan); awaiting review."
+      "note": "Merged 2026-12-04 into reverse-fly-lying-one-arm (family plan drafted while the user was away); awaiting review."
     }
   ]
 }

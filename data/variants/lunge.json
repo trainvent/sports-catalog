@@ -48,13 +48,13 @@
       "source": "free-exercise-db",
       "sourceId": "Dumbbell_Lunges",
       "relation": "exact",
-      "note": "Merged 2026-12-04 into lunge (user-approved family plan); awaiting review."
+      "note": "Merged 2026-12-04 into lunge (family plan drafted while the user was away); awaiting review."
     },
     {
       "source": "free-exercise-db",
       "sourceId": "Barbell_Lunge",
       "relation": "exact",
-      "note": "Merged 2026-12-04 into lunge (user-approved family plan); awaiting review."
+      "note": "Merged 2026-12-04 into lunge (family plan drafted while the user was away); awaiting review."
     }
   ]
 }

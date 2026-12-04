@@ -43,13 +43,13 @@
       "source": "free-exercise-db",
       "sourceId": "Crunch_-_Legs_On_Exercise_Ball",
       "relation": "exact",
-      "note": "Merged 2026-12-04 into crunch-legs-raised (user-approved family plan); awaiting review."
+      "note": "Merged 2026-12-04 into crunch-legs-raised (family plan drafted while the user was away); awaiting review."
     },
     {
       "source": "free-exercise-db",
       "sourceId": "Tuck_Crunch",
       "relation": "exact",
-      "note": "Merged 2026-12-04 into crunch-legs-raised (user-approved family plan); awaiting review."
+      "note": "Merged 2026-12-04 into crunch-legs-raised (family plan drafted while the user was away); awaiting review."
     }
   ]
 }
