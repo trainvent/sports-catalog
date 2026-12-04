@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "squat",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Squat"
+  },
+  "description": {
+    "en": "Bending the hips and knees with both feet on the floor until the thighs are at least parallel, then standing back up."
+  },
+  "balance": null,
+  "static": false,
+  "sources": []
+}

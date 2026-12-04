@@ -1,0 +1,58 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "squat-bodyweight",
+  "exerciseId": "squat",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Bodyweight squat"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "description": {
+    "en": "A squat without external load."
+  },
+  "primaryMuscles": [
+    "quadriceps"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "hamstrings"
+  ],
+  "instructions": {
+    "en": [
+      "Stand with your feet shoulder width apart. You can place your hands behind your head. This will be your starting position.",
+      "Begin the movement by flexing your knees and hips, sitting back with your hips.",
+      "Continue down to full depth if you are able,and quickly reverse the motion until you return to the starting position. As you squat, keep your head and chest up and push your knees out."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "source-body-only",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "setupId": "source-bands",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Bodyweight_Squat",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into squat-bodyweight (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Squats_-_With_Bands",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into squat-bodyweight (user-approved family plan); awaiting review."
+    }
+  ]
+}

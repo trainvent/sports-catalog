@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "split-squat",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Split squat"
+  },
+  "description": {
+    "en": "One foot forward and one back, lowering the back knee towards the floor."
+  },
+  "balance": null,
+  "static": false,
+  "sources": []
+}

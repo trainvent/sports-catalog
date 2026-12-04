@@ -178,5 +178,509 @@
       ]
     },
     "reason": "Same movement as pistol-squat on setup smith-machine; user decision 2026-12-04 (drafted variant awaiting review)."
+  },
+  {
+    "sourceId": "Barbell_Squat",
+    "replacedBy": {
+      "exercises": [
+        "squat"
+      ],
+      "variants": [
+        "squat-back"
+      ]
+    },
+    "reason": "Merged into squat / squat-back; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Barbell_Full_Squat",
+    "replacedBy": {
+      "exercises": [
+        "squat"
+      ],
+      "variants": [
+        "squat-back"
+      ]
+    },
+    "reason": "Merged into squat / squat-back; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Olympic_Squat",
+    "replacedBy": {
+      "exercises": [
+        "squat"
+      ],
+      "variants": [
+        "squat-back"
+      ]
+    },
+    "reason": "Merged into squat / squat-back; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Smith_Machine_Squat",
+    "replacedBy": {
+      "exercises": [
+        "squat"
+      ],
+      "variants": [
+        "squat-back"
+      ]
+    },
+    "reason": "Merged into squat / squat-back; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Squat_with_Bands",
+    "replacedBy": {
+      "exercises": [
+        "squat"
+      ],
+      "variants": [
+        "squat-back"
+      ]
+    },
+    "reason": "Merged into squat / squat-back; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Squat_with_Chains",
+    "replacedBy": {
+      "exercises": [
+        "squat"
+      ],
+      "variants": [
+        "squat-back"
+      ]
+    },
+    "reason": "Merged into squat / squat-back; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Squat_with_Plate_Movers",
+    "replacedBy": {
+      "exercises": [
+        "squat"
+      ],
+      "variants": [
+        "squat-back"
+      ]
+    },
+    "reason": "Merged into squat / squat-back; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Bodyweight_Squat",
+    "replacedBy": {
+      "exercises": [
+        "squat"
+      ],
+      "variants": [
+        "squat-bodyweight"
+      ]
+    },
+    "reason": "Merged into squat / squat-bodyweight; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Squats_-_With_Bands",
+    "replacedBy": {
+      "exercises": [
+        "squat"
+      ],
+      "variants": [
+        "squat-bodyweight"
+      ]
+    },
+    "reason": "Merged into squat / squat-bodyweight; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Box_Squat",
+    "replacedBy": {
+      "exercises": [
+        "squat"
+      ],
+      "variants": [
+        "squat-to-target"
+      ]
+    },
+    "reason": "Merged into squat / squat-to-target; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Box_Squat_with_Bands",
+    "replacedBy": {
+      "exercises": [
+        "squat"
+      ],
+      "variants": [
+        "squat-to-target"
+      ]
+    },
+    "reason": "Merged into squat / squat-to-target; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Box_Squat_with_Chains",
+    "replacedBy": {
+      "exercises": [
+        "squat"
+      ],
+      "variants": [
+        "squat-to-target"
+      ]
+    },
+    "reason": "Merged into squat / squat-to-target; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Reverse_Band_Box_Squat",
+    "replacedBy": {
+      "exercises": [
+        "squat"
+      ],
+      "variants": [
+        "squat-to-target"
+      ]
+    },
+    "reason": "Merged into squat / squat-to-target; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Speed_Box_Squat",
+    "replacedBy": {
+      "exercises": [
+        "squat"
+      ],
+      "variants": [
+        "squat-to-target"
+      ]
+    },
+    "reason": "Merged into squat / squat-to-target; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Barbell_Squat_To_A_Bench",
+    "replacedBy": {
+      "exercises": [
+        "squat"
+      ],
+      "variants": [
+        "squat-to-target"
+      ]
+    },
+    "reason": "Merged into squat / squat-to-target; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Dumbbell_Squat_To_A_Bench",
+    "replacedBy": {
+      "exercises": [
+        "squat"
+      ],
+      "variants": [
+        "squat-to-target"
+      ]
+    },
+    "reason": "Merged into squat / squat-to-target; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Chair_Squat",
+    "replacedBy": {
+      "exercises": [
+        "squat"
+      ],
+      "variants": [
+        "squat-to-target"
+      ]
+    },
+    "reason": "Merged into squat / squat-to-target; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Wide_Stance_Barbell_Squat",
+    "replacedBy": {
+      "exercises": [
+        "squat"
+      ],
+      "variants": [
+        "squat-wide-stance"
+      ]
+    },
+    "reason": "Merged into squat / squat-wide-stance; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Plie_Dumbbell_Squat",
+    "replacedBy": {
+      "exercises": [
+        "squat"
+      ],
+      "variants": [
+        "squat-wide-stance"
+      ]
+    },
+    "reason": "Merged into squat / squat-wide-stance; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Narrow_Stance_Squats",
+    "replacedBy": {
+      "exercises": [
+        "squat"
+      ],
+      "variants": [
+        "squat-narrow-stance"
+      ]
+    },
+    "reason": "Merged into squat / squat-narrow-stance; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Front_Barbell_Squat",
+    "replacedBy": {
+      "exercises": [
+        "squat"
+      ],
+      "variants": [
+        "squat-front"
+      ]
+    },
+    "reason": "Merged into squat / squat-front; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Front_Squat_Clean_Grip",
+    "replacedBy": {
+      "exercises": [
+        "squat"
+      ],
+      "variants": [
+        "squat-front"
+      ]
+    },
+    "reason": "Merged into squat / squat-front; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Front_Squats_With_Two_Kettlebells",
+    "replacedBy": {
+      "exercises": [
+        "squat"
+      ],
+      "variants": [
+        "squat-front"
+      ]
+    },
+    "reason": "Merged into squat / squat-front; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Frankenstein_Squat",
+    "replacedBy": {
+      "exercises": [
+        "squat"
+      ],
+      "variants": [
+        "squat-front"
+      ]
+    },
+    "reason": "Merged into squat / squat-front; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Front_Barbell_Squat_To_A_Bench",
+    "replacedBy": {
+      "exercises": [
+        "squat"
+      ],
+      "variants": [
+        "squat-front"
+      ]
+    },
+    "reason": "Merged into squat / squat-front; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Goblet_Squat",
+    "replacedBy": {
+      "exercises": [
+        "squat"
+      ],
+      "variants": [
+        "squat-goblet"
+      ]
+    },
+    "reason": "Merged into squat / squat-goblet; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Dumbbell_Squat",
+    "replacedBy": {
+      "exercises": [
+        "squat"
+      ],
+      "variants": [
+        "squat-dumbbell"
+      ]
+    },
+    "reason": "Merged into squat / squat-dumbbell; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Overhead_Squat",
+    "replacedBy": {
+      "exercises": [
+        "squat"
+      ],
+      "variants": [
+        "squat-overhead"
+      ]
+    },
+    "reason": "Merged into squat / squat-overhead; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "One-Arm_Overhead_Kettlebell_Squats",
+    "replacedBy": {
+      "exercises": [
+        "squat"
+      ],
+      "variants": [
+        "squat-overhead-one-arm"
+      ]
+    },
+    "reason": "Merged into squat / squat-overhead-one-arm; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Zercher_Squats",
+    "replacedBy": {
+      "exercises": [
+        "squat"
+      ],
+      "variants": [
+        "squat-zercher"
+      ]
+    },
+    "reason": "Merged into squat / squat-zercher; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Freehand_Jump_Squat",
+    "replacedBy": {
+      "exercises": [
+        "squat"
+      ],
+      "variants": [
+        "squat-jump"
+      ]
+    },
+    "reason": "Merged into squat / squat-jump; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Weighted_Jump_Squat",
+    "replacedBy": {
+      "exercises": [
+        "squat"
+      ],
+      "variants": [
+        "squat-jump"
+      ]
+    },
+    "reason": "Merged into squat / squat-jump; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Speed_Squats",
+    "replacedBy": {
+      "exercises": [
+        "squat"
+      ],
+      "variants": [
+        "squat-speed"
+      ]
+    },
+    "reason": "Merged into squat / squat-speed; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Reverse_Band_Power_Squat",
+    "replacedBy": {
+      "exercises": [
+        "squat"
+      ],
+      "variants": [
+        "squat-speed"
+      ]
+    },
+    "reason": "Merged into squat / squat-speed; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Weighted_Squat",
+    "replacedBy": {
+      "exercises": [
+        "squat"
+      ],
+      "variants": [
+        "squat-belt"
+      ]
+    },
+    "reason": "Merged into squat / squat-belt; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Hack_Squat",
+    "replacedBy": {
+      "exercises": [
+        "hack-squat"
+      ],
+      "variants": [
+        "hack-squat"
+      ]
+    },
+    "reason": "Merged into hack-squat / hack-squat; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Lying_Machine_Squat",
+    "replacedBy": {
+      "exercises": [
+        "hack-squat"
+      ],
+      "variants": [
+        "hack-squat"
+      ]
+    },
+    "reason": "Merged into hack-squat / hack-squat; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Narrow_Stance_Hack_Squats",
+    "replacedBy": {
+      "exercises": [
+        "hack-squat"
+      ],
+      "variants": [
+        "hack-squat-narrow-stance"
+      ]
+    },
+    "reason": "Merged into hack-squat / hack-squat-narrow-stance; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Split_Squat_with_Dumbbells",
+    "replacedBy": {
+      "exercises": [
+        "split-squat"
+      ],
+      "variants": [
+        "split-squat"
+      ]
+    },
+    "reason": "Merged into split-squat / split-squat; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Smith_Single-Leg_Split_Squat",
+    "replacedBy": {
+      "exercises": [
+        "split-squat"
+      ],
+      "variants": [
+        "split-squat"
+      ]
+    },
+    "reason": "Merged into split-squat / split-squat; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "One_Leg_Barbell_Squat",
+    "replacedBy": {
+      "exercises": [
+        "split-squat"
+      ],
+      "variants": [
+        "split-squat-rear-foot-elevated"
+      ]
+    },
+    "reason": "Merged into split-squat / split-squat-rear-foot-elevated; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Suspended_Split_Squat",
+    "replacedBy": {
+      "exercises": [
+        "split-squat"
+      ],
+      "variants": [
+        "split-squat-rear-foot-elevated"
+      ]
+    },
+    "reason": "Merged into split-squat / split-squat-rear-foot-elevated; user-approved family plan 2026-12-04, awaiting review."
   }
 ]

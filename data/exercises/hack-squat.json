@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "hack-squat",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Hack squat"
+  },
+  "description": {
+    "en": "A squat on a hack squat machine with the back against an angled pad."
+  },
+  "balance": null,
+  "static": false,
+  "sources": []
+}
