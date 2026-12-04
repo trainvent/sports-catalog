@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/variant.schema.json",
   "id": "romanian-deadlift-deficit",
-  "exerciseId": "romanian-deadlift",
+  "exerciseId": "deadlift",
   "status": "active",
   "reviewStatus": "unreviewed",
   "name": {

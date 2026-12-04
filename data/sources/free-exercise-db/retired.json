@@ -927,85 +927,85 @@
     "sourceId": "Romanian_Deadlift",
     "replacedBy": {
       "exercises": [
-        "romanian-deadlift"
+        "deadlift"
       ],
       "variants": [
         "romanian-deadlift"
       ]
     },
-    "reason": "Merged into romanian-deadlift / romanian-deadlift; user-approved family plan 2026-12-04, awaiting review."
+    "reason": "Merged into deadlift / romanian-deadlift; user-approved family plan 2026-12-04, awaiting review."
   },
   {
     "sourceId": "Romanian_Deadlift_from_Deficit",
     "replacedBy": {
       "exercises": [
-        "romanian-deadlift"
+        "deadlift"
       ],
       "variants": [
         "romanian-deadlift-deficit"
       ]
     },
-    "reason": "Merged into romanian-deadlift / romanian-deadlift-deficit; user-approved family plan 2026-12-04, awaiting review."
+    "reason": "Merged into deadlift / romanian-deadlift-deficit; user-approved family plan 2026-12-04, awaiting review."
   },
   {
     "sourceId": "Stiff-Legged_Barbell_Deadlift",
     "replacedBy": {
       "exercises": [
-        "romanian-deadlift"
+        "deadlift"
       ],
       "variants": [
         "stiff-legged-deadlift"
       ]
     },
-    "reason": "Merged into romanian-deadlift / stiff-legged-deadlift; user-approved family plan 2026-12-04, awaiting review."
+    "reason": "Merged into deadlift / stiff-legged-deadlift; user-approved family plan 2026-12-04, awaiting review."
   },
   {
     "sourceId": "Stiff-Legged_Dumbbell_Deadlift",
     "replacedBy": {
       "exercises": [
-        "romanian-deadlift"
+        "deadlift"
       ],
       "variants": [
         "stiff-legged-deadlift"
       ]
     },
-    "reason": "Merged into romanian-deadlift / stiff-legged-deadlift; user-approved family plan 2026-12-04, awaiting review."
+    "reason": "Merged into deadlift / stiff-legged-deadlift; user-approved family plan 2026-12-04, awaiting review."
   },
   {
     "sourceId": "Smith_Machine_Stiff-Legged_Deadlift",
     "replacedBy": {
       "exercises": [
-        "romanian-deadlift"
+        "deadlift"
       ],
       "variants": [
         "stiff-legged-deadlift"
       ]
     },
-    "reason": "Merged into romanian-deadlift / stiff-legged-deadlift; user-approved family plan 2026-12-04, awaiting review."
+    "reason": "Merged into deadlift / stiff-legged-deadlift; user-approved family plan 2026-12-04, awaiting review."
   },
   {
     "sourceId": "Wide_Stance_Stiff_Legs",
     "replacedBy": {
       "exercises": [
-        "romanian-deadlift"
+        "deadlift"
       ],
       "variants": [
         "stiff-legged-deadlift-wide-stance"
       ]
     },
-    "reason": "Merged into romanian-deadlift / stiff-legged-deadlift-wide-stance; user-approved family plan 2026-12-04, awaiting review."
+    "reason": "Merged into deadlift / stiff-legged-deadlift-wide-stance; user-approved family plan 2026-12-04, awaiting review."
   },
   {
     "sourceId": "Kettlebell_One-Legged_Deadlift",
     "replacedBy": {
       "exercises": [
-        "romanian-deadlift"
+        "deadlift"
       ],
       "variants": [
         "romanian-deadlift-single-leg"
       ]
     },
-    "reason": "Merged into romanian-deadlift / romanian-deadlift-single-leg; user-approved family plan 2026-12-04, awaiting review."
+    "reason": "Merged into deadlift / romanian-deadlift-single-leg; user-approved family plan 2026-12-04, awaiting review."
   },
   {
     "sourceId": "Good_Morning",

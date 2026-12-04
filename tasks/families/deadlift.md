@@ -1,11 +1,11 @@
 # Family proposal: deadlift, Romanian deadlift, good morning
 
-34 imported records. Proposal: three exercises. **Deadlift** lifts the load from
-the floor (or pins) with bent knees, **Romanian deadlift** hinges from standing
-with nearly straight legs, and **good morning** hinges with the bar on the back.
+34 imported records. Two exercises: **Deadlift**, including the Romanian and
+stiff-legged variants, and **good morning**, which hinges with the bar on the back.
 Equipment goes into setups.
 
-**Built 2026-12-04** after approval: Romanian deadlift is its own exercise, and
+**Built 2026-12-04** after approval: Romanian and stiff-legged deadlifts are
+deadlift variants (user decision, revised the same day), and
 car and rickshaw are setups of the plain deadlift. Everything new is "not yet
 checked" until reviewed.
 
@@ -25,7 +25,7 @@ checked" until reviewed.
 here it is a setup of the plain deadlift.
 ² Strongman equipment; see [strongman mode](../strongman-mode.md).
 
-## Romanian deadlift → variants
+## Deadlift → Romanian and stiff-legged variants
 
 | Variant | What defines it | Imports merged in (setup) |
 |---|---|---|
