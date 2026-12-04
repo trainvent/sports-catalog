@@ -1,0 +1,69 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "hip-adduction",
+  "exerciseId": "hip-adduction",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Hip adduction"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "description": {
+    "en": "At a machine, cable or band."
+  },
+  "primaryMuscles": [
+    "adductors"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "hamstrings"
+  ],
+  "instructions": {
+    "en": [
+      "To begin, sit down on the adductor machine and select a weight you are comfortable with. When your legs are positioned properly on the leg pads of the machine, grip the handles on each side. Your entire upper body (from the waist up) should be stationary. This is the starting position.",
+      "Slowly press against the machine with your legs to move them towards each other while exhaling.",
+      "Feel the contraction for a second and begin to move your legs back to the starting position while breathing in. Note: Remember to keep your upper body stationary and avoid fast jerking motions in order to prevent any injuries from occurring.",
+      "Repeat for the recommended amount of repetitions."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "hip-abductor-adductor-machine",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "setupId": "source-cable",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "setupId": "source-bands",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Thigh_Adductor",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into hip-adduction (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Cable_Hip_Adduction",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into hip-adduction (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Band_Hip_Adductions",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into hip-adduction (user-approved family plan); awaiting review."
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "glute-ham-raise",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Glute-ham raise"
+  },
+  "description": {
+    "en": "With the feet anchored, lowering the upright body forward from the knees and pulling it back with the hamstrings."
+  },
+  "balance": null,
+  "static": false,
+  "sources": []
+}

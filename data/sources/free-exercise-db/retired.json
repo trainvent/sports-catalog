@@ -5686,5 +5686,329 @@
       ]
     },
     "reason": "Merged into ab-rollout / ab-rollout-bench; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Leg_Press",
+    "replacedBy": {
+      "exercises": [
+        "leg-press"
+      ],
+      "variants": [
+        "leg-press"
+      ]
+    },
+    "reason": "Merged into leg-press / leg-press; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Smith_Machine_Leg_Press",
+    "replacedBy": {
+      "exercises": [
+        "leg-press"
+      ],
+      "variants": [
+        "leg-press"
+      ]
+    },
+    "reason": "Merged into leg-press / leg-press; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Narrow_Stance_Leg_Press",
+    "replacedBy": {
+      "exercises": [
+        "leg-press"
+      ],
+      "variants": [
+        "leg-press-narrow"
+      ]
+    },
+    "reason": "Merged into leg-press / leg-press-narrow; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Lying_Leg_Curls",
+    "replacedBy": {
+      "exercises": [
+        "leg-curl"
+      ],
+      "variants": [
+        "leg-curl"
+      ]
+    },
+    "reason": "Merged into leg-curl / leg-curl; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Seated_Leg_Curl",
+    "replacedBy": {
+      "exercises": [
+        "leg-curl"
+      ],
+      "variants": [
+        "leg-curl-seated"
+      ]
+    },
+    "reason": "Merged into leg-curl / leg-curl-seated; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Seated_Band_Hamstring_Curl",
+    "replacedBy": {
+      "exercises": [
+        "leg-curl"
+      ],
+      "variants": [
+        "leg-curl-seated"
+      ]
+    },
+    "reason": "Merged into leg-curl / leg-curl-seated; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Standing_Leg_Curl",
+    "replacedBy": {
+      "exercises": [
+        "leg-curl"
+      ],
+      "variants": [
+        "leg-curl-standing"
+      ]
+    },
+    "reason": "Merged into leg-curl / leg-curl-standing; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Leg_Extensions",
+    "replacedBy": {
+      "exercises": [
+        "leg-extension"
+      ],
+      "variants": [
+        "leg-extension"
+      ]
+    },
+    "reason": "Merged into leg-extension / leg-extension; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Single-Leg_Leg_Extension",
+    "replacedBy": {
+      "exercises": [
+        "leg-extension"
+      ],
+      "variants": [
+        "leg-extension-one-leg"
+      ]
+    },
+    "reason": "Merged into leg-extension / leg-extension-one-leg; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Butt_Lift_Bridge",
+    "replacedBy": {
+      "exercises": [
+        "glute-bridge"
+      ],
+      "variants": [
+        "glute-bridge"
+      ]
+    },
+    "reason": "Merged into glute-bridge / glute-bridge; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Barbell_Glute_Bridge",
+    "replacedBy": {
+      "exercises": [
+        "glute-bridge"
+      ],
+      "variants": [
+        "glute-bridge"
+      ]
+    },
+    "reason": "Merged into glute-bridge / glute-bridge; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Hip_Lift_with_Band",
+    "replacedBy": {
+      "exercises": [
+        "glute-bridge"
+      ],
+      "variants": [
+        "glute-bridge"
+      ]
+    },
+    "reason": "Merged into glute-bridge / glute-bridge; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Single_Leg_Glute_Bridge",
+    "replacedBy": {
+      "exercises": [
+        "glute-bridge"
+      ],
+      "variants": [
+        "glute-bridge-one-leg"
+      ]
+    },
+    "reason": "Merged into glute-bridge / glute-bridge-one-leg; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Physioball_Hip_Bridge",
+    "replacedBy": {
+      "exercises": [
+        "glute-bridge"
+      ],
+      "variants": [
+        "glute-bridge-ball"
+      ]
+    },
+    "reason": "Merged into glute-bridge / glute-bridge-ball; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Barbell_Hip_Thrust",
+    "replacedBy": {
+      "exercises": [
+        "glute-bridge"
+      ],
+      "variants": [
+        "hip-thrust"
+      ]
+    },
+    "reason": "Merged into glute-bridge / hip-thrust; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Glute_Kickback",
+    "replacedBy": {
+      "exercises": [
+        "glute-kickback"
+      ],
+      "variants": [
+        "glute-kickback"
+      ]
+    },
+    "reason": "Merged into glute-kickback / glute-kickback; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "One-Legged_Cable_Kickback",
+    "replacedBy": {
+      "exercises": [
+        "glute-kickback"
+      ],
+      "variants": [
+        "glute-kickback-standing"
+      ]
+    },
+    "reason": "Merged into glute-kickback / glute-kickback-standing; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Hip_Extension_with_Bands",
+    "replacedBy": {
+      "exercises": [
+        "glute-kickback"
+      ],
+      "variants": [
+        "glute-kickback-standing"
+      ]
+    },
+    "reason": "Merged into glute-kickback / glute-kickback-standing; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Thigh_Adductor",
+    "replacedBy": {
+      "exercises": [
+        "hip-adduction"
+      ],
+      "variants": [
+        "hip-adduction"
+      ]
+    },
+    "reason": "Merged into hip-adduction / hip-adduction; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Cable_Hip_Adduction",
+    "replacedBy": {
+      "exercises": [
+        "hip-adduction"
+      ],
+      "variants": [
+        "hip-adduction"
+      ]
+    },
+    "reason": "Merged into hip-adduction / hip-adduction; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Band_Hip_Adductions",
+    "replacedBy": {
+      "exercises": [
+        "hip-adduction"
+      ],
+      "variants": [
+        "hip-adduction"
+      ]
+    },
+    "reason": "Merged into hip-adduction / hip-adduction; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Glute_Ham_Raise",
+    "replacedBy": {
+      "exercises": [
+        "glute-ham-raise"
+      ],
+      "variants": [
+        "glute-ham-raise"
+      ]
+    },
+    "reason": "Merged into glute-ham-raise / glute-ham-raise; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Natural_Glute_Ham_Raise",
+    "replacedBy": {
+      "exercises": [
+        "glute-ham-raise"
+      ],
+      "variants": [
+        "glute-ham-raise-natural"
+      ]
+    },
+    "reason": "Merged into glute-ham-raise / glute-ham-raise-natural; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Floor_Glute-Ham_Raise",
+    "replacedBy": {
+      "exercises": [
+        "glute-ham-raise"
+      ],
+      "variants": [
+        "glute-ham-raise-natural"
+      ]
+    },
+    "reason": "Merged into glute-ham-raise / glute-ham-raise-natural; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Hyperextensions_Back_Extensions",
+    "replacedBy": {
+      "exercises": [
+        "back-extension"
+      ],
+      "variants": [
+        "back-extension"
+      ]
+    },
+    "reason": "Merged into back-extension / back-extension; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Hyperextensions_With_No_Hyperextension_Bench",
+    "replacedBy": {
+      "exercises": [
+        "back-extension"
+      ],
+      "variants": [
+        "back-extension"
+      ]
+    },
+    "reason": "Merged into back-extension / back-extension; user-approved family plan 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "Weighted_Ball_Hyperextension",
+    "replacedBy": {
+      "exercises": [
+        "back-extension"
+      ],
+      "variants": [
+        "back-extension-ball"
+      ]
+    },
+    "reason": "Merged into back-extension / back-extension-ball; user-approved family plan 2026-12-04, awaiting review."
   }
 ]

@@ -1,0 +1,50 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "back-extension-ball",
+  "exerciseId": "back-extension",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Back extension on a ball"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "intermediate",
+  "description": {
+    "en": "Lying face down over an exercise ball."
+  },
+  "primaryMuscles": [
+    "lower-back"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "hamstrings",
+    "middle-back"
+  ],
+  "instructions": {
+    "en": [
+      "To begin, lie down on an exercise ball with your torso pressing against the ball and parallel to the floor. The ball of your feet should be pressed against the floor to help keep you balanced. Place a weighted plate under your chin or behind your neck. This is the starting position.",
+      "Slowly raise your torso up by bending at the waist and lower back. Remember to exhale during this movement.",
+      "Hold the contraction on your lower back for a second and lower your torso back down to the starting position while inhaling.",
+      "Repeat for the recommended amount of repetitions prescribed in your program."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "source-exercise-ball",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Weighted_Ball_Hyperextension",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into back-extension-ball (user-approved family plan); awaiting review."
+    }
+  ]
+}

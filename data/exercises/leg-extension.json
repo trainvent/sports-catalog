@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "leg-extension",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Leg extension"
+  },
+  "description": {
+    "en": "Seated, straightening the knees against a pad to work the thighs."
+  },
+  "balance": null,
+  "static": false,
+  "sources": []
+}

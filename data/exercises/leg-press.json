@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "leg-press",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Leg press"
+  },
+  "description": {
+    "en": "Seated or lying in a sled, pushing the platform away with the legs."
+  },
+  "balance": null,
+  "static": false,
+  "sources": []
+}

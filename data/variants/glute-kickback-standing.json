@@ -1,0 +1,60 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "glute-kickback-standing",
+  "exerciseId": "glute-kickback",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Standing glute kickback"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "intermediate",
+  "description": {
+    "en": "Standing, a cable or band at the ankle."
+  },
+  "primaryMuscles": [
+    "glutes"
+  ],
+  "secondaryMuscles": [
+    "hamstrings"
+  ],
+  "instructions": {
+    "en": [
+      "Hook a leather ankle cuff to a low cable pulley and then attach the cuff to your ankle.",
+      "Face the weight stack from a distance of about two feet, grasping the steel frame for support.",
+      "While keeping your knees and hips bent slightly and your abs tight, contract your glutes to slowly \"kick\" the working leg back in a semicircular arc as high as it will comfortably go as you breathe out. Tip: At full extension, squeeze your glutes for a second in order to achieve a peak contraction.",
+      "Now slowly bring your working leg forward, resisting the pull of the cable until you reach the starting position.",
+      "Repeat for the recommended amount of repetitions.",
+      "Switch legs and repeat the movement for the other side."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "source-cable",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "setupId": "source-bands",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "One-Legged_Cable_Kickback",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into glute-kickback-standing (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Hip_Extension_with_Bands",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into glute-kickback-standing (user-approved family plan); awaiting review."
+    }
+  ]
+}

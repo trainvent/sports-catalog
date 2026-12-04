@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "glute-kickback",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Glute kickback"
+  },
+  "description": {
+    "en": "Moving one straight or bent leg backwards from the hip."
+  },
+  "balance": null,
+  "static": false,
+  "sources": []
+}

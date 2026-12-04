@@ -1,0 +1,48 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "glute-ham-raise",
+  "exerciseId": "glute-ham-raise",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Glute-ham raise"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "intermediate",
+  "description": {
+    "en": "On a glute-ham bench."
+  },
+  "primaryMuscles": [
+    "hamstrings"
+  ],
+  "secondaryMuscles": [
+    "calves",
+    "glutes"
+  ],
+  "instructions": {
+    "en": [
+      "Begin by adjusting the equipment to fit your body. Place your feet against the footplate in between the rollers as you lie facedown. Your knees should be just behind the pad.",
+      "Start from the bottom of the movement. Keep your back arched as you begin the movement by flexing the knees. Drive your toes into the foot plate as you do so. Keep your upper body straight, and continue until your body is upright.",
+      "Return to the starting position, keeping your descent under control."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "glute-ham-bench",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Glute_Ham_Raise",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into glute-ham-raise (user-approved family plan); awaiting review."
+    }
+  ]
+}

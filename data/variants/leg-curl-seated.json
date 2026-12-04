@@ -1,0 +1,57 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "leg-curl-seated",
+  "exerciseId": "leg-curl",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Seated leg curl"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "description": {
+    "en": "Seated with the legs out in front."
+  },
+  "primaryMuscles": [
+    "hamstrings"
+  ],
+  "secondaryMuscles": [],
+  "instructions": {
+    "en": [
+      "Adjust the machine lever to fit your height and sit on the machine with your back against the back support pad.",
+      "Place the back of lower leg on top of padded lever (just a few inches under the calves) and secure the lap pad against your thighs, just above the knees. Then grasp the side handles on the machine as you point your toes straight (or you can also use any of the other two stances) and ensure that the legs are fully straight right in front of you. This will be your starting position.",
+      "As you exhale, pull the machine lever as far as possible to the back of your thighs by flexing at the knees. Keep your torso stationary at all times. Hold the contracted position for a second.",
+      "Slowly return to the starting position as you breathe in.",
+      "Repeat for the recommended amount of repetitions."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "leg-curl-machine",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "setupId": "weight-bench-resistance-band",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Seated_Leg_Curl",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into leg-curl-seated (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Seated_Band_Hamstring_Curl",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into leg-curl-seated (user-approved family plan); awaiting review."
+    }
+  ]
+}

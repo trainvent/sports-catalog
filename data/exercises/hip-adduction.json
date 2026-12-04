@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "hip-adduction",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Hip adduction"
+  },
+  "description": {
+    "en": "Pulling the legs together against resistance."
+  },
+  "balance": null,
+  "static": false,
+  "sources": []
+}

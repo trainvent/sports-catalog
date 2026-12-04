@@ -1,0 +1,67 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "glute-bridge",
+  "exerciseId": "glute-bridge",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Glute bridge"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "description": {
+    "en": "Shoulders on the floor."
+  },
+  "primaryMuscles": [
+    "glutes"
+  ],
+  "secondaryMuscles": [
+    "hamstrings"
+  ],
+  "instructions": {
+    "en": [
+      "Lie flat on the floor on your back with the hands by your side and your knees bent. Your feet should be placed around shoulder width. This will be your starting position.",
+      "Pushing mainly with your heels, lift your hips off the floor while keeping your back straight. Breathe out as you perform this part of the motion and hold at the top for a second.",
+      "Slowly go back to the starting position as you breathe in."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "source-body-only",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "setupId": "source-barbell",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "setupId": "source-bands",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Butt_Lift_Bridge",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into glute-bridge (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Barbell_Glute_Bridge",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into glute-bridge (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Hip_Lift_with_Band",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into glute-bridge (user-approved family plan); awaiting review."
+    }
+  ]
+}

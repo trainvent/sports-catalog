@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "back-extension",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Back extension"
+  },
+  "description": {
+    "en": "With the hips supported and the upper body hanging down, raising the torso until it is in line with the legs."
+  },
+  "balance": null,
+  "static": false,
+  "sources": []
+}
