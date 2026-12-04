@@ -5,7 +5,8 @@
   "reviewStatus": "reviewed",
   "familyStatus": "resolved",
   "name": {
-    "en": "Bar row"
+    "en": "Bar row",
+    "de": "Rudern an der Stange"
   },
   "description": {
     "en": "A horizontal pull with the heels on the floor, hanging beneath a fixed bar."

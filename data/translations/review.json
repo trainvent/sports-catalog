@@ -219,6 +219,79 @@
       ]
     },
     {
+      "id": "core-2",
+      "kind": "entries",
+      "status": "approved",
+      "requestedOn": "2026-12-03",
+      "approvedOn": "2026-12-04",
+      "approval": "User selected 'Approve all nine' for German batch 2 in the Claude Code session of 2026-12-03/04.",
+      "entries": [
+        {
+          "target": "exercise:bear-crawl",
+          "field": "name",
+          "en": "Bear crawl",
+          "de": "Bärengang",
+          "draftSource": "sports:templates/de.json#exercises/Bear crawl"
+        },
+        {
+          "target": "exercise:dip",
+          "field": "name",
+          "en": "Dip",
+          "de": "Dip",
+          "draftSource": "sports:templates/de.json#exercises/Parallel-bar dip"
+        },
+        {
+          "target": "exercise:high-pull",
+          "field": "name",
+          "en": "High pull",
+          "de": "Hoher Zug",
+          "draftSource": "sports:templates/de.json#exercises/High pull"
+        },
+        {
+          "target": "exercise:inverted-row",
+          "field": "name",
+          "en": "Bar row",
+          "de": "Rudern an der Stange",
+          "draftSource": "sports:templates/de.json#exercises/Bar row"
+        },
+        {
+          "target": "exercise:muscle-up-transition",
+          "field": "name",
+          "en": "Muscle-up transition",
+          "de": "Muscle-up-Übergang",
+          "draftSource": "sports:templates/de.json#text/Muscle-up transitions"
+        },
+        {
+          "target": "exercise:pike-push-up",
+          "field": "name",
+          "en": "Pike push-up",
+          "de": "Pike-Liegestütz",
+          "draftSource": "sports:templates/de.json#exercises/Pike push-up"
+        },
+        {
+          "target": "exercise:scapular-pull-up",
+          "field": "name",
+          "en": "Scapular pull-up",
+          "de": "Schulterblatt-Klimmzug",
+          "draftSource": "sports:templates/de.json#exercises/Scapular pull-up"
+        },
+        {
+          "target": "exercise:sliding-hamstring-curl",
+          "field": "name",
+          "en": "Sliding hamstring curl",
+          "de": "Gleitender Beinbeuger",
+          "draftSource": "sports:templates/de.json#exercises/Sliding hamstring curl"
+        },
+        {
+          "target": "exercise:wrist-shoulder-mobility",
+          "field": "name",
+          "en": "Wrist/shoulder mobility",
+          "de": "Hand- und Schultermobilität",
+          "draftSource": "sports:templates/de.json#exercises/Wrist/shoulder mobility"
+        }
+      ]
+    },
+    {
       "id": "ui-1",
       "kind": "ui",
       "status": "pending",

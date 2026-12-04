@@ -5,7 +5,8 @@
   "reviewStatus": "reviewed",
   "familyStatus": "resolved",
   "name": {
-    "en": "Dip"
+    "en": "Dip",
+    "de": "Dip"
   },
   "description": {
     "en": "A vertical press from support between two bars, lowering until the elbows bend and pressing back up."

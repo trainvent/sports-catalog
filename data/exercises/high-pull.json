@@ -5,7 +5,8 @@
   "reviewStatus": "reviewed",
   "familyStatus": "resolved",
   "name": {
-    "en": "High pull"
+    "en": "High pull",
+    "de": "Hoher Zug"
   },
   "description": {
     "en": "A pull on a bar aiming to bring the body as high as possible."

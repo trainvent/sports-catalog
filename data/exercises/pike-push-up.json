@@ -5,7 +5,8 @@
   "reviewStatus": "reviewed",
   "familyStatus": "resolved",
   "name": {
-    "en": "Pike push-up"
+    "en": "Pike push-up",
+    "de": "Pike-Liegestütz"
   },
   "description": {
     "en": "A push-up with the hips raised into a pike, pressing towards the floor overhead."

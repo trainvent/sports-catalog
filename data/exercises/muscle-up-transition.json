@@ -5,7 +5,8 @@
   "reviewStatus": "reviewed",
   "familyStatus": "resolved",
   "name": {
-    "en": "Muscle-up transition"
+    "en": "Muscle-up transition",
+    "de": "Muscle-up-Übergang"
   },
   "description": {
     "en": "The transition from the top of the pull into support, practised on its own; not a complete muscle-up."

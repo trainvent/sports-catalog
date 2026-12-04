@@ -5,7 +5,8 @@
   "reviewStatus": "reviewed",
   "familyStatus": "resolved",
   "name": {
-    "en": "Wrist/shoulder mobility"
+    "en": "Wrist/shoulder mobility",
+    "de": "Hand- und Schultermobilität"
   },
   "description": {
     "en": "A combined mobility block for the wrists and shoulders."

@@ -5,7 +5,8 @@
   "reviewStatus": "reviewed",
   "familyStatus": "resolved",
   "name": {
-    "en": "Bear crawl"
+    "en": "Bear crawl",
+    "de": "Bärengang"
   },
   "description": {
     "en": "Crawling forwards on hands and feet with the knees held just above the floor."
