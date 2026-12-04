@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/variant.schema.json",
   "id": "floor-press",
-  "exerciseId": "bench-press",
+  "exerciseId": "floor-press",
   "status": "active",
   "reviewStatus": "unreviewed",
   "name": {
@@ -15,7 +15,7 @@
   "loadConvention": "unknown",
   "level": "intermediate",
   "description": {
-    "en": "Lying on the floor; the elbows stop on it."
+    "en": "Both arms press together."
   },
   "primaryMuscles": [
     "triceps"

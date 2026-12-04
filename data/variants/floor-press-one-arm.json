@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/variant.schema.json",
   "id": "floor-press-one-arm",
-  "exerciseId": "bench-press",
+  "exerciseId": "floor-press",
   "status": "active",
   "reviewStatus": "unreviewed",
   "name": {

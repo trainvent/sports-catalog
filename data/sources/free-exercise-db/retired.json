@@ -1395,97 +1395,97 @@
     "sourceId": "Floor_Press",
     "replacedBy": {
       "exercises": [
-        "bench-press"
+        "floor-press"
       ],
       "variants": [
         "floor-press"
       ]
     },
-    "reason": "Merged into bench-press / floor-press; user-approved family plan 2026-12-04, awaiting review."
+    "reason": "Merged into floor-press / floor-press; user-approved family plan 2026-12-04, awaiting review."
   },
   {
     "sourceId": "Floor_Press_with_Chains",
     "replacedBy": {
       "exercises": [
-        "bench-press"
+        "floor-press"
       ],
       "variants": [
         "floor-press"
       ]
     },
-    "reason": "Merged into bench-press / floor-press; user-approved family plan 2026-12-04, awaiting review."
+    "reason": "Merged into floor-press / floor-press; user-approved family plan 2026-12-04, awaiting review."
   },
   {
     "sourceId": "Dumbbell_Floor_Press",
     "replacedBy": {
       "exercises": [
-        "bench-press"
+        "floor-press"
       ],
       "variants": [
         "floor-press"
       ]
     },
-    "reason": "Merged into bench-press / floor-press; user-approved family plan 2026-12-04, awaiting review."
+    "reason": "Merged into floor-press / floor-press; user-approved family plan 2026-12-04, awaiting review."
   },
   {
     "sourceId": "Alternating_Floor_Press",
     "replacedBy": {
       "exercises": [
-        "bench-press"
+        "floor-press"
       ],
       "variants": [
         "floor-press"
       ]
     },
-    "reason": "Merged into bench-press / floor-press; user-approved family plan 2026-12-04, awaiting review."
+    "reason": "Merged into floor-press / floor-press; user-approved family plan 2026-12-04, awaiting review."
   },
   {
     "sourceId": "One_Arm_Floor_Press",
     "replacedBy": {
       "exercises": [
-        "bench-press"
+        "floor-press"
       ],
       "variants": [
         "floor-press-one-arm"
       ]
     },
-    "reason": "Merged into bench-press / floor-press-one-arm; user-approved family plan 2026-12-04, awaiting review."
+    "reason": "Merged into floor-press / floor-press-one-arm; user-approved family plan 2026-12-04, awaiting review."
   },
   {
     "sourceId": "One-Arm_Kettlebell_Floor_Press",
     "replacedBy": {
       "exercises": [
-        "bench-press"
+        "floor-press"
       ],
       "variants": [
         "floor-press-one-arm"
       ]
     },
-    "reason": "Merged into bench-press / floor-press-one-arm; user-approved family plan 2026-12-04, awaiting review."
+    "reason": "Merged into floor-press / floor-press-one-arm; user-approved family plan 2026-12-04, awaiting review."
   },
   {
     "sourceId": "Extended_Range_One-Arm_Kettlebell_Floor_Press",
     "replacedBy": {
       "exercises": [
-        "bench-press"
+        "floor-press"
       ],
       "variants": [
         "floor-press-one-arm"
       ]
     },
-    "reason": "Merged into bench-press / floor-press-one-arm; user-approved family plan 2026-12-04, awaiting review."
+    "reason": "Merged into floor-press / floor-press-one-arm; user-approved family plan 2026-12-04, awaiting review."
   },
   {
     "sourceId": "Leg-Over_Floor_Press",
     "replacedBy": {
       "exercises": [
-        "bench-press"
+        "floor-press"
       ],
       "variants": [
         "floor-press-one-arm"
       ]
     },
-    "reason": "Merged into bench-press / floor-press-one-arm; user-approved family plan 2026-12-04, awaiting review."
+    "reason": "Merged into floor-press / floor-press-one-arm; user-approved family plan 2026-12-04, awaiting review."
   },
   {
     "sourceId": "Leverage_Chest_Press",

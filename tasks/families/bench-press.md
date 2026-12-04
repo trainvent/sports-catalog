@@ -5,7 +5,7 @@ chest press machine or cable. Proposal: one exercise **Bench press** with
 variants for bench angle, grip and range; dumbbells, Smith machine, bands and
 chains are setups.
 
-**Built 2026-12-04** after approval: ① floor presses are bench press variants,
+**Built 2026-12-04** after approval: ① floor press is its own exercise **Floor press** (user decision, revised the same day),
 ② machine and cable chest presses are their own exercise **Chest press**.
 Everything new is "not yet checked" until reviewed.
 
@@ -24,8 +24,8 @@ Everything new is "not yet checked" until reviewed.
 | **Decline bench press** | bench declined | Decline Barbell Bench Press · Decline Dumbbell Bench Press · Wide-Grip Decline Barbell Bench Press · Decline Press (Smith machine) |
 | **Board press** | stops on boards on the chest | Board Press |
 | **Pin press** | starts from pins above the chest | Pin Presses |
-| **Floor press** ① | lying on the floor, elbows stop on it | Floor Press · Floor Press with Chains · Dumbbell Floor Press · Alternating Floor Press (kettlebells) |
-| **One-arm floor press** ① | one weight, per side | One Arm Floor Press · One-Arm Kettlebell Floor Press · Extended Range One-Arm Kettlebell Floor Press · Leg-Over Floor Press |
+| **Floor press** → own exercise ① | lying on the floor, elbows stop on it | Floor Press · Floor Press with Chains · Dumbbell Floor Press · Alternating Floor Press (kettlebells) |
+| **One-arm floor press** → floor press ① | one weight, per side | One Arm Floor Press · One-Arm Kettlebell Floor Press · Extended Range One-Arm Kettlebell Floor Press · Leg-Over Floor Press |
 
 ## Chest press ②
 

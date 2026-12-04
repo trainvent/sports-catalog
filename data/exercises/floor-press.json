@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "floor-press",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Floor press"
+  },
+  "description": {
+    "en": "Lying on the floor, pressing a load from the chest until the arms are straight; the elbows stop on the floor."
+  },
+  "balance": null,
+  "static": false,
+  "sources": []
+}
