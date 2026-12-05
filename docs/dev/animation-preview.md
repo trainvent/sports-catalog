@@ -7,7 +7,8 @@ only and its caption says so; changing the muscle-map preference does not
 pretend to change that asset.
 
 The movement is a reference animation. Selecting Plate adds a procedural plate
-to the back; other equipment, grip, support height, laterality, resistance and
+to the back; Push-up handles adds fixed grips and adapts both arms and hands to
+them. Other equipment, hand spacing, support height, laterality, resistance and
 tempo settings do not yet change the movement. Its visible caption states that
 coverage. It does not validate configurations. Source vertex
 colours are disabled so upstream muscle painting cannot be confused with our
@@ -28,12 +29,24 @@ There is no remote runtime asset dependency or Blender requirement.
 rig's `spine03` bone, with an offset measured from the skinned back over a full
 repetition. The same renderer handles the prop during playback and seeking.
 `exercise-tuner.ts` emits `configurationchange` with the resolved selections;
-the preview updates the plate for choices, presets and browser history, including
+the preview updates the props for choices, presets and browser history, including
 when settings change before loading finishes. The source GLB is unchanged.
 
 The geometry test samples the actual asset at intermediate animation phases to
 check body clearance, placement above the torso, motion and visibility. Browser
 checks cover selection, removal, seeking, URL reload and view switching.
+
+`push-up-handles.ts` builds two handles in the source model's coordinate frame.
+It fits a grip target to each curled hand at the reference pose. A two-segment
+arm solver preserves upper/lower arm lengths and follows the original elbow
+bend direction while keeping wrists on those targets. Wrist orientation is held
+relative to the supports and finger curls are applied after source animation.
+Before each animation update or seek, previous corrections are restored, so
+the corrections do not accumulate. Removing handles restores the reference pose.
+The torso and feet retain their source trajectories. Contact tests sample a full
+rep under the renderer's model rotation and check grip contact, fixed supports,
+segment lengths, unaffected torso/feet and removal. This is a visual adaptation,
+not evidence that arbitrary exercise configurations are physically valid.
 
 The exact downloaded asset hash, source snapshot, license evidence and license
 notices are in `site/public/models/push-up/NOTICE.txt`. OpenGym3D's published

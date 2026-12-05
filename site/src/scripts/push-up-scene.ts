@@ -3,6 +3,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { PUSH_UP_PREVIEW as ui } from '../lib/animation-preview.ts';
 import { createBackPlate } from './push-up-props.ts';
+import { createPushUpHandles } from './push-up-handles.ts';
 
 const SCENE = {
   body: 0x92aaa2,
@@ -47,6 +48,7 @@ export async function createPushUpScene(root: HTMLElement, autoplay: boolean) {
   let playing = autoplay;
   let disposed = false;
   let mixer: THREE.AnimationMixer | undefined;
+  let handles: ReturnType<typeof createPushUpHandles> | undefined;
   const model = new THREE.Group();
   scene.add(model);
   const bounds = new THREE.Box3();
@@ -62,10 +64,12 @@ export async function createPushUpScene(root: HTMLElement, autoplay: boolean) {
     const now = performance.now();
     const delta = Math.min((now - lastTime) / 1000, ui.maxFrameDelta);
     lastTime = now;
+    handles?.restore();
     if (playing && mixer) {
       mixer.update(delta);
       scrub.value = String(Math.round((actions[0]!.time / duration) * ui.scrubSteps));
     }
+    handles?.update();
     orbit.update();
     renderer.render(scene, camera);
   };
@@ -106,8 +110,10 @@ export async function createPushUpScene(root: HTMLElement, autoplay: boolean) {
   const seek = () => {
     setPlaying(false);
     const time = Number(scrub.value) / ui.scrubSteps * duration;
+    handles?.restore();
     for (const action of actions) action.time = Math.min(time, action.getClip().duration);
     mixer?.update(0);
+    handles?.update();
   };
   const contextLost = (event: Event) => {
     event.preventDefault();
@@ -181,6 +187,7 @@ export async function createPushUpScene(root: HTMLElement, autoplay: boolean) {
     if (size.z > size.x) model.rotation.y = Math.PI / 2;
     mixer.setTime(0);
     model.updateWorldMatrix(true, true);
+    handles = createPushUpHandles(gltf.scene, model, bounds.min.y);
     // Rotating the sampled envelope keeps the camera clear for the whole rep.
     bounds.applyMatrix4(new THREE.Matrix4().makeRotationY(model.rotation.y));
     const center = bounds.getCenter(new THREE.Vector3());
@@ -204,6 +211,7 @@ export async function createPushUpScene(root: HTMLElement, autoplay: boolean) {
     return {
       setVisible(value: boolean) { visible = value; updateLoop(); },
       setPlateVisible(value: boolean) { plate.setVisible(value); },
+      setHandlesVisible(value: boolean) { handles!.setVisible(value); },
       dispose,
     };
   } catch (error) {

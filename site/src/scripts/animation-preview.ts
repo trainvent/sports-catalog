@@ -11,13 +11,18 @@ export function initAnimationPreview() {
     let selected = 'animation';
     const tuner = document.querySelector<HTMLElement>('[data-exercise-tuner]')!;
     let plateSelected = tuner.querySelector<HTMLButtonElement>('[data-tuner="resistance"] [aria-pressed="true"]')?.dataset.option === 'plate';
-    const updatePlate = () => {
+    let handlesSelected = tuner.querySelector<HTMLButtonElement>('[data-tuner="equipment"] [aria-pressed="true"]')?.dataset.option === 'handles';
+    const updateProps = () => {
       viewer?.setPlateVisible(plateSelected);
-      root.querySelector<HTMLElement>('[data-animation-coverage]')!.textContent = plateSelected ? PUSH_UP_PREVIEW.plateReference : PUSH_UP_PREVIEW.reference;
+      viewer?.setHandlesVisible(handlesSelected);
+      root.querySelector<HTMLElement>('[data-animation-coverage]')!.textContent = handlesSelected
+        ? plateSelected ? PUSH_UP_PREVIEW.plateHandlesReference : PUSH_UP_PREVIEW.handlesReference
+        : plateSelected ? PUSH_UP_PREVIEW.plateReference : PUSH_UP_PREVIEW.reference;
     };
     tuner.addEventListener('configurationchange', (event) => {
       plateSelected = (event as CustomEvent<Selections>).detail.resistance === 'plate';
-      updatePlate();
+      handlesSelected = (event as CustomEvent<Selections>).detail.equipment === 'handles';
+      updateProps();
     });
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     const select = (value: string) => {
@@ -29,7 +34,7 @@ export function initAnimationPreview() {
       if (value === 'animation' && !loading) {
         loading = import('./push-up-scene.ts').then(async ({ createPushUpScene }) => {
           viewer = await createPushUpScene(root, !reducedMotion.matches);
-          updatePlate();
+          updateProps();
           viewer?.setVisible(selected === 'animation');
         }).catch(() => {
           root.querySelector<HTMLElement>('[data-animation-status]')!.textContent = PUSH_UP_PREVIEW.unavailable;

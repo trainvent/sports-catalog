@@ -3,6 +3,8 @@ export const PUSH_UP_PREVIEW = {
   title: 'Standard push-up · male model',
   reference: 'Reference animation; your settings aren’t shown yet.',
   plateReference: 'Plate shown; other settings aren’t shown yet.',
+  handlesReference: 'Handles shown; other settings aren’t shown yet.',
+  plateHandlesReference: 'Plate and handles shown; other settings aren’t shown yet.',
   loading: 'Loading animation…',
   unavailable: '3D preview unavailable. The muscle map is still available.',
   play: 'Play',

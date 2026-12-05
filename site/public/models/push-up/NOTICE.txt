@@ -25,7 +25,8 @@ See LICENSE-OpenGym3D.txt for the license text.
 
 This website renders the asset in a uniform material. Source muscle colouring
 is suppressed. The source movement is a reference; the locally generated plate
-prop can follow the selected Plate resistance option. Other configuration
+prop can follow the selected Plate resistance option. Locally generated handles
+can also be selected, with procedural arm and hand pose corrections. Other configuration
 settings do not yet change the animation. The downloaded GLB is unchanged.
 
 Viewer dependency: Three.js, MIT.
