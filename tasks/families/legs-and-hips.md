@@ -8,7 +8,8 @@ alone). Everything new is "not yet checked" until reviewed. Decisions to check:
 - The hip thrust is a **Glute bridge** variant (shoulders on a bench instead of the floor), not its own exercise.
 - The kneeling glute kickback (on all fours) and the standing cable and band kickbacks are one exercise, **Glute kickback**.
 - The floor and natural glute-ham raises (knees down, lowering the body forward) are variants of the **Glute-ham raise**; they are also known as Nordic curls.
-- Ball Leg Curl is left alone: it is the same movement as the reviewed *Sliding hamstring curl*, and adding an exercise ball setup there changes a reviewed record. Open question.
+- Confirmed 2026-12-05: **Hamstring curl** is the parent of lying, seated, standing, sliding and ball variants. The old `leg-curl` and `sliding-hamstring-curl` exercise IDs are deprecated and point to `hamstring-curl`; existing variant IDs and reviewed sliding instructions stay intact. The ball variant keeps its own source instructions and awaits detail review.
+- Confirmed 2026-12-05: hip thrust stays a glute bridge variant; other details above remain pending.
 
 ## Leg press → variants
 
@@ -17,13 +18,15 @@ alone). Everything new is "not yet checked" until reviewed. Decisions to check:
 | **Leg press** | Feet about hip width | Leg Press · Smith Machine Leg Press |
 | **Narrow-stance leg press** | Feet close together | Narrow Stance Leg Press |
 
-## Leg curl → variants
+## Hamstring curl → variants
 
 | Variant | What defines it | Imports merged in |
 |---|---|---|
 | **Lying leg curl** | Lying face down | Lying Leg Curls |
 | **Seated leg curl** | Seated with the legs out in front | Seated Leg Curl · Seated Band Hamstring Curl |
 | **Standing leg curl** | Standing, one leg at a time | Standing Leg Curl |
+| **Sliding hamstring curl** | On the back, heels on sliders | Existing reviewed variant |
+| **Hamstring curl on a ball** | On the back, heels on an exercise ball | Ball Leg Curl |
 
 ## Leg extension → variants
 
@@ -72,7 +75,6 @@ alone). Everything new is "not yet checked" until reviewed. Decisions to check:
 
 | Import | Why |
 |---|---|
-| Ball Leg Curl | see the open question above |
 | Reverse Hyperextension, Thigh Abductor | single records |
 | Hip Raise (Smith machine), Hip Flexion with Band | different movements |
 | Barbell Hack Squat, Jefferson Squats, Kneeling Squat, Weighted Sissy Squat, Single-Leg High Box Squat, Barbell Side Split Squat | squat-like lifts with their own technique; left for a later squat pass |

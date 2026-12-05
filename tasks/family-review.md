@@ -47,6 +47,25 @@ next German review export.
 One family at a time, each as a table of what merges into what, approved before
 any change: squat, deadlift, bench press, curl, row, shoulder press, …
 
+## Confirmed decisions applied (2026-12-05)
+
+The user confirmed the answer recorded in `agent-handoff.md` in chat before
+these stored records and translations were changed.
+
+- Hip thrust stays a glute bridge variant; split jump stays a split squat variant.
+- Straight-arm pulldown and reverse crunch stay separate exercises.
+- One-arm movements belong under the corresponding exercise as variants,
+  including one-arm push-ups and kettlebell snatches.
+- **Kettlebell snatch** now contains double, one-arm and one-arm split variants.
+- **Hamstring curl** now contains lying, seated, standing, sliding and ball variants.
+- Old exercise IDs are retained as deprecated records with successors. Existing
+  variant IDs, setups and workout references remain intact.
+- Family placement approval does not approve every imported muscle, instruction
+  or setup detail; new variants remain unreviewed.
+- The 191 interface strings and 72 vocabulary terms were approved and imported.
+  The approved sheet is archived in `archive/german-review-2026-12-05.md`.
+  New parent descriptions are in `german-review.md` for a fresh review.
+
 ## Built while the user was away (2026-12-04, not approved)
 
 The user asked me to go on alone. Each file lists the decisions I made under
@@ -56,16 +75,15 @@ undone, because none of these IDs is released.
 | Family | File | Open questions |
 |---|---|---|
 | Raises and flyes | [raise.md](families/raise.md) | reverse fly as one exercise, incline shoulder raise on its own |
-| Push-ups, lunges, shrugs, pulldowns, pullovers | [push-up-lunge-shrug-pulldown.md](families/push-up-lunge-shrug-pulldown.md) | straight-arm pulldown on its own |
-| Olympic lifts, kettlebell clean and jerk | [olympic-lifts.md](families/olympic-lifts.md) | rename *Double kettlebell snatch* to *Kettlebell snatch* so the one-arm snatches fit? |
-| Core | [core.md](families/core.md) | reverse crunch on its own |
-| Leg machines, bridges, back extensions | [legs-and-hips.md](families/legs-and-hips.md) | hip thrust as a glute bridge variant; add an exercise ball setup to the reviewed *Sliding hamstring curl* for Ball Leg Curl? |
-| Wrist curls and jumps | [wrist-and-jumps.md](families/wrist-and-jumps.md) | split jump as a split squat variant |
+| Push-ups, lunges, shrugs, pulldowns, pullovers | [push-up-lunge-shrug-pulldown.md](families/push-up-lunge-shrug-pulldown.md) | straight-arm pulldown placement confirmed; remaining details await review |
+| Olympic lifts, kettlebell clean and jerk | [olympic-lifts.md](families/olympic-lifts.md) | snatch grouping applied; remaining lift details await review |
+| Core | [core.md](families/core.md) | reverse crunch placement confirmed; remaining details await review |
+| Leg machines, bridges, back extensions | [legs-and-hips.md](families/legs-and-hips.md) | bridge placement and hamstring curl grouping applied; remaining details await review |
+| Wrist curls and jumps | [wrist-and-jumps.md](families/wrist-and-jumps.md) | split jump placement confirmed; remaining details await review |
 
 Left for later: stretches and foam rolling (about 65 records, mostly one per
 muscle), strongman (see [strongman-mode.md](strongman-mode.md)) and single
 records with nothing to merge.
 
-German names for all new exercises and variants come after review: the German
-sheet only lists checked records. `tasks/german-review.md` was re-exported and
-now holds the interface lines (changed this session) and vocabulary terms.
+German names for new variants come after detail review. The German sheet only
+lists checked records; interface and vocabulary approval is now recorded.

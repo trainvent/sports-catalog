@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/exercise.schema.json",
   "id": "leg-curl",
-  "status": "active",
+  "status": "deprecated",
   "reviewStatus": "unreviewed",
   "familyStatus": "resolved",
   "name": {
@@ -12,5 +12,8 @@
   },
   "balance": null,
   "static": false,
-  "sources": []
+  "sources": [],
+  "replacedBy": [
+    "hamstring-curl"
+  ]
 }

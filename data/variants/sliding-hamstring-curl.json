@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/variant.schema.json",
   "id": "sliding-hamstring-curl",
-  "exerciseId": "sliding-hamstring-curl",
+  "exerciseId": "hamstring-curl",
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {

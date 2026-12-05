@@ -5727,7 +5727,7 @@
     "sourceId": "Lying_Leg_Curls",
     "replacedBy": {
       "exercises": [
-        "leg-curl"
+        "hamstring-curl"
       ],
       "variants": [
         "leg-curl"
@@ -5739,7 +5739,7 @@
     "sourceId": "Seated_Leg_Curl",
     "replacedBy": {
       "exercises": [
-        "leg-curl"
+        "hamstring-curl"
       ],
       "variants": [
         "leg-curl-seated"
@@ -5751,7 +5751,7 @@
     "sourceId": "Seated_Band_Hamstring_Curl",
     "replacedBy": {
       "exercises": [
-        "leg-curl"
+        "hamstring-curl"
       ],
       "variants": [
         "leg-curl-seated"
@@ -5763,7 +5763,7 @@
     "sourceId": "Standing_Leg_Curl",
     "replacedBy": {
       "exercises": [
-        "leg-curl"
+        "hamstring-curl"
       ],
       "variants": [
         "leg-curl-standing"
@@ -6322,5 +6322,41 @@
       ]
     },
     "reason": "Merged into split-squat / split-squat-jump; family plan drafted while the user was away 2026-12-04, awaiting review."
+  },
+  {
+    "sourceId": "One-Arm_Kettlebell_Snatch",
+    "replacedBy": {
+      "exercises": [
+        "kettlebell-snatch"
+      ],
+      "variants": [
+        "kettlebell-snatch-one-arm"
+      ]
+    },
+    "reason": "Merged into kettlebell-snatch / kettlebell-snatch-one-arm; family placement approved by the user 2026-12-05, variant details await review."
+  },
+  {
+    "sourceId": "One-Arm_Kettlebell_Split_Snatch",
+    "replacedBy": {
+      "exercises": [
+        "kettlebell-snatch"
+      ],
+      "variants": [
+        "kettlebell-snatch-one-arm-split"
+      ]
+    },
+    "reason": "Merged into kettlebell-snatch / kettlebell-snatch-one-arm-split; family placement approved by the user 2026-12-05, variant details await review."
+  },
+  {
+    "sourceId": "Ball_Leg_Curl",
+    "replacedBy": {
+      "exercises": [
+        "hamstring-curl"
+      ],
+      "variants": [
+        "hamstring-curl-ball"
+      ]
+    },
+    "reason": "Merged into hamstring-curl / hamstring-curl-ball; family placement approved by the user 2026-12-05, variant details await review."
   }
 ]

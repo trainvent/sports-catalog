@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/exercise.schema.json",
   "id": "sliding-hamstring-curl",
-  "status": "active",
+  "status": "deprecated",
   "reviewStatus": "reviewed",
   "familyStatus": "resolved",
   "name": {
@@ -22,5 +22,8 @@
       "relation": "related",
       "note": "Uses a ball instead of sliders."
     }
+  ],
+  "replacedBy": [
+    "hamstring-curl"
   ]
 }

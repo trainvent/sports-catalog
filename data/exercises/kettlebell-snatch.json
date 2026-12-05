@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "kettlebell-snatch",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Kettlebell snatch"
+  },
+  "description": {
+    "en": "Swinging one or two kettlebells overhead in one motion."
+  },
+  "balance": null,
+  "static": false,
+  "sources": [
+    {
+      "source": "sports",
+      "sourceId": "Double_Kettlebell_Snatch",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "templates/exercise-references.json",
+      "note": "Sports station formerly named Manmaker; the user clarified two kettlebells lifted together overhead, like a snatch."
+    }
+  ]
+}

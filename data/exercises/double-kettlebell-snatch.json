@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/exercise.schema.json",
   "id": "double-kettlebell-snatch",
-  "status": "active",
+  "status": "deprecated",
   "reviewStatus": "reviewed",
   "familyStatus": "resolved",
   "name": {
@@ -26,5 +26,8 @@
       "path": "templates/exercise-references.json",
       "note": "Sports station formerly named Manmaker; the user clarified two kettlebells lifted together overhead, like a snatch."
     }
+  ],
+  "replacedBy": [
+    "kettlebell-snatch"
   ]
 }

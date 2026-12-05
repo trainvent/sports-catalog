@@ -10,7 +10,7 @@ alone). Everything new is "not yet checked" until reviewed. Decisions to check:
 - The jerk exercise's main variant is the split jerk, the most common style.
 - Kettlebell cleans and jerks are their own exercises (**Kettlebell clean**, **Kettlebell jerk**): the bell is swung, not pulled, so the technique differs from the barbell lift.
 - The dumbbell clean is a clean setup.
-- One-arm kettlebell snatches stay separate for now: the reviewed exercise *Double kettlebell snatch* would be the natural home, but its name only fits two bells. Open question: rename it to *Kettlebell snatch* with a double variant?
+- Confirmed 2026-12-05: **Kettlebell snatch** is the parent of the double, one-arm and one-arm split variants. The old exercise ID is deprecated and points to `kettlebell-snatch`; the reviewed double variant keeps its ID and wording. New variant details still await review.
 
 ## Clean → variants
 
@@ -80,11 +80,18 @@ alone). Everything new is "not yet checked" until reviewed. Decisions to check:
 | **One-arm kettlebell jerk** | One kettlebell | One-Arm Kettlebell Jerk |
 | **One-arm kettlebell split jerk** | One kettlebell, caught in a split stance | One-Arm Kettlebell Split Jerk |
 
+## Kettlebell snatch → variants
+
+| Variant | Imports merged in |
+|---|---|
+| **Double kettlebell snatch** | Double Kettlebell Snatch (existing reviewed variant) |
+| **One-arm kettlebell snatch** | One-Arm Kettlebell Snatch |
+| **One-arm kettlebell split snatch** | One-Arm Kettlebell Split Snatch |
+
 ## Separate (not merged)
 
 | Import | Why |
 |---|---|
-| One-Arm Kettlebell Snatch, One-Arm Kettlebell Split Snatch | see the open question above |
 | One-Arm Kettlebell Clean and Jerk, Clean and Press | complexes |
 | Kettlebell Sumo High Pull | may fit the existing high pull, which is a band drill |
 | Power Partials, Power Stairs, Standing Olympic Plate Hand Squeeze | unrelated, only the name matches |

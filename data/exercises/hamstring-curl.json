@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "hamstring-curl",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Hamstring curl"
+  },
+  "description": {
+    "en": "Bending the knees against resistance, using a machine, band, sliders or an exercise ball."
+  },
+  "balance": null,
+  "static": false,
+  "sources": []
+}

@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/variant.schema.json",
   "id": "double-kettlebell-snatch",
-  "exerciseId": "double-kettlebell-snatch",
+  "exerciseId": "kettlebell-snatch",
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
