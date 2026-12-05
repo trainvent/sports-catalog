@@ -19,7 +19,7 @@ it('keeps both hands on fixed handles through the rep, preserving limb lengths a
   mixer.setTime(0);
   model.updateMatrixWorld(true);
   const floor = new THREE.Box3().setFromObject(model, true).min.y;
-  const handles = createPushUpHandles(scene, model, floor);
+  const handles = createPushUpHandles(scene, model, floor, position(scene.getObjectByName('toe3-1L')!).z);
   model.rotation.y = Math.PI / 2;
   model.position.y = -floor;
   model.updateMatrixWorld(true);

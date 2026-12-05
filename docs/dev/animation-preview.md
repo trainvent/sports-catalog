@@ -42,10 +42,23 @@ arm solver preserves upper/lower arm lengths and follows the original elbow
 bend direction while keeping wrists on those targets. Wrist orientation is held
 relative to the supports and finger curls are applied after source animation.
 Before each animation update or seek, previous corrections are restored, so
-the corrections do not accumulate. Removing handles restores the reference pose.
-The torso and feet retain their source trajectories. Contact tests sample a full
-rep under the renderer's model rotation and check grip contact, fixed supports,
-segment lengths, unaffected torso/feet and removal. This is a visual adaptation,
+the corrections do not accumulate. Removing handles switches back to flat hands
+fitted to the floor. Contact tests sample a full rep under the renderer's model
+rotation and check grip contact, fixed supports, segment lengths and removal.
+
+`push-up-contact.ts` places the floor using the skinned foot surfaces, rather
+than the lowest vertex anywhere on the body. The latter was a fingertip in this
+clip and left the feet about 11 cm above the grid. The toe joints are directed
+forward along the floor, correcting the source clip's downward-pointed toes.
+Candidate contact vertices are collected across the rep so per-frame grounding
+only evaluates a small set. A rigid body tilt around the toe contact accounts
+for hand-support height; vertical correction removes the source's small drift.
+The arm solver then fits hands to the same floor or handles. Corrections are
+restored before playback and seeking so they cannot accumulate. The source
+leg shape and limb lengths are retained, with a different toe/contact pose.
+Regression tests check both foot surfaces against the rendered floor, horizontal
+toes, flat-hand or handle contact and skin clearance throughout the rep,
+including switches between support modes. This is a visual adaptation,
 not evidence that arbitrary exercise configurations are physically valid.
 
 The exact downloaded asset hash, source snapshot, license evidence and license

@@ -174,7 +174,9 @@ with 3D / Muscles switching, orbit/zoom, play/pause and seeking. Selecting Plate
 adds a plate that follows the back through playback and seeking. It uses the
 same reference clip with fixed push-up handles when selected; the arms reach
 the grips and fingers curl around them. Handles can be combined with the plate.
-Removing them restores the source hand pose. Other configuration axes are still
+Removing them restores a flat-hand floor-contact pose. Feet are grounded using
+their skin surfaces, toes bend onto the floor, and body tilt follows hand-support
+height. Other configuration axes are still
 unsupported by the animation. The trial uses the
 OpenGym3D CC0 push-up export, with original model/motion license checks and local
 asset notices. It is a standard male push-up and explicitly does not follow
