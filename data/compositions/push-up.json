@@ -224,87 +224,6 @@
       ]
     },
     {
-      "id": "angle",
-      "category": "execution",
-      "name": {
-        "en": "Body angle"
-      },
-      "type": "choice",
-      "default": "level",
-      "options": [
-        {
-          "id": "level",
-          "name": {
-            "en": "Level"
-          },
-          "requires": [
-            {
-              "tunerId": "equipment",
-              "values": [
-                "floor",
-                "handles",
-                "suspension",
-                "kettlebells"
-              ]
-            },
-            {
-              "tunerId": "foot-support",
-              "values": [
-                "floor"
-              ]
-            }
-          ],
-          "explanation": {
-            "en": "For a level push-up, choose low hand support with feet on the floor, or change the body angle."
-          }
-        },
-        {
-          "id": "hands-elevated",
-          "name": {
-            "en": "Hands elevated"
-          },
-          "requires": [
-            {
-              "tunerId": "equipment",
-              "values": [
-                "bench",
-                "bar",
-                "handles",
-                "suspension"
-              ]
-            },
-            {
-              "tunerId": "foot-support",
-              "values": [
-                "floor"
-              ]
-            }
-          ],
-          "explanation": {
-            "en": "Choose raised hand support with feet on the floor, or change the body angle."
-          }
-        },
-        {
-          "id": "feet-elevated",
-          "name": {
-            "en": "Feet elevated"
-          },
-          "requires": [
-            {
-              "tunerId": "foot-support",
-              "values": [
-                "bench",
-                "ball"
-              ]
-            }
-          ],
-          "explanation": {
-            "en": "Choose a bench or exercise ball for foot support, or change the body angle."
-          }
-        }
-      ]
-    },
-    {
       "id": "range",
       "category": "range",
       "name": {
@@ -466,7 +385,6 @@
       "setupId": "source-body-only",
       "selections": {
         "execution": "controlled",
-        "angle": "level",
         "range": "standard",
         "hand-direction": "forward",
         "laterality": "bilateral",
@@ -474,6 +392,9 @@
         "equipment": "floor",
         "resistance": "none",
         "foot-support": "floor"
+      },
+      "filterValues": {
+        "body-angle": "level"
       }
     },
     {
@@ -481,7 +402,6 @@
       "setupId": "weight-bench",
       "selections": {
         "execution": "controlled",
-        "angle": "feet-elevated",
         "range": "standard",
         "hand-direction": "forward",
         "laterality": "bilateral",
@@ -489,6 +409,9 @@
         "equipment": "floor",
         "foot-support": "bench",
         "resistance": "none"
+      },
+      "filterValues": {
+        "body-angle": "feet-elevated"
       }
     },
     {
@@ -496,13 +419,15 @@
       "setupId": "source-body-only",
       "selections": {
         "execution": "controlled",
-        "angle": "feet-elevated",
         "range": "standard",
         "hand-direction": "forward",
         "laterality": "bilateral",
         "hand-spacing": "shoulder-width",
         "equipment": "floor",
         "resistance": "none"
+      },
+      "filterValues": {
+        "body-angle": "feet-elevated"
       }
     },
     {
@@ -510,7 +435,6 @@
       "setupId": "source-exercise-ball",
       "selections": {
         "execution": "controlled",
-        "angle": "feet-elevated",
         "range": "standard",
         "hand-direction": "forward",
         "laterality": "bilateral",
@@ -518,6 +442,9 @@
         "equipment": "floor",
         "foot-support": "ball",
         "resistance": "none"
+      },
+      "filterValues": {
+        "body-angle": "feet-elevated"
       }
     },
     {
@@ -525,13 +452,15 @@
       "setupId": "source-body-only",
       "selections": {
         "execution": "controlled",
-        "angle": "hands-elevated",
         "range": "standard",
         "hand-direction": "forward",
         "laterality": "bilateral",
         "hand-spacing": "narrow",
         "resistance": "none",
         "foot-support": "floor"
+      },
+      "filterValues": {
+        "body-angle": "hands-elevated"
       }
     },
     {
@@ -539,7 +468,6 @@
       "setupId": "source-body-only",
       "selections": {
         "execution": "controlled",
-        "angle": "hands-elevated",
         "range": "standard",
         "hand-direction": "underhand",
         "laterality": "bilateral",
@@ -547,6 +475,9 @@
         "equipment": "bar",
         "resistance": "none",
         "foot-support": "floor"
+      },
+      "filterValues": {
+        "body-angle": "hands-elevated"
       }
     },
     {
@@ -554,13 +485,15 @@
       "setupId": "source-body-only",
       "selections": {
         "execution": "controlled",
-        "angle": "hands-elevated",
         "range": "standard",
         "hand-direction": "forward",
         "laterality": "bilateral",
         "hand-spacing": "wide",
         "resistance": "none",
         "foot-support": "floor"
+      },
+      "filterValues": {
+        "body-angle": "hands-elevated"
       }
     },
     {
@@ -568,13 +501,15 @@
       "setupId": "source-body-only",
       "selections": {
         "execution": "controlled",
-        "angle": "hands-elevated",
         "range": "standard",
         "hand-direction": "forward",
         "laterality": "bilateral",
         "hand-spacing": "shoulder-width",
         "resistance": "none",
         "foot-support": "floor"
+      },
+      "filterValues": {
+        "body-angle": "hands-elevated"
       }
     },
     {
@@ -582,13 +517,15 @@
       "setupId": "source-body-only",
       "selections": {
         "execution": "controlled",
-        "angle": "level",
         "range": "standard",
         "hand-direction": "forward",
         "laterality": "unilateral",
         "equipment": "floor",
         "resistance": "none",
         "foot-support": "floor"
+      },
+      "filterValues": {
+        "body-angle": "level"
       }
     },
     {
@@ -596,7 +533,6 @@
       "setupId": "source-body-only",
       "selections": {
         "execution": "explosive",
-        "angle": "level",
         "range": "standard",
         "hand-direction": "forward",
         "laterality": "bilateral",
@@ -604,6 +540,9 @@
         "equipment": "floor",
         "resistance": "none",
         "foot-support": "floor"
+      },
+      "filterValues": {
+        "body-angle": "level"
       }
     },
     {
@@ -611,7 +550,6 @@
       "setupId": "source-kettlebells",
       "selections": {
         "execution": "explosive",
-        "angle": "level",
         "range": "standard",
         "hand-direction": "forward",
         "laterality": "bilateral",
@@ -619,6 +557,9 @@
         "equipment": "kettlebells",
         "resistance": "none",
         "foot-support": "floor"
+      },
+      "filterValues": {
+        "body-angle": "level"
       }
     },
     {
@@ -626,7 +567,6 @@
       "setupId": "source-body-only",
       "selections": {
         "execution": "controlled",
-        "angle": "level",
         "range": "standard",
         "hand-direction": "forward",
         "laterality": "bilateral",
@@ -634,6 +574,9 @@
         "equipment": "floor",
         "resistance": "none",
         "foot-support": "floor"
+      },
+      "filterValues": {
+        "body-angle": "level"
       }
     },
     {
@@ -641,7 +584,6 @@
       "setupId": "source-body-only",
       "selections": {
         "execution": "controlled",
-        "angle": "level",
         "range": "standard",
         "hand-direction": "forward",
         "laterality": "bilateral",
@@ -649,6 +591,9 @@
         "equipment": "floor",
         "resistance": "none",
         "foot-support": "floor"
+      },
+      "filterValues": {
+        "body-angle": "level"
       }
     },
     {
@@ -656,7 +601,6 @@
       "setupId": "suspension-trainer",
       "selections": {
         "execution": "controlled",
-        "angle": "level",
         "range": "standard",
         "hand-direction": "forward",
         "laterality": "bilateral",
@@ -664,7 +608,87 @@
         "equipment": "suspension",
         "resistance": "none",
         "foot-support": "floor"
+      },
+      "filterValues": {
+        "body-angle": "level"
       }
+    }
+  ],
+  "filters": [
+    {
+      "id": "body-angle",
+      "name": {
+        "en": "Body angle"
+      },
+      "options": [
+        {
+          "id": "level",
+          "name": {
+            "en": "Level"
+          },
+          "matches": [
+            [
+              {
+                "tunerId": "equipment",
+                "values": [
+                  "floor",
+                  "handles",
+                  "suspension",
+                  "kettlebells"
+                ]
+              },
+              {
+                "tunerId": "foot-support",
+                "values": [
+                  "floor"
+                ]
+              }
+            ]
+          ]
+        },
+        {
+          "id": "hands-elevated",
+          "name": {
+            "en": "Hands elevated"
+          },
+          "matches": [
+            [
+              {
+                "tunerId": "equipment",
+                "values": [
+                  "bench",
+                  "bar",
+                  "handles",
+                  "suspension"
+                ]
+              },
+              {
+                "tunerId": "foot-support",
+                "values": [
+                  "floor"
+                ]
+              }
+            ]
+          ]
+        },
+        {
+          "id": "feet-elevated",
+          "name": {
+            "en": "Feet elevated"
+          },
+          "matches": [
+            [
+              {
+                "tunerId": "foot-support",
+                "values": [
+                  "bench",
+                  "ball"
+                ]
+              }
+            ]
+          ]
+        }
+      ]
     }
   ]
 }

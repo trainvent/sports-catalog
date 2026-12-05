@@ -38,10 +38,19 @@ export interface DurationTuner extends TunerBase {
 
 export type Tuner = ChoiceTuner | DurationTuner;
 
+export interface CompositionFilter {
+  id: string;
+  name: LocalizedText;
+  options: { id: string; name: LocalizedText; matches: Condition[][] }[];
+}
+
+export type FilterSelections = Record<string, string | null>;
+
 export interface CompositionPreset {
   variantId: string;
   setupId: string;
   selections: Record<string, string>;
+  filterValues?: Record<string, string>;
 }
 
 export interface CompositionDefinition {
@@ -50,14 +59,69 @@ export interface CompositionDefinition {
   sources: SourceRef[];
   tuners: Tuner[];
   presets: CompositionPreset[];
+  filters?: CompositionFilter[];
 }
 
 /** Stable translation targets for nested tuner names and option explanations. */
 export function compositionTexts(definition: CompositionDefinition): { id: string; name: LocalizedText; description?: LocalizedText }[] {
-  return definition.tuners.flatMap((tuner) => [
+  return [...definition.tuners.flatMap((tuner) => [
     { id: `${definition.id}/${tuner.id}`, name: tuner.name },
     ...(tuner.type === 'choice' ? tuner.options.map((option) => ({ id: `${definition.id}/${tuner.id}/${option.id}`, name: option.name, description: option.explanation })) : []),
-  ]);
+  ]), ...(definition.filters ?? []).flatMap((filter) => [
+    { id: `${definition.id}/${filter.id}`, name: filter.name },
+    ...filter.options.map((option) => ({ id: `${definition.id}/${filter.id}/${option.id}`, name: option.name })),
+  ])];
+}
+
+/** Filters narrow possible arrangements, independently of configuration identity. */
+export function matchesCompositionFilters(definition: CompositionDefinition, filters: FilterSelections, selections: Selections): boolean {
+  return (definition.filters ?? []).every((filter) => {
+    const value = filters[filter.id];
+    if (!value) return true;
+    return filter.options.find((option) => option.id === value)?.matches.some((scope) => matches(scope, selections)) ?? false;
+  });
+}
+
+export function presetMatchesFilters(definition: CompositionDefinition, filters: FilterSelections, preset: CompositionPreset): boolean {
+  return (definition.filters ?? []).every((filter) => {
+    const value = filters[filter.id];
+    if (!value) return true;
+    const fact = preset.filterValues?.[filter.id];
+    if (fact !== undefined) return fact === value;
+    return matchesCompositionFilters({ ...definition, filters: [filter] }, filters, preset.selections);
+  });
+}
+
+/** Project matching scopes onto choices without requiring a named preset. */
+export function optionMatchesFilters(definition: CompositionDefinition, filters: FilterSelections, tunerId: string, optionId: string): boolean {
+  let scopes: Condition[][] = [[{ tunerId, values: [optionId] }]];
+  for (const filter of definition.filters ?? []) {
+    const value = filters[filter.id];
+    if (!value) continue;
+    const option = filter.options.find((option) => option.id === value);
+    if (!option) return false;
+    scopes = scopes.flatMap((own) => option.matches.map((scope) => [...own, ...scope])).filter((scope) => {
+      const domains = new Map<string, Set<string>>();
+      for (const condition of scope) {
+        const previous = domains.get(condition.tunerId);
+        const values = new Set(condition.values.filter((value) => !previous || previous.has(value)));
+        if (values.size === 0) return false;
+        domains.set(condition.tunerId, values);
+      }
+      return true;
+    });
+    if (!scopes.length) return false;
+  }
+  return true;
+}
+
+export const compositionFilterParameter = (filterId: string) => `filter-${filterId}`;
+
+export function readCompositionFilters(definition: CompositionDefinition, query: URLSearchParams): FilterSelections {
+  return Object.fromEntries((definition.filters ?? []).map((filter) => {
+    const value = query.get(compositionFilterParameter(filter.id));
+    return [filter.id, filter.options.some((option) => option.id === value) ? value : null];
+  }));
 }
 
 export interface ConfigurationProblem {

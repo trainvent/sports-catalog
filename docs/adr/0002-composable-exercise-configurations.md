@@ -12,3 +12,9 @@ metadata, and source facts are never borrowed from a neighbouring preset.
 Published IDs and snapshots retain their existing meanings. The initial
 definitions cover muscle-up and push-up; other families need source-based
 classification before enabling composition.
+
+Body angle is separate filter context: it narrows compatible support arrangements
+and presets without changing the configured exercise or its identity. Equipment
+names do not establish measured support geometry, so filter compatibility must
+not be presented as a measured angle. Known source classifications remain filter
+facts even when the exact support is unclassified.

@@ -89,6 +89,13 @@ existing ownership until that migration:
 | Laterality | Bilateral; unilateral | Exercise configuration (planned; migration pending) |
 | Tempo | Concentric and eccentric duration in seconds; either can be unspecified | Exercise configuration (planned; migration pending) |
 
+Body angle is an optional configuration filter, not another execution setting.
+It narrows compatible support arrangements and named presets without changing
+the selected configuration or its identity. Support choices remain explicit;
+unknown support geometry is not replaced with a guessed angle. Target muscles,
+difficulty, available equipment and review status can likewise aid discovery,
+while actual equipment, grip, execution, laterality and tempo remain settings.
+
 Use **Equipment**, rather than Setup, for the first group. Setup retains its
 session-specific meaning: band placement, box height, grip width where relevant
 and similar recorded conditions. A reusable setup profile can supply shared

@@ -1,4 +1,4 @@
-import { configurationQuery, optionAvailable, presetSelections, readSelections, resolveConfiguration, type Selections } from '../../../lib/model/composition.ts';
+import { compositionFilterParameter, configurationQuery, matchesCompositionFilters, optionAvailable, optionMatchesFilters, presetMatchesFilters, presetSelections, readCompositionFilters, readSelections, resolveConfiguration, type Selections } from '../../../lib/model/composition.ts';
 import type { LocalizedText } from '../../../lib/model/types.ts';
 import type { TunerPayload } from '../lib/tuner-data.ts';
 import { TUNER_UI } from '../lib/tuner-ui.ts';
@@ -12,6 +12,7 @@ function init(root: HTMLElement) {
   const payload = JSON.parse(root.querySelector('[data-tuner-data]')!.textContent!) as TunerPayload;
   const { definition, locale } = payload;
   let selected = readSelections(definition, new URLSearchParams(location.search));
+  let filters = readCompositionFilters(definition, new URLSearchParams(location.search));
   const fieldsets = new Map([...root.querySelectorAll<HTMLFieldSetElement>('[data-tuner]')].map((fieldset) => [fieldset.dataset.tuner!, fieldset]));
   const preview = document.querySelector<HTMLElement>('[data-tuner-preview]')!;
   const local = (value: LocalizedText) => ({ text: value[locale] ?? value.en, lang: value[locale] ? locale : 'en' });
@@ -32,6 +33,8 @@ function init(root: HTMLElement) {
         for (const button of fieldset.querySelectorAll<HTMLButtonElement>('[data-option]')) {
           const option = tuner.options.find((option) => option.id === button.dataset.option)!;
           const available = optionAvailable(option, configuration.selections);
+          const matchesFilter = optionMatchesFilters(definition, filters, tuner.id, option.id);
+          button.hidden = !matchesFilter && configuration.selections[tuner.id] !== option.id;
           button.disabled = !available;
           button.setAttribute('aria-pressed', String(configuration.selections[tuner.id] === option.id));
           button.title = !available && option.explanation ? local(option.explanation).text : '';
@@ -47,7 +50,14 @@ function init(root: HTMLElement) {
       const preset = definition.presets[Number(button.dataset.preset)]!;
       const expected = resolveConfiguration(definition, presetSelections(definition, preset));
       button.setAttribute('aria-pressed', String(expected.key === configuration.key));
+      button.hidden = !presetMatchesFilters(definition, filters, preset);
     }
+    for (const control of root.querySelectorAll<HTMLElement>('[data-composition-filter]')) {
+      const value = filters[control.dataset.compositionFilter!] ?? '';
+      for (const button of control.querySelectorAll<HTMLButtonElement>('[data-filter-option]')) button.setAttribute('aria-pressed', String(button.dataset.filterOption === value));
+    }
+    const filterNotice = root.querySelector<HTMLElement>('[data-filter-notice]');
+    if (filterNotice) filterNotice.hidden = !configuration.permitted || matchesCompositionFilters(definition, filters, configuration.selections);
 
     const problem = root.querySelector<HTMLElement>('[data-tuner-problem]')!;
     const first = configuration.problems[0];
@@ -99,7 +109,9 @@ function init(root: HTMLElement) {
     secondaryText.hidden = secondary.length === 0;
     preview.querySelector<HTMLElement>('[data-tuner-secondary-label]')!.hidden = secondary.length === 0;
     if (writeUrl) {
-      const query = configurationQuery(definition, selected);
+      const params = new URLSearchParams(configurationQuery(definition, selected));
+      for (const filter of definition.filters ?? []) if (filters[filter.id]) params.set(compositionFilterParameter(filter.id), filters[filter.id]!);
+      const query = params.toString();
       history.replaceState(null, '', query ? `${location.pathname}?${query}${location.hash}` : `${location.pathname}${location.hash}`);
       for (const link of document.querySelectorAll<HTMLAnchorElement>('.lang a')) {
         const url = new URL(link.href);
@@ -112,7 +124,10 @@ function init(root: HTMLElement) {
   root.addEventListener('click', (event) => {
     const button = (event.target as Element).closest<HTMLButtonElement>('button');
     if (!button || !root.contains(button) || button.disabled) return;
-    if (button.dataset.preset !== undefined) selected = presetSelections(definition, definition.presets[Number(button.dataset.preset)]!);
+    if (button.dataset.filterOption !== undefined) {
+      const id = button.closest<HTMLElement>('[data-composition-filter]')!.dataset.compositionFilter!;
+      filters = { ...filters, [id]: button.dataset.filterOption || null };
+    } else if (button.dataset.preset !== undefined) selected = presetSelections(definition, definition.presets[Number(button.dataset.preset)]!);
     else if (button.dataset.option !== undefined) {
       const id = button.closest<HTMLFieldSetElement>('[data-tuner]')!.dataset.tuner!;
       selected = { ...selected, [id]: button.dataset.option };
@@ -125,7 +140,12 @@ function init(root: HTMLElement) {
     selected = { ...selected, [input.name]: input.value === '' && !input.validity.badInput ? null : input.valueAsNumber } satisfies Selections;
     render();
   });
-  window.addEventListener('popstate', () => { selected = readSelections(definition, new URLSearchParams(location.search)); render(); });
+  window.addEventListener('popstate', () => {
+    const query = new URLSearchParams(location.search);
+    selected = readSelections(definition, query);
+    filters = readCompositionFilters(definition, query);
+    render();
+  });
   document.addEventListener('namechange', () => render(false));
   render();
   root.dataset.ready = 'true';

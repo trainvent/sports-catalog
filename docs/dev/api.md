@@ -63,3 +63,17 @@ The initial definitions cover muscle-up and push-up. Other exercises retain
 their existing source-backed variants until definitions have been classified.
 Composition option equipment is included in browse facets and per-exercise
 equipment responses, including newly supported push-up handles.
+
+Definitions can also declare `filters`: named options with alternative matching
+scopes (OR between scopes, AND between each scope's conditions). These narrow
+possible arrangement choices without requiring a preset. Presets can retain
+source-known `filterValues` when their exact apparatus remains unclassified.
+Filter facts are validated against the declared scopes where selections are known.
+
+Body angle is a filter, not an `angle` tuner. The resolver's configuration key
+and preset identity exclude filters. Website URLs may carry
+`filter-body-angle=feet-elevated` as separate view context. Changing it neither
+rewrites support choices nor invalidates an otherwise permitted configuration.
+Nonmatching choices are hidden, while selected choices remain visible with an
+outside-filter notice. Matching scopes express compatibility, not measured
+inclination or inferred muscle activation.

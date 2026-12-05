@@ -88,6 +88,12 @@ function checkCompositions(catalog: Catalog): ValidationIssue[] {
         }
       }
     }
+    const filters = index(definition.filters ?? [], `${where}/filters`, issues);
+    for (const filter of filters.values()) {
+      if (tuners.has(filter.id)) issues.push({ where, message: `filter and tuner share ID "${filter.id}"` });
+      const options = index(filter.options, `${where}/filters/${filter.id}`, issues);
+      for (const option of options.values()) for (const scope of option.matches) condition(`${where}/filters/${filter.id}/${option.id}`, scope);
+    }
     const visiting = new Set<string>();
     const visited = new Set<string>();
     const visit = (id: string) => {
@@ -112,6 +118,11 @@ function checkCompositions(catalog: Catalog): ValidationIssue[] {
       for (const [id, value] of Object.entries(preset.selections)) {
         const tuner = tuners.get(id);
         if (!tuner || tuner.type !== 'choice' || !tuner.options.some((option) => option.id === value)) issues.push({ where, message: `unknown preset selection "${id}=${value}"` });
+      }
+      for (const [id, value] of Object.entries(preset.filterValues ?? {})) {
+        const option = filters.get(id)?.options.find((option) => option.id === value);
+        if (!option) issues.push({ where, message: `unknown preset filter value "${id}=${value}"` });
+        else if (!option.matches.some((scope) => scope.every((condition) => preset.selections[condition.tunerId] === undefined || condition.values.includes(preset.selections[condition.tunerId]!)))) issues.push({ where, message: `preset contradicts filter "${id}=${value}"` });
       }
       const result = resolveConfiguration(definition, preset.selections);
       if (result.problems.some((problem) => problem.kind !== 'missing')) issues.push({ where, message: `incompatible preset "${key}"` });

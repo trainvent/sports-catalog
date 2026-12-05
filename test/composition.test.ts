@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { loadCatalog } from '../lib/model/load.ts';
-import { configurationQuery, defaultSelections, presetSelections, readSelections, resolveConfiguration, type CompositionDefinition, type Selections } from '../lib/model/composition.ts';
+import { configurationQuery, defaultSelections, matchesCompositionFilters, optionMatchesFilters, presetMatchesFilters, presetSelections, readCompositionFilters, readSelections, resolveConfiguration, type CompositionDefinition, type Selections } from '../lib/model/composition.ts';
 import { validateCatalog } from '../lib/model/validate.ts';
 import { buildExport } from '../lib/export/build.ts';
 import type { Catalog } from '../lib/model/types.ts';
@@ -30,8 +30,8 @@ describe('exercise composition', () => {
     expect(resolved.evidence).toEqual([expect.objectContaining({ variantId: 'muscle-up-strict-false-grip', setupId: 'gymnastic-rings' })]);
   });
 
-  it('separates laterality, angle and execution, excluding inactive hand spacing', () => {
-    const values = { ...defaultSelections(pushUp), equipment: 'bench', angle: 'hands-elevated', laterality: 'unilateral', execution: 'explosive', 'hand-spacing': 'wide' };
+  it('separates laterality, support and execution, excluding inactive hand spacing', () => {
+    const values = { ...defaultSelections(pushUp), equipment: 'bench', laterality: 'unilateral', execution: 'explosive', 'hand-spacing': 'wide' };
     const result = resolveConfiguration(pushUp, values);
     expect(result.permitted).toBe(true);
     expect(result.selections).not.toHaveProperty('hand-spacing');
@@ -55,13 +55,40 @@ describe('exercise composition', () => {
     expect(result.permitted).toBe(true);
   });
 
-  it('requires raised foot support for elevated feet without filling unknown source setups', () => {
+  it('filters elevated feet without rewriting the actual support settings', () => {
     const defaults = defaultSelections(pushUp);
-    expect(resolveConfiguration(pushUp, { ...defaults, angle: 'feet-elevated', 'foot-support': 'bench' }).permitted).toBe(true);
-    expect(resolveConfiguration(pushUp, { ...defaults, angle: 'feet-elevated', 'foot-support': 'floor' }).problems).toContainEqual(expect.objectContaining({ tunerId: 'angle', kind: 'incompatible' }));
-    expect(resolveConfiguration(pushUp, { ...defaults, 'foot-support': 'bench' }).problems).toContainEqual(expect.objectContaining({ tunerId: 'angle', kind: 'incompatible' }));
+    const filters = { 'body-angle': 'feet-elevated' };
+    expect(pushUp.tuners.some((tuner) => tuner.id === 'angle')).toBe(false);
+    expect(matchesCompositionFilters(pushUp, filters, defaults)).toBe(false);
+    expect(resolveConfiguration(pushUp, defaults).permitted).toBe(true);
+    expect(optionMatchesFilters(pushUp, filters, 'foot-support', 'floor')).toBe(false);
+    expect(optionMatchesFilters(pushUp, filters, 'foot-support', 'bench')).toBe(true);
+    expect(matchesCompositionFilters(pushUp, filters, { ...defaults, 'foot-support': 'bench' })).toBe(true);
+    expect(defaults['foot-support']).toBe('floor');
+  });
+
+  it('filters possible configurations rather than only the preset list', () => {
+    const values = { ...defaultSelections(pushUp), equipment: 'handles', 'foot-support': 'ball', laterality: 'unilateral', execution: 'explosive', resistance: 'weighted-vest' };
+    expect(matchesCompositionFilters(pushUp, { 'body-angle': 'feet-elevated' }, values)).toBe(true);
+    expect(optionMatchesFilters(pushUp, { 'body-angle': 'feet-elevated' }, 'equipment', 'handles')).toBe(true);
+    expect(resolveConfiguration(pushUp, values)).toMatchObject({ permitted: true, evidence: [] });
+  });
+
+  it('retains known preset filter facts without filling unknown support', () => {
     const partial = pushUp.presets.find((preset) => preset.variantId === 'push-up-decline' && preset.setupId === 'source-body-only')!;
     expect(presetSelections(pushUp, partial)['foot-support']).toBeNull();
+    expect(presetMatchesFilters(pushUp, { 'body-angle': 'feet-elevated' }, partial)).toBe(true);
+    expect(presetMatchesFilters(pushUp, { 'body-angle': 'level' }, partial)).toBe(false);
+    expect(resolveConfiguration(pushUp, presetSelections(pushUp, partial)).complete).toBe(false);
+  });
+
+  it('shares filter context without including it in configuration identity', () => {
+    const values = defaultSelections(pushUp);
+    const query = new URLSearchParams(configurationQuery(pushUp, values));
+    query.set('filter-body-angle', 'feet-elevated');
+    expect(readCompositionFilters(pushUp, query)).toEqual({ 'body-angle': 'feet-elevated' });
+    expect(resolveConfiguration(pushUp, readSelections(pushUp, query)).key).toBe(resolveConfiguration(pushUp, values).key);
+    expect(configurationQuery(pushUp, readSelections(pushUp, query))).not.toContain('filter-');
   });
 
   it('keeps unspecified preset fields missing rather than treating them as wildcards', () => {
@@ -127,5 +154,15 @@ describe('composition integration', () => {
     const changed = structuredClone(catalog);
     changed.compositions.find((definition) => definition.id === 'muscle-up')!.tuners[0]!.name.de = 'Gerät';
     expect(await validateCatalog(changed)).toContainEqual({ where: 'composition:muscle-up/equipment', message: 'German name has no approved review entry' });
+  });
+
+  it('rejects broken filter references and contradictory preset filter facts', async () => {
+    const changed = structuredClone(catalog);
+    const definition = changed.compositions.find((definition) => definition.id === 'push-up')!;
+    definition.filters![0]!.options[0]!.matches[0]![0]!.tunerId = 'missing';
+    definition.presets.find((preset) => preset.variantId === 'push-up' && preset.setupId === 'source-body-only')!.filterValues = { 'body-angle': 'feet-elevated' };
+    const messages = (await validateCatalog(changed)).map((issue) => issue.message);
+    expect(messages).toContain('condition needs choice tuner "missing"');
+    expect(messages).toContain('preset contradicts filter "body-angle=feet-elevated"');
   });
 });

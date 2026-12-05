@@ -3,7 +3,7 @@ import { COMPOSITION_CATEGORIES, defaultSelections, resolveConfiguration, type C
 import type { SiteData } from '../lib/catalog.ts';
 import { localized, type Locale } from '../lib/i18n.ts';
 import { tunerData } from '../lib/tuner-data.ts';
-import { TEMPO_INPUT, TUNER_ICONS, TUNER_UI } from '../lib/tuner-ui.ts';
+import { TEMPO_INPUT, TUNER_FILTER_ICON, TUNER_ICONS, TUNER_UI } from '../lib/tuner-ui.ts';
 
 interface Props { definition: CompositionDefinition; data: SiteData; locale: Locale }
 const { definition, data, locale } = Astro.props;
@@ -15,6 +15,25 @@ const serialized = JSON.stringify(payload).replaceAll('<', '\u003c');
 ---
 <section class="exercise-tuner" data-exercise-tuner>
   <script type="application/json" data-tuner-data set:html={serialized} />
+  {(definition.filters?.length ?? 0) > 0 && <div class="tuner-filters" role="group" aria-label={TUNER_UI.filters.en} lang="en">
+    {definition.filters!.map((filter) => {
+      const name = text(filter.name);
+      return <div class="tuner-filter-bar" data-composition-filter={filter.id}>
+        <span class="tuner-filter-label" lang={name.lang}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" set:html={TUNER_FILTER_ICON} />
+          {name.text}
+        </span>
+        <div class="tuner-options" role="group" aria-label={name.text}>
+          <button type="button" class="tuner-option" data-filter-option="" aria-pressed="true">{TUNER_UI.any.en}</button>
+          {filter.options.map((option) => {
+            const label = text(option.name);
+            return <button type="button" class="tuner-option" data-filter-option={option.id} aria-pressed="false" lang={label.lang}>{label.text}</button>;
+          })}
+        </div>
+      </div>;
+    })}
+    <p class="muted tuner-filter-notice" data-filter-notice hidden>{TUNER_UI.outsideFilter.en}</p>
+  </div>}
   <div class="tuner-controls">
     {COMPOSITION_CATEGORIES.map((category) => {
       const tuners = definition.tuners.filter((tuner) => tuner.category === category);

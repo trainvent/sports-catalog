@@ -47,10 +47,6 @@ English for that entry. Keep `{placeholders}` in interface text as they are.
 | push-up/execution | Technique |  |
 | push-up/execution/controlled | Controlled |  |
 | push-up/execution/explosive | Explosive |  |
-| push-up/angle | Body angle |  |
-| push-up/angle/level | Level |  |
-| push-up/angle/hands-elevated | Hands elevated |  |
-| push-up/angle/feet-elevated | Feet elevated |  |
 | push-up/range | Movement |  |
 | push-up/range/standard | Standard push-up |  |
 | push-up/hand-spacing | Hand spacing |  |
@@ -68,6 +64,10 @@ English for that entry. Keep `{placeholders}` in interface text as they are.
 | push-up/laterality/unilateral | Unilateral |  |
 | push-up/tempo-concentric | Concentric |  |
 | push-up/tempo-eccentric | Eccentric |  |
+| push-up/body-angle | Body angle |  |
+| push-up/body-angle/level | Level |  |
+| push-up/body-angle/hands-elevated | Hands elevated |  |
+| push-up/body-angle/feet-elevated | Feet elevated |  |
 
 ## Tuner explanations
 
@@ -75,7 +75,4 @@ English for that entry. Keep `{placeholders}` in interface text as they are.
 |---|---|---|
 | muscle-up/grip/overhand | Overhand on bar requires a straight bar. Choose the ring grip or change the equipment. |  |
 | muscle-up/grip/false-grip | False grip on rings requires rings. Choose a bar grip or change the equipment. |  |
-| push-up/angle/level | For a level push-up, choose low hand support with feet on the floor, or change the body angle. |  |
-| push-up/angle/hands-elevated | Choose raised hand support with feet on the floor, or change the body angle. |  |
-| push-up/angle/feet-elevated | Choose a bench or exercise ball for foot support, or change the body angle. |  |
 | push-up/hand-direction/underhand | The underhand grip requires a straight bar. |  |

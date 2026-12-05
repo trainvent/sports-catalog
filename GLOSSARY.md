@@ -48,6 +48,11 @@ A control for choosing one property of an exercise configuration. Several tuners
 can describe independent aspects within a variant category.
 _Avoid_: A filter that can only find premade variants.
 
+**Configuration filter**:
+A criterion that narrows possible choices and presets without changing the
+selected configuration or its identity. Body angle is one such filter.
+_Avoid_: An additional performance setting, an automatically measured property.
+
 **Variant preset**:
 A named configuration that can populate the exercise tuners. A preset's
 existence or absence does not define all permitted configurations.

@@ -157,6 +157,11 @@ html[data-body-sex='female'] .muscle-map[data-body-sex='female'] { display: grid
 
 /* Detail pages */
 .exercise-tuner { margin-top:1rem; }
+.tuner-filters { border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); padding:0.45rem 0.6rem; margin-bottom:0.65rem; }
+.tuner-filter-bar { display:flex; flex-wrap:wrap; align-items:center; gap:0.4rem 0.75rem; }
+.tuner-filter-label { display:flex; align-items:center; gap:var(--tuner-control-gap); font-size:0.88rem; color:var(--muted); }
+.tuner-filter-label svg { width:var(--tuner-icon-size); height:var(--tuner-icon-size); flex:none; }
+.tuner-filter-notice { margin:0.35rem 0 0; font-size:0.85rem; }
 .tuner-controls { border-top:1px solid var(--line); }
 .tuner-row { display:grid; grid-template-columns:var(--tuner-label-width) minmax(0,1fr); align-items:baseline; gap:0.5rem 0.75rem; padding:var(--tuner-row-padding) 0; border-bottom:1px solid var(--line); }
 .tuner-row .tuner-label { display:flex; align-items:center; gap:var(--tuner-control-gap); font-size:0.9rem; margin:0; }
