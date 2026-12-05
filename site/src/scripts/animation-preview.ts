@@ -1,4 +1,5 @@
 import { PUSH_UP_PREVIEW } from '../lib/animation-preview.ts';
+import type { Selections } from '../../../lib/model/composition.ts';
 
 export function initAnimationPreview() {
   for (const root of document.querySelectorAll<HTMLElement>('[data-animation-preview]')) {
@@ -8,6 +9,16 @@ export function initAnimationPreview() {
     let viewer: Awaited<ReturnType<typeof import('./push-up-scene.ts')['createPushUpScene']>> | undefined;
     let loading: Promise<void> | undefined;
     let selected = 'animation';
+    const tuner = document.querySelector<HTMLElement>('[data-exercise-tuner]')!;
+    let plateSelected = tuner.querySelector<HTMLButtonElement>('[data-tuner="resistance"] [aria-pressed="true"]')?.dataset.option === 'plate';
+    const updatePlate = () => {
+      viewer?.setPlateVisible(plateSelected);
+      root.querySelector<HTMLElement>('[data-animation-coverage]')!.textContent = plateSelected ? PUSH_UP_PREVIEW.plateReference : PUSH_UP_PREVIEW.reference;
+    };
+    tuner.addEventListener('configurationchange', (event) => {
+      plateSelected = (event as CustomEvent<Selections>).detail.resistance === 'plate';
+      updatePlate();
+    });
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     const select = (value: string) => {
       selected = value;
@@ -18,6 +29,7 @@ export function initAnimationPreview() {
       if (value === 'animation' && !loading) {
         loading = import('./push-up-scene.ts').then(async ({ createPushUpScene }) => {
           viewer = await createPushUpScene(root, !reducedMotion.matches);
+          updatePlate();
           viewer?.setVisible(selected === 'animation');
         }).catch(() => {
           root.querySelector<HTMLElement>('[data-animation-status]')!.textContent = PUSH_UP_PREVIEW.unavailable;

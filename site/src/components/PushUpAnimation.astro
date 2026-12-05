@@ -12,7 +12,7 @@ import { PUSH_UP_PREVIEW as ui } from '../lib/animation-preview.ts';
     <input type="range" min="0" max={ui.scrubSteps} value="0" step="1" aria-label={ui.timeline} data-animation-scrub />
     <button type="button" class="link-button" data-animation-reset>{ui.reset}</button>
   </div>
-  <p class="hint">{ui.reference}</p>
+  <p class="hint" data-animation-coverage>{ui.reference}</p>
 </section>
 <script>
   import { initAnimationPreview } from '../scripts/animation-preview.ts';

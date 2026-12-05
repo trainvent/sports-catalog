@@ -122,6 +122,7 @@ function init(root: HTMLElement) {
       history.replaceState(null, '', query ? `${location.pathname}?${query}${location.hash}` : `${location.pathname}${location.hash}`);
       updateDiscoveryLinks(discovery);
     }
+    root.dispatchEvent(new CustomEvent('configurationchange', { detail: configuration.selections }));
   }
 
   root.addEventListener('click', (event) => {

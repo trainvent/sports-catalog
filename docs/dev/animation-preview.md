@@ -6,9 +6,10 @@ existing sex preference and catalogue-backed highlights. The 3D asset is male
 only and its caption says so; changing the muscle-map preference does not
 pretend to change that asset.
 
-This is a reference animation, independent of tuner selections. It does not
-validate configurations or animate equipment, grip, support height, laterality,
-resistance or tempo. Its visible caption states that limitation. Source vertex
+The movement is a reference animation. Selecting Plate adds a procedural plate
+to the back; other equipment, grip, support height, laterality, resistance and
+tempo settings do not yet change the movement. Its visible caption states that
+coverage. It does not validate configurations. Source vertex
 colours are disabled so upstream muscle painting cannot be confused with our
 catalogue facts.
 
@@ -22,6 +23,17 @@ HTML without JavaScript keeps the original muscle map.
 The scene plays both exported animation tracks, samples bounds over a full rep
 for camera framing, and offers orbit/zoom, play/pause, seeking and reset view.
 There is no remote runtime asset dependency or Blender requirement.
+
+`push-up-props.ts` builds the plate with a centre hole. It attaches to the pinned
+rig's `spine03` bone, with an offset measured from the skinned back over a full
+repetition. The same renderer handles the prop during playback and seeking.
+`exercise-tuner.ts` emits `configurationchange` with the resolved selections;
+the preview updates the plate for choices, presets and browser history, including
+when settings change before loading finishes. The source GLB is unchanged.
+
+The geometry test samples the actual asset at intermediate animation phases to
+check body clearance, placement above the torso, motion and visibility. Browser
+checks cover selection, removal, seeking, URL reload and view switching.
 
 The exact downloaded asset hash, source snapshot, license evidence and license
 notices are in `site/public/models/push-up/NOTICE.txt`. OpenGym3D's published

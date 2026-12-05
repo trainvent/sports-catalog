@@ -24,7 +24,9 @@ OpenGym3D code: MIT, copyright (c) 2026 SylvesterAssiamahGK.
 See LICENSE-OpenGym3D.txt for the license text.
 
 This website renders the asset in a uniform material. Source muscle colouring
-is suppressed; it does not represent the selected catalogue configuration.
+is suppressed. The source movement is a reference; the locally generated plate
+prop can follow the selected Plate resistance option. Other configuration
+settings do not yet change the animation. The downloaded GLB is unchanged.
 
 Viewer dependency: Three.js, MIT.
 https://github.com/mrdoob/three.js

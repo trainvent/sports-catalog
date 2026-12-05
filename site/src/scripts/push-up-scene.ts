@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { PUSH_UP_PREVIEW as ui } from '../lib/animation-preview.ts';
+import { createBackPlate } from './push-up-props.ts';
 
 const SCENE = {
   body: 0x92aaa2,
@@ -168,11 +169,14 @@ export async function createPushUpScene(root: HTMLElement, autoplay: boolean) {
     duration = clips[0]!.duration;
     mixer = new THREE.AnimationMixer(model);
     for (const clip of clips) actions.push(mixer.clipAction(clip).play());
+    const plate = createBackPlate(gltf.scene);
     for (let sample = 0; sample <= SCENE.boundsSamples; sample++) {
       mixer.setTime(duration * sample / SCENE.boundsSamples);
       model.updateWorldMatrix(true, true);
       bounds.union(new THREE.Box3().setFromObject(model, true));
+      plate.sampleClearance();
     }
+    plate.attach();
     const size = bounds.getSize(new THREE.Vector3());
     if (size.z > size.x) model.rotation.y = Math.PI / 2;
     mixer.setTime(0);
@@ -197,7 +201,11 @@ export async function createPushUpScene(root: HTMLElement, autoplay: boolean) {
     setPlaying(autoplay);
     root.dataset.state = 'ready';
     updateLoop();
-    return { setVisible(value: boolean) { visible = value; updateLoop(); }, dispose };
+    return {
+      setVisible(value: boolean) { visible = value; updateLoop(); },
+      setPlateVisible(value: boolean) { plate.setVisible(value); },
+      dispose,
+    };
   } catch (error) {
     dispose();
     throw error;
