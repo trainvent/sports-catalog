@@ -17,7 +17,8 @@ export const TUNER_UI = {
   compositions: { en: 'Exercise tuner definitions and preset mappings' },
   filters: { en: 'Filters' },
   any: { en: 'Any' },
-  outsideFilter: { en: 'Your selection is outside this filter.' },
+  outsideFilter: { en: 'Your selection is outside these filters.' },
+  noMatches: { en: 'No matches for these filters.' },
 } satisfies Record<string, LocalizedText>;
 
 export const TUNER_ICONS: Record<CompositionCategory, string> = {
@@ -29,7 +30,5 @@ export const TUNER_ICONS: Record<CompositionCategory, string> = {
   laterality: '<path d="M12 3v18" stroke-dasharray="2 3"/><rect x="3" y="6" width="5" height="12" rx="2" fill="currentColor"/><rect x="16" y="6" width="5" height="12" rx="2"/>',
   tempo: '<circle cx="12" cy="14" r="8"/><path d="M9 2h6M12 2v4m6 2 2-2M12 10v4l3 2"/>',
 };
-
-export const TUNER_FILTER_ICON = '<path d="M3 4h18l-7 8v7l-4 2v-9Z"/>';
 
 export const TEMPO_INPUT = { min: 0, step: 'any', placeholder: '—' } as const;

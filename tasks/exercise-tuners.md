@@ -148,7 +148,7 @@ records, preserve unclassified values, and review its compatibility rules.
 In particular, bench-press grip distinctions mentioned above are not repaired
 by this first implementation.
 
-Verified: 52 Node tests, 24 Worker tests, the production build, release integrity
+Verified: 60 Node tests, 24 Worker tests, the production build, release integrity
 and routing (including the compositions endpoint). Browser checks cover
 independent choices, preserved conflicts, unknown metadata, presets, partial
 source classifications, tempo, shareable URLs, language and body-model
@@ -156,6 +156,16 @@ preferences, the right-side preview and mobile overflow.
 Filter checks also verify that view context never changes configuration identity
 or silently replaces selections, and that previously unnamed combinations remain
 available under matching filters.
+
+The catalogue and exercise pages now share the left filter sidebar, including
+Body angle. Inside an exercise it narrows possible choices and presets, with
+selected settings preserved even when excluded. Explicit option facets support
+discovery over unnamed combinations; factual filters never infer unknown
+muscles or difficulty. Filters use separate `filter-*` query parameters and
+follow navigation without leaking configuration settings into catalogue filters.
+Legacy exercise pages filter their existing variant cards. The right-side body
+preview stays in place. Browser checks cover shared controls, filter intersection,
+URL and language persistence, catalogue transfer and mobile overflow.
 
 ## Future animation
 

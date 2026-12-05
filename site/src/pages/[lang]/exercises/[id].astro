@@ -8,8 +8,11 @@ import Name from '../../../components/Name.astro';
 import Text from '../../../components/Text.astro';
 import ExerciseTuner from '../../../components/ExerciseTuner.astro';
 import TunerPreview from '../../../components/TunerPreview.astro';
+import FilterSidebar from '../../../components/FilterSidebar.astro';
 import { API_BASE, LOCALES } from '../../../../../lib/config.ts';
-import { gripFacet } from '../../../../../lib/export/build.ts';
+import { gripFacet, indexEntry } from '../../../../../lib/export/build.ts';
+import { cardAttributes, searchText } from '../../../lib/browse.ts';
+import { TUNER_UI } from '../../../lib/tuner-ui.ts';
 import { forceFrom, resolveMetadata } from '../../../../../lib/model/resolve.ts';
 import { siteData } from '../../../lib/catalog.ts';
 import { equipmentLabel, forceLabel, gripFacetLabel, levelLabel, muscleNames, termLabel } from '../../../lib/format.ts';
@@ -37,7 +40,9 @@ const related = data.related(exercise.id);
 const name = localized(locale, exercise.name)!.text;
 ---
 <Base locale={locale} title={name} description={localized(locale, exercise.description)?.text} section="catalogue" titleEn={exercise.name.en} noindex={exercise.status !== 'active'}>
-  <div class="detail">
+  <div class="catalogue-workspace" data-exercise-workspace>
+    <FilterSidebar locale={locale} data={data} showMap={false} />
+    <div class="detail">
     <article class="stack">
       <Name locale={locale} value={exercise.name} as="h1" flag />
       <AltName locale={locale} value={exercise.name} />
@@ -62,12 +67,13 @@ const name = localized(locale, exercise.name)!.text;
       <div class="variant-list">
         {variants.map((v) => {
           const meta = resolveMetadata(exercise, v);
+          const ownEntry = indexEntry(exercise, [v], data.setups);
           const equipment = [...new Set(v.setups.flatMap((p) => {
             const s = data.setups.get(p.setupId)!;
             return s.equipment === 'unknown' ? ['unknown'] : s.equipment.length ? s.equipment : ['none'];
           }))];
           return (
-            <a class="card result" href={path(locale, 'variants', v.id)}>
+            <a class="card result" data-configuration-card data-search={searchText(data, ownEntry)} {...cardAttributes(data, ownEntry)} href={path(locale, 'variants', v.id)}>
               <Name locale={locale} value={v.name} as="h3" />
               <div class="meta">
                 {[
@@ -83,6 +89,7 @@ const name = localized(locale, exercise.name)!.text;
           );
         })}
       </div>
+      <p class="muted" data-legacy-empty hidden lang="en">{TUNER_UI.noMatches.en}</p>
       </>}
 
       {related.length > 0 && (
@@ -91,7 +98,7 @@ const name = localized(locale, exercise.name)!.text;
           <ul>
             {related.map((r) => (
               <li>
-                <a href={path(locale, 'exercises', r.exercise.id)}><Name locale={locale} value={r.exercise.name} /></a>
+                <a data-discovery-link href={path(locale, 'exercises', r.exercise.id)}><Name locale={locale} value={r.exercise.name} /></a>
                 <span class="muted"> · {[
                   r.tags.length ? t(locale, 'exercise.relatedSameTag', { tags: r.tags.map((tag) => termLabel(locale, data, tag)).join(', ') }) : null,
                   r.muscles.length ? t(locale, 'exercise.relatedSameMuscles', { muscles: muscleNames(locale, data, r.muscles) }) : null,
@@ -112,4 +119,9 @@ const name = localized(locale, exercise.name)!.text;
       {composition ? <TunerPreview locale={locale} data={data} /> : <MuscleSummary locale={locale} data={data} primary={musclesKnown ? primary : 'unknown'} secondary={secondary} />}
     </aside>
   </div>
+  </div>
 </Base>
+<script>
+  import { initLegacyExerciseFilters } from '../../../scripts/exercise-filters.ts';
+  initLegacyExerciseFilters();
+</script>

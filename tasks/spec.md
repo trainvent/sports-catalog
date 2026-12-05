@@ -96,6 +96,13 @@ unknown support geometry is not replaced with a guessed angle. Target muscles,
 difficulty, available equipment and review status can likewise aid discovery,
 while actual equipment, grip, execution, laterality and tempo remain settings.
 
+Keep the catalogue's filter sidebar on exercise pages, with Body angle in that
+same sidebar. There, all filters narrow the open exercise's choices and presets.
+Carry the discovery context between catalogue and exercise navigation, preserving
+actual settings separately. Filtering never silently changes a selected setup;
+retain excluded selections and show a compact notice. Keep the body preview on
+the right, without duplicating it in the exercise sidebar.
+
 Use **Equipment**, rather than Setup, for the first group. Setup retains its
 session-specific meaning: band placement, box height, grip width where relevant
 and similar recorded conditions. A reusable setup profile can supply shared

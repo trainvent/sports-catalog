@@ -1,7 +1,8 @@
 import { COMMON_FILTER_OPTIONS, LONG_FILTER } from '../../../lib/config.ts';
 import type { IndexEntry } from '../../../lib/export/build.ts';
 import type { LocalizedText } from '../../../lib/model/types.ts';
-import { t, type Key, type Locale } from './i18n.ts';
+import { localized, t, type Key, type Locale } from './i18n.ts';
+import type { CompositionFilter } from '../../../lib/model/composition.ts';
 import type { SiteData } from './catalog.ts';
 import { equipmentLabel, forceLabel, gripFacetLabel, levelLabel, regionOf, resistanceLabel, termLabel } from './format.ts';
 
@@ -18,6 +19,7 @@ type FacetKey = keyof IndexEntry['facets'];
 const LAST = new Set(['unknown', 'inapplicable', 'none']);
 const LEVEL_ORDER = ['beginner', 'intermediate', 'expert', 'unknown'];
 const FORCE_ORDER = ['pull', 'push', 'mixed', 'static', 'unknown'];
+const filterCache = new WeakMap<SiteData, Map<Locale, FilterGroup[]>>();
 
 function values(index: IndexEntry[], facet: FacetKey): string[] {
   return [...new Set(index.flatMap((e) => e.facets[facet] as string[]))];
@@ -38,7 +40,16 @@ function mostUsed(index: IndexEntry[], facet: FacetKey, options: { value: string
 }
 
 export function filterGroups(locale: Locale, data: SiteData): FilterGroup[] {
+  const cached = filterCache.get(data)?.get(locale);
+  if (cached) return cached;
   const { index } = data;
+  const compositionLabel = (facet: 'execution' | 'range' | 'grip' | 'resistance', value: string) => {
+    for (const definition of data.catalog.compositions) for (const tuner of definition.tuners) if (tuner.type === 'choice') {
+      const option = tuner.options.find((option) => option.facets?.[facet]?.includes(value));
+      if (option) return localized(locale, option.name)!.text;
+    }
+    return value;
+  };
   const group = (key: string, labelKey: Key, options: { value: string; label: string }[], open = false, facet?: FacetKey): FilterGroup => ({
     key,
     label: t(locale, labelKey),
@@ -46,19 +57,32 @@ export function filterGroups(locale: Locale, data: SiteData): FilterGroup[] {
     options,
     common: facet && options.length > LONG_FILTER ? mostUsed(index, facet, options) : undefined,
   });
-  return [
+  const result = [
     group('equipment', 'filter.equipment', byLabel(values(index, 'equipment').map((v) => ({ value: v, label: equipmentLabel(locale, data, v) })), locale), true, 'equipment'),
     group('force', 'filter.force', ordered(values(index, 'force'), FORCE_ORDER).map((v) => ({ value: v, label: forceLabel(locale, v) })), true),
     group('level', 'filter.level', ordered(values(index, 'levels'), LEVEL_ORDER).map((v) => ({ value: v, label: levelLabel(locale, v as never) }))),
-    group('execution', 'filter.execution', byLabel(values(index, 'executions').map((v) => ({ value: v, label: termLabel(locale, data, v) })), locale)),
-    group('range', 'filter.range', byLabel(values(index, 'ranges').map((v) => ({ value: v, label: termLabel(locale, data, v) })), locale), false, 'ranges'),
-    group('grip', 'filter.grip', byLabel(values(index, 'grips').map((v) => ({ value: v, label: gripFacetLabel(locale, v) })), locale)),
+    group('execution', 'filter.execution', byLabel(values(index, 'executions').map((v) => ({ value: v, label: data.terms.has(v) || LAST.has(v) ? termLabel(locale, data, v) : compositionLabel('execution', v) })), locale)),
+    group('range', 'filter.range', byLabel(values(index, 'ranges').map((v) => ({ value: v, label: data.terms.has(v) || LAST.has(v) ? termLabel(locale, data, v) : compositionLabel('range', v) })), locale), false, 'ranges'),
+    group('grip', 'filter.grip', byLabel(values(index, 'grips').map((v) => ({ value: v, label: ['underhand', 'neutral', 'overhand', 'described', 'unknown', 'inapplicable'].includes(v) ? gripFacetLabel(locale, v) : compositionLabel('grip', v) })), locale)),
     group('resistance', 'filter.resistance', byLabel(values(index, 'resistance').map((v) => ({ value: v, label: resistanceLabel(locale, data, v) })), locale)),
     group('review', 'filter.review', [
       { value: 'reviewed', label: t(locale, 'review.reviewed') },
       { value: 'unreviewed', label: t(locale, 'review.unreviewed') },
     ]),
   ];
+  if (!filterCache.has(data)) filterCache.set(data, new Map());
+  filterCache.get(data)!.set(locale, result);
+  return result;
+}
+
+export function compositionFilterGroups(data: SiteData): CompositionFilter[] {
+  const filters = new Map<string, CompositionFilter>();
+  for (const definition of data.catalog.compositions) for (const filter of definition.filters ?? []) {
+    const previous = filters.get(filter.id);
+    if (!previous) filters.set(filter.id, { ...filter, options: [...filter.options] });
+    else for (const option of filter.options) if (!previous.options.some((known) => known.id === option.id)) previous.options.push(option);
+  }
+  return [...filters.values()];
 }
 
 function regions(data: SiteData, muscles: string[]): string[] {
@@ -70,6 +94,7 @@ export function cardAttributes(data: SiteData, entry: IndexEntry): Record<string
   const f = entry.facets;
   const primary = regions(data, f.primaryMuscles);
   return {
+    ...Object.fromEntries((data.catalog.compositions.find((definition) => definition.id === entry.id)?.filters ?? []).map((filter) => [`data-config-${filter.id}`, filter.options.map((option) => option.id).join(' ')])),
     'data-equipment': f.equipment.join(' '),
     'data-force': f.force.join(' '),
     'data-level': f.levels.join(' '),

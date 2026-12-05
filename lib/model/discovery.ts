@@ -1,0 +1,135 @@
+import { matchesSearch, prepareSearch, searchTokens } from '../search.ts';
+import { matchesCompositionFilters, presetMatchesFilters, resolveConfiguration, type CompositionDefinition, type CompositionPreset, type FilterSelections, type Selections } from './composition.ts';
+
+export const DISCOVERY_GROUPS = ['equipment', 'force', 'level', 'execution', 'range', 'grip', 'resistance', 'review', 'muscle'] as const;
+export type DiscoveryFacet = (typeof DISCOVERY_GROUPS)[number];
+export type DiscoveryFacets = Partial<Record<DiscoveryFacet, string[]>>;
+export interface DiscoveryState {
+  q: string;
+  facets: Partial<Record<DiscoveryFacet, string[]>>;
+  composition: FilterSelections;
+}
+
+export const emptyDiscovery = (): DiscoveryState => ({ q: '', facets: {}, composition: {} });
+const parameter = (key: string) => `filter-${key}`;
+
+/** Catalogue fallback preserves links published before filters received their own namespace. */
+export function readDiscovery(query: URLSearchParams, customIds: string[], catalogue = false): DiscoveryState {
+  const read = (key: string) => query.get(parameter(key)) ?? (catalogue ? query.get(key) : null);
+  return {
+    q: read('q') ?? '',
+    facets: Object.fromEntries(DISCOVERY_GROUPS.map((key) => [key, (read(key) ?? '').split(',').filter(Boolean)])),
+    composition: Object.fromEntries(customIds.map((id) => [id, read(id) || null])),
+  };
+}
+
+export function writeDiscovery(query: URLSearchParams, state: DiscoveryState, catalogue = false): URLSearchParams {
+  const result = new URLSearchParams(query);
+  for (const key of [...result.keys()]) if (key.startsWith('filter-')) result.delete(key);
+  if (catalogue) for (const key of ['q', ...DISCOVERY_GROUPS]) result.delete(key);
+  if (state.q) result.set(parameter('q'), state.q);
+  for (const key of DISCOVERY_GROUPS) if (state.facets[key]?.length) result.set(parameter(key), state.facets[key]!.join(','));
+  for (const [id, value] of Object.entries(state.composition)) if (value) result.set(parameter(id), value);
+  return result;
+}
+
+export function facetsMatch(facets: DiscoveryFacets, selected: DiscoveryState['facets']): boolean {
+  return DISCOVERY_GROUPS.every((key) => !selected[key]?.length || selected[key]!.some((value) => facets[key]?.includes(value)));
+}
+
+export interface DiscoveryEvidence {
+  facets: DiscoveryFacets;
+  text: string;
+}
+
+export interface ConfigurationDiscovery {
+  definition: CompositionDefinition;
+  base: DiscoveryFacets;
+  text: string;
+  evidence: Record<string, DiscoveryEvidence>;
+}
+
+export const presetDiscoveryKey = (preset: CompositionPreset) => `${preset.variantId}|${preset.setupId}`;
+
+function selectedFacets(data: ConfigurationDiscovery, selections: Selections): DiscoveryFacets {
+  const facets: DiscoveryFacets = { ...data.base };
+  const equipment = new Set<string>();
+  let unknownEquipment = false;
+  for (const tuner of data.definition.tuners) {
+    if (tuner.type !== 'choice' || selections[tuner.id] === undefined) continue;
+    const option = tuner.options.find((option) => option.id === selections[tuner.id]);
+    if (!option && (tuner.category === 'equipment' || tuner.category === 'resistance')) unknownEquipment = true;
+    for (const id of option?.equipmentIds ?? []) equipment.add(id);
+    for (const [key, values] of Object.entries(option?.facets ?? {})) {
+      const facet = key as DiscoveryFacet;
+      facets[facet] = [...new Set([...(facets[facet] ?? []), ...values])];
+    }
+  }
+  facets.equipment = equipment.size ? [...equipment] : [unknownEquipment ? 'unknown' : 'none'];
+  for (const key of ['execution', 'range', 'grip', 'resistance'] as const) if (!facets[key]?.length) facets[key] = ['unknown'];
+  return facets;
+}
+
+function configuredText(data: ConfigurationDiscovery, selections: Selections): string {
+  return [data.text, ...data.definition.tuners.flatMap((tuner) => tuner.type === 'choice' ? Object.values(tuner.options.find((option) => option.id === selections[tuner.id])?.name ?? {}) : [])].join(' ');
+}
+
+export function configurationMatchesDiscovery(data: ConfigurationDiscovery, state: DiscoveryState, input: Selections): boolean {
+  const result = resolveConfiguration(data.definition, input);
+  if (!result.permitted) return false;
+  if (Object.entries(state.composition).some(([id, value]) => value && !data.definition.filters?.some((filter) => filter.id === id))) return false;
+  if (!matchesCompositionFilters(data.definition, state.composition, result.selections)) return false;
+  const exact = result.evidence[0];
+  const evidence = exact ? data.evidence[presetDiscoveryKey(exact)] : undefined;
+  const facets = { ...selectedFacets(data, result.selections), ...evidence?.facets };
+  return facetsMatch(facets, state.facets) && matchesSearch(prepareSearch(`${configuredText(data, result.selections)} ${evidence?.text ?? ''}`), searchTokens(state.q));
+}
+
+export function presetMatchesDiscovery(data: ConfigurationDiscovery, state: DiscoveryState, preset: CompositionPreset): boolean {
+  if (Object.entries(state.composition).some(([id, value]) => value && !data.definition.filters?.some((filter) => filter.id === id))) return false;
+  if (!presetMatchesFilters(data.definition, state.composition, preset)) return false;
+  const evidence = data.evidence[presetDiscoveryKey(preset)];
+  const facets = { ...selectedFacets(data, resolveConfiguration(data.definition, preset.selections).selections), ...evidence?.facets };
+  return facetsMatch(facets, state.facets) && matchesSearch(prepareSearch(`${configuredText(data, preset.selections)} ${evidence?.text ?? ''}`), searchTokens(state.q));
+}
+
+/** Search finite declared choices in memory; never create or persist variant records. */
+export function projectDiscoveryChoices(data: ConfigurationDiscovery, state: DiscoveryState): Map<string, Set<string>> {
+  const found = new Map<string, Set<string>>();
+  const choices = data.definition.tuners.filter((tuner) => tuner.type === 'choice');
+  const byId = new Map(choices.map((tuner) => [tuner.id, tuner]));
+  const ordered: typeof choices = [];
+  const visited = new Set<string>();
+  const visit = (id: string) => {
+    if (visited.has(id)) return;
+    visited.add(id);
+    const tuner = byId.get(id);
+    if (!tuner) return;
+    for (const condition of tuner.when ?? []) visit(condition.tunerId);
+    ordered.push(tuner);
+  };
+  for (const tuner of choices) visit(tuner.id);
+  const selected: Selections = Object.fromEntries(data.definition.tuners.map((tuner) => [tuner.id, null]));
+  const walk = (index: number) => {
+    const tuner = ordered[index];
+    if (!tuner) {
+      if (configurationMatchesDiscovery(data, state, selected)) {
+        const result = resolveConfiguration(data.definition, selected);
+        for (const [id, value] of Object.entries(result.selections)) if (typeof value === 'string') {
+          if (!found.has(id)) found.set(id, new Set());
+          found.get(id)!.add(value);
+        }
+      }
+      return;
+    }
+    if ((tuner.when ?? []).some((condition) => !condition.values.includes(String(selected[condition.tunerId])))) {
+      selected[tuner.id] = null;
+      walk(index + 1);
+      return;
+    }
+    for (const option of tuner.options) { selected[tuner.id] = option.id; walk(index + 1); }
+    selected[tuner.id] = null;
+  };
+  walk(0);
+  return found;
+}

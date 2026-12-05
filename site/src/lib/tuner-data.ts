@@ -1,6 +1,7 @@
 import type { CompositionCategory, CompositionDefinition } from '../../../lib/model/composition.ts';
 import type { LocalizedList, LocalizedText, Muscles, ReviewStatus } from '../../../lib/model/types.ts';
-import { resolveInstructions, resolveMetadata } from '../../../lib/model/resolve.ts';
+import { forceFrom, resolveInstructions, resolveMetadata } from '../../../lib/model/resolve.ts';
+import type { ConfigurationDiscovery } from '../../../lib/model/discovery.ts';
 import type { SiteData } from './catalog.ts';
 import { regionStates } from './format.ts';
 import { path, t, type Locale } from './i18n.ts';
@@ -25,6 +26,7 @@ export interface TunerPayload {
   facts: Record<string, TunerFacts>;
   muscles: Record<string, LocalizedText>;
   labels: { unknownMuscles: string; primary: string; secondary: string; unreviewed: string };
+  discovery: ConfigurationDiscovery;
 }
 
 export function tunerData(data: SiteData, definition: CompositionDefinition, locale: Locale): TunerPayload {
@@ -47,8 +49,22 @@ export function tunerData(data: SiteData, definition: CompositionDefinition, loc
     };
   }
   const translated = (key: Parameters<typeof t>[1]): LocalizedText => ({ en: t('en', key), ...(locale === 'de' ? { de: t('de', key) } : {}) });
+  const force = forceFrom(exercise.balance, exercise.static);
+  const discovery: ConfigurationDiscovery = {
+    definition,
+    base: { force: force.filters.length ? force.filters : ['unknown'], level: ['unknown'], review: [definition.reviewStatus], muscle: [...regionStates(data, exercise.primaryMuscles ?? 'unknown', exercise.secondaryMuscles ?? 'unknown').keys()] },
+    text: [...Object.values(exercise.name), ...Object.values(exercise.aliases ?? {}).flat()].join(' '),
+    evidence: Object.fromEntries(definition.presets.map((preset) => {
+      const key = `${preset.variantId}|${preset.setupId}`;
+      const value = facts[key]!;
+      const variant = data.variants.get(preset.variantId)!;
+      const pair = variant.setups.find((pair) => pair.setupId === preset.setupId)!;
+      const metadata = resolveMetadata(exercise, variant, pair);
+      return [key, { facets: { force: metadata.force.filters.length ? metadata.force.filters : ['unknown'], level: [metadata.level.value], review: [value.reviewStatus], muscle: Object.keys(value.regions) }, text: [...Object.values(value.name), ...Object.values(value.setup)].join(' ') }];
+    })),
+  };
   return {
-    definition, locale, exerciseName: exercise.name, facts,
+    definition, locale, exerciseName: exercise.name, facts, discovery,
     categories: {
       equipment: translated('filter.equipment'), execution: translated('filter.execution'), range: translated('filter.range'),
       grip: translated('filter.grip'), resistance: translated('filter.resistance'), laterality: TUNER_UI.laterality, tempo: TUNER_UI.tempo,

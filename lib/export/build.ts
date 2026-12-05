@@ -119,7 +119,13 @@ export function indexEntry(exercise: Exercise, variants: Variant[], setups: Map<
   }
   for (const tuner of composition?.tuners ?? []) {
     if (tuner.type !== 'choice') continue;
-    for (const option of tuner.options) for (const id of option.equipmentIds ?? []) facet.equipment.add(id);
+    for (const option of tuner.options) {
+      for (const id of option.equipmentIds ?? []) facet.equipment.add(id);
+      for (const value of option.facets?.execution ?? []) facet.executions.add(value);
+      for (const value of option.facets?.range ?? []) facet.ranges.add(value);
+      for (const value of option.facets?.grip ?? []) facet.grips.add(value);
+      for (const value of option.facets?.resistance ?? []) facet.resistance.add(value);
+    }
   }
   return {
     id: exercise.id,

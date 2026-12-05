@@ -55,18 +55,33 @@
           "id": "strict",
           "name": {
             "en": "Strict"
+          },
+          "facets": {
+            "execution": [
+              "strict"
+            ]
           }
         },
         {
           "id": "kipping",
           "name": {
             "en": "Kipping"
+          },
+          "facets": {
+            "execution": [
+              "kipping"
+            ]
           }
         },
         {
           "id": "jumping",
           "name": {
             "en": "Jumping"
+          },
+          "facets": {
+            "execution": [
+              "jumping"
+            ]
           }
         }
       ]
@@ -84,6 +99,11 @@
           "id": "full",
           "name": {
             "en": "Full muscle-up"
+          },
+          "facets": {
+            "range": [
+              "muscle-up-full"
+            ]
           }
         }
       ]
@@ -112,6 +132,11 @@
           ],
           "explanation": {
             "en": "Overhand on bar requires a straight bar. Choose the ring grip or change the equipment."
+          },
+          "facets": {
+            "grip": [
+              "overhand"
+            ]
           }
         },
         {
@@ -129,6 +154,12 @@
           ],
           "explanation": {
             "en": "False grip on rings requires rings. Choose a bar grip or change the equipment."
+          },
+          "facets": {
+            "grip": [
+              "described",
+              "composition:muscle-up/grip/false-grip"
+            ]
           }
         }
       ]
@@ -146,6 +177,11 @@
           "id": "none",
           "name": {
             "en": "None"
+          },
+          "facets": {
+            "resistance": [
+              "none"
+            ]
           }
         },
         {
@@ -155,7 +191,12 @@
           },
           "equipmentIds": [
             "resistance-band"
-          ]
+          ],
+          "facets": {
+            "resistance": [
+              "resistance-band:assisting"
+            ]
+          }
         }
       ]
     },

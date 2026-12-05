@@ -77,3 +77,26 @@ rewrites support choices nor invalidates an otherwise permitted configuration.
 Nonmatching choices are hidden, while selected choices remain visible with an
 outside-filter notice. Matching scopes express compatibility, not measured
 inclination or inferred muscle activation.
+
+Choice options may declare `facets` for execution, range, grip and resistance.
+These are explicit search classifications, included in the exported index;
+equipment classifications come from `equipmentIds`. Exercise-specific values
+can use `composition:<exercise>/<tuner>/<option>` without adding a global term.
+Their display names come from the corresponding option. This metadata does not
+establish muscles, difficulty or review approval for new combinations.
+
+The shared website sidebar uses `filter-*` URL parameters for every discovery
+control, including `filter-q` and comma-separated facet values. Actual selections
+retain their own parameters, for example `equipment=handles` alongside
+`filter-equipment=push-up-handles`. Catalogue links published with the old
+unprefixed filter parameters are read and normalized; exercise pages interpret
+unprefixed parameters only as settings. Clearing discovery retains settings and
+tempo. Catalogue navigation retains filters only; language navigation retains
+both settings and filters.
+
+`lib/model/discovery.ts` projects matching choices from permitted compositions,
+including combinations without presets. It uses explicit option classifications,
+exercise-wide facts and exact configuration evidence. Missing factual metadata
+cannot match a requested muscle or difficulty. Existing selections stay visible
+when filters exclude them, with an outside-filter notice. Exercises without a
+composition definition use the same sidebar to narrow their existing variants.

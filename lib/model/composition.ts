@@ -16,6 +16,7 @@ export interface CompositionOption {
   equipmentIds?: string[];
   requires?: Condition[];
   explanation?: LocalizedText;
+  facets?: Partial<Record<'execution' | 'range' | 'grip' | 'resistance', string[]>>;
 }
 
 interface TunerBase {

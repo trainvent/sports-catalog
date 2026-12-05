@@ -157,10 +157,6 @@ html[data-body-sex='female'] .muscle-map[data-body-sex='female'] { display: grid
 
 /* Detail pages */
 .exercise-tuner { margin-top:1rem; }
-.tuner-filters { border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); padding:0.45rem 0.6rem; margin-bottom:0.65rem; }
-.tuner-filter-bar { display:flex; flex-wrap:wrap; align-items:center; gap:0.4rem 0.75rem; }
-.tuner-filter-label { display:flex; align-items:center; gap:var(--tuner-control-gap); font-size:0.88rem; color:var(--muted); }
-.tuner-filter-label svg { width:var(--tuner-icon-size); height:var(--tuner-icon-size); flex:none; }
 .tuner-filter-notice { margin:0.35rem 0 0; font-size:0.85rem; }
 .tuner-controls { border-top:1px solid var(--line); }
 .tuner-row { display:grid; grid-template-columns:var(--tuner-label-width) minmax(0,1fr); align-items:baseline; gap:0.5rem 0.75rem; padding:var(--tuner-row-padding) 0; border-bottom:1px solid var(--line); }
@@ -184,10 +180,18 @@ html[data-body-sex='female'] .muscle-map[data-body-sex='female'] { display: grid
 .tuner-result ol { padding-left:1.25rem; }
 [data-tuner-problem] { color:var(--warn); }
 .tuner-preview { position:sticky; top:1rem; }
+.catalogue-workspace { --sidebar:14rem; display:grid; grid-template-columns:var(--sidebar) minmax(0,1fr); gap:1.5rem; align-items:start; }
+.catalogue-workspace > * { min-width:0; }
 .detail { display: grid; grid-template-columns: 1fr 16rem; gap: 2rem; align-items: start; }
 .detail > * { min-width: 0; }
 @media (max-width: 52rem) { .detail { grid-template-columns: 1fr; } }
 @media (max-width: 52rem) { .tuner-preview { position:static; } }
+@media (max-width: 64rem) {
+  .catalogue-workspace { grid-template-columns:1fr; }
+  .catalogue-workspace > .sidebar { position:static; max-height:none; }
+  .catalogue-workspace .filters-toggle { display:inline-block; }
+  .catalogue-workspace .sidebar[data-collapsed='true'] .collapsible { display:none; }
+}
 @media (max-width: 32rem) {
   .tuner-row { grid-template-columns:7rem minmax(0,1fr); }
   .tuner-fields { flex-direction:column; }

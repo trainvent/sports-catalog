@@ -213,12 +213,22 @@
           "id": "controlled",
           "name": {
             "en": "Controlled"
+          },
+          "facets": {
+            "execution": [
+              "controlled"
+            ]
           }
         },
         {
           "id": "explosive",
           "name": {
             "en": "Explosive"
+          },
+          "facets": {
+            "execution": [
+              "explosive"
+            ]
           }
         }
       ]
@@ -236,6 +246,11 @@
           "id": "standard",
           "name": {
             "en": "Standard push-up"
+          },
+          "facets": {
+            "range": [
+              "composition:push-up/range/standard"
+            ]
           }
         }
       ]
@@ -324,6 +339,11 @@
           "id": "none",
           "name": {
             "en": "None"
+          },
+          "facets": {
+            "resistance": [
+              "none"
+            ]
           }
         },
         {
@@ -333,7 +353,12 @@
           },
           "equipmentIds": [
             "weighted-vest"
-          ]
+          ],
+          "facets": {
+            "resistance": [
+              "weighted-vest:resisting"
+            ]
+          }
         }
       ]
     },
