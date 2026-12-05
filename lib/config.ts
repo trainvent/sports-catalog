@@ -61,3 +61,4 @@ export const LONG_FILTER = 12;
 export const COMMON_FILTER_OPTIONS = 8;
 
 export const NAME_PREFERENCE_KEY = 'sports-catalog:exercise-names';
+export const BODY_SEX_PREFERENCE_KEY = 'sports-catalog:body-sex';

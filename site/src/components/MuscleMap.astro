@@ -1,5 +1,5 @@
 ---
-import { BODY_VIEWBOX, REGIONS, SILHOUETTE, type View } from '../lib/body-map.ts';
+import { BODY_MODELS, BODY_SEXES, BODY_SEX_CONTROLS, BODY_VIEWBOX, type View } from '../lib/body-map.ts';
 import { t, type Locale } from '../lib/i18n.ts';
 import Shape from './Shape.astro';
 
@@ -13,19 +13,34 @@ interface Props {
 const { locale, states, interactive = false, regionNames } = Astro.props;
 const views: View[] = ['front', 'back'];
 ---
-<div class:list={['muscle-map', { interactive }]} aria-hidden={interactive ? 'true' : undefined}>
-  {views.map((view) => (
-    <figure>
-      <svg viewBox={BODY_VIEWBOX} role={interactive ? undefined : 'img'} aria-label={interactive ? undefined : t(locale, view === 'front' ? 'muscles.front' : 'muscles.back')}>
-        {SILHOUETTE.map((shape) => <Shape shape={shape} class="body-shape" />)}
-        {REGIONS[view].map(({ region, shapes }) => (
-          <g class="region" data-region={region} data-state={states?.get(region)}>
-            <title>{regionNames.get(region)}</title>
-            {shapes.map((shape) => <Shape shape={shape} />)}
-          </g>
-        ))}
-      </svg>
-      <figcaption>{t(locale, view === 'front' ? 'muscles.front' : 'muscles.back')}</figcaption>
-    </figure>
+<div class="body-model">
+  <div class="preference-switch body-model-switch" role="group" aria-label={t(locale, 'muscles.title')} hidden>
+    {BODY_SEXES.map((sex) => (
+      <button type="button" data-body-sex={sex} lang="en" aria-label={BODY_SEX_CONTROLS[sex].label} title={BODY_SEX_CONTROLS[sex].label}>
+        <span aria-hidden="true">{BODY_SEX_CONTROLS[sex].icon}</span>
+      </button>
+    ))}
+  </div>
+  {BODY_SEXES.map((sex) => (
+    <div class:list={['muscle-map', { interactive }]} data-body-sex={sex} aria-hidden={interactive ? 'true' : undefined}>
+      {views.map((view) => (
+        <figure>
+          <svg viewBox={BODY_VIEWBOX} role={interactive ? undefined : 'img'} aria-label={interactive ? undefined : t(locale, view === 'front' ? 'muscles.front' : 'muscles.back')}>
+            {BODY_MODELS[sex].silhouette.map((shape) => <Shape shape={shape} class="body-shape" />)}
+            {BODY_MODELS[sex].regions[view].map(({ region, shapes }) => (
+              <g class="region" data-region={region} data-state={states?.get(region)}>
+                <title>{regionNames.get(region)}</title>
+                {shapes.map((shape) => <Shape shape={shape} />)}
+              </g>
+            ))}
+          </svg>
+          <figcaption>{t(locale, view === 'front' ? 'muscles.front' : 'muscles.back')}</figcaption>
+        </figure>
+      ))}
+    </div>
   ))}
 </div>
+<script>
+  import { initBodyModelSwitch } from '../scripts/body-model.ts';
+  initBodyModelSwitch();
+</script>

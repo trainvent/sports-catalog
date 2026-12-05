@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
-import { LOCALES, NAME_PREFERENCE_KEY, PUBLIC_REPOSITORY_URL, SPORTS_SITE_URL } from '../../../lib/config.ts';
+import { BODY_SEX_PREFERENCE_KEY, LOCALES, NAME_PREFERENCE_KEY, PUBLIC_REPOSITORY_URL, SPORTS_SITE_URL } from '../../../lib/config.ts';
+import { DEFAULT_BODY_SEX } from '../lib/body-map.ts';
 import { absolute, otherLocalePath, path, t, type Locale } from '../lib/i18n.ts';
 
 interface Props {
@@ -31,6 +32,11 @@ const switchable = locale !== 'en' && titleEn !== undefined && titleEn !== title
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle(title)}</title>
+    <script is:inline define:vars={{ key: BODY_SEX_PREFERENCE_KEY, fallback: DEFAULT_BODY_SEX }}>
+      try {
+        document.documentElement.dataset.bodySex = localStorage.getItem(key) === 'female' ? 'female' : fallback;
+      } catch {}
+    </script>
     {locale !== 'en' && (
       <script is:inline define:vars={{ key: NAME_PREFERENCE_KEY }}>
         try {

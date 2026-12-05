@@ -15,6 +15,8 @@
   --space: 1rem;
   --sidebar: 18rem;
   --content: 72rem;
+  --model-switch-icon-size: 1.25rem;
+  --model-switch-target-size: 2rem;
   color-scheme: light dark;
   font: 16px/1.55 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
@@ -99,9 +101,10 @@ dl.facts dd { margin: 0; }
 html[data-names='en'] .n-local { display: none; }
 html[data-names='en'] .n-en { display: inline; }
 .alt-name { margin-top: -0.4rem; }
-.name-switch { display: flex; gap: 0.35rem; align-items: center; font-size: 0.9rem; margin-left: auto; }
-.name-switch button { font: inherit; border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 6px; padding: 0.1rem 0.55rem; cursor: pointer; }
-.name-switch button[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+.preference-switch { display: flex; gap: 0.35rem; align-items: center; font-size: 0.9rem; }
+.name-switch { margin-left: auto; }
+.preference-switch button { font: inherit; border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 6px; padding: 0.1rem 0.55rem; cursor: pointer; }
+.preference-switch button[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
 .muscle-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 0.5rem; }
 fieldset.field { border: 0; padding: 0; margin: 0 0 1rem; }
 .table-scroll { overflow-x: auto; }
@@ -128,7 +131,11 @@ fieldset.field { border: 0; padding: 0; margin: 0 0 1rem; }
 }
 
 /* Muscle map */
+.body-model-switch { justify-content: center; margin-bottom: 0.5rem; }
+.body-model-switch button { font-size: var(--model-switch-icon-size); min-width: var(--model-switch-target-size); min-height: var(--model-switch-target-size); }
 .muscle-map { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.muscle-map[data-body-sex='female'], html[data-body-sex='female'] .muscle-map[data-body-sex='male'] { display: none; }
+html[data-body-sex='female'] .muscle-map[data-body-sex='female'] { display: grid; }
 .muscle-map figure { margin: 0; text-align: center; }
 .muscle-map figcaption { font-size: 0.8rem; color: var(--muted); }
 .muscle-map svg { width: 100%; height: auto; max-height: 22rem; }
