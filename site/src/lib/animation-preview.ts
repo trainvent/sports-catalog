@@ -13,6 +13,7 @@ export const PUSH_UP_PREVIEW = {
   muscles: 'Muscles',
   threeD: '3D',
   credit: 'Model and motion: OpenGym3D',
+  creditName: 'OpenGym3D',
   creditUrl: 'https://github.com/AssiamahS/opengym3d',
   maxPixelRatio: 1.5,
   cameraFov: 40,

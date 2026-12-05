@@ -222,7 +222,8 @@ form textarea { min-height: 9rem; }
 
 .animation-view-switch { margin-bottom:0.65rem; }
 .animation-caption { margin:0 0 var(--tuner-control-gap); font-size:var(--animation-caption-size); }
-.animation-stage { height:var(--animation-stage-height); width:100%; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); }
+.animation-stage { position:relative; height:var(--animation-stage-height); width:100%; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); }
+.animation-credit { position:absolute; bottom:var(--animation-gap); right:var(--animation-gap); z-index:1; max-width:calc(100% - var(--animation-gap) * 2); padding:0.1rem var(--tuner-control-gap); border-radius:var(--radius); background:var(--surface); color:var(--muted); font-size:var(--animation-caption-size); }
 .animation-stage canvas { display:block; width:100%; height:100%; border-radius:inherit; touch-action:none; }
 .animation-controls { display:flex; flex-wrap:wrap; align-items:center; gap:var(--animation-gap); margin-top:var(--animation-gap); }
 .animation-controls input[type='range'] { width:0; flex:1; min-width:4rem; accent-color:var(--accent); }

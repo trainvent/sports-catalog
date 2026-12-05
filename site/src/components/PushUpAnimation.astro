@@ -3,7 +3,9 @@ import { PUSH_UP_PREVIEW as ui } from '../lib/animation-preview.ts';
 ---
 <section class="animation-preview" data-animation-preview lang="en" hidden>
   <p class="animation-caption">{ui.title}</p>
-  <div class="animation-stage" data-animation-stage></div>
+  <div class="animation-stage" data-animation-stage>
+    <a class="animation-credit" href={ui.creditUrl} aria-label={ui.credit} title={ui.credit}>{ui.creditName}</a>
+  </div>
   <p class="hint" data-animation-status role="status">{ui.loading}</p>
   <div class="animation-controls" data-animation-controls hidden>
     <button type="button" class="tuner-option" data-animation-play aria-pressed="false">{ui.play}</button>
@@ -11,7 +13,6 @@ import { PUSH_UP_PREVIEW as ui } from '../lib/animation-preview.ts';
     <button type="button" class="link-button" data-animation-reset>{ui.reset}</button>
   </div>
   <p class="hint">{ui.reference}</p>
-  <a class="hint" href={ui.creditUrl}>{ui.credit}</a>
 </section>
 <script>
   import { initAnimationPreview } from '../scripts/animation-preview.ts';
