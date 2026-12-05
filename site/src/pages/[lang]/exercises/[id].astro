@@ -6,6 +6,8 @@ import Sources from '../../../components/Sources.astro';
 import AltName from '../../../components/AltName.astro';
 import Name from '../../../components/Name.astro';
 import Text from '../../../components/Text.astro';
+import ExerciseTuner from '../../../components/ExerciseTuner.astro';
+import TunerPreview from '../../../components/TunerPreview.astro';
 import { API_BASE, LOCALES } from '../../../../../lib/config.ts';
 import { gripFacet } from '../../../../../lib/export/build.ts';
 import { forceFrom, resolveMetadata } from '../../../../../lib/model/resolve.ts';
@@ -21,6 +23,7 @@ const locale = Astro.params.lang as Locale;
 const data = await siteData();
 const exercise = data.exercises.get(Astro.params.id!)!;
 const variants = data.variantsByExercise.get(exercise.id) ?? [];
+const composition = exercise.status === 'active' ? data.catalog.compositions.find((definition) => definition.id === exercise.id) : undefined;
 const entry = data.index.find((e) => e.id === exercise.id)!;
 const aliases = localizedList(locale, exercise.aliases);
 const primary = entry.facets.primaryMuscles.filter((m) => m !== 'unknown');
@@ -54,6 +57,7 @@ const name = localized(locale, exercise.name)!.text;
         </dl>
       )}
 
+      {composition ? <ExerciseTuner definition={composition} data={data} locale={locale} /> : <>
       <h2>{t(locale, 'exercise.variants')}</h2>
       <div class="variant-list">
         {variants.map((v) => {
@@ -79,6 +83,7 @@ const name = localized(locale, exercise.name)!.text;
           );
         })}
       </div>
+      </>}
 
       {related.length > 0 && (
         <>
@@ -103,8 +108,8 @@ const name = localized(locale, exercise.name)!.text;
         <a class="button secondary" href={`${API_BASE}/exercises/${exercise.id}.json`}>{t(locale, 'exercise.json')}</a>
       </div>
     </article>
-    <aside class="stack">
-      <MuscleSummary locale={locale} data={data} primary={musclesKnown ? primary : 'unknown'} secondary={secondary} />
+    <aside class:list={['stack', { 'tuner-preview': composition !== undefined }]}>
+      {composition ? <TunerPreview locale={locale} data={data} /> : <MuscleSummary locale={locale} data={data} primary={musclesKnown ? primary : 'unknown'} secondary={secondary} />}
     </aside>
   </div>
 </Base>

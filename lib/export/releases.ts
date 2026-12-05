@@ -31,7 +31,7 @@ export async function releasedIds(dir = RELEASES_DIR): Promise<Record<string, Se
   const ids: Record<string, Set<string>> = {};
   for (const version of await listReleases(dir)) {
     const catalog = JSON.parse(await readFile(join(dir, version, 'catalog.json'), 'utf8')) as Record<string, unknown>;
-    for (const kind of ['exercises', 'variants', 'setups', 'equipment', 'composites']) {
+    for (const kind of ['exercises', 'variants', 'setups', 'equipment', 'composites', 'compositions']) {
       const records = catalog[kind];
       if (!Array.isArray(records)) continue;
       ids[kind] ??= new Set();

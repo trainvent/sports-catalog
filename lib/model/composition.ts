@@ -1,0 +1,168 @@
+import type { LocalizedText, ReviewStatus, SourceRef } from './types.ts';
+
+export const COMPOSITION_CATEGORIES = ['equipment', 'execution', 'range', 'grip', 'resistance', 'laterality', 'tempo'] as const;
+export type CompositionCategory = (typeof COMPOSITION_CATEGORIES)[number];
+export type Selection = string | number | null;
+export type Selections = Record<string, Selection>;
+
+export interface Condition {
+  tunerId: string;
+  values: string[];
+}
+
+export interface CompositionOption {
+  id: string;
+  name: LocalizedText;
+  equipmentIds?: string[];
+  requires?: Condition[];
+  explanation?: LocalizedText;
+}
+
+interface TunerBase {
+  id: string;
+  category: CompositionCategory;
+  name: LocalizedText;
+  when?: Condition[];
+}
+
+export interface ChoiceTuner extends TunerBase {
+  type: 'choice';
+  default: string | null;
+  options: CompositionOption[];
+}
+
+export interface DurationTuner extends TunerBase {
+  type: 'seconds';
+  default: null;
+}
+
+export type Tuner = ChoiceTuner | DurationTuner;
+
+export interface CompositionPreset {
+  variantId: string;
+  setupId: string;
+  selections: Record<string, string>;
+}
+
+export interface CompositionDefinition {
+  id: string;
+  reviewStatus: ReviewStatus;
+  sources: SourceRef[];
+  tuners: Tuner[];
+  presets: CompositionPreset[];
+}
+
+/** Stable translation targets for nested tuner names and option explanations. */
+export function compositionTexts(definition: CompositionDefinition): { id: string; name: LocalizedText; description?: LocalizedText }[] {
+  return definition.tuners.flatMap((tuner) => [
+    { id: `${definition.id}/${tuner.id}`, name: tuner.name },
+    ...(tuner.type === 'choice' ? tuner.options.map((option) => ({ id: `${definition.id}/${tuner.id}/${option.id}`, name: option.name, description: option.explanation })) : []),
+  ]);
+}
+
+export interface ConfigurationProblem {
+  tunerId: string;
+  kind: 'missing' | 'invalid' | 'incompatible';
+  explanation?: LocalizedText;
+}
+
+export interface Configuration {
+  selections: Selections;
+  activeTuners: Tuner[];
+  problems: ConfigurationProblem[];
+  complete: boolean;
+  permitted: boolean;
+  evidence: CompositionPreset[];
+  key: string;
+}
+
+const matches = (conditions: Condition[] | undefined, selections: Selections) =>
+  (conditions ?? []).every((condition) => typeof selections[condition.tunerId] === 'string' && condition.values.includes(selections[condition.tunerId] as string));
+
+export function defaultSelections(definition: CompositionDefinition): Selections {
+  return Object.fromEntries(definition.tuners.map((tuner) => [tuner.id, tuner.default]));
+}
+
+/** Missing preset fields stay unclassified; they never inherit the page defaults. */
+export function presetSelections(definition: CompositionDefinition, preset: CompositionPreset): Selections {
+  return Object.fromEntries(definition.tuners.map((tuner) => [tuner.id, preset.selections[tuner.id] ?? null]));
+}
+
+export function optionAvailable(option: CompositionOption, selections: Selections): boolean {
+  return matches(option.requires, selections);
+}
+
+export function configurationQuery(definition: CompositionDefinition, selections: Selections): string {
+  const query = new URLSearchParams();
+  const resolved = resolveActiveSelections(definition, selections);
+  for (const id of Object.keys(resolved.selections).sort()) {
+    const value = resolved.selections[id];
+    if (value !== null && value !== undefined) query.set(id, String(value));
+  }
+  return query.toString();
+}
+
+export function readSelections(definition: CompositionDefinition, query: URLSearchParams): Selections {
+  const supplied = definition.tuners.some((tuner) => query.has(tuner.id));
+  if (!supplied) return defaultSelections(definition);
+  return Object.fromEntries(definition.tuners.map((tuner) => {
+    const raw = query.get(tuner.id);
+    if (raw === null || raw.trim() === '') return [tuner.id, null];
+    return [tuner.id, tuner.type === 'seconds' ? Number(raw) : raw];
+  }));
+}
+
+function resolveActiveSelections(definition: CompositionDefinition, input: Selections) {
+  const selections: Selections = {};
+  const tunersById = new Map(definition.tuners.map((tuner) => [tuner.id, tuner]));
+  const active = new Map<string, boolean>();
+  const visiting = new Set<string>();
+  const isActive = (tuner: Tuner): boolean => {
+    if (active.has(tuner.id)) return active.get(tuner.id)!;
+    if (visiting.has(tuner.id)) return false;
+    visiting.add(tuner.id);
+    const enabled = (tuner.when ?? []).every((condition) => {
+      const dependency = tunersById.get(condition.tunerId);
+      const value = input[condition.tunerId];
+      return dependency !== undefined && isActive(dependency) && typeof value === 'string' && condition.values.includes(value);
+    });
+    visiting.delete(tuner.id);
+    active.set(tuner.id, enabled);
+    return enabled;
+  };
+  const activeTuners = definition.tuners.filter(isActive);
+  for (const tuner of activeTuners) selections[tuner.id] = input[tuner.id] ?? null;
+  return { selections, activeTuners };
+}
+
+/** Configuration permission and exact evidence are separate; unknown facts are never borrowed. */
+export function resolveConfiguration(definition: CompositionDefinition, input: Selections): Configuration {
+  const { selections, activeTuners } = resolveActiveSelections(definition, input);
+  const problems: ConfigurationProblem[] = [];
+  for (const tuner of activeTuners) {
+    const value = selections[tuner.id];
+    if (tuner.type === 'seconds') {
+      if (value !== null && (typeof value !== 'number' || !Number.isFinite(value) || value <= 0)) problems.push({ tunerId: tuner.id, kind: 'invalid' });
+      continue;
+    }
+    if (value === null) {
+      problems.push({ tunerId: tuner.id, kind: 'missing' });
+      continue;
+    }
+    const option = tuner.options.find((option) => option.id === value);
+    if (!option) problems.push({ tunerId: tuner.id, kind: 'invalid' });
+    else if ((option.requires ?? []).some((condition) => {
+      const dependency = selections[condition.tunerId];
+      return dependency !== null && (typeof dependency !== 'string' || !condition.values.includes(dependency));
+    })) problems.push({ tunerId: tuner.id, kind: 'incompatible', explanation: option.explanation });
+  }
+  const complete = !problems.some((problem) => problem.kind === 'missing');
+  const permitted = problems.length === 0;
+  const hasTempo = activeTuners.some((tuner) => tuner.type === 'seconds' && selections[tuner.id] !== null);
+  const evidence = !permitted || hasTempo ? [] : definition.presets.filter((preset) => activeTuners.every((tuner) =>
+    tuner.type === 'seconds' || preset.selections[tuner.id] === selections[tuner.id],
+  ));
+  const query = new URLSearchParams();
+  for (const id of Object.keys(selections).sort()) if (selections[id] !== null) query.set(id, String(selections[id]));
+  return { selections, activeTuners, problems, complete, permitted, evidence, key: `${definition.id}?${query}` };
+}

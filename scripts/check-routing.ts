@@ -54,7 +54,7 @@ async function cases(dist: string): Promise<Case[]> {
   const release = await firstRelease(join(dist, 'api/v1/releases'));
   const missing = `${API_BASE}/exercises/does-not-exist.json`;
   const list: Case[] = [];
-  for (const path of [index, entry]) {
+  for (const path of [index, entry, `${API_BASE}/compositions.json`]) {
     list.push(
       { name: `GET ${path}`, method: 'GET', path, expect: { status: 200, worker: false, contentType: json, cache: CACHE_CURRENT, cors: true } },
       { name: `HEAD ${path}`, method: 'HEAD', path, expect: { status: 200, worker: false, contentType: json, cache: CACHE_CURRENT, cors: true } },

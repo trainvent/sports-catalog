@@ -17,6 +17,37 @@ A defined performance of an exercise combining a movement variant with an
 equipment/resistance setup, such as a strict muscle-up on unassisted rings.
 _Avoid_: A separate base exercise for every apparatus, arbitrary combinations.
 
+**Variant category**:
+A property through which an exercise can vary, with exercise-specific options
+and constraints. The category groups are equipment, execution, range, grip,
+resistance device, laterality and tempo.
+_Avoid_: A list of complete named variants.
+
+**Laterality**:
+Whether a movement uses both working limbs together (bilateral) or one working
+limb (unilateral), where applicable to the exercise.
+_Avoid_: Grip, alternating repetition order, repetition count convention.
+
+**Tempo**:
+The requested duration of a movement's concentric and eccentric phases, where
+applicable. Either duration can remain unspecified.
+_Avoid_: Muscle tension versus release, a universal timing default.
+
+**Exercise configuration**:
+An exercise with selected values for its applicable variant categories.
+A permitted configuration can exist before its specific details are reviewed.
+_Avoid_: Assuming that every combination is permitted or that missing details are known.
+
+**Exercise tuner**:
+A control for choosing one property of an exercise configuration. Several tuners
+can describe independent aspects within a variant category.
+_Avoid_: A filter that can only find premade variants.
+
+**Variant preset**:
+A named configuration that can populate the exercise tuners. A preset's
+existence or absence does not define all permitted configurations.
+_Avoid_: A requirement to enumerate every combination in advance.
+
 **Movement variant**:
 An exercise with defined execution, range and grip. Different equipment/resistance
 setups can be compatible without producing equivalent performances.
@@ -26,7 +57,7 @@ _Avoid_: A session weight, a complete equipment setup.
 A reusable choice of apparatus and resistance device with its assisting or
 resisting effect, independent of the amount used in a session. It may combine
 several pieces of equipment; its name is generated from them.
-_Avoid_: A sixth variant category, a new exercise family.
+_Avoid_: A variant category, a new exercise family.
 
 **Execution**:
 The defined movement technique, such as strict or kipping.

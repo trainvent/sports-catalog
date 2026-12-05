@@ -72,9 +72,12 @@ empty equipment list. Session-specific band placement, box height, assistance
 amount or added kilograms remain setup/load records in the consuming application.
 Merely doing fewer repetitions does not define a different variant.
 
-### Five variant categories
+### Seven variant categories
 
-Expose exactly **five variant categories**. Their ownership follows option C:
+Expose exactly **seven variant categories**. Laterality and Tempo were added by
+user decision on 2026-12-05; their stored representation is part of the pending
+[composition-model migration](exercise-tuners.md). The first five retain their
+existing ownership until that migration:
 
 | Category | Examples | Stored on |
 | --- | --- | --- |
@@ -83,6 +86,8 @@ Expose exactly **five variant categories**. Their ownership follows option C:
 | Range | Standard pull-up; chest-to-bar | Movement variant |
 | Grip | Underhand; neutral; overhand | Movement variant |
 | Resistance device | None; band; weighted vest; dip belt; machine counterweight | Reusable setup profile, including assisting/resisting effect |
+| Laterality | Bilateral; unilateral | Exercise configuration (planned; migration pending) |
+| Tempo | Concentric and eccentric duration in seconds; either can be unspecified | Exercise configuration (planned; migration pending) |
 
 Use **Equipment**, rather than Setup, for the first group. Setup retains its
 session-specific meaning: band placement, box height, grip width where relevant
@@ -101,7 +106,7 @@ description and review its representation before assigning a scalar.
 
 Resistance device identifies the method and its assisting/resisting effect,
 separately from its session-specific amount. Effect is a property of the device
-selection, **not a sixth category**. No device means neither added resistance
+selection, **not another category**. No device means neither added resistance
 nor assistance. Reference reusable equipment
 records for a band, vest, belt or machine, rather than duplicating their definitions.
 An assisted-machine pull-up remains in the Pull-up exercise family, with a
@@ -223,7 +228,7 @@ meaning none. Source category alone does not establish a measurement unit.
 The representation must validate with these unknowns and still appear in search,
 indexes and full exports with its review status. Consumer calculations requiring
 missing fields remain unavailable. Deduplicate setup definitions only where
-equivalence is explicit; never fabricate the complete five-category combination.
+equivalence is explicit; never fabricate a complete configuration.
 
 Keep raw `sourceForce` when present. Do not turn upstream pull/push into numeric
 balance 0/1: those labels do not establish an entirely one-sided curated ratio.

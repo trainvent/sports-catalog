@@ -1,0 +1,143 @@
+# Composable exercise tuners
+
+Work in progress, 2026-12-05. The production resolver, export and interface now
+cover muscle-up and push-up. The remaining families still need classified
+composition definitions.
+
+## Confirmed direction
+
+The user expected exercises to be composed through variant categories rather
+than selected from premade variant cards. Confirmed in chat:
+
+- Show all applicable tuners together, rather than a guided sequence.
+- Permit compositions satisfying the exercise's rules even without a reviewed
+  catalogue record. Unverified details remain unknown.
+- Add **Laterality** as the sixth variant category, independent of Execution.
+  Bilateral and unilateral describe working-limb use; alternating repetitions
+  remain an execution choice.
+- Add **Tempo** as the seventh category, with its own icon and separate
+  concentric/eccentric durations in seconds. Leave either duration unspecified
+  until selected; do not make 1 second / 2 seconds a universal default.
+- Keep the controls compact. Put optional presets below the tuners; selecting
+  one fills those same controls. Remove scenario walkthroughs and their step
+  buttons from the result.
+- Give each of the seven categories a small, consistent icon beside its name.
+- Push-up equipment includes Floor, Bench and **Push-up handles** (push-up bars).
+
+## What exists
+
+[The spec](spec.md#seven-variant-categories) originally named five category groups:
+Equipment, Execution, Range, Grip and Resistance device; it now adds Laterality
+and Tempo.
+The implementation
+stores execution/range/grip on a complete movement variant and compatible
+equipment/resistance setups beneath it. The page lists those variants.
+
+Consequently, a dropdown over current variants would still only select premade
+combinations. Some family merges also left defining choices in prose:
+`bench-press-incline` combines sources including a neutral-grip dumbbell press,
+but its structured grip is unknown. `push-up-one-arm` describes one arm in text,
+while execution and count basis are unknown. Recover these distinctions from
+the pinned source records before migrating them; names alone are insufficient.
+
+Sources: `data/variants/bench-press-incline.json`,
+`data/variants/push-up-one-arm.json`, `lib/model/types.ts`,
+`lib/model/resolve.ts`, `site/src/pages/[lang]/exercises/[id].astro`.
+
+## Proposed model
+
+An exercise declares applicable tuners, their options and explicit constraints.
+The selected option values form an exercise configuration. Named variants act
+as presets and evidence for configurations, rather than an exhaustive allowlist.
+
+Use seven category groups: Equipment, Execution, Range, Grip, Resistance device,
+**Laterality** and **Tempo**, with independent sub-tuners where needed. Execution can
+contain technique and body angle; Laterality contains bilateral/unilateral
+limb use; Grip can contain orientation, width and grip method. These are
+proposed classifications, to verify with the prototype before migration.
+Do not force one-arm, incline and explosive technique into a single exclusive
+Execution choice. Laterality is separate from the convention used to count
+repetitions. Exercise-specific tuners should not require empty controls
+on every other exercise.
+
+Tempo contains separate concentric/eccentric durations. A movement preset with
+no timing prescription leaves them unspecified. Existing reviewed examples do
+not establish reviewed instructions or difficulty for newly timed combinations.
+
+Rules govern combinations of selections, including dependencies involving more
+than two choices. Absence of a contradictory rule is insufficient: each option
+must be declared applicable to that exercise, and any required compatibility
+scope must be covered. Unknown source classifications are not wildcards.
+
+Selection rules and evidence are separate:
+
+- A conflicting selection explains the conflict and retains the user's other
+  choices; never silently replace grip or execution when apparatus changes.
+- A permitted configuration without exact evidence remains selectable.
+- Unknown instructions, muscles, difficulty and coefficients stay unknown.
+- Exact configuration evidence can supply specific details. Broader facts apply
+  only when their stated scope covers the configuration, not merely because a
+  similar preset exists. Do not copy bar instructions to rings or compose
+  difficulty by adding arbitrary option scores.
+- Review status belongs to facts and rules as well as presets; selecting a
+  reviewed option does not approve every combination containing it.
+
+Use one pure resolver for the website and offline consumers: given an exercise
+and selections, return available choices, any conflicts and facts with their
+provenance. Do not implement different combination logic in each interface.
+
+## Migration after model approval
+
+1. Validate the composition model with muscle-up and push-up, including new
+   combinations, equipment-dependent grip, and independent arm/angle choices.
+2. Specify and approve the new stored format, configuration identity and public
+   export. Keep session weight separate from catalogue configuration identity.
+3. Implement and verify the shared resolver and rule validation.
+4. Recover each family's choices from source records; flag ambiguous mappings.
+   Preserve source wording and configuration-specific instructions separately.
+5. Map old IDs to their exact configurations where known. Retain every published
+   ID, snapshot and historical reference. Do not reinterpret past results or
+   guess mappings for records with unknown fields.
+6. Replace variant cards with tuners and the selected configuration's details.
+   Existing named variants remain usable as optional starting presets.
+
+## Prototype
+
+Open [exercise-tuner-prototype.html](prototypes/exercise-tuner-prototype.html)
+directly in a browser. It uses in-memory illustrative rules and fixtures only;
+its newly composed combinations are not catalogue approvals. It asks whether
+the selection model works before storage, exports or live pages are changed.
+
+## Implemented for the first two exercises
+
+- `data/compositions/` stores explicit tuner definitions and preset mappings,
+  validated by `schemas/composition.schema.json` and reference checks.
+- `lib/model/composition.ts` resolves permission independently of exact evidence,
+  retaining partial source classifications and excluding inactive selections.
+- Real exercise pages use compact tuner rows and presets, share their selections
+  through the URL, and retain the body preview on the right. The existing sex
+  switch continues to work; source highlights clear for unverified combinations.
+- Push-up handles are an equipment record and appear in equipment filters and
+  exports. Raised-foot push-ups can separately select a bench or exercise ball.
+- The additive schema is 1.1.0; the next data version is 0.3.0, still unreleased.
+  Existing IDs, variant/setup references and release snapshots remain intact.
+- Nested tuner names and explanations participate in German review. English
+  remains the fallback until the user approves those translations.
+
+Before enabling another family, recover its axes from the pinned source
+records, preserve unclassified values, and review its compatibility rules.
+In particular, bench-press grip distinctions mentioned above are not repaired
+by this first implementation.
+
+Verified: 46 Node tests, 24 Worker tests, the production build, release integrity
+and routing (including the compositions endpoint). Browser checks cover
+independent choices, preserved conflicts, unknown metadata, presets, partial
+source classifications, tempo, shareable URLs, language and body-model
+preferences, the right-side preview and mobile overflow.
+
+## Future animation
+
+[GitHub task #1](https://github.com/trainvent/sports-catalog/issues/1) records
+the future 3D model that performs the configured exercise. The preview should
+follow tuner selections and the selected body model, with explicit support
+coverage rather than silently showing a different movement.

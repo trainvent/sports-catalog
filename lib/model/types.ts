@@ -1,4 +1,5 @@
 import type { Locale } from '../config.ts';
+import type { CompositionDefinition } from './composition.ts';
 
 export type LocalizedText = { en: string } & Partial<Record<Locale, string>>;
 export type LocalizedList = { en: string[] } & Partial<Record<Locale, string[]>>;
@@ -227,6 +228,7 @@ export interface SportsMapping {
 }
 
 export interface Catalog {
+  compositions: CompositionDefinition[];
   exercises: Exercise[];
   variants: Variant[];
   setups: Setup[];

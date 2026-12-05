@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "push-up-handles",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Push-up handles"
+  },
+  "description": {
+    "en": "A pair of low handles placed on the floor for push-ups."
+  },
+  "sources": []
+}

@@ -1,0 +1,74 @@
+---
+import { COMPOSITION_CATEGORIES, defaultSelections, resolveConfiguration, type CompositionDefinition } from '../../../lib/model/composition.ts';
+import type { SiteData } from '../lib/catalog.ts';
+import { localized, type Locale } from '../lib/i18n.ts';
+import { tunerData } from '../lib/tuner-data.ts';
+import { TEMPO_INPUT, TUNER_ICONS, TUNER_UI } from '../lib/tuner-ui.ts';
+
+interface Props { definition: CompositionDefinition; data: SiteData; locale: Locale }
+const { definition, data, locale } = Astro.props;
+const payload = tunerData(data, definition, locale);
+const defaults = defaultSelections(definition);
+const initial = resolveConfiguration(definition, defaults);
+const text = (value: Parameters<typeof localized>[1]) => localized(locale, value)!;
+const serialized = JSON.stringify(payload).replaceAll('<', '\u003c');
+---
+<section class="exercise-tuner" data-exercise-tuner>
+  <script type="application/json" data-tuner-data set:html={serialized} />
+  <div class="tuner-controls">
+    {COMPOSITION_CATEGORIES.map((category) => {
+      const tuners = definition.tuners.filter((tuner) => tuner.category === category);
+      if (!tuners.length) return null;
+      const label = text(payload.categories[category]);
+      return <section class="tuner-row" data-tuner-category={category}>
+        <h2 class="tuner-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" set:html={TUNER_ICONS[category]} />
+          <span lang={label.lang}>{label.text}</span>
+        </h2>
+        <div class:list={['tuner-fields', { 'tuner-tempo': category === 'tempo' }]}>
+          {tuners.map((tuner) => {
+            const name = text(tuner.name);
+            return <fieldset class:list={['tuner-field', { 'tuner-single': initial.activeTuners.filter((active) => active.category === category).length === 1 || tuner.type === 'seconds' }]} data-tuner={tuner.id} hidden={!initial.activeTuners.some((active) => active.id === tuner.id)}>
+              <legend lang={name.lang}>{name.text}</legend>
+              {tuner.type === 'seconds'
+                ? <label class="tuner-duration"><span lang={name.lang}>{name.text}</span><input type="number" name={tuner.id} min={TEMPO_INPUT.min} step={TEMPO_INPUT.step} placeholder={TEMPO_INPUT.placeholder} aria-label={`${name.text} (${TUNER_UI.seconds.en})`} /><span>{TUNER_UI.seconds.en}</span></label>
+                : <div class="tuner-options">
+                    {tuner.options.map((option) => {
+                      const optionName = text(option.name);
+                      return <button type="button" class="tuner-option" data-option={option.id} aria-pressed={String(defaults[tuner.id] === option.id)} lang={optionName.lang}>{optionName.text}</button>;
+                    })}
+                  </div>}
+            </fieldset>;
+          })}
+        </div>
+      </section>;
+    })}
+  </div>
+  <section class="tuner-row tuner-presets">
+    <h2 class="tuner-label" lang="en">{TUNER_UI.presets.en}</h2>
+    <div class="tuner-options">
+      {definition.presets.map((preset, index) => {
+        const facts = payload.facts[`${preset.variantId}|${preset.setupId}`]!;
+        const first = definition.presets.find((candidate) => candidate.variantId === preset.variantId)!;
+        const qualifiers = preset === first ? [] : definition.tuners.flatMap((tuner) => {
+          if (tuner.type !== 'choice' || preset.selections[tuner.id] === first.selections[tuner.id]) return [];
+          const option = tuner.options.find((option) => option.id === preset.selections[tuner.id]);
+          return option ? [option.name] : [];
+        });
+        return <button type="button" class="tuner-option" data-preset={index} aria-pressed="false" title={text(facts.setup).text}><span lang={text(facts.name).lang}>{text(facts.name).text}</span>{qualifiers.map((qualifier) => <span class="tuner-preset-setup" lang={text(qualifier).lang}> · {text(qualifier).text}</span>)}</button>;
+      })}
+    </div>
+  </section>
+  <section class="tuner-result" aria-live="polite" aria-atomic="true">
+    <h2 data-tuner-result-title>{text(payload.exerciseName).text}</h2>
+    <p data-tuner-problem hidden></p>
+    <p class="muted" data-tuner-status></p>
+    <ol data-tuner-instructions hidden></ol>
+    <a data-tuner-source hidden lang="en">{TUNER_UI.source.en}</a>
+  </section>
+  <noscript><p class="notice" lang="en">{TUNER_UI.enable.en}</p></noscript>
+</section>
+<script>
+  import { initExerciseTuners } from '../scripts/exercise-tuner.ts';
+  initExerciseTuners();
+</script>

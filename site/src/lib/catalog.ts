@@ -51,7 +51,8 @@ async function build(): Promise<SiteData> {
   const variantsByExercise = group(catalog.variants.map((v) => [v.exerciseId, v]));
   const variantsBySetup = group(catalog.variants.flatMap((v) => v.setups.map((p) => [p.setupId, v] as [string, Variant])));
   const setupsByEquipment = group(catalog.setups.flatMap((s) => (Array.isArray(s.equipment) ? s.equipment.map((e) => [e, s] as [string, Setup]) : [])));
-  const index = catalog.exercises.map((e) => indexEntry(e, variantsByExercise.get(e.id) ?? [], setups));
+  const compositions = new Map(catalog.compositions.map((definition) => [definition.id, definition]));
+  const index = catalog.exercises.map((e) => indexEntry(e, variantsByExercise.get(e.id) ?? [], setups, compositions.get(e.id)));
   const assumptions = new Map(resolveAssumptions(catalog).map((a) => [`${a.variantId}|${a.setupId}`, a]));
   const v = catalog.vocabulary;
   const terms = new Map<string, Term>([...v.executions, ...v.ranges, ...v.tags, ...v.muscles, ...v.regions].map((term) => [term.id, term]));

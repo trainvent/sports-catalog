@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { setupName } from './setup-name.ts';
+import type { CompositionDefinition } from './composition.ts';
 import type {
   Catalog,
   Composite,
@@ -87,12 +88,13 @@ export function provisionalIds(prefix: string, sourceIds: string[]): Map<string,
 }
 
 export async function loadCatalog(dataDir = DATA_DIR): Promise<Catalog> {
-  const [exercises, variants, setups, equipment, composites] = await Promise.all([
+  const [exercises, variants, setups, equipment, composites, compositions] = await Promise.all([
     readRecords<Exercise>(join(dataDir, 'exercises')),
     readRecords<Variant>(join(dataDir, 'variants')),
     readRecords<Setup>(join(dataDir, 'setups')),
     readRecords<Equipment>(join(dataDir, 'equipment')),
     readRecords<Composite>(join(dataDir, 'composites')),
+    readRecords<CompositionDefinition>(join(dataDir, 'compositions')),
   ]);
   const vocabulary = stripSchema(await readJson<Vocabulary>(join(dataDir, 'vocabulary/vocabulary.json')));
   const assumptions = stripSchema(await readJson<SportsAssumptions>(join(dataDir, 'sports-assumptions/assumptions.json')));
@@ -111,6 +113,7 @@ export async function loadCatalog(dataDir = DATA_DIR): Promise<Catalog> {
   const refinements = (await readJson<{ entries: SourceOverride[] }>(join(upstreamDir, 'overrides.json'))).entries;
 
   const catalog: Catalog = {
+    compositions,
     exercises,
     variants,
     setups,

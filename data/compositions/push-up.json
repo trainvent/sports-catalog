@@ -1,0 +1,635 @@
+{
+  "$schema": "../../schemas/composition.schema.json",
+  "id": "push-up",
+  "reviewStatus": "unreviewed",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Push-Ups_-_Close_Triceps_Position",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into push-up-close (family plan drafted while the user was away); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Close-Grip_Push-Up_off_of_a_Dumbbell",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into push-up-close (family plan drafted while the user was away); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Decline_Push-Up",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into push-up-decline (family plan drafted while the user was away); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Push-Ups_With_Feet_Elevated",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into push-up-decline (family plan drafted while the user was away); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Push-Ups_With_Feet_On_An_Exercise_Ball",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into push-up-decline (family plan drafted while the user was away); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Incline_Push-Up_Close-Grip",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into push-up-incline-close (family plan drafted while the user was away); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Incline_Push-Up_Reverse_Grip",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into push-up-incline-reverse-grip (family plan drafted while the user was away); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Incline_Push-Up_Wide",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into push-up-incline-wide (family plan drafted while the user was away); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Incline_Push-Up",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into push-up-incline (family plan drafted while the user was away); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Incline_Push-Up_Medium",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into push-up-incline (family plan drafted while the user was away); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Single-Arm_Push-Up",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into push-up-one-arm (family plan drafted while the user was away); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Plyo_Push-up",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into push-up-plyometric (family plan drafted while the user was away); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Plyo_Kettlebell_Pushups",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into push-up-plyometric (family plan drafted while the user was away); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Push-Up_Wide",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into push-up-wide (family plan drafted while the user was away); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Pushups",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into push-up (family plan drafted while the user was away); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Suspended_Push-Up",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into push-up (family plan drafted while the user was away); awaiting review."
+    }
+  ],
+  "tuners": [
+    {
+      "id": "equipment",
+      "category": "equipment",
+      "name": {
+        "en": "Hand support"
+      },
+      "type": "choice",
+      "default": "floor",
+      "options": [
+        {
+          "id": "floor",
+          "name": {
+            "en": "Floor"
+          }
+        },
+        {
+          "id": "bench",
+          "name": {
+            "en": "Bench"
+          },
+          "equipmentIds": [
+            "weight-bench"
+          ]
+        },
+        {
+          "id": "handles",
+          "name": {
+            "en": "Push-up handles"
+          },
+          "equipmentIds": [
+            "push-up-handles"
+          ]
+        },
+        {
+          "id": "bar",
+          "name": {
+            "en": "Straight bar"
+          },
+          "equipmentIds": [
+            "straight-bar"
+          ]
+        },
+        {
+          "id": "suspension",
+          "name": {
+            "en": "Suspension trainer"
+          },
+          "equipmentIds": [
+            "suspension-trainer"
+          ]
+        },
+        {
+          "id": "kettlebells",
+          "name": {
+            "en": "Kettlebells"
+          },
+          "equipmentIds": [
+            "kettlebell"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "foot-support",
+      "category": "equipment",
+      "name": {
+        "en": "Foot support"
+      },
+      "type": "choice",
+      "default": "bench",
+      "options": [
+        {
+          "id": "bench",
+          "name": {
+            "en": "Bench"
+          },
+          "equipmentIds": [
+            "weight-bench"
+          ]
+        },
+        {
+          "id": "ball",
+          "name": {
+            "en": "Exercise ball"
+          },
+          "equipmentIds": [
+            "exercise-ball"
+          ]
+        }
+      ],
+      "when": [
+        {
+          "tunerId": "angle",
+          "values": [
+            "feet-elevated"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "execution",
+      "category": "execution",
+      "name": {
+        "en": "Technique"
+      },
+      "type": "choice",
+      "default": "controlled",
+      "options": [
+        {
+          "id": "controlled",
+          "name": {
+            "en": "Controlled"
+          }
+        },
+        {
+          "id": "explosive",
+          "name": {
+            "en": "Explosive"
+          }
+        }
+      ]
+    },
+    {
+      "id": "angle",
+      "category": "execution",
+      "name": {
+        "en": "Body angle"
+      },
+      "type": "choice",
+      "default": "level",
+      "options": [
+        {
+          "id": "level",
+          "name": {
+            "en": "Level"
+          },
+          "requires": [
+            {
+              "tunerId": "equipment",
+              "values": [
+                "floor",
+                "handles",
+                "suspension",
+                "kettlebells"
+              ]
+            }
+          ],
+          "explanation": {
+            "en": "Choose floor, handles or another low hand support for a level push-up."
+          }
+        },
+        {
+          "id": "hands-elevated",
+          "name": {
+            "en": "Hands elevated"
+          },
+          "requires": [
+            {
+              "tunerId": "equipment",
+              "values": [
+                "bench",
+                "bar",
+                "handles",
+                "suspension"
+              ]
+            }
+          ],
+          "explanation": {
+            "en": "Choose a raised hand support."
+          }
+        },
+        {
+          "id": "feet-elevated",
+          "name": {
+            "en": "Feet elevated"
+          }
+        }
+      ]
+    },
+    {
+      "id": "range",
+      "category": "range",
+      "name": {
+        "en": "Movement"
+      },
+      "type": "choice",
+      "default": "standard",
+      "options": [
+        {
+          "id": "standard",
+          "name": {
+            "en": "Standard push-up"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hand-spacing",
+      "category": "grip",
+      "name": {
+        "en": "Hand spacing"
+      },
+      "type": "choice",
+      "default": "shoulder-width",
+      "options": [
+        {
+          "id": "narrow",
+          "name": {
+            "en": "Narrow"
+          }
+        },
+        {
+          "id": "shoulder-width",
+          "name": {
+            "en": "Shoulder width"
+          }
+        },
+        {
+          "id": "wide",
+          "name": {
+            "en": "Wide"
+          }
+        }
+      ],
+      "when": [
+        {
+          "tunerId": "laterality",
+          "values": [
+            "bilateral"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hand-direction",
+      "category": "grip",
+      "name": {
+        "en": "Hand direction"
+      },
+      "type": "choice",
+      "default": "forward",
+      "options": [
+        {
+          "id": "forward",
+          "name": {
+            "en": "Forward"
+          }
+        },
+        {
+          "id": "underhand",
+          "name": {
+            "en": "Underhand on bar"
+          },
+          "requires": [
+            {
+              "tunerId": "equipment",
+              "values": [
+                "bar"
+              ]
+            }
+          ],
+          "explanation": {
+            "en": "The underhand grip requires a straight bar."
+          }
+        }
+      ]
+    },
+    {
+      "id": "resistance",
+      "category": "resistance",
+      "name": {
+        "en": "Resistance"
+      },
+      "type": "choice",
+      "default": "none",
+      "options": [
+        {
+          "id": "none",
+          "name": {
+            "en": "None"
+          }
+        },
+        {
+          "id": "weighted-vest",
+          "name": {
+            "en": "Weighted vest"
+          },
+          "equipmentIds": [
+            "weighted-vest"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "laterality",
+      "category": "laterality",
+      "name": {
+        "en": "Arm use"
+      },
+      "type": "choice",
+      "default": "bilateral",
+      "options": [
+        {
+          "id": "bilateral",
+          "name": {
+            "en": "Bilateral"
+          }
+        },
+        {
+          "id": "unilateral",
+          "name": {
+            "en": "Unilateral"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tempo-concentric",
+      "category": "tempo",
+      "name": {
+        "en": "Concentric"
+      },
+      "type": "seconds",
+      "default": null
+    },
+    {
+      "id": "tempo-eccentric",
+      "category": "tempo",
+      "name": {
+        "en": "Eccentric"
+      },
+      "type": "seconds",
+      "default": null
+    }
+  ],
+  "presets": [
+    {
+      "variantId": "push-up-close",
+      "setupId": "source-body-only",
+      "selections": {
+        "execution": "controlled",
+        "angle": "level",
+        "range": "standard",
+        "hand-direction": "forward",
+        "laterality": "bilateral",
+        "hand-spacing": "narrow",
+        "equipment": "floor",
+        "resistance": "none"
+      }
+    },
+    {
+      "variantId": "push-up-decline",
+      "setupId": "weight-bench",
+      "selections": {
+        "execution": "controlled",
+        "angle": "feet-elevated",
+        "range": "standard",
+        "hand-direction": "forward",
+        "laterality": "bilateral",
+        "hand-spacing": "shoulder-width",
+        "equipment": "floor",
+        "foot-support": "bench",
+        "resistance": "none"
+      }
+    },
+    {
+      "variantId": "push-up-decline",
+      "setupId": "source-body-only",
+      "selections": {
+        "execution": "controlled",
+        "angle": "feet-elevated",
+        "range": "standard",
+        "hand-direction": "forward",
+        "laterality": "bilateral",
+        "hand-spacing": "shoulder-width",
+        "equipment": "floor",
+        "resistance": "none"
+      }
+    },
+    {
+      "variantId": "push-up-decline",
+      "setupId": "source-exercise-ball",
+      "selections": {
+        "execution": "controlled",
+        "angle": "feet-elevated",
+        "range": "standard",
+        "hand-direction": "forward",
+        "laterality": "bilateral",
+        "hand-spacing": "shoulder-width",
+        "equipment": "floor",
+        "foot-support": "ball",
+        "resistance": "none"
+      }
+    },
+    {
+      "variantId": "push-up-incline-close",
+      "setupId": "source-body-only",
+      "selections": {
+        "execution": "controlled",
+        "angle": "hands-elevated",
+        "range": "standard",
+        "hand-direction": "forward",
+        "laterality": "bilateral",
+        "hand-spacing": "narrow",
+        "resistance": "none"
+      }
+    },
+    {
+      "variantId": "push-up-incline-reverse-grip",
+      "setupId": "source-body-only",
+      "selections": {
+        "execution": "controlled",
+        "angle": "hands-elevated",
+        "range": "standard",
+        "hand-direction": "underhand",
+        "laterality": "bilateral",
+        "hand-spacing": "shoulder-width",
+        "equipment": "bar",
+        "resistance": "none"
+      }
+    },
+    {
+      "variantId": "push-up-incline-wide",
+      "setupId": "source-body-only",
+      "selections": {
+        "execution": "controlled",
+        "angle": "hands-elevated",
+        "range": "standard",
+        "hand-direction": "forward",
+        "laterality": "bilateral",
+        "hand-spacing": "wide",
+        "resistance": "none"
+      }
+    },
+    {
+      "variantId": "push-up-incline",
+      "setupId": "source-body-only",
+      "selections": {
+        "execution": "controlled",
+        "angle": "hands-elevated",
+        "range": "standard",
+        "hand-direction": "forward",
+        "laterality": "bilateral",
+        "hand-spacing": "shoulder-width",
+        "resistance": "none"
+      }
+    },
+    {
+      "variantId": "push-up-one-arm",
+      "setupId": "source-body-only",
+      "selections": {
+        "execution": "controlled",
+        "angle": "level",
+        "range": "standard",
+        "hand-direction": "forward",
+        "laterality": "unilateral",
+        "equipment": "floor",
+        "resistance": "none"
+      }
+    },
+    {
+      "variantId": "push-up-plyometric",
+      "setupId": "source-body-only",
+      "selections": {
+        "execution": "explosive",
+        "angle": "level",
+        "range": "standard",
+        "hand-direction": "forward",
+        "laterality": "bilateral",
+        "hand-spacing": "shoulder-width",
+        "equipment": "floor",
+        "resistance": "none"
+      }
+    },
+    {
+      "variantId": "push-up-plyometric",
+      "setupId": "source-kettlebells",
+      "selections": {
+        "execution": "explosive",
+        "angle": "level",
+        "range": "standard",
+        "hand-direction": "forward",
+        "laterality": "bilateral",
+        "hand-spacing": "shoulder-width",
+        "equipment": "kettlebells",
+        "resistance": "none"
+      }
+    },
+    {
+      "variantId": "push-up-wide",
+      "setupId": "source-body-only",
+      "selections": {
+        "execution": "controlled",
+        "angle": "level",
+        "range": "standard",
+        "hand-direction": "forward",
+        "laterality": "bilateral",
+        "hand-spacing": "wide",
+        "equipment": "floor",
+        "resistance": "none"
+      }
+    },
+    {
+      "variantId": "push-up",
+      "setupId": "source-body-only",
+      "selections": {
+        "execution": "controlled",
+        "angle": "level",
+        "range": "standard",
+        "hand-direction": "forward",
+        "laterality": "bilateral",
+        "hand-spacing": "shoulder-width",
+        "equipment": "floor",
+        "resistance": "none"
+      }
+    },
+    {
+      "variantId": "push-up",
+      "setupId": "suspension-trainer",
+      "selections": {
+        "execution": "controlled",
+        "angle": "level",
+        "range": "standard",
+        "hand-direction": "forward",
+        "laterality": "bilateral",
+        "hand-spacing": "shoulder-width",
+        "equipment": "suspension",
+        "resistance": "none"
+      }
+    }
+  ]
+}

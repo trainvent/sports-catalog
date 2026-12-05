@@ -4,6 +4,7 @@ import { Ajv2020 } from 'ajv/dist/2020.js';
 import addFormatsModule from 'ajv-formats';
 import { LOCALES } from '../config.ts';
 import type { Catalog, LocalizedText, ReviewEntry, Variant } from './types.ts';
+import { compositionTexts, defaultSelections, resolveConfiguration, type Condition } from './composition.ts';
 
 const SCHEMA_DIR = 'schemas';
 const SCHEMA_ID_BASE = 'https://trnvnt.com/schemas/v1/';
@@ -20,6 +21,7 @@ const RECORD_SCHEMAS = {
   setups: 'setup',
   equipment: 'equipment',
   composites: 'composite',
+  compositions: 'composition',
 } as const;
 
 export async function createSchemaValidator(schemaDir = SCHEMA_DIR) {
@@ -51,8 +53,74 @@ export async function validateCatalog(catalog: Catalog, schemaDir = SCHEMA_DIR):
   issues.push(...check('source-overrides', { note: '', entries: catalog.upstream.overrides }, 'sources/free-exercise-db/overrides'));
   if (issues.length) return issues; // reference checks assume well-formed records
   issues.push(...checkReferences(catalog));
+  issues.push(...checkCompositions(catalog));
   issues.push(...checkSources(catalog));
   issues.push(...checkTranslations(catalog));
+  return issues;
+}
+
+function checkCompositions(catalog: Catalog): ValidationIssue[] {
+  const issues: ValidationIssue[] = [];
+  const definitions = index(catalog.compositions, 'compositions', issues);
+  const exercises = new Map(catalog.exercises.map((exercise) => [exercise.id, exercise]));
+  const variants = new Map(catalog.variants.map((variant) => [variant.id, variant]));
+  const equipment = new Set(catalog.equipment.map((item) => item.id));
+  for (const definition of definitions.values()) {
+    const where = `compositions/${definition.id}`;
+    if (!exercises.has(definition.id)) issues.push({ where, message: 'unknown exercise' });
+    const tuners = index(definition.tuners, where, issues);
+    const condition = (owner: string, conditions: Condition[] | undefined) => {
+      for (const condition of conditions ?? []) {
+        const target = tuners.get(condition.tunerId);
+        if (!target || target.type !== 'choice') issues.push({ where: owner, message: `condition needs choice tuner "${condition.tunerId}"` });
+        else for (const value of condition.values) if (!target.options.some((option) => option.id === value)) issues.push({ where: owner, message: `unknown condition option "${value}"` });
+      }
+    };
+    for (const tuner of tuners.values()) {
+      condition(`${where}/${tuner.id}`, tuner.when);
+      if (tuner.type === 'seconds' && tuner.category !== 'tempo') issues.push({ where, message: 'duration tuner must belong to Tempo' });
+      if (tuner.type === 'choice') {
+        const options = index(tuner.options, `${where}/${tuner.id}`, issues);
+        if (tuner.default !== null && !options.has(tuner.default)) issues.push({ where, message: `unknown default for "${tuner.id}"` });
+        for (const option of options.values()) {
+          condition(`${where}/${tuner.id}/${option.id}`, option.requires);
+          for (const id of option.equipmentIds ?? []) if (!equipment.has(id)) issues.push({ where, message: `unknown equipment "${id}"` });
+        }
+      }
+    }
+    const visiting = new Set<string>();
+    const visited = new Set<string>();
+    const visit = (id: string) => {
+      if (visiting.has(id)) { issues.push({ where, message: 'cyclic tuner applicability' }); return; }
+      if (visited.has(id)) return;
+      visiting.add(id);
+      for (const dependency of tuners.get(id)?.when ?? []) visit(dependency.tunerId);
+      visiting.delete(id);
+      visited.add(id);
+    };
+    for (const id of tuners.keys()) visit(id);
+    if (resolveConfiguration(definition, defaultSelections(definition)).problems.some((problem) => problem.kind !== 'missing')) issues.push({ where, message: 'incompatible default configuration' });
+    const pairs = new Set<string>();
+    const configurations = new Set<string>();
+    for (const preset of definition.presets) {
+      const variant = variants.get(preset.variantId);
+      if (!variant || variant.exerciseId !== definition.id || variant.status !== 'active') issues.push({ where, message: `preset needs an active variant of this exercise: "${preset.variantId}"` });
+      else if (!variant.setups.some((pair) => pair.setupId === preset.setupId)) issues.push({ where, message: `preset setup "${preset.setupId}" is not compatible with "${preset.variantId}"` });
+      const key = `${preset.variantId}|${preset.setupId}`;
+      if (pairs.has(key)) issues.push({ where, message: `duplicate preset "${key}"` });
+      pairs.add(key);
+      for (const [id, value] of Object.entries(preset.selections)) {
+        const tuner = tuners.get(id);
+        if (!tuner || tuner.type !== 'choice' || !tuner.options.some((option) => option.id === value)) issues.push({ where, message: `unknown preset selection "${id}=${value}"` });
+      }
+      const result = resolveConfiguration(definition, preset.selections);
+      if (result.problems.some((problem) => problem.kind !== 'missing')) issues.push({ where, message: `incompatible preset "${key}"` });
+      if (result.permitted) {
+        if (configurations.has(result.key)) issues.push({ where, message: `ambiguous preset configuration "${result.key}"` });
+        configurations.add(result.key);
+      }
+    }
+  }
   return issues;
 }
 
@@ -218,7 +286,7 @@ function checkSources(catalog: Catalog): ValidationIssue[] {
     if (setupId && !setupIds.has(setupId)) issues.push({ where, message: `unknown setup "${setupId}"` });
   }
   const exactClaims = new Map<string, string[]>();
-  const all = [...catalog.exercises, ...catalog.variants, ...catalog.setups, ...catalog.equipment, ...catalog.composites];
+  const all = [...catalog.exercises, ...catalog.variants, ...catalog.setups, ...catalog.equipment, ...catalog.composites, ...catalog.compositions];
   for (const record of all) {
     for (const ref of record.sources) {
       if (ref.source !== 'free-exercise-db') continue;
@@ -266,6 +334,7 @@ function checkTranslations(catalog: Catalog): ValidationIssue[] {
     // Setup names are generated from approved equipment names.
     equipment: catalog.equipment,
     composite: catalog.composites,
+    composition: catalog.compositions.flatMap(compositionTexts),
   } as const;
   for (const [kind, records] of Object.entries(kinds)) {
     for (const record of records) {
@@ -299,6 +368,7 @@ export function checkRetainedIds(catalog: Catalog, released: Record<string, Set<
     setups: new Set(catalog.setups.map((r) => r.id)),
     equipment: new Set(catalog.equipment.map((r) => r.id)),
     composites: new Set(catalog.composites.map((r) => r.id)),
+    compositions: new Set(catalog.compositions.map((r) => r.id)),
   };
   const issues: ValidationIssue[] = [];
   for (const [kind, ids] of Object.entries(released)) {

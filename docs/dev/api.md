@@ -27,3 +27,39 @@ The site's API page lists the files; this page records the rules behind them.
   `data/translations/review.json`.
 - **Sports assumptions.** Planning conventions with provenance per value, not
   measurements. Missing values are `null`, never 0.
+
+## Composable configurations (schema 1.1.0)
+
+`compositions.json` contains exercise-owned tuner definitions. The combined
+catalogue includes the same `compositions` array; each exercise response has a
+`composition` object or `null`. Existing variant/setup IDs and endpoints retain
+their meanings. Retained 0.1.0 and 0.2.0 snapshots remain unchanged.
+
+A definition's `id` is its exercise ID. It declares choice and seconds tuners,
+options, applicability (`when`), option dependencies (`requires`), and mappings
+from legacy variant/setup pairs to preset selections. The seven category IDs
+are `equipment`, `execution`, `range`, `grip`, `resistance`, `laterality`, `tempo`.
+Equipment options can reference multiple equipment IDs. Definitions, including
+those belonging to later-deprecated exercises, are retained after release.
+
+`lib/model/composition.ts` is the pure resolver used by the website and usable
+offline. `resolveConfiguration(definition, selections)` returns active choices,
+problems, permission, matching evidence references and a deterministic key.
+Unspecified values are `null`; positive finite seconds are optional. Invalid
+option IDs, impossible dependencies and invalid durations are rejected.
+Selections in inactive tuners do not contribute to identity. Keys sort active
+tuner IDs and encode their values as a query string after the exercise ID.
+The website's query string uses the same keys, retaining the selected page
+language and independently saved body-model preference.
+
+Permission follows the explicitly declared options and dependencies, never the
+existence of a preset. Preset omissions stay unclassified rather than taking
+page defaults. Metadata matches only complete, exact configurations with no
+unreviewed tempo prescription; it is resolved through the referenced legacy
+variant/setup pair. A new combination returns no matching evidence, rather
+than borrowing muscles, instructions or planning coefficients from a neighbour.
+
+The initial definitions cover muscle-up and push-up. Other exercises retain
+their existing source-backed variants until definitions have been classified.
+Composition option equipment is included in browse facets and per-exercise
+equipment responses, including newly supported push-up handles.

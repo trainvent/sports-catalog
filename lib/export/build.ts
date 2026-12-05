@@ -2,6 +2,7 @@ import { API_BASE, API_VERSION, SCHEMA_VERSION } from '../config.ts';
 import { sha256 } from '../model/load.ts';
 import { forceFrom, resolveAssumptions, resolveInstructions, resolveMetadata } from '../model/resolve.ts';
 import type { Catalog, Exercise, Grip, Resistance, Setup, Variant } from '../model/types.ts';
+import type { CompositionDefinition } from '../model/composition.ts';
 
 export const UNKNOWN = 'unknown';
 
@@ -76,7 +77,7 @@ export function resistanceFacet(resistance: Resistance): string {
 
 const sorted = (values: Iterable<string>) => [...new Set(values)].sort();
 
-export function indexEntry(exercise: Exercise, variants: Variant[], setups: Map<string, Setup>) {
+export function indexEntry(exercise: Exercise, variants: Variant[], setups: Map<string, Setup>, composition?: CompositionDefinition) {
   const active = variants.filter((v) => v.status === 'active');
   const facet = {
     equipment: new Set<string>(),
@@ -115,6 +116,10 @@ export function indexEntry(exercise: Exercise, variants: Variant[], setups: Map<
         else for (const m of list) facet[key].add(m);
       }
     }
+  }
+  for (const tuner of composition?.tuners ?? []) {
+    if (tuner.type !== 'choice') continue;
+    for (const option of tuner.options) for (const id of option.equipmentIds ?? []) facet.equipment.add(id);
   }
   return {
     id: exercise.id,
@@ -166,26 +171,31 @@ export function buildExport(catalog: Catalog, release: string): Export {
     setups: catalog.setups,
     equipment: catalog.equipment,
     composites: catalog.composites,
+    compositions: catalog.compositions,
     sportsAssumptions,
     sourceMappings: catalog.accounting,
   };
 
   const files = new Map<string, string>();
-  files.set('exercises.json', serialize({ ...head, exercises: catalog.exercises.map((e) => indexEntry(e, variantsByExercise.get(e.id) ?? [], setups)) }));
+  const compositions = new Map(catalog.compositions.map((definition) => [definition.id, definition]));
+  files.set('exercises.json', serialize({ ...head, exercises: catalog.exercises.map((e) => indexEntry(e, variantsByExercise.get(e.id) ?? [], setups, compositions.get(e.id))) }));
   for (const exercise of catalog.exercises) {
     const own = variants.filter((v) => v.exerciseId === exercise.id);
     const setupIds = sorted(own.flatMap((v) => v.setups.map((p) => p.setupId)));
     const ownSetups = setupIds.map((id) => setups.get(id)!);
-    const equipmentIds = sorted(ownSetups.flatMap((s) => (Array.isArray(s.equipment) ? s.equipment : [])));
+    const composition = compositions.get(exercise.id);
+    const compositionEquipment = (composition?.tuners ?? []).flatMap((tuner) => tuner.type === 'choice' ? tuner.options.flatMap((option) => option.equipmentIds ?? []) : []);
+    const equipmentIds = sorted([...ownSetups.flatMap((s) => (Array.isArray(s.equipment) ? s.equipment : [])), ...compositionEquipment]);
     files.set(
       `exercises/${exercise.id}.json`,
-      serialize({ ...head, exercise: exportExercise(exercise), variants: own, setups: ownSetups, equipment: equipmentIds.map((id) => equipment.get(id)!) }),
+      serialize({ ...head, exercise: exportExercise(exercise), variants: own, setups: ownSetups, equipment: equipmentIds.map((id) => equipment.get(id)!), composition: composition ?? null }),
     );
   }
   files.set('equipment.json', serialize({ ...head, equipment: catalog.equipment }));
   files.set('variants.json', serialize({ ...head, variants }));
   files.set('setups.json', serialize({ ...head, setups: catalog.setups }));
   files.set('composites.json', serialize({ ...head, composites: catalog.composites }));
+  files.set('compositions.json', serialize({ ...head, compositions: catalog.compositions }));
   files.set('sports-assumptions.json', serialize({ ...head, sportsAssumptions }));
   return { catalog: serialize(combined), files };
 }

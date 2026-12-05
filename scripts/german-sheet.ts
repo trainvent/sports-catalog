@@ -8,6 +8,7 @@ import { join } from 'node:path';
 import { DATA_DIR, loadCatalog } from '../lib/model/load.ts';
 import type { LocalizedText, ReviewBatch, ReviewEntry, Term, TranslationReview, Vocabulary } from '../lib/model/types.ts';
 import { UI_DICTIONARY, uiTranslationDigest } from '../lib/model/ui-digest.ts';
+import { compositionTexts, type CompositionDefinition } from '../lib/model/composition.ts';
 
 const SHEET = 'tasks/german-review.md';
 const DRAFTS = join(DATA_DIR, 'translations/drafts.json');
@@ -15,10 +16,10 @@ const REVIEW = join(DATA_DIR, 'translations/review.json');
 const VOCABULARY = join(DATA_DIR, 'vocabulary/vocabulary.json');
 const MAX_BATCH = 10;
 
-type Kind = 'exercise' | 'equipment' | 'variant' | 'composite';
-const DIRS: Record<Kind, string> = { exercise: 'exercises', equipment: 'equipment', variant: 'variants', composite: 'composites' };
-const NAME_KINDS = ['equipment', 'variant'] as const;
-const DESCRIPTION_KINDS = ['exercise', 'variant', 'equipment', 'composite'] as const;
+type Kind = 'exercise' | 'equipment' | 'variant' | 'composite' | 'composition';
+const DIRS: Record<Kind, string> = { exercise: 'exercises', equipment: 'equipment', variant: 'variants', composite: 'composites', composition: 'compositions' };
+const NAME_KINDS = ['equipment', 'variant', 'composition'] as const;
+const DESCRIPTION_KINDS = ['exercise', 'variant', 'equipment', 'composite', 'composition'] as const;
 type DescriptionSection = `${(typeof DESCRIPTION_KINDS)[number]}Description`;
 const SECTIONS = {
   equipment: 'Equipment',
@@ -27,6 +28,8 @@ const SECTIONS = {
   variantDescription: 'Variant descriptions',
   equipmentDescription: 'Equipment descriptions',
   compositeDescription: 'Workout descriptions',
+  composition: 'Exercise tuners',
+  compositionDescription: 'Tuner explanations',
   terms: 'Muscles and movement terms',
   ui: 'Interface',
 } as const;
@@ -55,7 +58,8 @@ async function exportSheet() {
   const drafts = await json<Record<string, string>>(DRAFTS);
   const rows = emptyRows();
 
-  const records = { exercise: catalog.exercises, variant: catalog.variants, equipment: catalog.equipment, composite: catalog.composites };
+  const composition = catalog.compositions.flatMap((definition) => compositionTexts(definition).map((text) => ({ ...text, reviewStatus: definition.reviewStatus })));
+  const records = { exercise: catalog.exercises, variant: catalog.variants, equipment: catalog.equipment, composite: catalog.composites, composition };
   for (const kind of DESCRIPTION_KINDS) {
     for (const r of records[kind] as { id: string; reviewStatus: string; description?: LocalizedText }[]) {
       if (r.reviewStatus === 'reviewed' && r.description?.en && !r.description.de) {
@@ -65,6 +69,8 @@ async function exportSheet() {
   }
   for (const e of catalog.equipment) if (!e.name.de && e.reviewStatus === 'reviewed') rows.equipment.push({ id: e.id, en: e.name.en, de: drafts[`equipment:${e.id}`] ?? '' });
   for (const v of catalog.variants) if (!v.name.de && v.reviewStatus === 'reviewed') rows.variant.push({ id: v.id, en: v.name.en, de: drafts[`variant:${v.id}`] ?? '' });
+  for (const text of composition) if (!text.name.de) rows.composition.push({ id: text.id, en: text.name.en, de: drafts[`composition:${text.id}`] ?? '' });
+  for (const text of composition) if (text.description?.en && !text.description.de && text.reviewStatus !== 'reviewed') rows.compositionDescription.push({ id: text.id, en: text.description.en, de: drafts[`composition:${text.id}#description`] ?? '' });
   const review = await json<TranslationReview>(REVIEW);
   const digest = await uiTranslationDigest('.', catalog.vocabulary);
   const interfaceApproved = review.batches.some((b) => b.kind === 'ui' && b.status === 'approved' && b.uiDictionarySha256 === digest);
@@ -125,9 +131,9 @@ async function importSheet(date: string, approval: string) {
   for (const [kind, section, field] of fields) {
     for (const row of rows[section]) {
       if (!row.de) continue;
-      const path = join(DATA_DIR, DIRS[kind], `${row.id}.json`);
-      const record = await json<Record<'name' | 'description', LocalizedText | undefined>>(path);
-      const text = record[field];
+      const path = join(DATA_DIR, DIRS[kind], `${kind === 'composition' ? row.id.split('/')[0] : row.id}.json`);
+      const record = await json<Record<'name' | 'description', LocalizedText | undefined> & CompositionDefinition>(path);
+      const text = kind === 'composition' ? compositionTexts(record).find((text) => text.id === row.id)?.[field] : record[field];
       if (text?.en !== row.en) throw new Error(`${kind}:${row.id}: English ${field} changed since export ("${text?.en}")`);
       text.de = row.de;
       await write(path, record);

@@ -1,0 +1,258 @@
+{
+  "$schema": "../../schemas/composition.schema.json",
+  "id": "muscle-up",
+  "reviewStatus": "unreviewed",
+  "sources": [
+    {
+      "source": "sports",
+      "sourceId": "local:bar_muscle_up",
+      "relation": "related",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "templates/exercise-references.json",
+      "note": "Balance 0.3 follows the user's approximate 70% pull / 30% push estimate."
+    }
+  ],
+  "tuners": [
+    {
+      "id": "equipment",
+      "category": "equipment",
+      "name": {
+        "en": "Apparatus"
+      },
+      "type": "choice",
+      "default": "bar",
+      "options": [
+        {
+          "id": "bar",
+          "name": {
+            "en": "Straight bar"
+          },
+          "equipmentIds": [
+            "straight-bar"
+          ]
+        },
+        {
+          "id": "rings",
+          "name": {
+            "en": "Rings"
+          },
+          "equipmentIds": [
+            "gymnastic-rings"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "execution",
+      "category": "execution",
+      "name": {
+        "en": "Technique"
+      },
+      "type": "choice",
+      "default": "strict",
+      "options": [
+        {
+          "id": "strict",
+          "name": {
+            "en": "Strict"
+          }
+        },
+        {
+          "id": "kipping",
+          "name": {
+            "en": "Kipping"
+          }
+        },
+        {
+          "id": "jumping",
+          "name": {
+            "en": "Jumping"
+          }
+        }
+      ]
+    },
+    {
+      "id": "range",
+      "category": "range",
+      "name": {
+        "en": "Movement"
+      },
+      "type": "choice",
+      "default": "full",
+      "options": [
+        {
+          "id": "full",
+          "name": {
+            "en": "Full muscle-up"
+          }
+        }
+      ]
+    },
+    {
+      "id": "grip",
+      "category": "grip",
+      "name": {
+        "en": "Grip method"
+      },
+      "type": "choice",
+      "default": "overhand",
+      "options": [
+        {
+          "id": "overhand",
+          "name": {
+            "en": "Overhand on bar"
+          },
+          "requires": [
+            {
+              "tunerId": "equipment",
+              "values": [
+                "bar"
+              ]
+            }
+          ],
+          "explanation": {
+            "en": "Overhand on bar requires a straight bar. Choose the ring grip or change the equipment."
+          }
+        },
+        {
+          "id": "false-grip",
+          "name": {
+            "en": "False grip on rings"
+          },
+          "requires": [
+            {
+              "tunerId": "equipment",
+              "values": [
+                "rings"
+              ]
+            }
+          ],
+          "explanation": {
+            "en": "False grip on rings requires rings. Choose a bar grip or change the equipment."
+          }
+        }
+      ]
+    },
+    {
+      "id": "resistance",
+      "category": "resistance",
+      "name": {
+        "en": "Resistance"
+      },
+      "type": "choice",
+      "default": "none",
+      "options": [
+        {
+          "id": "none",
+          "name": {
+            "en": "None"
+          }
+        },
+        {
+          "id": "band-assisted",
+          "name": {
+            "en": "Band assistance"
+          },
+          "equipmentIds": [
+            "resistance-band"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "laterality",
+      "category": "laterality",
+      "name": {
+        "en": "Arm use"
+      },
+      "type": "choice",
+      "default": "bilateral",
+      "options": [
+        {
+          "id": "bilateral",
+          "name": {
+            "en": "Bilateral"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tempo-concentric",
+      "category": "tempo",
+      "name": {
+        "en": "Concentric"
+      },
+      "type": "seconds",
+      "default": null
+    },
+    {
+      "id": "tempo-eccentric",
+      "category": "tempo",
+      "name": {
+        "en": "Eccentric"
+      },
+      "type": "seconds",
+      "default": null
+    }
+  ],
+  "presets": [
+    {
+      "variantId": "muscle-up-strict-overhand",
+      "setupId": "straight-bar",
+      "selections": {
+        "equipment": "bar",
+        "execution": "strict",
+        "range": "full",
+        "grip": "overhand",
+        "resistance": "none",
+        "laterality": "bilateral"
+      }
+    },
+    {
+      "variantId": "muscle-up-strict-overhand",
+      "setupId": "straight-bar-band-assisted",
+      "selections": {
+        "equipment": "bar",
+        "execution": "strict",
+        "range": "full",
+        "grip": "overhand",
+        "resistance": "band-assisted",
+        "laterality": "bilateral"
+      }
+    },
+    {
+      "variantId": "muscle-up-strict-false-grip",
+      "setupId": "gymnastic-rings",
+      "selections": {
+        "equipment": "rings",
+        "execution": "strict",
+        "range": "full",
+        "grip": "false-grip",
+        "resistance": "none",
+        "laterality": "bilateral"
+      }
+    },
+    {
+      "variantId": "muscle-up-kipping-false-grip",
+      "setupId": "gymnastic-rings",
+      "selections": {
+        "equipment": "rings",
+        "execution": "kipping",
+        "range": "full",
+        "grip": "false-grip",
+        "resistance": "none",
+        "laterality": "bilateral"
+      }
+    },
+    {
+      "variantId": "muscle-up-jumping",
+      "setupId": "apparatus-unspecified",
+      "selections": {
+        "execution": "jumping",
+        "range": "full",
+        "resistance": "none",
+        "laterality": "bilateral"
+      }
+    }
+  ]
+}

@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exercise tuners — prototype</title>
+<style>
+:root {
+  --bg:#fbfbfa; --panel:#fff; --text:#202421; --muted:#626b65;
+  --line:#dfe4df; --accent:#2f6f4f; --soft:#eaf3ed; --warning:#845d19;
+  --radius:8px; --content:920px; --space:12px; --label-width:150px;
+  --row-gap:8px; --control-gap:5px; --control-padding:5px 9px;
+  --category-icon-size:18px; --category-icon-gap:6px;
+  --duration-input-width:6ch;
+  font:14px/1.45 system-ui,sans-serif; color:var(--text); background:var(--bg);
+}
+* { box-sizing:border-box; }
+body { margin:0; }
+main { max-width:var(--content); margin:auto; padding:20px var(--space); }
+header { display:flex; align-items:baseline; gap:var(--space); flex-wrap:wrap; margin-bottom:var(--space); }
+h1 { font-size:1.35rem; margin:0; }
+h2 { font-size:1rem; margin:0 0 var(--row-gap); }
+p { margin:var(--row-gap) 0 0; }
+.muted { color:var(--muted); }
+.exercise-tabs, .choices, .preset-list { display:flex; flex-wrap:wrap; gap:var(--control-gap); }
+.exercise-tabs { margin-bottom:var(--space); }
+button { font:inherit; border:1px solid var(--line); border-radius:var(--radius); background:var(--panel); color:var(--text); padding:var(--control-padding); cursor:pointer; }
+button[aria-pressed=true] { background:var(--accent); color:white; border-color:var(--accent); }
+button:disabled { opacity:.45; cursor:not-allowed; }
+button:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+.categories { border-top:1px solid var(--line); }
+.category, .preset-row { display:grid; grid-template-columns:var(--label-width) minmax(0,1fr); align-items:baseline; gap:var(--row-gap) var(--space); padding:var(--space) 0; border-bottom:1px solid var(--line); }
+.category h2, .preset-row h2 { margin:0; }
+.category-label { display:flex; align-items:center; gap:var(--category-icon-gap); }
+.category-icon { width:var(--category-icon-size); height:var(--category-icon-size); flex:none; color:var(--accent); }
+.fields { display:flex; flex-wrap:wrap; gap:var(--space); }
+.fields.tempo-fields { flex-direction:row; }
+fieldset { border:0; padding:0; margin:0; min-width:0; }
+legend { padding:0; margin-bottom:var(--control-gap); color:var(--muted); font-size:.85rem; }
+.single legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.duration-control { display:flex; align-items:center; gap:var(--control-gap); }
+.duration-control span { white-space:nowrap; }
+.duration-control input { width:var(--duration-input-width); padding:var(--control-padding); border:1px solid var(--line); border-radius:var(--radius); background:var(--panel); color:var(--text); font:inherit; }
+.duration-control input:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+.fixed { margin:0; color:var(--muted); }
+.result { margin-top:var(--space); padding:var(--space); background:var(--soft); border-radius:var(--radius); }
+#problems { color:var(--warning); }
+dl { display:grid; grid-template-columns:var(--label-width) minmax(0,1fr); gap:var(--row-gap) var(--space); margin:0; }
+dt { color:var(--muted); } dd { margin:0; }
+[hidden] { display:none !important; }
+@media(max-width:540px) {
+  :root { --label-width:105px; }
+  .fields { flex-direction:column; gap:var(--row-gap); }
+  dl { grid-template-columns:1fr; gap:0; }
+  dd + dt { margin-top:var(--row-gap); }
+}
+</style>
+<main>
+<header><h1>Exercise tuners</h1><span class="muted">Prototype · example rules</span></header>
+<div class="exercise-tabs" role="group" aria-label="Exercise" id="exercises"></div>
+<div class="categories" id="tuners"></div>
+<section class="preset-row" id="preset-row"><h2>Presets</h2><div class="preset-list" id="presets" role="group" aria-label="Presets"></div></section>
+<section class="result" aria-label="Current exercise" aria-live="polite"><h2 id="configuration-name"></h2><p id="problems" hidden></p><p id="status" class="muted" hidden></p><dl id="facts"></dl></section>
+</main>
+<script>
+// Portable configuration model. All rules here are fixtures, not catalogue approvals.
+const tempoDefaults={concentricSeconds:'',eccentricSeconds:''};
+const tempoFields=[
+ {id:'concentricSeconds',category:'Tempo',label:'Concentric',input:'seconds',options:[]},
+ {id:'eccentricSeconds',category:'Tempo',label:'Eccentric',input:'seconds',options:[]},
+];
+const durationMinimum='0';
+const durationStep='0.5';
+const durationPlaceholder='—';
+const durationUnit='s';
+const exercises = {
+  'muscle-up': {
+    name:'Muscle-up',
+    defaults:{equipment:'bar',technique:'strict',range:'full',grip:'overhand',device:'none',...tempoDefaults},
+    fields:[
+      {id:'equipment',category:'Equipment',label:'Apparatus',options:[['bar','Straight bar'],['rings','Rings']]},
+      {id:'technique',category:'Execution',label:'Technique',options:[['strict','Strict'],['kipping','Kipping']]},
+      {id:'range',category:'Range',label:'Movement',options:[['full','Full muscle-up']]},
+      {id:'grip',category:'Grip',label:'Grip method',options:[['overhand','Overhand on bar'],['ring-false','False grip on rings']]},
+      {id:'device',category:'Resistance device',label:'Resistance',options:[['none','None'],['band','Band assistance']]},
+      ...tempoFields,
+    ],
+    rules:[
+      {fields:['equipment','grip'],when:s=>s.equipment==='rings'&&s.grip==='overhand',message:'Choose a ring grip for rings. Your overhand bar choice has been kept until you change it.'},
+      {fields:['equipment','grip'],when:s=>s.equipment==='bar'&&s.grip==='ring-false',message:'The selected grip is defined for rings. Choose the bar grip or return to rings.'},
+    ],
+    evidence:[
+      {values:{equipment:'bar',technique:'strict',range:'full',grip:'overhand',device:'none'},name:'Strict bar muscle-up',reviewed:true,instructions:'Pull without kipping or swinging; transition above the bar and press to straight-arm support.',muscles:'Lats; biceps, chest, triceps, shoulders and abdominals',difficulty:'Unknown'},
+      {values:{equipment:'bar',technique:'strict',range:'full',grip:'overhand',device:'band'},name:'Band-assisted strict bar muscle-up',reviewed:true,instructions:'Unknown for this exact configuration',muscles:'Lats; biceps, chest, triceps, shoulders and abdominals',difficulty:'Unknown'},
+      {values:{equipment:'rings',technique:'strict',range:'full',grip:'ring-false',device:'none'},name:'Strict ring muscle-up (false grip)',reviewed:true,instructions:'Begin in a false grip; pull the rings to your armpits, roll the shoulders forward and press to support.',muscles:'Lats; abdominals, biceps, forearms, middle back, shoulders, traps and triceps',difficulty:'Unknown'},
+      {values:{equipment:'rings',technique:'kipping',range:'full',grip:'ring-false',device:'none'},name:'Kipping ring muscle-up (false grip)',reviewed:true,instructions:'Use the swing to pull the rings to your armpits; transition and extend the elbows to support.',muscles:'Lats; abdominals, biceps, forearms, middle back, shoulders, traps and triceps',difficulty:'Unknown'},
+    ],
+  },
+  'push-up': {
+    name:'Push-up',
+    defaults:{equipment:'floor',technique:'controlled',arms:'both',angle:'level',range:'standard',width:'shoulder',device:'none',...tempoDefaults},
+    fields:[
+      {id:'equipment',category:'Equipment',label:'Support',options:[['floor','Floor'],['bench','Bench'],['push-up-handles','Push-up handles']]},
+      {id:'technique',category:'Execution',label:'Technique',options:[['controlled','Controlled'],['explosive','Explosive']]},
+      {id:'arms',category:'Laterality',label:'Arm use',options:[['both','Bilateral'],['one','Unilateral']]},
+      {id:'angle',category:'Execution',label:'Body angle',options:[['level','Level'],['hands-up','Hands elevated'],['feet-up','Feet elevated']]},
+      {id:'range',category:'Range',label:'Movement',options:[['standard','Standard push-up']]},
+      {id:'width',category:'Grip',label:'Hand spacing',active:s=>s.arms==='both',options:[['narrow','Narrow'],['shoulder','Shoulder width'],['wide','Wide']]},
+      {id:'device',category:'Resistance device',label:'Resistance',options:[['none','None'],['vest','Weighted vest']]},
+      ...tempoFields,
+    ],
+    rules:[
+      {fields:['equipment','angle'],when:s=>s.equipment==='floor'&&s.angle!=='level',message:'This demo’s elevated push-ups require the bench support. Choose Bench or return to Level.'},
+    ],
+    evidence:[],
+  },
+};
+const categoryOrder=['Equipment','Execution','Range','Grip','Resistance device','Laterality','Tempo'];
+function activeFields(exercise,values) { return exercise.fields.filter(f=>!f.active||f.active(values)); }
+function resolveConfiguration(exerciseId,values) {
+  const exercise=exercises[exerciseId];
+  const fields=activeFields(exercise,values);
+  const configuration=Object.fromEntries(fields.map(f=>[f.id,values[f.id]]));
+  const conflicts=exercise.rules.filter(r=>r.when(configuration)).map(r=>r.message);
+  const hasTempo=tempoFields.some(f=>configuration[f.id]!=='');
+  const evidence=conflicts.length||hasTempo?undefined:exercise.evidence.find(e=>Object.entries(e.values).every(([key,value])=>configuration[key]===value));
+  const choices=fields.map(f=>({...f,options:f.options.map(([value,label])=>({value,label,
+    // Let apparatus changes expose a dependency; do not silently rewrite grip.
+    conflict:f.id==='equipment'?undefined:exercise.rules.find(r=>r.fields.includes(f.id)&&r.when({...configuration,[f.id]:value}))?.message,
+  }))}));
+  return {exercise,configuration,conflicts,evidence,choices};
+}
+function changeSelection(state,field,value) { return {...state,values:{...state.values,[field]:value}}; }
+function initial(exerciseId='muscle-up') { return {exerciseId,values:{...exercises[exerciseId].defaults}}; }
+</script>
+<script>
+
+// Throwaway page shell. Presets populate the same selections as the tuners.
+const categoryIcons = {
+ 'Equipment':'<path d="M7 12h10M4 8v8M7 6v12M17 6v12M20 8v8"/>',
+ 'Execution':'<circle cx="13" cy="4" r="2"/><path d="m7 9 4-2 4 4 4 1M11 7l-1 7-5 5M10 14l5 2 2 5M3 9h2M2 13h3"/>',
+ 'Range':'<path d="M6 3H3v18h3M18 3h3v18h-3M12 5v14m-3-3 3 3 3-3M9 8l3-3 3 3"/>',
+ 'Grip':'<path d="M7 12V6a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-6a1.5 1.5 0 0 1 3 0v6-3a1.5 1.5 0 0 1 3 0v7c0 4-2 7-6 7h-1c-2 0-3-1-4-3l-4-5a1.5 1.5 0 0 1 2-2l3 2"/>',
+ 'Resistance device':'<path d="M3 12h3l2-6 3 12 3-12 2 6h5M3 9v6M21 9v6"/>',
+ 'Laterality':'<path d="M12 3v18" stroke-dasharray="2 3"/><rect x="3" y="6" width="5" height="12" rx="2" fill="currentColor"/><rect x="16" y="6" width="5" height="12" rx="2"/>',
+ 'Tempo':'<circle cx="12" cy="14" r="8"/><path d="M9 2h6M12 2v4m6 2 2-2M12 10v4l3 2"/>',
+};
+function categoryHeading(category) {
+ const heading=element('h2',undefined,'category-label');
+ const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ for(const [name,value] of Object.entries({viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.7','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true',focusable:'false',class:'category-icon'}))icon.setAttribute(name,value);
+ icon.innerHTML=categoryIcons[category];
+ heading.append(icon,element('span',category));return heading;
+}
+const presetFixtures = {
+ 'muscle-up': exercises['muscle-up'].evidence.map(({name,values})=>({name,values})),
+ 'push-up': [
+  {name:'Standard',values:{}},
+  {name:'Wide',values:{width:'wide'}},
+  {name:'Incline',values:{equipment:'bench',angle:'hands-up'}},
+  {name:'Incline close-grip',values:{equipment:'bench',angle:'hands-up',width:'narrow'}},
+  {name:'One-arm',values:{arms:'one'}},
+ ],
+};
+const byId=id=>document.getElementById(id);
+let state=initial();
+function element(tag,text,className) { const el=document.createElement(tag); if(text!==undefined)el.textContent=text; if(className)el.className=className;return el; }
+function button(text,pressed,onClick) { const b=element('button',text);b.type='button';b.setAttribute('aria-pressed',String(pressed));b.onclick=onClick;return b; }
+function fact(container,label,value) { container.append(element('dt',label),element('dd',value)); }
+function renderResult(result) {
+ byId('configuration-name').textContent=result.evidence?.name??result.exercise.name;
+ byId('problems').hidden=!result.conflicts.length;byId('problems').textContent=result.conflicts.join(' ');
+ byId('status').hidden=!!result.evidence||!!result.conflicts.length;
+ byId('status').textContent='Details for this combination have not been reviewed.';
+ const facts=byId('facts');facts.replaceChildren();
+ const tempo=tempoFields.filter(f=>state.values[f.id]!=='').map(f=>`${f.label} ${state.values[f.id]} ${durationUnit}`);
+ if(tempo.length)fact(facts,'Tempo',tempo.join(' · '));
+ if(result.evidence) {
+  fact(facts,'Instructions',result.evidence.instructions);
+  fact(facts,'Muscles',result.evidence.muscles);
+  if(result.evidence.difficulty!=='Unknown')fact(facts,'Difficulty',result.evidence.difficulty);
+ }
+ for(const b of document.querySelectorAll('#presets button')) {
+  const preset=presetFixtures[state.exerciseId][Number(b.dataset.preset)];
+  const values={...result.exercise.defaults,...preset.values};
+  b.setAttribute('aria-pressed',String(!result.conflicts.length&&Object.entries(result.configuration).every(([key,value])=>values[key]===value)));
+ }
+}
+function render() {
+ const result=resolveConfiguration(state.exerciseId,state.values);
+ byId('exercises').replaceChildren(...Object.entries(exercises).map(([id,e])=>button(e.name,id===state.exerciseId,()=>{state=initial(id);render();})));
+ byId('tuners').replaceChildren();
+ for(const category of categoryOrder) {
+  const fields=result.choices.filter(f=>f.category===category);if(!fields.length)continue;
+  const section=element('section',undefined,'category');section.append(categoryHeading(category));
+  const fieldGroup=element('div',undefined,category==='Tempo'?'fields tempo-fields':'fields');
+  for(const f of fields) {
+   const fieldset=element('fieldset',undefined,fields.length===1||f.input==='seconds'?'single':undefined);fieldset.append(element('legend',f.label));
+   if(f.input==='seconds') {
+    const control=element('label',undefined,'duration-control');control.append(element('span',f.label));
+    const input=element('input');input.type='number';input.min=durationMinimum;input.step=durationStep;input.placeholder=durationPlaceholder;input.value=state.values[f.id];input.setAttribute('aria-label',`${f.label} in seconds`);input.dataset.field=f.id;
+    input.addEventListener('change',()=>{if(input.validity.valid){state=changeSelection(state,f.id,input.value);renderResult(resolveConfiguration(state.exerciseId,state.values));}else input.reportValidity();});
+    control.append(input,element('span',durationUnit));fieldset.append(control);
+   }
+   else if(f.options.length===1)fieldset.append(element('p',f.options[0].label,'fixed'));
+   else {
+    const group=element('div',undefined,'choices');
+    for(const o of f.options) {
+     const b=button(o.label,state.values[f.id]===o.value,()=>{state=changeSelection(state,f.id,o.value);render();});b.dataset.field=f.id;b.dataset.value=o.value;
+     b.disabled=!!o.conflict;b.title=o.conflict??'';group.append(b);
+    }
+    fieldset.append(group);
+   }
+   fieldGroup.append(fieldset);
+  }
+  section.append(fieldGroup);byId('tuners').append(section);
+ }
+ byId('presets').replaceChildren(...presetFixtures[state.exerciseId].map((preset,index)=>{
+  const values={...result.exercise.defaults,...preset.values};
+  const selected=!result.conflicts.length&&Object.entries(result.configuration).every(([key,value])=>values[key]===value);
+  const b=button(preset.name,selected,()=>{state={exerciseId:state.exerciseId,values:{...values}};render();});
+  b.dataset.preset=String(index);return b;
+ }));
+ renderResult(result);
+}
+render();
+</script>
+</html>
