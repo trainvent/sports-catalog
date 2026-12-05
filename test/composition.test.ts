@@ -46,6 +46,24 @@ describe('exercise composition', () => {
     expect(resolveConfiguration(pushUp, { ...defaultSelections(pushUp), equipment: 'handles' })).toMatchObject({ permitted: true, evidence: [] });
   });
 
+  it('keeps floor explicit and visible as the default support for hands and feet', () => {
+    const defaults = defaultSelections(pushUp);
+    expect(defaults.equipment).toBe('floor');
+    expect(defaults['foot-support']).toBe('floor');
+    const result = resolveConfiguration(pushUp, defaults);
+    expect(result.activeTuners.map((tuner) => tuner.id)).toContain('foot-support');
+    expect(result.permitted).toBe(true);
+  });
+
+  it('requires raised foot support for elevated feet without filling unknown source setups', () => {
+    const defaults = defaultSelections(pushUp);
+    expect(resolveConfiguration(pushUp, { ...defaults, angle: 'feet-elevated', 'foot-support': 'bench' }).permitted).toBe(true);
+    expect(resolveConfiguration(pushUp, { ...defaults, angle: 'feet-elevated', 'foot-support': 'floor' }).problems).toContainEqual(expect.objectContaining({ tunerId: 'angle', kind: 'incompatible' }));
+    expect(resolveConfiguration(pushUp, { ...defaults, 'foot-support': 'bench' }).problems).toContainEqual(expect.objectContaining({ tunerId: 'angle', kind: 'incompatible' }));
+    const partial = pushUp.presets.find((preset) => preset.variantId === 'push-up-decline' && preset.setupId === 'source-body-only')!;
+    expect(presetSelections(pushUp, partial)['foot-support']).toBeNull();
+  });
+
   it('keeps unspecified preset fields missing rather than treating them as wildcards', () => {
     const preset = muscleUp.presets.find((preset) => preset.variantId === 'muscle-up-jumping')!;
     const values = presetSelections(muscleUp, preset);

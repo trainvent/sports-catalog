@@ -23,6 +23,9 @@ than selected from premade variant cards. Confirmed in chat:
   buttons from the result.
 - Give each of the seven categories a small, consistent icon beside its name.
 - Push-up equipment includes Floor, Bench and **Push-up handles** (push-up bars).
+- Hand and foot support remain visible with **Floor** as their explicit default.
+  Floor means no extra apparatus at that contact point. Elevated feet require
+  raised foot support; unknown support in an imported preset stays unclassified.
 
 ## What exists
 

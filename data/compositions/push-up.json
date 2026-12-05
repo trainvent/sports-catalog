@@ -114,7 +114,8 @@
           "id": "floor",
           "name": {
             "en": "Floor"
-          }
+          },
+          "equipmentIds": []
         },
         {
           "id": "bench",
@@ -170,8 +171,15 @@
         "en": "Foot support"
       },
       "type": "choice",
-      "default": "bench",
+      "default": "floor",
       "options": [
+        {
+          "id": "floor",
+          "name": {
+            "en": "Floor"
+          },
+          "equipmentIds": []
+        },
         {
           "id": "bench",
           "name": {
@@ -188,14 +196,6 @@
           },
           "equipmentIds": [
             "exercise-ball"
-          ]
-        }
-      ],
-      "when": [
-        {
-          "tunerId": "angle",
-          "values": [
-            "feet-elevated"
           ]
         }
       ]
@@ -246,10 +246,16 @@
                 "suspension",
                 "kettlebells"
               ]
+            },
+            {
+              "tunerId": "foot-support",
+              "values": [
+                "floor"
+              ]
             }
           ],
           "explanation": {
-            "en": "Choose floor, handles or another low hand support for a level push-up."
+            "en": "For a level push-up, choose low hand support with feet on the floor, or change the body angle."
           }
         },
         {
@@ -266,16 +272,34 @@
                 "handles",
                 "suspension"
               ]
+            },
+            {
+              "tunerId": "foot-support",
+              "values": [
+                "floor"
+              ]
             }
           ],
           "explanation": {
-            "en": "Choose a raised hand support."
+            "en": "Choose raised hand support with feet on the floor, or change the body angle."
           }
         },
         {
           "id": "feet-elevated",
           "name": {
             "en": "Feet elevated"
+          },
+          "requires": [
+            {
+              "tunerId": "foot-support",
+              "values": [
+                "bench",
+                "ball"
+              ]
+            }
+          ],
+          "explanation": {
+            "en": "Choose a bench or exercise ball for foot support, or change the body angle."
           }
         }
       ]
@@ -448,7 +472,8 @@
         "laterality": "bilateral",
         "hand-spacing": "narrow",
         "equipment": "floor",
-        "resistance": "none"
+        "resistance": "none",
+        "foot-support": "floor"
       }
     },
     {
@@ -505,7 +530,8 @@
         "hand-direction": "forward",
         "laterality": "bilateral",
         "hand-spacing": "narrow",
-        "resistance": "none"
+        "resistance": "none",
+        "foot-support": "floor"
       }
     },
     {
@@ -519,7 +545,8 @@
         "laterality": "bilateral",
         "hand-spacing": "shoulder-width",
         "equipment": "bar",
-        "resistance": "none"
+        "resistance": "none",
+        "foot-support": "floor"
       }
     },
     {
@@ -532,7 +559,8 @@
         "hand-direction": "forward",
         "laterality": "bilateral",
         "hand-spacing": "wide",
-        "resistance": "none"
+        "resistance": "none",
+        "foot-support": "floor"
       }
     },
     {
@@ -545,7 +573,8 @@
         "hand-direction": "forward",
         "laterality": "bilateral",
         "hand-spacing": "shoulder-width",
-        "resistance": "none"
+        "resistance": "none",
+        "foot-support": "floor"
       }
     },
     {
@@ -558,7 +587,8 @@
         "hand-direction": "forward",
         "laterality": "unilateral",
         "equipment": "floor",
-        "resistance": "none"
+        "resistance": "none",
+        "foot-support": "floor"
       }
     },
     {
@@ -572,7 +602,8 @@
         "laterality": "bilateral",
         "hand-spacing": "shoulder-width",
         "equipment": "floor",
-        "resistance": "none"
+        "resistance": "none",
+        "foot-support": "floor"
       }
     },
     {
@@ -586,7 +617,8 @@
         "laterality": "bilateral",
         "hand-spacing": "shoulder-width",
         "equipment": "kettlebells",
-        "resistance": "none"
+        "resistance": "none",
+        "foot-support": "floor"
       }
     },
     {
@@ -600,7 +632,8 @@
         "laterality": "bilateral",
         "hand-spacing": "wide",
         "equipment": "floor",
-        "resistance": "none"
+        "resistance": "none",
+        "foot-support": "floor"
       }
     },
     {
@@ -614,7 +647,8 @@
         "laterality": "bilateral",
         "hand-spacing": "shoulder-width",
         "equipment": "floor",
-        "resistance": "none"
+        "resistance": "none",
+        "foot-support": "floor"
       }
     },
     {
@@ -628,7 +662,8 @@
         "laterality": "bilateral",
         "hand-spacing": "shoulder-width",
         "equipment": "suspension",
-        "resistance": "none"
+        "resistance": "none",
+        "foot-support": "floor"
       }
     }
   ]

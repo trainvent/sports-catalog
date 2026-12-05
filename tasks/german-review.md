@@ -41,6 +41,7 @@ English for that entry. Keep `{placeholders}` in interface text as they are.
 | push-up/equipment/suspension | Suspension trainer |  |
 | push-up/equipment/kettlebells | Kettlebells |  |
 | push-up/foot-support | Foot support |  |
+| push-up/foot-support/floor | Floor |  |
 | push-up/foot-support/bench | Bench |  |
 | push-up/foot-support/ball | Exercise ball |  |
 | push-up/execution | Technique |  |
@@ -74,6 +75,7 @@ English for that entry. Keep `{placeholders}` in interface text as they are.
 |---|---|---|
 | muscle-up/grip/overhand | Overhand on bar requires a straight bar. Choose the ring grip or change the equipment. |  |
 | muscle-up/grip/false-grip | False grip on rings requires rings. Choose a bar grip or change the equipment. |  |
-| push-up/angle/level | Choose floor, handles or another low hand support for a level push-up. |  |
-| push-up/angle/hands-elevated | Choose a raised hand support. |  |
+| push-up/angle/level | For a level push-up, choose low hand support with feet on the floor, or change the body angle. |  |
+| push-up/angle/hands-elevated | Choose raised hand support with feet on the floor, or change the body angle. |  |
+| push-up/angle/feet-elevated | Choose a bench or exercise ball for foot support, or change the body angle. |  |
 | push-up/hand-direction/underhand | The underhand grip requires a straight bar. |  |

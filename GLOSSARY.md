@@ -12,6 +12,11 @@ _Avoid_: Using a particular apparatus as the identity of the entire exercise.
 The apparatus used to perform a movement, such as gymnastic rings or a straight bar.
 _Avoid_: Tool, exercise.
 
+**Support surface**:
+The floor or equipment supporting the hands or feet during a movement. Floor
+means no extra apparatus at that contact point, rather than no support.
+_Avoid_: An unspecified support, treating the floor as an equipment item.
+
 **Variant**:
 A defined performance of an exercise combining a movement variant with an
 equipment/resistance setup, such as a strict muscle-up on unassisted rings.
