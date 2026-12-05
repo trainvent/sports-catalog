@@ -359,6 +359,34 @@
               "weighted-vest:resisting"
             ]
           }
+        },
+        {
+          "id": "band-resisted",
+          "name": {
+            "en": "Resistance band"
+          },
+          "equipmentIds": [
+            "resistance-band"
+          ],
+          "facets": {
+            "resistance": [
+              "resistance-band:resisting"
+            ]
+          }
+        },
+        {
+          "id": "plate",
+          "name": {
+            "en": "Plate"
+          },
+          "equipmentIds": [
+            "weight-plate"
+          ],
+          "facets": {
+            "resistance": [
+              "weight-plate:resisting"
+            ]
+          }
         }
       ]
     },

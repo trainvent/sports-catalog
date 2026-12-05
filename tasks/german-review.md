@@ -59,6 +59,8 @@ English for that entry. Keep `{placeholders}` in interface text as they are.
 | push-up/resistance | Resistance |  |
 | push-up/resistance/none | None |  |
 | push-up/resistance/weighted-vest | Weighted vest |  |
+| push-up/resistance/band-resisted | Resistance band |  |
+| push-up/resistance/plate | Plate |  |
 | push-up/laterality | Arm use |  |
 | push-up/laterality/bilateral | Bilateral |  |
 | push-up/laterality/unilateral | Unilateral |  |
