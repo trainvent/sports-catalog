@@ -116,7 +116,7 @@ const name = localized(locale, exercise.name)!.text;
       </div>
     </article>
     <aside class:list={['stack', { 'tuner-preview': composition !== undefined }]}>
-      {composition ? <TunerPreview locale={locale} data={data} /> : <MuscleSummary locale={locale} data={data} primary={musclesKnown ? primary : 'unknown'} secondary={secondary} />}
+      {composition ? <TunerPreview locale={locale} data={data} exerciseId={exercise.id} /> : <MuscleSummary locale={locale} data={data} primary={musclesKnown ? primary : 'unknown'} secondary={secondary} />}
     </aside>
   </div>
   </div>

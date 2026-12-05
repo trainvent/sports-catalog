@@ -3,10 +3,21 @@ import MuscleMap from './MuscleMap.astro';
 import { regionNames } from '../lib/format.ts';
 import { t, type Locale } from '../lib/i18n.ts';
 import type { SiteData } from '../lib/catalog.ts';
-interface Props { locale: Locale; data: SiteData }
-const { locale, data } = Astro.props;
+import PushUpAnimation from './PushUpAnimation.astro';
+import { PUSH_UP_PREVIEW as ui } from '../lib/animation-preview.ts';
+interface Props { locale: Locale; data: SiteData; exerciseId: string }
+const { locale, data, exerciseId } = Astro.props;
+const animated = exerciseId === 'push-up';
 ---
 <div data-tuner-preview>
+  {animated && <>
+    <div class="preference-switch animation-view-switch" data-preview-views role="group" aria-label={ui.viewLabel} lang="en" hidden>
+      <button type="button" data-preview-view="animation" aria-pressed="false">{ui.threeD}</button>
+      <button type="button" data-preview-view="muscles" aria-pressed="true">{ui.muscles}</button>
+    </div>
+    <PushUpAnimation />
+  </>}
+  <div data-preview-muscles>
   <MuscleMap locale={locale} states={new Map()} regionNames={regionNames(locale, data)} />
   <p class="muted" data-tuner-muscles-unknown>{t(locale, 'muscles.unknown')}</p>
   <dl class="facts" data-tuner-muscles hidden>
@@ -14,4 +25,5 @@ const { locale, data } = Astro.props;
     <dt data-tuner-secondary-label><span class="swatch secondary"></span>{t(locale, 'muscles.secondary')}</dt><dd data-tuner-secondary></dd>
   </dl>
   <p class="hint">{t(locale, 'muscles.legend')}</p>
+  </div>
 </div>

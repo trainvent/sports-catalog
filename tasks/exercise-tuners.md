@@ -169,6 +169,14 @@ URL and language persistence, catalogue transfer and mobile overflow.
 
 ## Future animation
 
+A first push-up reference animation now runs locally in the right-side preview,
+with 3D / Muscles switching, orbit/zoom, play/pause and seeking. It uses the
+OpenGym3D CC0 push-up export, with original model/motion license checks and local
+asset notices. It is a standard male push-up and explicitly does not follow
+tuner settings. Muscle-map preferences remain in the Muscles view. See
+[animation-preview.md](../docs/dev/animation-preview.md) for provenance,
+limitations and implementation. No paid pack is required for this trial.
+
 [GitHub task #1](https://github.com/trainvent/sports-catalog/issues/1) records
 the future 3D model that performs the configured exercise. The preview should
 follow tuner selections and the selected body model, with explicit support

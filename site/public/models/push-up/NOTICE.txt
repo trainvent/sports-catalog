@@ -1,0 +1,31 @@
+Push-up reference animation
+
+Downloaded from:
+https://assiamahs.github.io/opengym3d/assets/push_up.glb
+SHA-256: 67bfd1bf9c9c679dfd81f34202c661f954ce0ec4b15baac56a5781a372d11326
+
+OpenGym3D source inspected at ea3a60130fdcfb3c4771e44d09f84ebab4ee9bae:
+https://github.com/AssiamahS/opengym3d
+The published manifest marks push_up as CC0-1.0, lane cc0, pack true.
+The asset registry identifies the human as MPFB2/MakeHuman and the motion as
+Mesh2Motion human-addon-animations.glb, clip Pushup. No Mixamo asset is used.
+
+Original model license:
+https://www.makehumancommunity.org/about/license.html
+MakeHuman core assets and exported models: CC0.
+
+Original motion license:
+https://github.com/Mesh2Motion/mesh2motion-app/blob/main/LICENSE-CC0.MD
+All 3D models, rigs and animations: CC0 1.0 Universal.
+See LICENSE-CC0.txt for the upstream notice.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+OpenGym3D code: MIT, copyright (c) 2026 SylvesterAssiamahGK.
+See LICENSE-OpenGym3D.txt for the license text.
+
+This website renders the asset in a uniform material. Source muscle colouring
+is suppressed; it does not represent the selected catalogue configuration.
+
+Viewer dependency: Three.js, MIT.
+https://github.com/mrdoob/three.js
+See LICENSE-Three.txt for the license text.
