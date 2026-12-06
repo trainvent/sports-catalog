@@ -54,6 +54,8 @@ Do not silently apply the earlier broad merge proposal. Still to settle:
 - Kipping versus strict muscle-up: confirm the boundary consistently before
   changing the existing execution choices.
 - Persisted family/phase/map relations need a separate stored-format decision.
+  The concrete [schema 1.3.0 proposal](proposals/movement-relationships.md) is
+  ready for approval; nothing in it has been applied.
 
 The weighted bench-dip source is internally inconsistent: its original photos
 show a plate on the lap; its written instructions say dumbbell. Retain the plate
@@ -69,3 +71,32 @@ Chrome checks covered overlapping map categories, the five Streetlifting
 identities, belt-selected Muscle-up evidence, public rulebook citations, retired
 width-only name search and mobile overflow. Bench dip remains a separate map
 node and retains its loaded setup rather than becoming a second weighted node.
+
+## Coverage audit awaiting later classification
+
+Native tags currently include the agreed upper-body identities, Pistol squat,
+Bear crawl and Bench dip. The remaining source-backed bodyweight records have
+not all been classified as Calisthenics. A body-only upstream equipment label
+cannot decide category membership: it appears on stretches, jumps, core work,
+and records whose instructions actually require apparatus.
+
+Examples to review after the current boundary questions:
+
+- Plank, Side bridge, Hanging pike and Body-up are active standalone source
+  records without Calisthenics tags. Side bridge has no source instructions, so
+  do not infer a defined side-plank movement or use it as a verified phase target.
+- Gorilla Chin/Crunch combines pulling and knee motion; it is not merely another
+  grip label. Its instructions require a bar although its setup says body-only.
+- Bodyweight mid row describes a tucked hanging body row; do not merge it into
+  ordinary Inverted row solely from its name.
+- Gironda sternum chins, Side-to-side chins and Rocky pull-ups need boundary
+  review from their actual sequence and endpoints, rather than the word “chin”.
+  The Side-to-side source explicitly describes an overhand grip.
+- Bodyweight triceps extension currently sits under Lying triceps extension,
+  although the source describes leaning on a rack bar. This conflicts with a
+  literal lying-only identity and needs explicit review before moving it.
+- Leg raise currently groups lying and hanging variants. Confirm the support
+  boundary before extending that group’s Calisthenics membership.
+
+No edits were made to these records during the audit. Retained source setup
+mismatches are evidence gaps, not permission to invent missing equipment facts.

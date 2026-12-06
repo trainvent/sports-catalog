@@ -1,7 +1,7 @@
 # Calisthenics map
 
-2026-12-06. Throwaway interface prototype; no relationship schema or catalogue
-records have changed.
+2026-12-06. Interface prototype using native exercise/category records.
+Relationships still use an in-code fixture; no relationship schema is stored.
 
 Selected layout: A, Constellation. The user rejected variants appearing as
 exercise dots. Only separate exercises and contextual positions belong on the
@@ -29,10 +29,10 @@ or updates catalogue records.
 The original three rough layouts are retained in commit `ff8dee6`; the losing
 layouts and layout switcher have been removed from the current page.
 
-The small sample contains active calisthenics exercises and Push-up, plus a
+The sample contains active Calisthenics and Streetlifting exercises, plus a
 contextual downward-dog position. Wide, close-grip and one-arm push-ups do not
 get dots; they stay under Push-up. High pulls stay under Pull-up. The sample
-contains no gym exercises.
+does not expand general gym exercise coverage.
 Names and exercise links come from the current catalogue. The downward-dog
 position is a sketch-only node, without an invented catalogue ID or exercise page.
 
@@ -42,7 +42,7 @@ to a Yoga position does not change Mike Tyson's category. Other demonstration
 movement links are illustrative; variant lists come from existing catalogue
 parent relationships. No edge represents a progression or prerequisite.
 
-Next: settle which relationship meanings are useful, then propose a concrete stored representation before persisting relationships.
+Next: review the concrete [native relationship proposal](proposals/movement-relationships.md) before persisting relationships.
 Keep the full sketches as design evidence when replacing them with a production
 page. User instructions require commits directly to main. The selected map is now
 accessible from Exercises, while connection editing still affects only the
