@@ -10518,6 +10518,10 @@
       {
         "kind": "variant",
         "id": "fedb-rocky-pull-ups-pulldowns"
+      },
+      {
+        "kind": "exercise",
+        "id": "pull-up"
       }
     ]
   },

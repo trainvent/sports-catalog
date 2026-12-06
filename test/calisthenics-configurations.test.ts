@@ -97,6 +97,22 @@ it('retires the rejected towel-assisted variant without reinterpreting it as an 
   expect(composition.tuners.flatMap((tuner) => tuner.type === 'choice' ? tuner.options.flatMap((option) => option.equipmentIds ?? []) : [])).not.toContain('towel');
 });
 
+it('keeps Rocky as an alternating-target Pull-up variation with its own source facts', () => {
+  const id = 'fedb-rocky-pull-ups-pulldowns';
+  expect(catalog.exercises.find((exercise) => exercise.id === id)).toMatchObject({ status: 'deprecated', replacedBy: ['pull-up'] });
+  const variant = catalog.variants.find((variant) => variant.id === id)!;
+  expect(variant).toMatchObject({ exerciseId: 'pull-up', status: 'active', balance: null, execution: 'unknown', range: 'unknown', grip: 'unknown' });
+  expect(variant.instructions!.en).toHaveLength(6);
+  const composition = definition('pull-up');
+  const preset = composition.presets.find((preset) => preset.variantId === id)!;
+  expect(preset.selections).toMatchObject({ grip: 'overhand', 'hand-spacing': 'wide', 'pull-target': 'alternating-front-back' });
+  expect(preset.selections.execution).toBeUndefined();
+  const selected = presetSelections(composition, preset);
+  expect(resolveConfiguration(composition, selected).problems.every((problem) => problem.kind === 'missing')).toBe(true);
+  expect(resolveMetadata(catalog.exercises.find((exercise) => exercise.id === 'pull-up')!, variant).balance.value).toBeNull();
+  expect(configured('pull-up', { 'pull-target': 'alternating-front-back', grip: 'underhand', 'hand-spacing': 'wide' }).permitted).toBe(false);
+});
+
 it('does not advertise unspecified hand support as no equipment', async () => {
   const data = await siteData();
   const state = emptyDiscovery();

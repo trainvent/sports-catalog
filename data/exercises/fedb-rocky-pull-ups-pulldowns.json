@@ -1,9 +1,9 @@
 {
   "$schema": "../../schemas/exercise.schema.json",
   "id": "fedb-rocky-pull-ups-pulldowns",
-  "status": "active",
+  "status": "deprecated",
   "reviewStatus": "unreviewed",
-  "familyStatus": "unresolved",
+  "familyStatus": "resolved",
   "name": {
     "en": "Rocky Pull-Ups/Pulldowns"
   },
@@ -16,5 +16,8 @@
       "sourceId": "Rocky_Pull-Ups_Pulldowns",
       "relation": "exact"
     }
+  ],
+  "replacedBy": [
+    "pull-up"
   ]
 }

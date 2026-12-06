@@ -108,7 +108,7 @@ than borrowing muscles, instructions or planning coefficients from a neighbour.
 
 Definitions now cover all 17 active exercises currently tagged Calisthenics or
 Streetlifting, including underhand, neutral and mixed grips within Pull-up.
-All 96 active variant/setup pairs remain presets; incomplete classifications
+All 97 active variant/setup pairs remain presets; incomplete classifications
 stay partial. Other categories retain their existing source-backed variants.
 Composition option equipment is included in browse facets and per-exercise
 equipment responses, including newly supported push-up handles.

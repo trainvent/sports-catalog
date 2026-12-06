@@ -96,6 +96,12 @@
       "sourceId": "Chin-Up",
       "relation": "exact",
       "note": "Drafted 2026-12-04 from the source record; awaiting the user's review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Rocky_Pull-Ups_Pulldowns",
+      "relation": "exact",
+      "note": "User decision 2026-12-06: a Pull-up variation alternating chest-to-bar and behind-the-neck repetitions. Original source title: Rocky Pull-Ups/Pulldowns. Instructions and unknown classifications retained."
     }
   ],
   "tuners": [
@@ -494,6 +500,37 @@
               "composition:pull-up/pull-target/near-handles"
             ]
           }
+        },
+        {
+          "id": "alternating-front-back",
+          "name": {
+            "en": "Alternate chest and behind head"
+          },
+          "requires": [
+            {
+              "tunerId": "equipment",
+              "values": [
+                "bar"
+              ]
+            },
+            {
+              "tunerId": "grip",
+              "values": [
+                "overhand"
+              ]
+            },
+            {
+              "tunerId": "hand-spacing",
+              "values": [
+                "wide"
+              ]
+            }
+          ],
+          "facets": {
+            "range": [
+              "composition:pull-up/pull-target/alternating-front-back"
+            ]
+          }
         }
       ]
     },
@@ -873,6 +910,18 @@
         "resistance": "dip-belt",
         "bar-hands": "two",
         "hand-spacing": "narrow"
+      }
+    },
+    {
+      "variantId": "fedb-rocky-pull-ups-pulldowns",
+      "setupId": "straight-bar",
+      "selections": {
+        "equipment": "bar",
+        "bar-hands": "two",
+        "grip": "overhand",
+        "hand-spacing": "wide",
+        "pull-target": "alternating-front-back",
+        "resistance": "none"
       }
     }
   ]

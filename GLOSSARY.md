@@ -19,7 +19,8 @@ _Avoid_: An invented push-up family, a variant, a training progression.
 **Pull-up**:
 A vertical pulling exercise whose configurations include overhand, underhand
 (Chin-up), neutral and mixed grips. Grip and assistance distinguish performances
-within the exercise.
+within the exercise. Rocky pull-up alternates chest-to-bar and behind-the-neck
+repetitions within this exercise.
 _Avoid_: Chin-up as a separate exercise identity, mixed grip as an ambiguous category.
 
 **FIG base name**:

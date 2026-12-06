@@ -1,11 +1,11 @@
 {
   "$schema": "../../schemas/variant.schema.json",
   "id": "fedb-rocky-pull-ups-pulldowns",
-  "exerciseId": "fedb-rocky-pull-ups-pulldowns",
+  "exerciseId": "pull-up",
   "status": "active",
   "reviewStatus": "unreviewed",
   "name": {
-    "en": "Rocky Pull-Ups/Pulldowns"
+    "en": "Rocky pull-up"
   },
   "execution": "unknown",
   "range": "unknown",
@@ -42,7 +42,9 @@
     {
       "source": "free-exercise-db",
       "sourceId": "Rocky_Pull-Ups_Pulldowns",
-      "relation": "exact"
+      "relation": "exact",
+      "note": "User decision 2026-12-06: a Pull-up variation alternating chest-to-bar and behind-the-neck repetitions. Original source title: Rocky Pull-Ups/Pulldowns. Instructions and unknown classifications retained."
     }
-  ]
+  ],
+  "balance": null
 }
