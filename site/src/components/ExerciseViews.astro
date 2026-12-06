@@ -1,0 +1,22 @@
+---
+import { path, type Locale } from '../lib/i18n.ts';
+interface Props { locale: Locale; current: 'list' | 'map' }
+const { locale, current } = Astro.props;
+const labels = { views: 'Exercise views', list: 'List', map: 'Map' };
+---
+<nav class="exercise-views" aria-label={labels.views} lang="en">
+  <a data-discovery-link href={path(locale)} aria-current={current === 'list' ? 'page' : undefined}>{labels.list}</a>
+  <a data-discovery-link href={path(locale, 'map')} aria-current={current === 'map' ? 'page' : undefined}>{labels.map}</a>
+</nav>
+<style>
+  .exercise-views { display: inline-flex; gap: 0.2rem; padding: 0.2rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  .exercise-views a { padding: 0.3rem 0.8rem; border-radius: calc(var(--radius) / 2); color: var(--muted); text-decoration: none; font-size: 0.85rem; }
+  .exercise-views a[aria-current='page'] { background: var(--accent); color: var(--accent-text); }
+</style>
+<script>
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('.exercise-views a')) {
+    const url = new URL(link.href);
+    url.search = location.search;
+    link.href = url.href;
+  }
+</script>

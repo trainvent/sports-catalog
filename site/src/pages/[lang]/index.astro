@@ -4,6 +4,7 @@ import FilterSidebar from '../../components/FilterSidebar.astro';
 import Name from '../../components/Name.astro';
 import UnreviewedMark from '../../components/UnreviewedMark.astro';
 import NameSwitch from '../../components/NameSwitch.astro';
+import ExerciseViews from '../../components/ExerciseViews.astro';
 import { siteData } from '../../lib/catalog.ts';
 import { cardAttributes, compositionFilterGroups, listRank, filterGroups, searchText } from '../../lib/browse.ts';
 import { equipmentLabel, regionNames } from '../../lib/format.ts';
@@ -35,7 +36,7 @@ const labels = Object.fromEntries([
 ]);
 ---
 <Base locale={locale} title={t(locale, 'site.name')} description={t(locale, 'site.tagline')} section="catalogue">
-  <h1>{t(locale, 'browse.title')}</h1>
+  <div class="catalogue-heading"><h1>{t(locale, 'browse.title')}</h1><ExerciseViews locale={locale} current="list" /></div>
   <div class="browse" id="browse" data-count-template={t(locale, 'browse.count')} data-count-one={t(locale, 'browse.countOne')} data-remove-template={t(locale, 'muscles.remove')} data-more-template={t(locale, 'browse.showMore')} data-secondary-template={t(locale, 'browse.secondaryMatch')} data-page-size={BROWSE_PAGE_SIZE}>
     <script type="application/json" id="filter-labels" set:html={JSON.stringify(labels).replaceAll('<', '\u003c')} />
     <script type="application/json" data-browse-discovery set:html={JSON.stringify(discovery).replaceAll('<', '\u003c')} />
@@ -75,6 +76,10 @@ const labels = Object.fromEntries([
     </section>
   </div>
 </Base>
+<style>
+  .catalogue-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+  .catalogue-heading h1 { margin: 0; }
+</style>
 <script>
   import { initBrowse } from '../../scripts/browse.ts';
   initBrowse();

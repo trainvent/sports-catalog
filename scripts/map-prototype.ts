@@ -7,7 +7,7 @@ const OUTPUT = join(process.cwd(), '.astro', 'map-preview');
 const PORT = 8790;
 const HOST = '127.0.0.1';
 const ORIGIN = `http://${HOST}:${PORT}`;
-const MAP_PATH = '/en/map-prototype/';
+const MAP_PATH = '/en/map/';
 const MAX_BUILD_LOG_BYTES = 8 * 1024 * 1024;
 const MIME: Record<string, string> = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css',
@@ -16,7 +16,7 @@ const MIME: Record<string, string> = {
 
 console.log('Building the map preview…');
 execFileSync('node_modules/.bin/astro', ['build', '--root', 'site', '--outDir', OUTPUT], {
-  env: { ...process.env, SPORTS_MAP_PROTOTYPE: '1' }, maxBuffer: MAX_BUILD_LOG_BYTES,
+  maxBuffer: MAX_BUILD_LOG_BYTES,
 });
 createServer(async (request, response) => {
   const url = new URL(request.url!, ORIGIN);

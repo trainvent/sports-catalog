@@ -1,20 +1,21 @@
 ---
 import Base from '../../layouts/Base.astro';
+import ExerciseViews from '../../components/ExerciseViews.astro';
 import { siteData } from '../../lib/catalog.ts';
 import { localePaths, type Locale } from '../../lib/i18n.ts';
 import { mapPrototype, MAP_PROTOTYPE_UI as ui } from '../../lib/map-prototype.ts';
 import '../../styles/map-prototype.css';
 
-// Keep the selected constellation layout isolated until relationship storage is agreed.
-export const getStaticPaths = () => import.meta.env.DEV || process.env.SPORTS_MAP_PROTOTYPE === '1' ? localePaths() : [];
+export const getStaticPaths = localePaths;
 const locale = Astro.params.lang as Locale;
 const graph = mapPrototype(await siteData(), locale);
 ---
-<Base locale={locale} title={ui.title} noindex>
+<Base locale={locale} title={ui.title} section="catalogue" noindex>
   <section class="map-prototype" data-map-prototype data-layout="A" lang="en">
     <script type="application/json" data-map-data set:html={JSON.stringify(graph).replaceAll('<', '\u003c')} />
     <header class="map-heading">
       <div><p class="map-eyebrow">{ui.sketch}</p><h1>{ui.title}</h1></div>
+      <ExerciseViews locale={locale} current="map" />
       <label class="map-search"><span class="visually-hidden">{ui.search}</span><input type="search" data-map-search placeholder={ui.search} autocomplete="off" /></label>
     </header>
     <div class="map-workspace">

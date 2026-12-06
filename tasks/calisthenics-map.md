@@ -7,11 +7,14 @@ Selected layout: A, Constellation. The user rejected variants appearing as
 exercise dots. Only separate exercises and contextual positions belong on the
 map; variants belong inside their exercise’s details.
 
-Run `npm run prototype:map`, then open
-http://127.0.0.1:8790/en/map-prototype/.
-The preview builds into ignored `.astro/map-preview/`, separately from `dist/`.
-The map route is enabled only by this preview command or
-development mode; ordinary production builds omit the route.
+The Exercises view has a List/Map switch. The map is available at
+`/en/map/` and `/de/map/` in normal builds, with Exercises remaining the active
+main navigation section. Switching views preserves the catalogue filter query
+for returning to the list. Map labels use English pending German review.
+
+For the normal site, run `npm run dev`. The separate `npm run prototype:map`
+preview remains available at http://127.0.0.1:8790/en/map/ and builds into ignored
+`.astro/map-preview/`, separately from `dist/`.
 
 The selected constellation has hover labels and a floating exercise panel. It
 supports selection, exercise links, search, category filters, zoom, pan and
@@ -37,12 +40,16 @@ parent relationships. No edge represents a progression or prerequisite.
 
 Next: settle which relationship meanings are useful, then propose a concrete stored representation before persisting relationships.
 Keep the full sketches as design evidence when replacing them with a production
-page. User instructions require commits directly to main; the preview remains
-gated rather than being published as a production route.
+page. User instructions require commits directly to main. The selected map is now
+accessible from Exercises, while connection editing still affects only the
+current page session.
 
 Verified: TypeScript and Chrome checks for the selected constellation confirm
 17 exercise/position dots, no variant dots, and no layout switcher. Searching
 “wide” selects Push-up and opens its variant list; searching “high pull” selects
 Pull-up. Chin-up and Mike Tyson stay separate. Mobile has no horizontal overflow.
-Earlier checks covered production route exclusion, exercise links, category
+Earlier checks covered exercise links, category
 membership, temporary links, reload reset, zoom and drag-to-pan.
+
+Verified the Exercises → Map navigation in Chrome on both language routes,
+including active navigation, preserved return filters and the mobile view switch.
