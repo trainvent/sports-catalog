@@ -9,6 +9,7 @@ import { cardAttributes, compositionFilterGroups, listRank, filterGroups, search
 import { equipmentLabel, regionNames } from '../../lib/format.ts';
 import { BROWSE_PAGE_SIZE } from '../../../../lib/config.ts';
 import { localePaths, localized, path, t, type Locale } from '../../lib/i18n.ts';
+import { exerciseDiscovery } from '../../lib/exercise-discovery.ts';
 
 export const getStaticPaths = localePaths;
 const locale = Astro.params.lang as Locale;
@@ -25,6 +26,7 @@ const entries = data.index
     listRank(a) - listRank(b) ||
     (a.name[locale] ?? a.name.en).localeCompare(b.name[locale] ?? b.name.en, locale),
   );
+const discovery = Object.fromEntries(entries.map((entry) => [entry.id, exerciseDiscovery(data, entry.id)]));
 const labels = Object.fromEntries([
   ...configurationFilters.flatMap((filter) => filter.options.map((option) => [`config:${filter.id}:${option.id}`, `${localized(locale, filter.name)!.text}: ${localized(locale, option.name)!.text}`])),
   ...groups.flatMap((g) => g.options.map((o) => [`${g.key}:${o.value}`, `${g.label}: ${o.label}`])),
@@ -36,6 +38,7 @@ const labels = Object.fromEntries([
   <h1>{t(locale, 'browse.title')}</h1>
   <div class="browse" id="browse" data-count-template={t(locale, 'browse.count')} data-count-one={t(locale, 'browse.countOne')} data-remove-template={t(locale, 'muscles.remove')} data-more-template={t(locale, 'browse.showMore')} data-secondary-template={t(locale, 'browse.secondaryMatch')} data-page-size={BROWSE_PAGE_SIZE}>
     <script type="application/json" id="filter-labels" set:html={JSON.stringify(labels).replaceAll('<', '\u003c')} />
+    <script type="application/json" data-browse-discovery set:html={JSON.stringify(discovery).replaceAll('<', '\u003c')} />
     <FilterSidebar locale={locale} data={data} />
     <section aria-labelledby="result-count">
       <div class="results-head">
@@ -50,7 +53,7 @@ const labels = Object.fromEntries([
           const equipment = entry.facets.equipment.filter((e) => e !== 'unknown').map((e) => equipmentLabel(locale, data, e));
           const variants = entry.variantIds.length;
           return (
-            <li data-search={searchText(data, entry)} data-sort-local={entry.name[locale] ?? entry.name.en} data-sort-en={entry.name.en} data-rank={listRank(entry)} {...cardAttributes(data, entry)}>
+            <li data-exercise={entry.id} data-search={searchText(data, entry)} data-sort-local={entry.name[locale] ?? entry.name.en} data-sort-en={entry.name.en} data-rank={listRank(entry)} {...cardAttributes(data, entry)}>
               <a class="card result" data-discovery-link href={path(locale, 'exercises', entry.id)}>
                 <Name locale={locale} value={entry.name} as="h3" />
                 {entry.reviewStatus === 'unreviewed' && <UnreviewedMark locale={locale} />}

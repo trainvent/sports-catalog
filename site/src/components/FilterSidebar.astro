@@ -49,7 +49,7 @@ const serialized = JSON.stringify({ scope, customIds: allCustom.map((filter) => 
             <label data-common={group.common ? String(group.common.has(option.value)) : undefined} data-text={option.label.toLowerCase()}><input type="checkbox" name={group.key} value={option.value} /> {option.label}</label>
           ))}
         </fieldset>
-        {group.common && <button type="button" class="link-button show-all" data-all={t(locale, 'filter.showAll', { count: group.options.length })} data-fewer={t(locale, 'filter.showFewer')}>{t(locale, 'filter.showAll', { count: group.options.length })}</button>}
+        {group.common && <button type="button" class="link-button show-all" data-all-template={t(locale, 'filter.showAll', { count: '{count}' })} data-fewer={t(locale, 'filter.showFewer')}>{t(locale, 'filter.showAll', { count: group.options.length })}</button>}
       </details>
       {group.key === 'equipment' && <CompositionFilters filters={custom} locale={locale} open={!showMap} />}
     </>)}

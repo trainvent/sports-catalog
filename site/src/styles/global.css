@@ -154,8 +154,8 @@ html[data-body-sex='female'] .muscle-map[data-body-sex='female'] { display: grid
 .muscle-map svg { width: 100%; height: auto; max-height: 22rem; }
 .body-shape { fill: var(--body); pointer-events: none; }
 .region { fill: var(--region); stroke: var(--bg); stroke-width: 0.9; stroke-linejoin: round; transition: fill 0.12s; }
-.interactive .region { cursor: pointer; }
-.interactive .region:hover { fill: var(--region-hover); }
+.interactive .region:not([aria-disabled='true']) { cursor: pointer; }
+.interactive .region:not([aria-disabled='true']):hover { fill: var(--region-hover); }
 .region[data-state='selected'], .region[aria-pressed='true'], .interactive .region[data-state='selected']:hover { fill: var(--accent); }
 .region[data-state='primary'] { fill: var(--accent); }
 .region[data-state='secondary'] { fill: var(--accent-soft); }

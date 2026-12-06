@@ -1,22 +1,14 @@
-import { DISCOVERY_GROUPS, emptyDiscovery, facetsMatch, readDiscovery, writeDiscovery, type DiscoveryFacets, type DiscoveryState } from '../../../lib/model/discovery.ts';
-import { matchesSearch, prepareSearch, searchTokens } from '../../../lib/search.ts';
+import { emptyDiscovery, readDiscovery, writeDiscovery, type DiscoveryState } from '../../../lib/model/discovery.ts';
 import { bindFilterSidebar, updateDiscoveryLinks } from './filter-sidebar.ts';
 import { nameMode } from './names.ts';
+import { availableExerciseDiscovery, matchesExerciseDiscovery, mergeDiscoveryScopes, type ExerciseDiscovery } from '../lib/discovery-results.ts';
 
 const words = (value: string | null | undefined) => value ? value.split(' ') : [];
-const searchable = new WeakMap<HTMLElement, string>();
 
 function secondaryOnly(card: HTMLElement, state: DiscoveryState): string[] {
   const selected = state.facets.muscle ?? [];
   if (words(card.dataset.primary).some((region) => selected.includes(region))) return [];
   return words(card.dataset.secondary).filter((region) => selected.includes(region));
-}
-
-function matches(card: HTMLElement, state: DiscoveryState, terms: string[]): boolean {
-  if (!searchable.has(card)) searchable.set(card, prepareSearch(card.dataset.search ?? ''));
-  if (!matchesSearch(searchable.get(card)!, terms)) return false;
-  const facets: DiscoveryFacets = Object.fromEntries(DISCOVERY_GROUPS.map((key) => [key, key === 'muscle' ? [...words(card.dataset.primary), ...words(card.dataset.secondary)] : words(card.dataset[key])]));
-  return facetsMatch(facets, state.facets) && Object.entries(state.composition).every(([id, value]) => !value || words(card.getAttribute(`data-config-${id}`)).includes(value));
 }
 
 export function initBrowse() {
@@ -35,6 +27,7 @@ export function initBrowse() {
   const sidebar = root.querySelector<HTMLElement>('[data-filter-sidebar]')!;
   const control = bindFilterSidebar(sidebar, (updated) => { state = updated; render(); });
   let state = readDiscovery(new URLSearchParams(location.search), control.customIds, true);
+  const discovery = JSON.parse(root.querySelector('[data-browse-discovery]')!.textContent!) as Record<string, ExerciseDiscovery>;
 
   function chip(label: string, remove: () => void) {
     const button = document.createElement('button');
@@ -46,13 +39,13 @@ export function initBrowse() {
 
   function render({ keepLimit = false } = {}) {
     if (!keepLimit) limit = pageSize;
-    const terms = searchTokens(state.q);
+    control.setAvailable(mergeDiscoveryScopes(Object.values(discovery).map((model) => availableExerciseDiscovery(model, state))));
     let visible = 0;
     const secondary = new Map(ordered.map((card) => [card, state.facets.muscle?.length ? secondaryOnly(card, state) : []]));
     const ranked = ordered.slice().sort((a, b) => Number(secondary.get(a)!.length > 0) - Number(secondary.get(b)!.length > 0));
     list.append(...ranked);
     for (const card of ranked) {
-      const show = matches(card, state, terms);
+      const show = matchesExerciseDiscovery(discovery[card.dataset.exercise!]!, state);
       card.hidden = !show || visible >= limit;
       if (show) visible++;
       const note = card.querySelector<HTMLElement>('.match-note')!;

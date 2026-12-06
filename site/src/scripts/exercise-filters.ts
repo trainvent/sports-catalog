@@ -1,6 +1,6 @@
-import { DISCOVERY_GROUPS, emptyDiscovery, exerciseFiltersEnabled, facetsMatch, readDiscovery, scopedDiscovery, writeDiscovery, writeExerciseFilters, type DiscoveryFacets } from '../../../lib/model/discovery.ts';
-import { matchesSearch, prepareSearch, searchTokens } from '../../../lib/search.ts';
+import { emptyDiscovery, exerciseFiltersEnabled, readDiscovery, scopedDiscovery, writeDiscovery, writeExerciseFilters } from '../../../lib/model/discovery.ts';
 import { bindFilterSidebar, updateDiscoveryLinks } from './filter-sidebar.ts';
+import { availableExerciseDiscovery, matchesExerciseDiscovery, type ExerciseDiscovery } from '../lib/discovery-results.ts';
 
 export function initLegacyExerciseFilters() {
   const root = document.querySelector<HTMLElement>('[data-exercise-workspace]');
@@ -12,24 +12,14 @@ export function initLegacyExerciseFilters() {
   let applyFilters = exerciseFiltersEnabled(new URLSearchParams(location.search));
   applyControl.checked = applyFilters;
   applyControl.addEventListener('change', () => { applyFilters = applyControl.checked; render(); });
-  const words = (value: string | undefined) => value ? value.split(' ') : [];
-  const cards = [...root.querySelectorAll<HTMLAnchorElement>('[data-configuration-card]')].map((element) => ({
-    element,
-    text: prepareSearch(element.dataset.search ?? ''),
-    facets: Object.fromEntries(DISCOVERY_GROUPS.map((key) => [key, key === 'muscle' ? [...words(element.dataset.primary), ...words(element.dataset.secondary)] : words(element.dataset[key])])) as DiscoveryFacets,
-  }));
+  const discovery = JSON.parse(root.querySelector('[data-legacy-discovery]')!.textContent!) as Extract<ExerciseDiscovery, { candidates: unknown }>;
+  const cards = [...root.querySelectorAll<HTMLAnchorElement>('[data-configuration-card]')].map((element) => ({ element, model: { candidates: discovery.candidates.filter((candidate) => candidate.variantId === element.dataset.configurationCard) } }));
   const render = () => {
     let visible = 0;
     const effective = applyFilters ? scopedDiscovery(state, control.scope!) : emptyDiscovery();
-    const terms = searchTokens(effective.q);
-    control.setAvailable({
-      facets: Object.fromEntries(DISCOVERY_GROUPS.map((key) => [key, [...new Set(cards.filter((card) =>
-        facetsMatch(card.facets, { ...effective.facets, [key]: [] }) && matchesSearch(card.text, terms),
-      ).flatMap((card) => card.facets[key] ?? []))]])),
-      composition: {},
-    });
+    control.setAvailable(availableExerciseDiscovery(discovery, effective));
     for (const card of cards) {
-      const show = facetsMatch(card.facets, effective.facets) && matchesSearch(card.text, terms) && !Object.values(effective.composition).some(Boolean);
+      const show = matchesExerciseDiscovery(card.model, effective);
       card.element.hidden = !show;
       if (show) visible++;
     }

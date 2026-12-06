@@ -140,6 +140,7 @@ export function projectDiscoveryScope(data: ConfigurationDiscovery, state: Disco
   const facets: DiscoveryFacets = Object.fromEntries(DISCOVERY_GROUPS.map((key) => [key, []]));
   const filters = data.definition.filters ?? [];
   const composition: DiscoveryScope['composition'] = Object.fromEntries(filters.map((filter) => [filter.id, []]));
+  if (Object.entries(state.composition).some(([id, value]) => value && !filters.some((filter) => filter.id === id))) return { facets, composition };
   const terms = searchTokens(state.q);
   const add = (selections: Selections, values: DiscoveryFacets, evidence: DiscoveryEvidence | undefined, preset?: CompositionPreset) => {
     if (!matchesSearch(prepareSearch(`${configuredText(data, selections)} ${evidence?.text ?? ''}`), terms)) return;

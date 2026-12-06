@@ -18,6 +18,7 @@ import { forceFrom, resolveMetadata } from '../../../../../lib/model/resolve.ts'
 import { siteData } from '../../../lib/catalog.ts';
 import { equipmentLabel, forceLabel, gripFacetLabel, levelLabel, muscleNames, termLabel } from '../../../lib/format.ts';
 import { localized, localizedList, path, t, type Locale } from '../../../lib/i18n.ts';
+import { exerciseDiscovery } from '../../../lib/exercise-discovery.ts';
 
 export async function getStaticPaths() {
   const data = await siteData();
@@ -65,6 +66,7 @@ const name = localized(locale, exercise.name)!.text;
 
       <ExerciseFilterToggle />
       {composition ? <ExerciseTuner definition={composition} data={data} locale={locale} /> : <>
+      <script type="application/json" data-legacy-discovery set:html={JSON.stringify(exerciseDiscovery(data, exercise.id)).replaceAll('<', '\u003c')} />
       <h2>{t(locale, 'exercise.variants')}</h2>
       <div class="variant-list">
         {variants.map((v) => {
@@ -75,7 +77,7 @@ const name = localized(locale, exercise.name)!.text;
             return s.equipment === 'unknown' ? ['unknown'] : s.equipment.length ? s.equipment : ['none'];
           }))];
           return (
-            <a class="card result" data-configuration-card data-search={searchText(data, ownEntry)} {...cardAttributes(data, ownEntry)} href={path(locale, 'variants', v.id)}>
+            <a class="card result" data-configuration-card={v.id} data-search={searchText(data, ownEntry)} {...cardAttributes(data, ownEntry)} href={path(locale, 'variants', v.id)}>
               <Name locale={locale} value={v.name} as="h3" />
               <div class="meta">
                 {[

@@ -42,8 +42,9 @@ export function bindFilterSidebar(sidebar: HTMLElement, onChange: (state: Discov
       label.toggleAttribute('data-hidden', !visible);
     }
     const toggle = details.querySelector<HTMLButtonElement>('.show-all')!;
-    toggle.hidden = term !== '';
-    toggle.textContent = expanded ? toggle.dataset.fewer! : toggle.dataset.all!;
+    const available = [...fieldset.querySelectorAll<HTMLLabelElement>('label')].filter((label) => !label.hidden);
+    toggle.hidden = term !== '' || !available.some((label) => label.dataset.common !== 'true' && !label.querySelector('input')!.checked);
+    toggle.textContent = expanded ? toggle.dataset.fewer! : toggle.dataset.allTemplate!.replace('{count}', String(available.length));
   };
   const refresh = () => {
     for (const details of longGroups) updateOptions(details);
@@ -65,6 +66,8 @@ export function bindFilterSidebar(sidebar: HTMLElement, onChange: (state: Discov
       const values = input.type === 'checkbox' ? available.facets[input.name as keyof typeof available.facets] : available.composition[input.name];
       input.closest('label')!.hidden = input.value !== '' && !values?.includes(input.value);
     }
+    for (const region of sidebar.querySelectorAll<SVGGElement>('.region')) region.setAttribute('aria-disabled', String(!available.facets.muscle?.includes(region.dataset.region!)));
+    for (const details of longGroups) updateOptions(details);
     for (const details of sidebar.querySelectorAll<HTMLDetailsElement>('details')) {
       const inputs = [...details.querySelectorAll<HTMLInputElement>('input[type="checkbox"], input[type="radio"]')];
       details.hidden = inputs.length > 0 && !inputs.some((input) => input.value !== '' && !input.closest('label')!.hidden);
@@ -84,6 +87,7 @@ export function bindFilterSidebar(sidebar: HTMLElement, onChange: (state: Discov
   });
   search.addEventListener('input', change);
   for (const region of sidebar.querySelectorAll<SVGGElement>('.region')) region.addEventListener('click', () => {
+    if (region.getAttribute('aria-disabled') === 'true') return;
     const input = [...sidebar.querySelectorAll<HTMLInputElement>('input[name="muscle"]')].find((input) => input.value === region.dataset.region)!;
     input.checked = !input.checked;
     change();
