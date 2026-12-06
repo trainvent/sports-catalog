@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-thigh-adductor",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Thigh Adductor"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Thigh_Adductor",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "hip-adduction"
+  ]
+}

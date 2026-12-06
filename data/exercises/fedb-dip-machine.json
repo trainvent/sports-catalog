@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-dip-machine",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Seated Dip"
+  },
+  "aliases": {
+    "en": [
+      "Dip Machine"
+    ]
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "push",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Dip_Machine",
+      "relation": "exact"
+    }
+  ]
+}

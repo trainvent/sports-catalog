@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-lying-close-grip-barbell-triceps-extension-behind-the-head",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Lying Close-Grip Barbell Triceps Extension Behind The Head"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "push",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Lying_Close-Grip_Barbell_Triceps_Extension_Behind_The_Head",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "lying-triceps-extension"
+  ]
+}

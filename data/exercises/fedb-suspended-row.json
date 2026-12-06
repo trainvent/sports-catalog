@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-suspended-row",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Suspended Row"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Suspended_Row",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "inverted-row"
+  ]
+}

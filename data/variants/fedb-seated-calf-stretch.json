@@ -1,0 +1,45 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-seated-calf-stretch",
+  "exerciseId": "fedb-seated-calf-stretch",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Seated Calf Stretch"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "primaryMuscles": [
+    "calves"
+  ],
+  "secondaryMuscles": [
+    "hamstrings",
+    "lower-back"
+  ],
+  "instructions": {
+    "en": [
+      "Sit up straight on an exercise mat.",
+      "Bend one knee and put that foot on the floor to stabilize the torso.",
+      "Straighten your other leg and flex your ankle.",
+      "Using a band, towel, or your hand if you can reach, pull the toes toward you. Hold for 10 to 20 seconds, then switch sides."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "stretching-strap",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Seated_Calf_Stretch",
+      "relation": "exact"
+    }
+  ]
+}

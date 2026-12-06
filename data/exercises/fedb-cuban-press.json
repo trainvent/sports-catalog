@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-cuban-press",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Cuban Press"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "push",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Cuban_Press",
+      "relation": "exact"
+    }
+  ]
+}

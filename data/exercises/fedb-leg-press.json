@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-leg-press",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Leg Press"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "push",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Leg_Press",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "leg-press"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-underhand-cable-pulldowns",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Underhand Cable Pulldowns"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Underhand_Cable_Pulldowns",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "lat-pulldown"
+  ]
+}

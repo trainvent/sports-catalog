@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-speed-box-squat",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Speed Box Squat"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "push",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Speed_Box_Squat",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "squat"
+  ]
+}

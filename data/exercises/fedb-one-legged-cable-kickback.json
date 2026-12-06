@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-one-legged-cable-kickback",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "One-Legged Cable Kickback"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "push",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "One-Legged_Cable_Kickback",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "glute-kickback"
+  ]
+}

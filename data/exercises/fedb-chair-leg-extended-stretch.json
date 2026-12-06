@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-chair-leg-extended-stretch",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Chair Leg Extended Stretch"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "static",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Chair_Leg_Extended_Stretch",
+      "relation": "exact"
+    }
+  ]
+}

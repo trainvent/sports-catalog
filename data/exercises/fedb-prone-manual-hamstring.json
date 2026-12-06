@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-prone-manual-hamstring",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Prone Manual Hamstring"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "static",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Prone_Manual_Hamstring",
+      "relation": "exact"
+    }
+  ]
+}

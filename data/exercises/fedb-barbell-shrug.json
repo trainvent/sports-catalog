@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-barbell-shrug",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Barbell Shrug"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Barbell_Shrug",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "shrug"
+  ]
+}

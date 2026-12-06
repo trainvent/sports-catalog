@@ -1,0 +1,41 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-triceps-stretch",
+  "exerciseId": "fedb-triceps-stretch",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Triceps Stretch"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "primaryMuscles": [
+    "triceps"
+  ],
+  "secondaryMuscles": [
+    "lats"
+  ],
+  "instructions": {
+    "en": [
+      "Reach your hand behind your head, grasp your elbow and gently pull. Hold for 10 to 20 seconds, then switch sides."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "no-equipment",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Triceps_Stretch",
+      "relation": "exact"
+    }
+  ]
+}

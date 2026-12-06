@@ -1,0 +1,48 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-push-press-behind-the-neck",
+  "exerciseId": "fedb-push-press-behind-the-neck",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Push Press - Behind the Neck"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "intermediate",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "calves",
+    "quadriceps",
+    "triceps"
+  ],
+  "instructions": {
+    "en": [
+      "Standing with the weight racked on the back of the shoulders, begin with the dip. With your feet directly under your hips, flex the knees without moving the hips backward. Go down only slightly, and reverse direction as powerfully as possible. Drive through the heels create as much speed and force as possible, moving the bar in a vertical path.",
+      "Using the momentum generated, finish pressing the weight overhead be extending through the arms.",
+      "Return to the starting position, using your legs to absorb the impact."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "source-barbell",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Push_Press_-_Behind_the_Neck",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "push-press-behind-neck"
+  ]
+}

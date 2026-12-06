@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-wide-grip-barbell-bench-press",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Wide-Grip Barbell Bench Press"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "push",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Wide-Grip_Barbell_Bench_Press",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "bench-press"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-seated-hamstring",
+  "exerciseId": "fedb-seated-hamstring",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Seated Hamstring"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "expert",
+  "primaryMuscles": [
+    "hamstrings"
+  ],
+  "secondaryMuscles": [
+    "calves"
+  ],
+  "instructions": {
+    "en": [
+      "In a seated position with your legs extended, have your partner stand behind you. Now, lean forward as your partner braces your shoulders with their hands. This will be your starting position.",
+      "Attempt to push your torso back for 10-20 seconds, as your partner prevents any actual movement of your torso.",
+      "Now relax your muscles as your partner increases the stretch by gently pushing your torso forward for 10-20 seconds."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "no-equipment",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Seated_Hamstring",
+      "relation": "exact"
+    }
+  ]
+}

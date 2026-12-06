@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-rocky-pull-ups-pulldowns",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Rocky Pull-Ups/Pulldowns"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Rocky_Pull-Ups_Pulldowns",
+      "relation": "exact"
+    }
+  ]
+}

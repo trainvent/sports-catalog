@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-one-arm-overhead-kettlebell-squats",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "One-Arm Overhead Kettlebell Squats"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "push",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "One-Arm_Overhead_Kettlebell_Squats",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "squat"
+  ]
+}

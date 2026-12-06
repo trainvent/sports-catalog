@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-smith-machine-stiff-legged-deadlift",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Stiff-Legged Deadlift"
+  },
+  "aliases": {
+    "en": [
+      "Smith Machine Stiff-Legged Deadlift"
+    ]
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Smith_Machine_Stiff-Legged_Deadlift",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "deadlift"
+  ]
+}

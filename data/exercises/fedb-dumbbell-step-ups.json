@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-dumbbell-step-ups",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Dumbbell Step Ups"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "push",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Dumbbell_Step_Ups",
+      "relation": "exact"
+    }
+  ]
+}

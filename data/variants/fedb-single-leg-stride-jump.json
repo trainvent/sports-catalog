@@ -1,0 +1,46 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-single-leg-stride-jump",
+  "exerciseId": "fedb-single-leg-stride-jump",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Single-Leg Stride Jump"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "primaryMuscles": [
+    "quadriceps"
+  ],
+  "secondaryMuscles": [
+    "abductors",
+    "adductors",
+    "calves",
+    "hamstrings"
+  ],
+  "instructions": {
+    "en": [
+      "Stand to the side of a box with your inside foot on top of it, close to the edge.",
+      "Begin by swinging the arms upward as you push through the top leg, jumping upward as high as possible. Attempt to drive the opposite knee upward.",
+      "Land in the same position that you started, using your inside leg to decelerate the impact."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "box",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Single-Leg_Stride_Jump",
+      "relation": "exact"
+    }
+  ]
+}

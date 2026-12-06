@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-leverage-chest-press",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Chest Press"
+  },
+  "aliases": {
+    "en": [
+      "Leverage Chest Press"
+    ]
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "push",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Leverage_Chest_Press",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "chest-press"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-cable-one-arm-tricep-extension",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Cable One Arm Tricep Extension"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "push",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Cable_One_Arm_Tricep_Extension",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "triceps-pushdown"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-standing-dumbbell-straight-arm-front-delt-raise-above-head",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Standing Dumbbell Straight-Arm Front Delt Raise Above Head"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "push",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Standing_Dumbbell_Straight-Arm_Front_Delt_Raise_Above_Head",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "front-raise"
+  ]
+}

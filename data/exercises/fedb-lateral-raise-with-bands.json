@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-lateral-raise-with-bands",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Lateral Raise - With Bands"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "push",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Lateral_Raise_-_With_Bands",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "lateral-raise"
+  ]
+}

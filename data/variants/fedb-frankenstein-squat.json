@@ -1,0 +1,50 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-frankenstein-squat",
+  "exerciseId": "fedb-frankenstein-squat",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Frankenstein Squat"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "intermediate",
+  "primaryMuscles": [
+    "quadriceps"
+  ],
+  "secondaryMuscles": [
+    "abdominals",
+    "calves",
+    "glutes",
+    "hamstrings"
+  ],
+  "instructions": {
+    "en": [
+      "This drill teaches you the proper positioning of both the bar and your body during the clean and front squat.",
+      "Place the barbell on the front of the shoulders, releasing your grip and extending your arms out in front of you. The shoulders should be pushed forward to create a shelf, and the bar should be in contact with the throat. Ensure that you only move your shoulder blades forward; don't round the thoracic spine.",
+      "Squat by flexing the knees and hips, sitting in between your legs. Keep the torso upright, the arms up, and the shoulders forward, and the bar should stay in place. Go to the bottom of the squat, until your hamstrings contact your calves.",
+      "Return to the upright position by driving through the front of the heel and extending the knees and hips."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "source-barbell",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Frankenstein_Squat",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "squat-front"
+  ]
+}

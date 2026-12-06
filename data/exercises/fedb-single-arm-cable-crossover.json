@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-single-arm-cable-crossover",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Single-Arm Cable Crossover"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "push",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Single-Arm_Cable_Crossover",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "chest-fly"
+  ]
+}

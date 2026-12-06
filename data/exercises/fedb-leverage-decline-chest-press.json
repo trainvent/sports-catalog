@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-leverage-decline-chest-press",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Decline Chest Press"
+  },
+  "aliases": {
+    "en": [
+      "Leverage Decline Chest Press"
+    ]
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "push",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Leverage_Decline_Chest_Press",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "chest-press"
+  ]
+}

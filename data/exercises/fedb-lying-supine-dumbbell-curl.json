@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-lying-supine-dumbbell-curl",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Lying Supine Dumbbell Curl"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Lying_Supine_Dumbbell_Curl",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "biceps-curl"
+  ]
+}

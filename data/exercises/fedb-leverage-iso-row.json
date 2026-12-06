@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-leverage-iso-row",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Iso Row"
+  },
+  "aliases": {
+    "en": [
+      "Leverage Iso Row"
+    ]
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Leverage_Iso_Row",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "seated-row"
+  ]
+}

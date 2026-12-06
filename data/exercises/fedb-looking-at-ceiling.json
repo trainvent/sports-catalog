@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-looking-at-ceiling",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Looking At Ceiling"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "static",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Looking_At_Ceiling",
+      "relation": "exact"
+    }
+  ]
+}

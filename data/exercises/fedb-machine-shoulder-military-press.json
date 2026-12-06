@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-machine-shoulder-military-press",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Shoulder Press (Military)"
+  },
+  "aliases": {
+    "en": [
+      "Machine Shoulder (Military) Press"
+    ]
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "push",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Machine_Shoulder_Military_Press",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "overhead-press"
+  ]
+}

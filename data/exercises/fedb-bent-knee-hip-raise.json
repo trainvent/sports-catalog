@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-bent-knee-hip-raise",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Bent-Knee Hip Raise"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Bent-Knee_Hip_Raise",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "reverse-crunch"
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-reverse-barbell-preacher-curls",
+  "exerciseId": "fedb-reverse-barbell-preacher-curls",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Reverse Barbell Preacher Curls"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "intermediate",
+  "primaryMuscles": [
+    "biceps"
+  ],
+  "secondaryMuscles": [
+    "forearms"
+  ],
+  "instructions": {
+    "en": [
+      "Grab an EZ-bar using a shoulder width and palms down (pronated) grip.",
+      "Now place the upper part of both arms on top of the preacher bench and have your arms extended. This will be your starting position.",
+      "As you exhale, use the biceps to curl the weight up until your biceps are fully contracted and the barbell is at shoulder height. Squeeze the biceps hard for a second at the contracted position.",
+      "As you breathe in, slowly lower the barbell until your upper arms are extended and the biceps is fully stretched.",
+      "Repeat for the recommended amount of repetitions."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "source-e-z-curl-bar",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Reverse_Barbell_Preacher_Curls",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "reverse-curl-preacher"
+  ]
+}

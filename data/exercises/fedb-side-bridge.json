@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-side-bridge",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Side Bridge"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "static",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Side_Bridge",
+      "relation": "exact"
+    }
+  ]
+}

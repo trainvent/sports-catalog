@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-low-cable-triceps-extension",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Low Cable Triceps Extension"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "push",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Low_Cable_Triceps_Extension",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "lying-triceps-extension"
+  ]
+}

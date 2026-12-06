@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-dumbbell-bicep-curl",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Dumbbell Bicep Curl"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Dumbbell_Bicep_Curl",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "biceps-curl"
+  ]
+}

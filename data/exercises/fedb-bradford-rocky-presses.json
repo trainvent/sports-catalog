@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-bradford-rocky-presses",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Bradford/Rocky Presses"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "push",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Bradford_Rocky_Presses",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "overhead-press"
+  ]
+}

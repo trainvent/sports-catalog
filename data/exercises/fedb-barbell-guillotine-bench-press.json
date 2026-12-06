@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-barbell-guillotine-bench-press",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Barbell Guillotine Bench Press"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "push",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Barbell_Guillotine_Bench_Press",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "bench-press"
+  ]
+}

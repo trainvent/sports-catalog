@@ -1,0 +1,44 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-iron-cross",
+  "exerciseId": "fedb-iron-cross",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Iron Cross"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "intermediate",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "chest",
+    "glutes",
+    "hamstrings",
+    "lower-back",
+    "quadriceps",
+    "traps"
+  ],
+  "instructions": {
+    "en": []
+  },
+  "setups": [
+    {
+      "setupId": "source-dumbbell",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Iron_Cross",
+      "relation": "exact"
+    }
+  ]
+}

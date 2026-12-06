@@ -1,0 +1,45 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-two-arm-kettlebell-military-press",
+  "exerciseId": "fedb-two-arm-kettlebell-military-press",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Two-Arm Kettlebell Military Press"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "intermediate",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "triceps"
+  ],
+  "instructions": {
+    "en": [
+      "Clean two kettlebells to your shoulders. Clean the kettlebells to your shoulders by extending through the legs and hips as you swing the kettlebells towards your shoulders. Rotate your wrists as you do so, so that the palms face forward.",
+      "Press the kettlebells up and out. As the kettlebells pass your head, lean into the weights so that the kettlebells are racked behind your head. Make sure to contract your lats, butt, and stomach for added stability."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "source-kettlebells",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Two-Arm_Kettlebell_Military_Press",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "overhead-press"
+  ]
+}

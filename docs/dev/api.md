@@ -13,8 +13,8 @@ The site's API page lists the files; this page records the rules behind them.
 - **Versions.** `schemaVersion` follows semver for the record shapes; `apiVersion`
   is the path version. A breaking change needs `/api/v2/`.
 - **IDs.** Never reused or removed. Retired records stay with
-  `status: "deprecated"` and `replacedBy`. Provisional imports use the `fedb-`
-  prefix; a collision adds a hash suffix.
+  `status: "deprecated"` and `replacedBy`. Existing imported IDs retain their
+  `fedb-` prefix and any collision suffix; native editing does not rename them.
 - **Explicit states.** `"unknown"` means not known yet; `"inapplicable"` means it
   does not apply. An absent field inherits (pair → variant → exercise); `null` or
   `"unknown"` stops inheritance; `[]` means explicitly none.
@@ -27,6 +27,11 @@ The site's API page lists the files; this page records the rules behind them.
   `data/translations/review.json`.
 - **Sports assumptions.** Planning conventions with provenance per value, not
   measurements. Missing values are `null`, never 0.
+- **Import provenance.** `sources` retains source identity, revision and licence.
+  `sourceMappings` preserves the historical import treatments and targets at
+  detachment from Free Exercise DB. Current exercise/variant relationships come
+  from the native records; source mappings never reconstruct them. Multiple
+  native variants can cite one source record.
 
 ## Composable configurations (schema 1.1.0)
 

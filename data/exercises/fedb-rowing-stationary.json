@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-rowing-stationary",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Rowing"
+  },
+  "aliases": {
+    "en": [
+      "Rowing, Stationary"
+    ]
+  },
+  "balance": null,
+  "static": "unknown",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Rowing_Stationary",
+      "relation": "exact"
+    }
+  ]
+}

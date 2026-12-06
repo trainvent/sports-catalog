@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-ez-bar-skullcrusher",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "EZ-Bar Skullcrusher"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "push",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "EZ-Bar_Skullcrusher",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "lying-triceps-extension"
+  ]
+}

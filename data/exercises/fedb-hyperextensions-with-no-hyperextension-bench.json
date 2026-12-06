@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-hyperextensions-with-no-hyperextension-bench",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Hyperextensions With No Hyperextension Bench"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Hyperextensions_With_No_Hyperextension_Bench",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "back-extension"
+  ]
+}

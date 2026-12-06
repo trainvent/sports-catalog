@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-lying-dumbbell-tricep-extension",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Lying Dumbbell Tricep Extension"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "push",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Lying_Dumbbell_Tricep_Extension",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "lying-triceps-extension"
+  ]
+}

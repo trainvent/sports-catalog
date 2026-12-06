@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-dumbbell-one-arm-upright-row",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Dumbbell One-Arm Upright Row"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Dumbbell_One-Arm_Upright_Row",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "upright-row"
+  ]
+}

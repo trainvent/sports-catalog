@@ -1,0 +1,42 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-backward-medicine-ball-throw",
+  "exerciseId": "fedb-backward-medicine-ball-throw",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Backward Medicine Ball Throw"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [],
+  "instructions": {
+    "en": [
+      "This exercise is best done with a partner. If you lack a partner, the ball can be thrown and retrieved or thrown against a wall.",
+      "Begin standing a few meters in front of your partner, both facing the same direction. Begin holding the ball between your legs.",
+      "Squat down and then forcefully reverse direction, coming to full extension and you toss the ball over your head to your partner.",
+      "Your partner can then roll the ball back to you. Repeat for the desired number of repetitions."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "source-medicine-ball",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Backward_Medicine_Ball_Throw",
+      "relation": "exact"
+    }
+  ]
+}

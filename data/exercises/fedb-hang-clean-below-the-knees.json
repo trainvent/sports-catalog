@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-hang-clean-below-the-knees",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Hang Clean - Below the Knees"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Hang_Clean_-_Below_the_Knees",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "clean"
+  ]
+}

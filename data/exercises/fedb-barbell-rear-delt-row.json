@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-barbell-rear-delt-row",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Barbell Rear Delt Row"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Barbell_Rear_Delt_Row",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "bent-over-row"
+  ]
+}

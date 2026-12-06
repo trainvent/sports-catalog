@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-leverage-shrug",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Shrug"
+  },
+  "aliases": {
+    "en": [
+      "Leverage Shrug"
+    ]
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Leverage_Shrug",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "shrug"
+  ]
+}

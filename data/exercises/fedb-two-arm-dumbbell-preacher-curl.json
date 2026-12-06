@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-two-arm-dumbbell-preacher-curl",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Two-Arm Dumbbell Preacher Curl"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Two-Arm_Dumbbell_Preacher_Curl",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "biceps-curl"
+  ]
+}

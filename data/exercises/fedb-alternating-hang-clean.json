@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-alternating-hang-clean",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Alternating Hang Clean"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Alternating_Hang_Clean",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "kettlebell-clean"
+  ]
+}

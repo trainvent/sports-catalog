@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-shoulder-press-with-bands",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Shoulder Press - With Bands"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "push",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Shoulder_Press_-_With_Bands",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "overhead-press"
+  ]
+}

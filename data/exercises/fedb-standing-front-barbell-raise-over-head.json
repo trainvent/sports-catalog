@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-standing-front-barbell-raise-over-head",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Standing Front Barbell Raise Over Head"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "push",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Standing_Front_Barbell_Raise_Over_Head",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "front-raise"
+  ]
+}

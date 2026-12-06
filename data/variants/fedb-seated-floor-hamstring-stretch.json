@@ -1,0 +1,42 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-seated-floor-hamstring-stretch",
+  "exerciseId": "fedb-seated-floor-hamstring-stretch",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Seated Floor Hamstring Stretch"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "primaryMuscles": [
+    "hamstrings"
+  ],
+  "secondaryMuscles": [
+    "calves"
+  ],
+  "instructions": {
+    "en": [
+      "Sit on a mat with your right leg extended in front of you and your left leg bent with your foot against your right inner thigh.",
+      "Lean forward from your hips and reach for your ankle until you feel a stretch in your hamstring. Hold for 15 seconds, then repeat for your other side."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "no-equipment",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Seated_Floor_Hamstring_Stretch",
+      "relation": "exact"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-close-grip-dumbbell-press",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Close-Grip Dumbbell Press"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "push",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Close-Grip_Dumbbell_Press",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "bench-press"
+  ]
+}

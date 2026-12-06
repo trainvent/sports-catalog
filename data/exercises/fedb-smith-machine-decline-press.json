@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-smith-machine-decline-press",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Decline Press"
+  },
+  "aliases": {
+    "en": [
+      "Smith Machine Decline Press"
+    ]
+  },
+  "balance": null,
+  "static": "unknown",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Smith_Machine_Decline_Press",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "bench-press"
+  ]
+}

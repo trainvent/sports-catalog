@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-one-arm-lat-pulldown",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "One Arm Lat Pulldown"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "One_Arm_Lat_Pulldown",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "lat-pulldown"
+  ]
+}

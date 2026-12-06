@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-one-handed-hang",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "One Handed Hang"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "static",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "One_Handed_Hang",
+      "relation": "exact"
+    }
+  ]
+}

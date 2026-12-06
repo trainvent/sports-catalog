@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-seated-two-arm-palms-up-low-pulley-wrist-curl",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Seated Two-Arm Palms-Up Low-Pulley Wrist Curl"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Seated_Two-Arm_Palms-Up_Low-Pulley_Wrist_Curl",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "wrist-curl"
+  ]
+}

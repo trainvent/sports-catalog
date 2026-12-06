@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-cross-body-hammer-curl",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Cross Body Hammer Curl"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Cross_Body_Hammer_Curl",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "hammer-curl"
+  ]
+}

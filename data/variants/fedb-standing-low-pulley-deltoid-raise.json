@@ -1,0 +1,49 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-standing-low-pulley-deltoid-raise",
+  "exerciseId": "fedb-standing-low-pulley-deltoid-raise",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Standing Low-Pulley Deltoid Raise"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "forearms"
+  ],
+  "instructions": {
+    "en": [
+      "Start by standing to the right side of a low pulley row. Use your left hand to come across the body and grab a single handle attached to the low pulley with a pronated grip (palms facing down). Rest your arm in front of you. Your right hand should grab the machine for better support and balance.",
+      "Make sure that your back is erect and your feet are shoulder width apart from each other. This is the starting position.",
+      "Begin to use the left hand and come across your body out until it is elevated to shoulder height while exhaling.",
+      "Feel the contraction at the top for a second and begin to slowly lower the handle back down to the original starting position while inhaling.",
+      "Repeat for the recommended amount of repetitions.",
+      "Switch arms and repeat the exercise."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "source-cable",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Standing_Low-Pulley_Deltoid_Raise",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "lateral-raise-one-arm"
+  ]
+}

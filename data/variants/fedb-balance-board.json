@@ -1,0 +1,44 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-balance-board",
+  "exerciseId": "fedb-balance-board",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Balance Board"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "primaryMuscles": [
+    "calves"
+  ],
+  "secondaryMuscles": [
+    "hamstrings",
+    "quadriceps"
+  ],
+  "instructions": {
+    "en": [
+      "Place a balance board in front of you.",
+      "Stand up on it and try to balance yourself.",
+      "Hold the balance for as long as desired."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "balance-board",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Balance_Board",
+      "relation": "exact"
+    }
+  ]
+}

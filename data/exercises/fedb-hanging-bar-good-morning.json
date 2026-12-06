@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-hanging-bar-good-morning",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Hanging Bar Good Morning"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "push",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Hanging_Bar_Good_Morning",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "good-morning"
+  ]
+}

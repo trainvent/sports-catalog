@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-straight-raises-on-incline-bench",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Straight Raises on Incline Bench"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "push",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Straight_Raises_on_Incline_Bench",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "front-raise"
+  ]
+}

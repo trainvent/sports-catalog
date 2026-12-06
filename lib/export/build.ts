@@ -11,7 +11,7 @@ export function serialize(value: unknown): string {
 }
 
 export function sourcesBlock(catalog: Catalog) {
-  const u = catalog.upstream.source;
+  const u = catalog.provenance.freeExerciseDb;
   return [
     {
       id: u.id,
@@ -26,7 +26,7 @@ export function sourcesBlock(catalog: Catalog) {
       recordUrlTemplate: u.recordUrlTemplate,
       imagesImported: false,
     },
-    { id: catalog.sports.id, name: catalog.sports.name, revision: catalog.sports.revision, public: false },
+    { id: catalog.provenance.sports.id, name: catalog.provenance.sports.name, revision: catalog.provenance.sports.revision, public: false },
   ];
 }
 
@@ -179,7 +179,7 @@ export function buildExport(catalog: Catalog, release: string): Export {
     composites: catalog.composites,
     compositions: catalog.compositions,
     sportsAssumptions,
-    sourceMappings: catalog.accounting,
+    sourceMappings: catalog.provenance.importMappings,
   };
 
   const files = new Map<string, string>();

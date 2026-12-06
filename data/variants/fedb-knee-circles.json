@@ -1,0 +1,44 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-knee-circles",
+  "exerciseId": "fedb-knee-circles",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Knee Circles"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "primaryMuscles": [
+    "calves"
+  ],
+  "secondaryMuscles": [
+    "hamstrings",
+    "quadriceps"
+  ],
+  "instructions": {
+    "en": [
+      "Stand with your legs together and hands by your waist.",
+      "Now move your knees in a circular motion as you breathe normally.",
+      "Repeat for the recommended amount of repetitions."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "source-body-only",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Knee_Circles",
+      "relation": "exact"
+    }
+  ]
+}

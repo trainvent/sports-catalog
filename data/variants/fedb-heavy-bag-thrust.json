@@ -1,0 +1,45 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-heavy-bag-thrust",
+  "exerciseId": "fedb-heavy-bag-thrust",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Heavy Bag Thrust"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "primaryMuscles": [
+    "chest"
+  ],
+  "secondaryMuscles": [
+    "abdominals",
+    "shoulders",
+    "triceps"
+  ],
+  "instructions": {
+    "en": [
+      "Utilize a heavy bag for this exercise. Assume an upright stance next to the bag, with your feet staggered, fairly wide apart. Place your hand on the bag at about chest height. This will be your starting position.",
+      "Begin by twisting at the waist, pushing the bag forward as hard as possible. Perform this move quickly, pushing the bag away from your body.",
+      "Receive the bag as it swings back by reversing these steps."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "heavy-bag",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Heavy_Bag_Thrust",
+      "relation": "exact"
+    }
+  ]
+}

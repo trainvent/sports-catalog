@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-incline-dumbbell-flyes",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Incline Dumbbell Flyes"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "push",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Incline_Dumbbell_Flyes",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "chest-fly"
+  ]
+}

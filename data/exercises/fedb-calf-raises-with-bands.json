@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-calf-raises-with-bands",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Calf Raises - With Bands"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "push",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Calf_Raises_-_With_Bands",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "calf-raise"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-open-palm-kettlebell-clean",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Open Palm Kettlebell Clean"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Open_Palm_Kettlebell_Clean",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "kettlebell-clean"
+  ]
+}

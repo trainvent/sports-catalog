@@ -1,0 +1,43 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-kettlebell-figure-8",
+  "exerciseId": "fedb-kettlebell-figure-8",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Kettlebell Figure 8"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "intermediate",
+  "primaryMuscles": [
+    "abdominals"
+  ],
+  "secondaryMuscles": [
+    "hamstrings",
+    "shoulders"
+  ],
+  "instructions": {
+    "en": [
+      "Place one kettlebell between your legs and take a wider than shoulder width stance. Bend over by pushing your butt out and keeping your back flat.",
+      "Pick up a kettlebell and pass it to your other hand between your legs. The receiving hand should reach from behind the legs. Go back and forth for several repetitions."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "source-kettlebells",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Kettlebell_Figure_8",
+      "relation": "exact"
+    }
+  ]
+}

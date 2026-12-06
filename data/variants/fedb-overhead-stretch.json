@@ -1,0 +1,45 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-overhead-stretch",
+  "exerciseId": "fedb-overhead-stretch",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Overhead Stretch"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "primaryMuscles": [
+    "abdominals"
+  ],
+  "secondaryMuscles": [
+    "chest",
+    "forearms",
+    "lats",
+    "triceps"
+  ],
+  "instructions": {
+    "en": [
+      "Standing straight up, lace your fingers together and open your palms to the ceiling. Keep your shoulders down as you extend your arms up.",
+      "To create a full torso stretch, pull your tailbone down and stabilize your torso as you do this. Stretch the muscles on both the front and the back of the torso."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "no-equipment",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Overhead_Stretch",
+      "relation": "exact"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-close-grip-front-lat-pulldown",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Close-Grip Front Lat Pulldown"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Close-Grip_Front_Lat_Pulldown",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "lat-pulldown"
+  ]
+}

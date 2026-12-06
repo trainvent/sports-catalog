@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-barbell-rollout-from-bench",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Barbell Rollout from Bench"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Barbell_Rollout_from_Bench",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "ab-rollout"
+  ]
+}

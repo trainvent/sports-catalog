@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-internal-rotation-with-band",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Internal Rotation with Band"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Internal_Rotation_with_Band",
+      "relation": "exact"
+    }
+  ]
+}

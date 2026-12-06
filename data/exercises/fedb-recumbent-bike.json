@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-recumbent-bike",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Recumbent Bike"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Recumbent_Bike",
+      "relation": "exact"
+    }
+  ]
+}

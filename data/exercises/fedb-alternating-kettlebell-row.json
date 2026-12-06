@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-alternating-kettlebell-row",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Alternating Kettlebell Row"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Alternating_Kettlebell_Row",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "bent-over-row"
+  ]
+}

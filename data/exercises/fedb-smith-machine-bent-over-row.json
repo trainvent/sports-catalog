@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-smith-machine-bent-over-row",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Bent Over Row"
+  },
+  "aliases": {
+    "en": [
+      "Smith Machine Bent Over Row"
+    ]
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Smith_Machine_Bent_Over_Row",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "bent-over-row"
+  ]
+}

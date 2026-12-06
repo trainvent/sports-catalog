@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-machine-triceps-extension",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Triceps Extension"
+  },
+  "aliases": {
+    "en": [
+      "Machine Triceps Extension"
+    ]
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "push",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Machine_Triceps_Extension",
+      "relation": "exact"
+    }
+  ]
+}

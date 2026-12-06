@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-preacher-hammer-dumbbell-curl",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Preacher Hammer Dumbbell Curl"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Preacher_Hammer_Dumbbell_Curl",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "hammer-curl"
+  ]
+}

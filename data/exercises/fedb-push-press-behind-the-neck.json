@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-push-press-behind-the-neck",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Push Press - Behind the Neck"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "push",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Push_Press_-_Behind_the_Neck",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "push-press"
+  ]
+}

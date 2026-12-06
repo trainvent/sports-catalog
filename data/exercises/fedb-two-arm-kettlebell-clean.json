@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-two-arm-kettlebell-clean",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Two-Arm Kettlebell Clean"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Two-Arm_Kettlebell_Clean",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "kettlebell-clean"
+  ]
+}

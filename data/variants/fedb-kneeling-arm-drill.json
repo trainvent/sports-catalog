@@ -1,0 +1,44 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-kneeling-arm-drill",
+  "exerciseId": "fedb-kneeling-arm-drill",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Kneeling Arm Drill"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "abdominals"
+  ],
+  "instructions": {
+    "en": [
+      "This drill helps increase arm efficiency during the run. Begin kneeling, left foot in front, right knee down. Apply pressure through the front heel to keep your glutes and hamstrings activated.",
+      "Begin by blocking the arms in long, pendulum like swings. Close the arm angle, blocking with the arms as you would when jogging, progressing to a run and finally a sprint.",
+      "As soon as your hands pass the hip, accelerate them forward during the sprinting motion to move them as quickly as possible.",
+      "Switch knees and repeat."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "no-equipment",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Kneeling_Arm_Drill",
+      "relation": "exact"
+    }
+  ]
+}

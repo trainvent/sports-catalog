@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-smith-machine-pistol-squat",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Pistol Squat"
+  },
+  "aliases": {
+    "en": [
+      "Smith Machine Pistol Squat"
+    ]
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "push",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Smith_Machine_Pistol_Squat",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "pistol-squat"
+  ]
+}

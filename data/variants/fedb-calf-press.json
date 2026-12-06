@@ -1,0 +1,45 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-calf-press",
+  "exerciseId": "fedb-calf-press",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Calf Press"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "primaryMuscles": [
+    "calves"
+  ],
+  "secondaryMuscles": [],
+  "instructions": {
+    "en": [
+      "Adjust the seat so that your legs are only slightly bent in the start position. The balls of your feet should be firmly on the platform.",
+      "Select an appropriate weight, and grasp the handles. This will be your starting position.",
+      "Straighten the legs by extending the knees, just barely lifting the weight from the stack. Your ankle should be fully flexed, toes pointing up. Execute the movement by pressing downward through the balls of your feet as far as possible.",
+      "After a brief pause, reverse the motion and repeat."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "leg-press",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Calf_Press",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "calf-press"
+  ]
+}

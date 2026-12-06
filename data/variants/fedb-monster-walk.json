@@ -1,0 +1,41 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-monster-walk",
+  "exerciseId": "fedb-monster-walk",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Monster Walk"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "primaryMuscles": [
+    "abductors"
+  ],
+  "secondaryMuscles": [],
+  "instructions": {
+    "en": [
+      "Place a band around both ankles and another around both knees. There should be enough tension that they are tight when your feet are shoulder width apart.",
+      "To begin, take short steps forward alternating your left and right foot.",
+      "After several steps, do just the opposite and walk backward to where you started."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "source-bands",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Monster_Walk",
+      "relation": "exact"
+    }
+  ]
+}

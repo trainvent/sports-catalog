@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-stiff-leg-barbell-good-morning",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Stiff Leg Barbell Good Morning"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "push",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Stiff_Leg_Barbell_Good_Morning",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "good-morning"
+  ]
+}

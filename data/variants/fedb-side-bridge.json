@@ -1,0 +1,39 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-side-bridge",
+  "exerciseId": "fedb-side-bridge",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Side Bridge"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "primaryMuscles": [
+    "abdominals"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": {
+    "en": []
+  },
+  "setups": [
+    {
+      "setupId": "source-body-only",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Side_Bridge",
+      "relation": "exact"
+    }
+  ]
+}

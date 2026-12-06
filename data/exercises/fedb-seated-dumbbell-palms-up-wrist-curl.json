@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-seated-dumbbell-palms-up-wrist-curl",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Seated Dumbbell Palms-Up Wrist Curl"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Seated_Dumbbell_Palms-Up_Wrist_Curl",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "wrist-curl"
+  ]
+}

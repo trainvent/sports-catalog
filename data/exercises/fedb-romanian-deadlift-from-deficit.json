@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-romanian-deadlift-from-deficit",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Romanian Deadlift from Deficit"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Romanian_Deadlift_from_Deficit",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "deadlift"
+  ]
+}

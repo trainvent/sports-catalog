@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-machine-bench-press",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Bench Press"
+  },
+  "aliases": {
+    "en": [
+      "Machine Bench Press"
+    ]
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "push",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Machine_Bench_Press",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "chest-press"
+  ]
+}

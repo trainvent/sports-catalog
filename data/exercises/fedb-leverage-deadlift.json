@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-leverage-deadlift",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Deadlift"
+  },
+  "aliases": {
+    "en": [
+      "Leverage Deadlift"
+    ]
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Leverage_Deadlift",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "deadlift"
+  ]
+}

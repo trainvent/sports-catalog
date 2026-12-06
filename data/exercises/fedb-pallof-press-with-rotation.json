@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-pallof-press-with-rotation",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Pallof Press With Rotation"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Pallof_Press_With_Rotation",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "pallof-press"
+  ]
+}

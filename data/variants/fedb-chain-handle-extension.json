@@ -1,0 +1,44 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-chain-handle-extension",
+  "exerciseId": "fedb-chain-handle-extension",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Chain Handle Extension"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "intermediate",
+  "primaryMuscles": [
+    "triceps"
+  ],
+  "secondaryMuscles": [],
+  "instructions": {
+    "en": [
+      "You will need two cable handle attachments and a flat bench, as well as chains, for this exercise. Clip the middle of the chains to the handles, and position yourself on the flat bench. Your elbows should be pointing straight up.",
+      "Begin by extending through the elbow, keeping your upper arm still, with your wrists pronated.",
+      "Pause at the lockout, and reverse the motion to return to the starting position."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "weight-bench-chains",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Chain_Handle_Extension",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "lying-triceps-extension"
+  ]
+}

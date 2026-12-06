@@ -1,0 +1,47 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-forward-drag-with-press",
+  "exerciseId": "fedb-forward-drag-with-press",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Forward Drag with Press"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "intermediate",
+  "primaryMuscles": [
+    "chest"
+  ],
+  "secondaryMuscles": [
+    "calves",
+    "glutes",
+    "hamstrings",
+    "quadriceps",
+    "shoulders",
+    "triceps"
+  ],
+  "instructions": {
+    "en": [
+      "Attach a dual handled chain or rope attachment to the sled. You should be facing away from the sled, holding a handle in each hand.",
+      "Begin the movement by moving forward for one step. Leaning forward, extend through the legs and hips to move, pausing with each step to extend through the elbows, pressing your hands forward. Step forward until you return to the start position prepared to press."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "sled",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Forward_Drag_with_Press",
+      "relation": "exact"
+    }
+  ]
+}

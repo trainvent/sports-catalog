@@ -1,0 +1,41 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-shoulder-raise",
+  "exerciseId": "fedb-shoulder-raise",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Shoulder Raise"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "lats"
+  ],
+  "instructions": {
+    "en": [
+      "Relax your arms to your sides and raise your shoulders up toward your ears, then back down."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "no-equipment",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Shoulder_Raise",
+      "relation": "exact"
+    }
+  ]
+}

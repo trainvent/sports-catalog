@@ -1,0 +1,44 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-rocket-jump",
+  "exerciseId": "fedb-rocket-jump",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Rocket Jump"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "primaryMuscles": [
+    "quadriceps"
+  ],
+  "secondaryMuscles": [
+    "calves",
+    "hamstrings"
+  ],
+  "instructions": {
+    "en": [
+      "Begin in a relaxed stance with your feet shoulder width apart and hold your arms close to the body.",
+      "To initiate the move, squat down halfway and explode back up as high as possible.",
+      "Fully extend your entire body, reaching overhead as far as possible. As you land, absorb your impact through the legs."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "source-body-only",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Rocket_Jump",
+      "relation": "exact"
+    }
+  ]
+}

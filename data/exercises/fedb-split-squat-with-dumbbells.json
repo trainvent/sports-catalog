@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-split-squat-with-dumbbells",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Split Squat with Dumbbells"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "push",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Split_Squat_with_Dumbbells",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "split-squat"
+  ]
+}

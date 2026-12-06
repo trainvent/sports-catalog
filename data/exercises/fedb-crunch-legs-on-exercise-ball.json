@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-crunch-legs-on-exercise-ball",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Crunch - Legs On Exercise Ball"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Crunch_-_Legs_On_Exercise_Ball",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "crunch"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-band-good-morning",
+  "exerciseId": "fedb-band-good-morning",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Band Good Morning"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "primaryMuscles": [
+    "hamstrings"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "lower-back"
+  ],
+  "instructions": {
+    "en": [
+      "Using a 41 inch band, stand on one end, spreading your feet a small amount. Bend at the hips to loop the end of the band behind your neck. This will be your starting position.",
+      "Keeping your legs straight, extend through the hips to come to a near vertical position.",
+      "Ensure that you do not round your back as you go down back to the starting position."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "source-bands",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Band_Good_Morning",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "good-morning"
+  ]
+}

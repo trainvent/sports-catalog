@@ -1,0 +1,46 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-side-hop-sprint",
+  "exerciseId": "fedb-side-hop-sprint",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Side Hop-Sprint"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "primaryMuscles": [
+    "quadriceps"
+  ],
+  "secondaryMuscles": [
+    "abductors",
+    "adductors",
+    "calves",
+    "hamstrings"
+  ],
+  "instructions": {
+    "en": [
+      "Stand to the side of a cone or hurdle.",
+      "Begin this drill by hopping sideways over the obstacle, rebounding out of your landing to hop back to where you started.",
+      "Hop for a prescribed number or repetitions as quickly as possible, and finish this drill by sprinting a short distance upon landing the last hop."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "cone",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Side_Hop-Sprint",
+      "relation": "exact"
+    }
+  ]
+}

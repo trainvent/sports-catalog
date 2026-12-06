@@ -1,0 +1,48 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-leverage-shrug",
+  "exerciseId": "fedb-leverage-shrug",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Shrug"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "primaryMuscles": [
+    "traps"
+  ],
+  "secondaryMuscles": [
+    "forearms"
+  ],
+  "instructions": {
+    "en": [
+      "Load the pins to an appropriate weight. Position yourself directly between the handles.",
+      "Grasp the top handles with a comfortable grip, and then lower your hips as you take a breath. Look forward with your head and keep your chest up.",
+      "Drive through the floor with your heels, extending your hips and knees as you rise to a standing position. Keep your arms straight throughout the movement, finishing with your shoulders back. This will be your starting position.",
+      "Raise the weight by shrugging the shoulders towards your ears, moving straight up and down.",
+      "Pause at the top of the motion, and then return the weight to the starting position."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "plate-loaded-lever-machine",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Leverage_Shrug",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "shrug"
+  ]
+}

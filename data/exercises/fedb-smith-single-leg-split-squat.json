@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-smith-single-leg-split-squat",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Single-Leg Split Squat"
+  },
+  "aliases": {
+    "en": [
+      "Smith Single-Leg Split Squat"
+    ]
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "push",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Smith_Single-Leg_Split_Squat",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "split-squat"
+  ]
+}

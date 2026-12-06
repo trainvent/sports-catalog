@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-push-ups-with-feet-elevated",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Push-Ups With Feet Elevated"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "push",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Push-Ups_With_Feet_Elevated",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "push-up"
+  ]
+}

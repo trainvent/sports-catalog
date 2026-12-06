@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-band-assisted-pull-up",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Band Assisted Pull-Up"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Band_Assisted_Pull-Up",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "pull-up"
+  ]
+}

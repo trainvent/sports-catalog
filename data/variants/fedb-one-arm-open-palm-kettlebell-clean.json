@@ -1,0 +1,51 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-one-arm-open-palm-kettlebell-clean",
+  "exerciseId": "fedb-one-arm-open-palm-kettlebell-clean",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "One-Arm Open Palm Kettlebell Clean"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "intermediate",
+  "primaryMuscles": [
+    "hamstrings"
+  ],
+  "secondaryMuscles": [
+    "forearms",
+    "glutes",
+    "lower-back",
+    "quadriceps",
+    "shoulders"
+  ],
+  "instructions": {
+    "en": [
+      "Place one kettlebell between your feet.",
+      "Grab the handle with one hand and raise the kettlebell rapidly, let it flip so that the ball of the kettlebell lands in the palm of your hand.",
+      "Throw the kettlebell out in front of you and catch the handle with one hand.",
+      "Take the kettlebell to the floor and repeat. Make sure to work both arms."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "source-kettlebells",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "One-Arm_Open_Palm_Kettlebell_Clean",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "kettlebell-clean-open-palm"
+  ]
+}

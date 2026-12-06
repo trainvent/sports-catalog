@@ -1,0 +1,40 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-side-neck-stretch",
+  "exerciseId": "fedb-side-neck-stretch",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Side Neck Stretch"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "primaryMuscles": [
+    "neck"
+  ],
+  "secondaryMuscles": [],
+  "instructions": {
+    "en": [
+      "Start with your shoulders relaxed, gently tilt your head towards your shoulder.",
+      "Assist stretch with a gentle pull on the side of the head."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "no-equipment",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Side_Neck_Stretch",
+      "relation": "exact"
+    }
+  ]
+}

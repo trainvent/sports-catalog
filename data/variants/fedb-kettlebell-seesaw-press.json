@@ -1,0 +1,46 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-kettlebell-seesaw-press",
+  "exerciseId": "fedb-kettlebell-seesaw-press",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Kettlebell Seesaw Press"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "intermediate",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "triceps"
+  ],
+  "instructions": {
+    "en": [
+      "Clean two kettlebells two your shoulders.",
+      "Press one kettlebell.",
+      "Lower the kettlebell and immediately press the other kettlebell. Make sure to do the same amount of reps on both sides."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "source-kettlebells",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Kettlebell_Seesaw_Press",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "overhead-press-alternating"
+  ]
+}

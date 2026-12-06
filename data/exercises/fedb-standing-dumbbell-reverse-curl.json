@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-standing-dumbbell-reverse-curl",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Standing Dumbbell Reverse Curl"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Standing_Dumbbell_Reverse_Curl",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "reverse-curl"
+  ]
+}

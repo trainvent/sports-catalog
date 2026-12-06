@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-balance-board",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Balance Board"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Balance_Board",
+      "relation": "exact"
+    }
+  ]
+}

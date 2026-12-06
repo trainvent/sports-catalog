@@ -1,0 +1,51 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-one-arm-kettlebell-snatch",
+  "exerciseId": "fedb-one-arm-kettlebell-snatch",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "One-Arm Kettlebell Snatch"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "expert",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "calves",
+    "glutes",
+    "hamstrings",
+    "lower-back",
+    "traps",
+    "triceps"
+  ],
+  "instructions": {
+    "en": [
+      "Place a kettlebell between your feet. Bend your knees and push your butt back to get in the proper starting position.",
+      "Look straight ahead and swing the kettlebell back between your legs.",
+      "Immediately reverse the direction and drive through with your hips and knees, accelerating the kettlebell upward. As the kettlebell rises to your shoulder rotate your hand and punch straight up, using momentum to receive the weight locked out overhead."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "source-kettlebells",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "One-Arm_Kettlebell_Snatch",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "kettlebell-snatch-one-arm"
+  ]
+}

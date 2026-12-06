@@ -1,0 +1,45 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-chest-push-single-response",
+  "exerciseId": "fedb-chest-push-single-response",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Chest Push (single response)"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "primaryMuscles": [
+    "chest"
+  ],
+  "secondaryMuscles": [
+    "abdominals",
+    "shoulders",
+    "triceps"
+  ],
+  "instructions": {
+    "en": [
+      "Begin in a kneeling position holding the medicine ball with both hands tightly into the chest.",
+      "Execute the pass by exploding forward and outward with the hips while pushing the ball as far as possible.",
+      "Follow through by falling forward, catching yourself with your hands."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "source-medicine-ball",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Chest_Push_single_response",
+      "relation": "exact"
+    }
+  ]
+}

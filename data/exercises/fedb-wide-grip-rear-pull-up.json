@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-wide-grip-rear-pull-up",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Wide-Grip Rear Pull-Up"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Wide-Grip_Rear_Pull-Up",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "pull-up"
+  ]
+}

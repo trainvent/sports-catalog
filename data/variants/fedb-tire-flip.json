@@ -1,0 +1,51 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-tire-flip",
+  "exerciseId": "fedb-tire-flip",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Tire Flip"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "intermediate",
+  "primaryMuscles": [
+    "quadriceps"
+  ],
+  "secondaryMuscles": [
+    "calves",
+    "chest",
+    "forearms",
+    "glutes",
+    "hamstrings",
+    "lower-back",
+    "shoulders",
+    "traps",
+    "triceps"
+  ],
+  "instructions": {
+    "en": [
+      "Begin by gripping the bottom of the tire on the tread, and position your feet back a bit. Your chest should be driving into the tire.",
+      "To lift the tire, extend through the hips, knees, and ankles, driving into the tire and up.",
+      "As the tire reaches a 45 degree angle, step forward and drive a knee into the tire. As you do so adjust your grip to the upper portion of the tire and push it forward as hard as possible to complete the turn. Repeat as necessary."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "tire",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Tire_Flip",
+      "relation": "exact"
+    }
+  ]
+}

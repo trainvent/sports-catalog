@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-calf-machine-shoulder-shrug",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Shoulder Shrug"
+  },
+  "aliases": {
+    "en": [
+      "Calf-Machine Shoulder Shrug"
+    ]
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Calf-Machine_Shoulder_Shrug",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "shrug"
+  ]
+}

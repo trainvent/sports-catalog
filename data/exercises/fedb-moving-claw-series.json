@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-moving-claw-series",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Moving Claw Series"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Moving_Claw_Series",
+      "relation": "exact"
+    }
+  ]
+}

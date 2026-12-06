@@ -1,0 +1,40 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-front-leg-raises",
+  "exerciseId": "fedb-front-leg-raises",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Front Leg Raises"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "primaryMuscles": [
+    "hamstrings"
+  ],
+  "secondaryMuscles": [],
+  "instructions": {
+    "en": [
+      "Stand next to a chair or other support, holding on with one hand.",
+      "Swing your leg forward, keeping the leg straight. Continue with a downward swing, bringing the leg as far back as your flexibility allows. Repeat 5-10 times, and then switch legs."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "source-body-only",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Front_Leg_Raises",
+      "relation": "exact"
+    }
+  ]
+}

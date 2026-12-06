@@ -1,0 +1,43 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-isometric-neck-exercise-sides",
+  "exerciseId": "fedb-isometric-neck-exercise-sides",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Isometric Neck Exercise - Sides"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "primaryMuscles": [
+    "neck"
+  ],
+  "secondaryMuscles": [],
+  "instructions": {
+    "en": [
+      "With your head and neck in a neutral position (normal position with head erect facing forward), place your left hand on the left side of your head.",
+      "Now gently push towards the left as you contract the left neck muscles but resisting any movement of your head. Start with slow tension and increase slowly. Keep breathing normally as you execute this contraction.",
+      "Hold for the recommended number of seconds.",
+      "Now release the tension slowly.",
+      "Rest for the recommended amount of time and repeat with your right hand placed on the right side of your head."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "source-body-only",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Isometric_Neck_Exercise_-_Sides",
+      "relation": "exact"
+    }
+  ]
+}

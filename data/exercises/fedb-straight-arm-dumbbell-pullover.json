@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-straight-arm-dumbbell-pullover",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Straight-Arm Dumbbell Pullover"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Straight-Arm_Dumbbell_Pullover",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "pullover"
+  ]
+}

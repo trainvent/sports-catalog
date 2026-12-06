@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-one-arm-open-palm-kettlebell-clean",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "One-Arm Open Palm Kettlebell Clean"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "One-Arm_Open_Palm_Kettlebell_Clean",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "kettlebell-clean"
+  ]
+}

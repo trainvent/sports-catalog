@@ -1,0 +1,42 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-on-your-back-quad-stretch",
+  "exerciseId": "fedb-on-your-back-quad-stretch",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "On-Your-Back Quad Stretch"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "primaryMuscles": [
+    "quadriceps"
+  ],
+  "secondaryMuscles": [],
+  "instructions": {
+    "en": [
+      "Lie on a flat bench or step, and hang one leg and arm over the side.",
+      "Bend the knee and hold the top of the foot. As you do this, be careful not to arch your lower back.",
+      "Pull the belly button to the spine to stay in neutral. Press your foot down and into your hand. To add the hip stretch, lift the hip of the leg you're holding up toward the ceiling.",
+      "Switch sides."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "weight-bench",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "On-Your-Back_Quad_Stretch",
+      "relation": "exact"
+    }
+  ]
+}

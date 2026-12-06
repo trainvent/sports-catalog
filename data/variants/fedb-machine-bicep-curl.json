@@ -1,0 +1,45 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-machine-bicep-curl",
+  "exerciseId": "fedb-machine-bicep-curl",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Bicep Curl"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "primaryMuscles": [
+    "biceps"
+  ],
+  "secondaryMuscles": [],
+  "instructions": {
+    "en": [
+      "Adjust the seat to the appropriate height and make your weight selection. Place your upper arms against the pads and grasp the handles. This will be your starting position.",
+      "Perform the movement by flexing the elbow, pulling your lower arm towards your upper arm.",
+      "Pause at the top of the movement, and then slowly return the weight to the starting position.",
+      "Avoid returning the weight all the way to the stops until the set is complete to keep tension on the muscles being worked."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "arm-curl-machine",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Machine_Bicep_Curl",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "biceps-curl"
+  ]
+}

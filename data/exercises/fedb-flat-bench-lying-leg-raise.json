@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-flat-bench-lying-leg-raise",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Flat Bench Lying Leg Raise"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Flat_Bench_Lying_Leg_Raise",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "leg-raise"
+  ]
+}

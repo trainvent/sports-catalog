@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-t-bar-row-with-handle",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "T-Bar Row with Handle"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "T-Bar_Row_with_Handle",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "t-bar-row"
+  ]
+}

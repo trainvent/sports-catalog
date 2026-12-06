@@ -1,0 +1,45 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-single-leg-leg-extension",
+  "exerciseId": "fedb-single-leg-leg-extension",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Single-Leg Leg Extension"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "primaryMuscles": [
+    "quadriceps"
+  ],
+  "secondaryMuscles": [],
+  "instructions": {
+    "en": [
+      "Seat yourself in the machine and adjust it so that you are positioned properly. The pad should be against the lower part of the shin but not in contact with the ankle. Adjust the seat so that the pivot point is in line with your knee. Select a weight appropriate for your abilities.",
+      "Maintaining good posture, fully extend one leg, pausing at the top of the motion.",
+      "Return to the starting position without letting the weight stop, keeping tension on the muscle.",
+      "Repeat for the desired number of repetitions."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "leg-extension-machine",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Single-Leg_Leg_Extension",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "leg-extension-one-leg"
+  ]
+}

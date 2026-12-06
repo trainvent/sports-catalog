@@ -1,0 +1,49 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-linear-depth-jump",
+  "exerciseId": "fedb-linear-depth-jump",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Linear Depth Jump"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "intermediate",
+  "primaryMuscles": [
+    "quadriceps"
+  ],
+  "secondaryMuscles": [
+    "calves",
+    "glutes",
+    "hamstrings"
+  ],
+  "instructions": {
+    "en": [
+      "You will need two boxes or benches spaced a few feet away from each other. Begin by standing on one box facing towards the other platform.",
+      "To initiate the movement, gently drop down to the ground between your platforms, allowing the knees and hips to flex.",
+      "Reverse the motion by exploding, extending through the hips, knees, and ankles to jump onto the other platform.",
+      "Land softly, asborbing the impact through the legs."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "two-boxes",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Linear_Depth_Jump",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "depth-jump"
+  ]
+}

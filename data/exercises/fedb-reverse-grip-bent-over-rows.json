@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-reverse-grip-bent-over-rows",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Reverse Grip Bent-Over Rows"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Reverse_Grip_Bent-Over_Rows",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "bent-over-row"
+  ]
+}

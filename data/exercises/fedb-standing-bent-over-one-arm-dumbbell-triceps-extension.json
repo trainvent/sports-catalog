@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-standing-bent-over-one-arm-dumbbell-triceps-extension",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Standing Bent-Over One-Arm Dumbbell Triceps Extension"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "push",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Standing_Bent-Over_One-Arm_Dumbbell_Triceps_Extension",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "triceps-kickback"
+  ]
+}

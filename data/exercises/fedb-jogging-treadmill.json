@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-jogging-treadmill",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Jogging"
+  },
+  "aliases": {
+    "en": [
+      "Jogging, Treadmill"
+    ]
+  },
+  "balance": null,
+  "static": "unknown",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Jogging_Treadmill",
+      "relation": "exact"
+    }
+  ]
+}

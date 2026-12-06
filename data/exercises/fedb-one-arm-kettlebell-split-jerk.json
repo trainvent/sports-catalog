@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-one-arm-kettlebell-split-jerk",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "One-Arm Kettlebell Split Jerk"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "push",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "One-Arm_Kettlebell_Split_Jerk",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "kettlebell-jerk"
+  ]
+}

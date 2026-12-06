@@ -1,0 +1,45 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-battling-ropes",
+  "exerciseId": "fedb-battling-ropes",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Battling Ropes"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "chest",
+    "forearms"
+  ],
+  "instructions": {
+    "en": [
+      "For this exercise you will need a heavy rope anchored at its center 15-20 feet away. Standing in front of the rope, take an end in each hand with your arms extended at your side. This will be your starting position.",
+      "Initiate the movement by rapidly raising one arm to shoulder level as quickly as you can.",
+      "As you let that arm drop to the starting position, raise the opposite side.",
+      "Continue alternating your left and right arms, whipping the ropes up and down as fast as you can."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "battle-ropes",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Battling_Ropes",
+      "relation": "exact"
+    }
+  ]
+}

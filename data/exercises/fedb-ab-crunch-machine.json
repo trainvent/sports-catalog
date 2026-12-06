@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-ab-crunch-machine",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Ab Crunch"
+  },
+  "aliases": {
+    "en": [
+      "Ab Crunch Machine"
+    ]
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Ab_Crunch_Machine",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "crunch"
+  ]
+}

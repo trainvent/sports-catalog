@@ -1,0 +1,44 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-sled-drag-harness",
+  "exerciseId": "fedb-sled-drag-harness",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Sled Drag - Harness"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "primaryMuscles": [
+    "quadriceps"
+  ],
+  "secondaryMuscles": [
+    "calves",
+    "glutes",
+    "hamstrings"
+  ],
+  "instructions": {
+    "en": [
+      "To begin, load the sled with the desired weight and attach the pulling strap. You can pull with handles, use a harness, or attach the pulling strap to a weight belt.",
+      "Whether pulling forwards or backwards, lean in the direction of travel and progress by extending through the hips and knees."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "sled",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Sled_Drag_-_Harness",
+      "relation": "exact"
+    }
+  ]
+}

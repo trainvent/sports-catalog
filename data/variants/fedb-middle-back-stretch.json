@@ -1,0 +1,44 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-middle-back-stretch",
+  "exerciseId": "fedb-middle-back-stretch",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Middle Back Stretch"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "primaryMuscles": [
+    "middle-back"
+  ],
+  "secondaryMuscles": [
+    "abdominals",
+    "lats",
+    "lower-back"
+  ],
+  "instructions": {
+    "en": [
+      "Stand so your feet are shoulder width apart and your hands are on your hips.",
+      "Twist at your waist until you feel a stretch. Hold for 10 to 15 seconds, then twist to the other side."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "no-equipment",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Middle_Back_Stretch",
+      "relation": "exact"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-seated-palm-up-barbell-wrist-curl",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Seated Palm-Up Barbell Wrist Curl"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Seated_Palm-Up_Barbell_Wrist_Curl",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "wrist-curl"
+  ]
+}

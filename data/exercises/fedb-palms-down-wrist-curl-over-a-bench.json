@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-palms-down-wrist-curl-over-a-bench",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Palms-Down Wrist Curl Over A Bench"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Palms-Down_Wrist_Curl_Over_A_Bench",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "reverse-wrist-curl"
+  ]
+}

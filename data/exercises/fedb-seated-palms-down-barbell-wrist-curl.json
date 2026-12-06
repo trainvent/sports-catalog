@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-seated-palms-down-barbell-wrist-curl",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Seated Palms-Down Barbell Wrist Curl"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Seated_Palms-Down_Barbell_Wrist_Curl",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "reverse-wrist-curl"
+  ]
+}

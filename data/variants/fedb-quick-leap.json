@@ -1,0 +1,45 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-quick-leap",
+  "exerciseId": "fedb-quick-leap",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Quick Leap"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "primaryMuscles": [
+    "quadriceps"
+  ],
+  "secondaryMuscles": [
+    "calves",
+    "hamstrings"
+  ],
+  "instructions": {
+    "en": [
+      "You will need a box for this exerise.",
+      "Begin facing the box standing 1-2 feet from its edge.",
+      "By utilizing your hips, hop onto the box, landing on both legs. Ensure that you land with your legs bent and your feet flat.",
+      "Immediately upon landing, fully extend through the entire body and swing your arms overhead to explode off of the box. Use your legs to absorb the impact of landing."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "box",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Quick_Leap",
+      "relation": "exact"
+    }
+  ]
+}

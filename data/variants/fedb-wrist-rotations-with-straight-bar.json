@@ -1,0 +1,41 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-wrist-rotations-with-straight-bar",
+  "exerciseId": "fedb-wrist-rotations-with-straight-bar",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Wrist Rotations with Straight Bar"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "primaryMuscles": [
+    "forearms"
+  ],
+  "secondaryMuscles": [],
+  "instructions": {
+    "en": [
+      "Hold a barbell with both hands and your palms facing down; hands spaced about shoulder width. This will be your starting position.",
+      "Alternating between each of your hands, perform the movement by extending the wrist as though you were rolling up a newspaper. Continue alternating back and forth until failure.",
+      "Reverse the motion by flexing the wrist, rolling the opposite direction. Continue the alternating motion until failure."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "source-barbell",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Wrist_Rotations_with_Straight_Bar",
+      "relation": "exact"
+    }
+  ]
+}

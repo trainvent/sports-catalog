@@ -1,0 +1,43 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-the-straddle",
+  "exerciseId": "fedb-the-straddle",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "The Straddle"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "primaryMuscles": [
+    "hamstrings"
+  ],
+  "secondaryMuscles": [
+    "adductors",
+    "calves"
+  ],
+  "instructions": {
+    "en": [
+      "Begin in a seated, upright position. Start by extending your legs in front of you in a V.",
+      "With your hands on the floor, lean forward as far as possible. Hold for 10 to 20 seconds."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "no-equipment",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "The_Straddle",
+      "relation": "exact"
+    }
+  ]
+}

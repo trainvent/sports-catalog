@@ -1,0 +1,42 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-one-arm-kettlebell-swings",
+  "exerciseId": "fedb-one-arm-kettlebell-swings",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "One-Arm Kettlebell Swings"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "intermediate",
+  "primaryMuscles": [
+    "hamstrings"
+  ],
+  "secondaryMuscles": [
+    "calves",
+    "glutes",
+    "lower-back",
+    "shoulders"
+  ],
+  "instructions": {
+    "en": []
+  },
+  "setups": [
+    {
+      "setupId": "source-kettlebells",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "One-Arm_Kettlebell_Swings",
+      "relation": "exact"
+    }
+  ]
+}

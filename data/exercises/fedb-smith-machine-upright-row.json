@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-smith-machine-upright-row",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Upright Row"
+  },
+  "aliases": {
+    "en": [
+      "Smith Machine Upright Row"
+    ]
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Smith_Machine_Upright_Row",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "upright-row"
+  ]
+}

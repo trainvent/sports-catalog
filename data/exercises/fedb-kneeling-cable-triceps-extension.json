@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-kneeling-cable-triceps-extension",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Kneeling Cable Triceps Extension"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "push",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Kneeling_Cable_Triceps_Extension",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "overhead-triceps-extension"
+  ]
+}

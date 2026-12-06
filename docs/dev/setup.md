@@ -19,7 +19,7 @@ it has the hCaptcha test keys and leaves GitHub delivery off.
 
 | Command | What it does |
 |---|---|
-| `npm run validate` | Schema, reference, source-accounting and translation checks on `data/`. |
+| `npm run validate` | Schema, reference, attribution and translation checks on native records in `data/`. |
 | `npm run build` | Validate, build the Astro site and JSON API into `dist/`, write `_headers`/`_redirects`, check asset sizes. |
 | `npm run typecheck` | Root, Worker and site TypeScript. |
 | `npm test` | Node tests (model, exports, site helpers), then Worker tests in workerd. |
@@ -32,9 +32,10 @@ it has the hCaptcha test keys and leaves GitHub delivery off.
 
 ## Layout
 
-- `data/`: source records (JSON in Git is the source of truth). Provisional
-  free-exercise-db records are generated at build time, not stored. Reviewed setup
-  and name refinements for them are in `data/sources/free-exercise-db/overrides.json`.
+- `data/`: native catalogue records. Edit exercises and variants directly in
+  `data/exercises/` and `data/variants/`, including records with `fedb-` IDs.
+  Free Exercise DB snapshots and old import overrides are historical evidence;
+  they do not generate or update records. See [catalogue data](catalogue-data.md).
 - `schemas/`: JSON Schemas, also served for API consumers.
 - `lib/model`: load, validate and resolve the catalogue. `lib/export`: API files and releases.
 - `site/`: Astro site. Interface text lives in `site/src/i18n/{en,de}.json`.

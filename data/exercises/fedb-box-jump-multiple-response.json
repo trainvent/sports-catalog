@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-box-jump-multiple-response",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Box Jump (Multiple Response)"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "push",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Box_Jump_Multiple_Response",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "box-jump"
+  ]
+}

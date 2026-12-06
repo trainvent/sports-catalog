@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-triceps-overhead-extension-with-rope",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Triceps Overhead Extension with Rope"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "push",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Triceps_Overhead_Extension_with_Rope",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "overhead-triceps-extension"
+  ]
+}

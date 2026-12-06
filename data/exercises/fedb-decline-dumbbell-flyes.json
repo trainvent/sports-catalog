@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-decline-dumbbell-flyes",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Decline Dumbbell Flyes"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "push",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Decline_Dumbbell_Flyes",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "chest-fly"
+  ]
+}

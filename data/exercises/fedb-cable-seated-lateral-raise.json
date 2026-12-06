@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-cable-seated-lateral-raise",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Cable Seated Lateral Raise"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Cable_Seated_Lateral_Raise",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "lateral-raise"
+  ]
+}

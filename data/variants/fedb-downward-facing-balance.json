@@ -1,0 +1,43 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-downward-facing-balance",
+  "exerciseId": "fedb-downward-facing-balance",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Downward Facing Balance"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "intermediate",
+  "primaryMuscles": [
+    "glutes"
+  ],
+  "secondaryMuscles": [
+    "abdominals",
+    "hamstrings"
+  ],
+  "instructions": {
+    "en": [
+      "Lie facedown on top of an exercise ball.",
+      "While resting on your stomach on the ball, walk your hands forward along the floor and lift your legs, extending your elbows and knees."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "source-exercise-ball",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Downward_Facing_Balance",
+      "relation": "exact"
+    }
+  ]
+}

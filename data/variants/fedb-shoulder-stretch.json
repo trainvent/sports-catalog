@@ -1,0 +1,39 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-shoulder-stretch",
+  "exerciseId": "fedb-shoulder-stretch",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Shoulder Stretch"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [],
+  "instructions": {
+    "en": [
+      "Reach your left arm across your body and hold it straight."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "no-equipment",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Shoulder_Stretch",
+      "relation": "exact"
+    }
+  ]
+}

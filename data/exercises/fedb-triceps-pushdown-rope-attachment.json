@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-triceps-pushdown-rope-attachment",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Triceps Pushdown - Rope Attachment"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "push",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Triceps_Pushdown_-_Rope_Attachment",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "triceps-pushdown"
+  ]
+}

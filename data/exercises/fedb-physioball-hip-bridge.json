@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-physioball-hip-bridge",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Physioball Hip Bridge"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "push",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Physioball_Hip_Bridge",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "glute-bridge"
+  ]
+}

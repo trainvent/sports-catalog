@@ -1,0 +1,45 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-seated-band-hamstring-curl",
+  "exerciseId": "fedb-seated-band-hamstring-curl",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Seated Band Hamstring Curl"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "primaryMuscles": [
+    "hamstrings"
+  ],
+  "secondaryMuscles": [],
+  "instructions": {
+    "en": [
+      "Secure a band close to the ground and place a bench a couple feet away from it.",
+      "Seat yourself on the bench and secure the band behind your ankles, beginning with your legs straight. This will be your starting position.",
+      "Flex the knees, bringing your feet towards the bench. You may need to lean back slightly to keep your feet from striking the floor.",
+      "Pause at the completion of the movement, and then slowly return to the starting position."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "weight-bench-resistance-band",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Seated_Band_Hamstring_Curl",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "leg-curl-seated"
+  ]
+}

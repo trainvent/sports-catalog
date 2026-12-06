@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-cable-rope-rear-delt-rows",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Cable Rope Rear-Delt Rows"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Cable_Rope_Rear-Delt_Rows",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "seated-row"
+  ]
+}

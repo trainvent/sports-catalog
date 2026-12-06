@@ -1,0 +1,47 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-cross-over-with-bands",
+  "exerciseId": "fedb-cross-over-with-bands",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Cross Over - With Bands"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "primaryMuscles": [
+    "chest"
+  ],
+  "secondaryMuscles": [
+    "biceps",
+    "shoulders"
+  ],
+  "instructions": {
+    "en": [
+      "Secure an exercise band around a stationary post.",
+      "While facing away from the post, grab the handles on both ends of the band and step forward enough to create tension on the band.",
+      "Raise your arms to the sides, parallel to the floor, perpendicular to your torso (your torso and the arms should resemble the letter \"T\") and with the palms facing forward. Have them extended with a slight bend at the elbows. This will be your starting position.",
+      "While keeping your arms straight, bring them across your chest in a semicircular motion to the front as you exhale and flex your pecs. Hold the contraction for a second.",
+      "Slowly return to the starting position as you inhale.",
+      "Perform for the recommended amount of repetitions."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "source-bands",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Cross_Over_-_With_Bands",
+      "relation": "exact"
+    }
+  ]
+}

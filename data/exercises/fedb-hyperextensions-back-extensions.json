@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-hyperextensions-back-extensions",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Hyperextensions (Back Extensions)"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Hyperextensions_Back_Extensions",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "back-extension"
+  ]
+}

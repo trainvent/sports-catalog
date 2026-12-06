@@ -1,0 +1,44 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-kettlebell-pirate-ships",
+  "exerciseId": "fedb-kettlebell-pirate-ships",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Kettlebell Pirate Ships"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "abdominals"
+  ],
+  "instructions": {
+    "en": [
+      "With a wide stance, hold a kettlebell with both hands. Allow it to hang at waist level with your arms extended. This will be your starting position.",
+      "Initiate the movement by turning to one side, swinging the kettlebell to head height. Briefly pause at the top of the motion.",
+      "Allow the bell to drop as you rotate to the opposite side, again raising the kettlebell to head height.",
+      "Repeat for the desired amount of repetitions."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "source-kettlebells",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Kettlebell_Pirate_Ships",
+      "relation": "exact"
+    }
+  ]
+}

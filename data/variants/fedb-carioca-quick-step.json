@@ -1,0 +1,48 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-carioca-quick-step",
+  "exerciseId": "fedb-carioca-quick-step",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Carioca Quick Step"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "primaryMuscles": [
+    "adductors"
+  ],
+  "secondaryMuscles": [
+    "abdominals",
+    "abductors",
+    "calves",
+    "glutes",
+    "hamstrings",
+    "quadriceps"
+  ],
+  "instructions": {
+    "en": [
+      "Begin with your feet a few inches apart and your left arm up in a relaxed, athletic position.",
+      "With your right foot, quick step behind and pull the knee up.",
+      "Fire your arms back up when you pull the right knee, being sure that your knee goes straight up and down. Avoid turning your feet as you move and continue to look forward as you move to the side."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "no-equipment",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Carioca_Quick_Step",
+      "relation": "exact"
+    }
+  ]
+}

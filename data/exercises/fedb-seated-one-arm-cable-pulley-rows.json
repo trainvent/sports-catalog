@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-seated-one-arm-cable-pulley-rows",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Seated One-arm Cable Pulley Rows"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Seated_One-arm_Cable_Pulley_Rows",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "seated-row"
+  ]
+}

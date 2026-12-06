@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-barbell-ab-rollout-on-knees",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Barbell Ab Rollout - On Knees"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Barbell_Ab_Rollout_-_On_Knees",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "ab-rollout"
+  ]
+}

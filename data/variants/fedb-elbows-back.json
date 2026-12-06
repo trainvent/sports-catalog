@@ -1,0 +1,43 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-elbows-back",
+  "exerciseId": "fedb-elbows-back",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Elbows Back"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "primaryMuscles": [
+    "chest"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": {
+    "en": [
+      "Stand up straight.",
+      "Place both hands on your lower back, fingers pointing downward and elbows out.",
+      "Then gently pull your elbows back aiming to touch them together."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "no-equipment",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Elbows_Back",
+      "relation": "exact"
+    }
+  ]
+}

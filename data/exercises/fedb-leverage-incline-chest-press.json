@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-leverage-incline-chest-press",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Incline Chest Press"
+  },
+  "aliases": {
+    "en": [
+      "Leverage Incline Chest Press"
+    ]
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "push",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Leverage_Incline_Chest_Press",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "chest-press"
+  ]
+}

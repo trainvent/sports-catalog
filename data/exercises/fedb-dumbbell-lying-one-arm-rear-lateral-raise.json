@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-dumbbell-lying-one-arm-rear-lateral-raise",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Dumbbell Lying One-Arm Rear Lateral Raise"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Dumbbell_Lying_One-Arm_Rear_Lateral_Raise",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "reverse-fly"
+  ]
+}

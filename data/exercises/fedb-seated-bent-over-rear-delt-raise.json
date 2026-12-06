@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-seated-bent-over-rear-delt-raise",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Seated Bent-Over Rear Delt Raise"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Seated_Bent-Over_Rear_Delt_Raise",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "reverse-fly"
+  ]
+}

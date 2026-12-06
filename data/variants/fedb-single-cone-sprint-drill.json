@@ -1,0 +1,45 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-single-cone-sprint-drill",
+  "exerciseId": "fedb-single-cone-sprint-drill",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Single-Cone Sprint Drill"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "primaryMuscles": [
+    "quadriceps"
+  ],
+  "secondaryMuscles": [
+    "calves",
+    "glutes",
+    "hamstrings"
+  ],
+  "instructions": {
+    "en": [
+      "This drill teaches quick foot action. You need a single cone. Begin standing next to the cone with one arm back and one arm forward.",
+      "Chop the feet as quickly as possible, blocking with the arms. Circle the cone, keep your knees up, with violent foot action.",
+      "Rest after three trips around the cone."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "cone",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Single-Cone_Sprint_Drill",
+      "relation": "exact"
+    }
+  ]
+}

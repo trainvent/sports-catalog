@@ -1,0 +1,43 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-bicycling",
+  "exerciseId": "fedb-bicycling",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Bicycling"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "primaryMuscles": [
+    "quadriceps"
+  ],
+  "secondaryMuscles": [
+    "calves",
+    "glutes",
+    "hamstrings"
+  ],
+  "instructions": {
+    "en": [
+      "To begin, seat yourself on the bike and adjust the seat to your height."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "bicycle",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Bicycling",
+      "relation": "exact"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-snatch-deadlift",
+  "exerciseId": "fedb-snatch-deadlift",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Snatch Deadlift"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "intermediate",
+  "primaryMuscles": [
+    "hamstrings"
+  ],
+  "secondaryMuscles": [
+    "forearms",
+    "glutes",
+    "hamstrings",
+    "lower-back",
+    "quadriceps",
+    "traps"
+  ],
+  "instructions": {
+    "en": [
+      "The snatch deadlift strengthens the first pull of the snatch. Begin with a wide snatch grip with the barbell placed on the platform. The feet should be directly under the hips, with the feet turned out. Squat down to the bar, keeping the back in absolute extension with the head facing forward.",
+      "Initiate the movement by driving through the heels, raising the hips. The back angle should remain the same until the bar passes the knees.",
+      "At that point, drive your hips through the bar as you lay back. Return the bar to the platform by reversing the motion."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "source-barbell",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Snatch_Deadlift",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "deadlift-snatch-grip"
+  ]
+}

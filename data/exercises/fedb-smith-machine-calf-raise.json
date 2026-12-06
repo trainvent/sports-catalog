@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-smith-machine-calf-raise",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Calf Raise"
+  },
+  "aliases": {
+    "en": [
+      "Smith Machine Calf Raise"
+    ]
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "push",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Smith_Machine_Calf_Raise",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "calf-raise"
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-suspended-push-up",
+  "exerciseId": "fedb-suspended-push-up",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Suspended Push-Up"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "primaryMuscles": [
+    "chest"
+  ],
+  "secondaryMuscles": [
+    "shoulders",
+    "triceps"
+  ],
+  "instructions": {
+    "en": [
+      "Anchor your suspension straps securely to the top of a rack or other object.",
+      "Leaning into the straps, take a handle in each hand and move into a push-up plank position. You should be as close to parallel to the ground as you can manage with your arms fully extended, maintaining good posture.",
+      "Maintaining a straight, rigid torso, descend slowly by allowing the elbows to flex.",
+      "Continue until your elbows break 90 degrees, pausing before you extend to return to the starting position."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "suspension-trainer",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Suspended_Push-Up",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "push-up"
+  ]
+}

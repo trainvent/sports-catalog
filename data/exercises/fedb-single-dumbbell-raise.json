@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-single-dumbbell-raise",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Single Dumbbell Raise"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Single_Dumbbell_Raise",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "front-raise"
+  ]
+}

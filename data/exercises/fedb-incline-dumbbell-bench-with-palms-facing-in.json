@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-incline-dumbbell-bench-with-palms-facing-in",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Incline Dumbbell Bench With Palms Facing In"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "push",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Incline_Dumbbell_Bench_With_Palms_Facing_In",
+      "relation": "exact"
+    }
+  ]
+}

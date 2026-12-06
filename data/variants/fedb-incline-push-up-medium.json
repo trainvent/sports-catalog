@@ -1,0 +1,50 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-incline-push-up-medium",
+  "exerciseId": "fedb-incline-push-up-medium",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Incline Push-Up Medium"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "primaryMuscles": [
+    "chest"
+  ],
+  "secondaryMuscles": [
+    "abdominals",
+    "shoulders",
+    "triceps"
+  ],
+  "instructions": {
+    "en": [
+      "Stand facing a Smith machine bar or sturdy elevated platform at an appropriate height.",
+      "Place your hands on the bar, with your hands about shoulder width apart.",
+      "Position your feet back from the bar with arms and body straight. This will be your starting position.",
+      "Keeping your body straight, lower your chest to the bar by bending the arms.",
+      "Return to the starting position by extending the elbows, pressing yourself back up."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "source-body-only",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Incline_Push-Up_Medium",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "push-up-incline"
+  ]
+}

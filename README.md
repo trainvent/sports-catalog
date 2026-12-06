@@ -9,6 +9,9 @@ Planned address: **https://trnvnt.com**.
 The catalogue and its website belong in this repository. The Sports Obsidian
 plugin and other applications consume versioned, offline-capable exports.
 JSON records in Git are the source of truth for one shared catalogue.
+Imported exercises and variants are stored alongside our own records and can be
+edited directly. Free Exercise DB is retained as historical provenance; its
+snapshot does not generate records during builds.
 
 The [spec](tasks/spec.md) defines the agreed behaviour and the
 [glossary](GLOSSARY.md) defines the shared terms. [Tasks](tasks/README.md) tracks

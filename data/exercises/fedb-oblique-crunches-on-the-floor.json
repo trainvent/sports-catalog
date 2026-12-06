@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-oblique-crunches-on-the-floor",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Oblique Crunches - On The Floor"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Oblique_Crunches_-_On_The_Floor",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "crunch"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-reverse-grip-triceps-pushdown",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Reverse Grip Triceps Pushdown"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "push",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Reverse_Grip_Triceps_Pushdown",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "triceps-pushdown"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-bent-over-one-arm-long-bar-row",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Bent Over One-Arm Long Bar Row"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Bent_Over_One-Arm_Long_Bar_Row",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "t-bar-row"
+  ]
+}

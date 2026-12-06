@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import { loadCatalog, provisionalIds } from '../lib/model/load.ts';
+import { loadCatalog } from '../lib/model/load.ts';
 import { setupName } from '../lib/model/setup-name.ts';
 import { validateCatalog, checkRetainedIds } from '../lib/model/validate.ts';
 import { adjustDifficulty, forceFrom, resolveAssumptions, resolveMetadata } from '../lib/model/resolve.ts';
@@ -14,10 +14,10 @@ beforeAll(async () => {
 });
 
 describe('catalogue data', () => {
-  it('validates and accounts for every upstream record', async () => {
+  it('validates native records and preserves historical import provenance', async () => {
     expect(await messages(fresh())).toEqual([]);
-    const ids = new Set(base.accounting.map((a) => a.sourceId));
-    expect(ids.size).toBe(base.upstream.source.entries);
+    const ids = new Set(base.provenance.importMappings.map((a) => a.sourceId));
+    expect(ids.size).toBe(base.provenance.freeExerciseDb.entries);
   });
 
   it('keeps bar and ring muscle-ups as distinct variants of one exercise', () => {
@@ -57,7 +57,7 @@ describe('catalogue data', () => {
     expect(byId('wall-handstand').unit).toBe('seconds');
   });
 
-  it('imports unreviewed curls provisionally without guessed classifications', () => {
+  it('loads native imported curls without guessing their unknown classifications', () => {
     const curl = base.variants.find((v) => v.id === 'fedb-hammer-curls')!;
     expect(curl).toMatchObject({ reviewStatus: 'unreviewed', execution: 'unknown', range: 'unknown', grip: 'unknown', unit: 'unknown', loadConvention: 'unknown', level: 'beginner' });
     expect(curl.secondaryMuscles).toEqual([]);
@@ -102,13 +102,16 @@ describe('validation failures', () => {
     expect((await messages(c)).some((m) => m.startsWith('exercises/dip'))).toBe(true);
   });
 
-  it('rejects duplicate exact upstream claims and case-mismatched source IDs', async () => {
+  it('allows several native variants to cite the same source record', async () => {
     const c = fresh();
     c.variants.find((v) => v.id === 'pull-up-chest-to-bar')!.sources.push({ source: 'free-exercise-db', sourceId: 'Pullups', relation: 'exact' });
+    expect(await messages(c)).toEqual([]);
+  });
+
+  it('checks historical attribution IDs without consulting the source snapshot', async () => {
+    const c = fresh();
     c.variants.find((v) => v.id === 'dip-upright')!.sources.push({ source: 'free-exercise-db', sourceId: 'pullups', relation: 'related' });
-    const m = await messages(c);
-    expect(m.some((x) => x.includes('exact match claimed by several variants'))).toBe(true);
-    expect(m.some((x) => x.includes('unknown upstream source ID "pullups"'))).toBe(true);
+    expect((await messages(c)).some((message) => message.includes('unknown source ID "pullups"'))).toBe(true);
   });
 
   it('rejects German wording that the user has not approved', async () => {
@@ -132,8 +135,8 @@ describe('validation failures', () => {
   });
 });
 
-describe('source overrides', () => {
-  it('gives an imported machine exercise its specific setup and a name without the machine words', () => {
+describe('native imported records', () => {
+  it('retains the specific setup, cleaner name and original alias of a copied machine exercise', () => {
     const exercise = base.exercises.find((e) => e.id === 'fedb-smith-machine-squat')!;
     expect(exercise.name.en).toBe('Squat');
     expect(exercise.aliases).toEqual({ en: ['Smith Machine Squat'] });
@@ -157,14 +160,7 @@ describe('source overrides', () => {
     expect(base.variants.filter((v) => v.setups.some((p) => p.setupId === 'source-machine'))).toEqual([]);
   });
 
-  it('rejects overrides for unknown records or setups', async () => {
-    const c = fresh();
-    c.upstream.overrides.push({ sourceId: 'smith_machine_squat', setupId: 'smith-machine' }, { sourceId: 'Leg_Press', setupId: 'no-such-setup' });
-    const found = await messages(c);
-    expect(found).toContain('sources/free-exercise-db/overrides/smith_machine_squat: unknown upstream source ID (IDs are case-sensitive)');
-    expect(found).toContain('sources/free-exercise-db/overrides/Leg_Press: duplicate override');
-    expect(found).toContain('sources/free-exercise-db/overrides/Leg_Press: unknown setup "no-such-setup"');
-  });
+
 });
 
 describe('setup names', () => {
@@ -183,15 +179,6 @@ describe('setup names', () => {
     expect(setupName(rack, equipment, labels).de).toBe(`${equipment.get('barbell')!.name.de}, ${equipment.get('squat-rack')!.name.de}`);
     delete equipment.get('squat-rack')!.name.de;
     expect(setupName(rack, equipment, labels)).toEqual({ en: 'Barbell, squat rack' });
-  });
-});
-
-describe('provisional IDs', () => {
-  it('are deterministic and disambiguate case-only collisions', () => {
-    const ids = provisionalIds('fedb-', ['Push_Up', 'push-up', '3_4_Sit-Up']);
-    expect(ids.get('3_4_Sit-Up')).toBe('fedb-3-4-sit-up');
-    expect(ids.get('Push_Up')).not.toBe(ids.get('push-up'));
-    expect(provisionalIds('fedb-', ['push-up', 'Push_Up']).get('Push_Up')).toBe(ids.get('Push_Up'));
   });
 });
 

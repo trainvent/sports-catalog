@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-bicycling-stationary",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Bicycling"
+  },
+  "aliases": {
+    "en": [
+      "Bicycling, Stationary"
+    ]
+  },
+  "balance": null,
+  "static": "unknown",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Bicycling_Stationary",
+      "relation": "exact"
+    }
+  ]
+}

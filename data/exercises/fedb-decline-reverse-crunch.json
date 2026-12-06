@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-decline-reverse-crunch",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Decline Reverse Crunch"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Decline_Reverse_Crunch",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "reverse-crunch"
+  ]
+}

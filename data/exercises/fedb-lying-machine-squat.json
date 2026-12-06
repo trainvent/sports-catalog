@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-lying-machine-squat",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Lying Squat"
+  },
+  "aliases": {
+    "en": [
+      "Lying Machine Squat"
+    ]
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "push",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Lying_Machine_Squat",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "hack-squat"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-flat-bench-cable-flyes",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Flat Bench Cable Flyes"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "push",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Flat_Bench_Cable_Flyes",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "chest-fly"
+  ]
+}

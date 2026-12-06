@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-incline-inner-biceps-curl",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Incline Inner Biceps Curl"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Incline_Inner_Biceps_Curl",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "biceps-curl"
+  ]
+}

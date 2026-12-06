@@ -1,0 +1,47 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-single-leg-lateral-hop",
+  "exerciseId": "fedb-single-leg-lateral-hop",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Single-Leg Lateral Hop"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "primaryMuscles": [
+    "quadriceps"
+  ],
+  "secondaryMuscles": [
+    "abductors",
+    "adductors",
+    "calves",
+    "hamstrings"
+  ],
+  "instructions": {
+    "en": [
+      "Stand to the side of a cone or hurdle. To get into the start position, stand on one leg with your knee slightly bent.",
+      "To begin, execute a counterjump to hop sideways over the cone.",
+      "Land on your jumping leg, and immediately rebound out of it by jumping back to the start position.",
+      "Continue hopping back and forth."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "cone",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Single-Leg_Lateral_Hop",
+      "relation": "exact"
+    }
+  ]
+}

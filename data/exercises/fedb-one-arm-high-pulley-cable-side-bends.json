@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-one-arm-high-pulley-cable-side-bends",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "One-Arm High-Pulley Cable Side Bends"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "One-Arm_High-Pulley_Cable_Side_Bends",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "side-bend"
+  ]
+}

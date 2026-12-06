@@ -1,0 +1,48 @@
+# Catalogue-owned records
+
+Every exercise and variant lives in its own JSON file in `data/exercises/` or
+`data/variants/`. This includes imported records with `fedb-` IDs and deprecated
+records retained for old references. Edit these files directly, then run
+`npm run check`.
+
+The loader reads native files, generates setup display names from equipment, and
+sorts exercises and variants by ID. It never imports, refreshes or recreates
+records from Free Exercise DB. Exercise families, variants and composition rules
+can evolve through our own records without matching the source's organisation.
+
+## Historical sources
+
+`data/sources/free-exercise-db/` retains:
+
+- `source.json` and `LICENSE.md`: source identity, pinned revision and licence.
+- `mapping.json`: the frozen import treatments and targets, retained in the
+  public export's `sourceMappings` field as provenance.
+- `exercises.json`: the original snapshot, including source wording and fields
+  that the catalogue did not adopt.
+- `overrides.json` and `retired.json`: historical import decisions. Their changes
+  have already been incorporated into native files.
+
+Builds use the source metadata and frozen mapping for attribution. The original
+snapshot and historical override files are not loaded or validated during a
+build. Editing them cannot change current records. Do not treat the frozen map's
+old targets or its `provisional` treatment as current exercise ownership or
+approval; consult the native records and their replacement links instead.
+
+Source references retain their exact original IDs. Attribution validation checks
+them against the historical source-ID index. It does not impose source record
+counts, equipment mappings or exclusive claims on native variants. Several
+variants may cite the same source when their evidence warrants it.
+
+## Detachment on 2026-12-06
+
+The existing resolved catalogue was materialized before removing its import
+pipeline: 868 generated exercises and 868 generated variants became native
+files. Existing authored files were checked for equality and left unchanged.
+The resulting catalogue still has 955 exercises and 1,195 variants, including
+retired records. Its combined public catalogue and all 962 per-endpoint exports
+were compared byte for byte with the captured pre-migration output.
+
+Tests load, validate and export a copy without the original snapshot or old
+override files, and verify that an edit to a native imported record is retained.
+Released snapshots, IDs, unknown values, licences and German approvals remain
+intact. Retire obsolete IDs with replacements rather than deleting them.

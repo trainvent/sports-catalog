@@ -1,0 +1,43 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-chest-and-front-of-shoulder-stretch",
+  "exerciseId": "fedb-chest-and-front-of-shoulder-stretch",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Chest And Front Of Shoulder Stretch"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "primaryMuscles": [
+    "chest"
+  ],
+  "secondaryMuscles": [
+    "shoulders"
+  ],
+  "instructions": {
+    "en": [
+      "Start off by standing with your legs together, holding a bodybar or a broomstick.",
+      "Take a slightly wider than shoulder width grip on the pole and hold it in front of you with your palms facing down.",
+      "Carefully lift the pole up and behind your head."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "stick",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Chest_And_Front_Of_Shoulder_Stretch",
+      "relation": "exact"
+    }
+  ]
+}

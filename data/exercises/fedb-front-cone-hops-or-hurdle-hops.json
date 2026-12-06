@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-front-cone-hops-or-hurdle-hops",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Front Cone Hops (or hurdle hops)"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "push",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Front_Cone_Hops_or_hurdle_hops",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "hurdle-hop"
+  ]
+}

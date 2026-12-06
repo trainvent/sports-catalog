@@ -150,21 +150,7 @@ export interface TranslationReview {
   batches: ReviewBatch[];
 }
 
-export interface UpstreamRecord {
-  id: string;
-  name: string;
-  force: string | null;
-  level: 'beginner' | 'intermediate' | 'expert';
-  mechanic: string | null;
-  equipment: string | null;
-  primaryMuscles: string[];
-  secondaryMuscles: string[];
-  instructions: string[];
-  category: string;
-  images: string[];
-}
-
-export interface UpstreamSource {
+export interface ExerciseDbSource {
   id: 'free-exercise-db';
   name: string;
   homepage: string;
@@ -173,11 +159,8 @@ export interface UpstreamSource {
   licenseUrl: string;
   license: string;
   recordUrlTemplate: string;
-  snapshotFile: string;
-  licenseFile: string;
   sha256: string;
   entries: number;
-  provisionalIdPrefix: string;
   imagesImported: false;
 }
 
@@ -190,25 +173,12 @@ export interface SportsSource {
   consultedPaths: string[];
 }
 
-export interface SourceAccount {
+/** Historical import treatment; it never generates or assigns current catalogue records. */
+export interface ImportMapping {
   source: 'free-exercise-db';
   sourceId: string;
   treatment: 'curated' | 'provisional' | 'deprecated';
   targets: { kind: 'exercise' | 'variant'; id: string }[];
-}
-
-/** Explicit pre-publication consolidations or post-publication retirements of provisional IDs. */
-export interface ProvisionalOverride {
-  sourceId: string;
-  replacedBy: { exercises: string[]; variants: string[] };
-  reason: string;
-}
-
-/** Reviewed refinements of a provisional import: a specific setup and/or a cleaner English name. */
-export interface SourceOverride {
-  sourceId: string;
-  setupId?: string;
-  name?: string;
 }
 
 export interface SportsMapping {
@@ -237,8 +207,6 @@ export interface Catalog {
   vocabulary: Vocabulary;
   assumptions: SportsAssumptions;
   review: TranslationReview;
-  upstream: { source: UpstreamSource; records: UpstreamRecord[]; snapshotSha256: string; overrides: SourceOverride[] };
-  sports: SportsSource;
+  provenance: { freeExerciseDb: ExerciseDbSource; sports: SportsSource; importMappings: ImportMapping[] };
   sportsMapping: SportsMapping;
-  accounting: SourceAccount[];
 }

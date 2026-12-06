@@ -1,0 +1,46 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-standing-dumbbell-straight-arm-front-delt-raise-above-head",
+  "exerciseId": "fedb-standing-dumbbell-straight-arm-front-delt-raise-above-head",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Standing Dumbbell Straight-Arm Front Delt Raise Above Head"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "intermediate",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [],
+  "instructions": {
+    "en": [
+      "Hold the dumbbells in front of your thighs, palms facing your thighs.",
+      "Keep your arms straight with a slight bend at the elbows but keep them locked. This will be your starting position.",
+      "Raise the dumbbells in a semicircular motion to arm's length overhead as you exhale.",
+      "Slowly return to the starting position using the same path as you inhale.",
+      "Repeat for the recommended amount of repetitions."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "source-dumbbell",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Standing_Dumbbell_Straight-Arm_Front_Delt_Raise_Above_Head",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "front-raise-overhead"
+  ]
+}

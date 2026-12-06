@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-double-kettlebell-jerk",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Double Kettlebell Jerk"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "push",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Double_Kettlebell_Jerk",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "kettlebell-jerk"
+  ]
+}

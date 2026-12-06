@@ -1,0 +1,45 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-standing-rope-crunch",
+  "exerciseId": "fedb-standing-rope-crunch",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Standing Rope Crunch"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "primaryMuscles": [
+    "abdominals"
+  ],
+  "secondaryMuscles": [],
+  "instructions": {
+    "en": [
+      "Attach a rope to a high pulley and select an appropriate weight.",
+      "Stand with your back to the cable tower. Take the rope with both hands over your shoulders, holding it to your upper chest. This will be your starting position.",
+      "Perform the movement by flexing the spine, crunching the weight down as far as you can.",
+      "Hold the peak contraction for a moment before returning to the starting position."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "source-cable",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Standing_Rope_Crunch",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "crunch-standing-cable"
+  ]
+}

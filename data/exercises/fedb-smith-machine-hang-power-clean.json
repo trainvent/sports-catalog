@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-smith-machine-hang-power-clean",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Hang Power Clean"
+  },
+  "aliases": {
+    "en": [
+      "Smith Machine Hang Power Clean"
+    ]
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Smith_Machine_Hang_Power_Clean",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "clean"
+  ]
+}

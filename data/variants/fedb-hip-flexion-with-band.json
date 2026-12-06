@@ -1,0 +1,42 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-hip-flexion-with-band",
+  "exerciseId": "fedb-hip-flexion-with-band",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Hip Flexion with Band"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "primaryMuscles": [
+    "quadriceps"
+  ],
+  "secondaryMuscles": [],
+  "instructions": {
+    "en": [
+      "Secure one end of the band to the lower portion of a post and attach the other to one ankle.",
+      "Face away from the attachment point of the band.",
+      "Keeping your head and your chest up, raise your knee up to 90 degrees and pause.",
+      "Return the leg to the starting position."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "source-bands",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Hip_Flexion_with_Band",
+      "relation": "exact"
+    }
+  ]
+}

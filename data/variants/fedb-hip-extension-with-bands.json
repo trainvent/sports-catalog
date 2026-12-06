@@ -1,0 +1,47 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-hip-extension-with-bands",
+  "exerciseId": "fedb-hip-extension-with-bands",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Hip Extension with Bands"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "primaryMuscles": [
+    "glutes"
+  ],
+  "secondaryMuscles": [
+    "hamstrings"
+  ],
+  "instructions": {
+    "en": [
+      "Secure one end of the band to the lower portion of a post and attach the other to one ankle.",
+      "Facing the attachment point of the band, hold on to the column to stabilize yourself.",
+      "Keeping your head and your chest up, move the resisted leg back as far as you can while keeping the knee straight.",
+      "Return the leg to the starting position."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "source-bands",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Hip_Extension_with_Bands",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "glute-kickback-standing"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-one-arm-against-wall",
+  "exerciseId": "fedb-one-arm-against-wall",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "One Arm Against Wall"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "primaryMuscles": [
+    "lats"
+  ],
+  "secondaryMuscles": [],
+  "instructions": {
+    "en": [
+      "From a standing position, place a bent arm against a wall or doorway.",
+      "Slowly lean toward your arm until you feel a stretch in your lats."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "wall",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "One_Arm_Against_Wall",
+      "relation": "exact"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-power-snatch-from-blocks",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Power Snatch from Blocks"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Power_Snatch_from_Blocks",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "snatch"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-upper-back-leg-grab",
+  "exerciseId": "fedb-upper-back-leg-grab",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Upper Back-Leg Grab"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "primaryMuscles": [
+    "hamstrings"
+  ],
+  "secondaryMuscles": [
+    "lower-back",
+    "middle-back"
+  ],
+  "instructions": {
+    "en": [
+      "While seated, bend forward to hug your thighs from underneath with both arms.",
+      "Keep your knees together and your legs extended out as you bring your chest down to your knees. You can also stretch your middle back by pulling your back away from your knees as your hugging them."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "no-equipment",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Upper_Back-Leg_Grab",
+      "relation": "exact"
+    }
+  ]
+}

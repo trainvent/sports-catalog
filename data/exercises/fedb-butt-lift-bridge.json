@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-butt-lift-bridge",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Butt Lift (Bridge)"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "push",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Butt_Lift_Bridge",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "glute-bridge"
+  ]
+}

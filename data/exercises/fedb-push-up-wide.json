@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-push-up-wide",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Push-Up Wide"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Push-Up_Wide",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "push-up"
+  ]
+}

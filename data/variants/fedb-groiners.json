@@ -1,0 +1,41 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-groiners",
+  "exerciseId": "fedb-groiners",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Groiners"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "intermediate",
+  "primaryMuscles": [
+    "adductors"
+  ],
+  "secondaryMuscles": [],
+  "instructions": {
+    "en": [
+      "Begin in a pushup position on the floor. This will be your starting position.",
+      "Using both legs, jump forward landing with your feet next to your hands. Keep your head up as you do so.",
+      "Return to the starting position and immediately repeat the movement, continuing for 10-20 repetitions."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "source-body-only",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Groiners",
+      "relation": "exact"
+    }
+  ]
+}

@@ -9,7 +9,7 @@ interface Props {
 }
 const { locale, sources } = Astro.props;
 const data = await siteData();
-const upstream = data.catalog.upstream.source;
+const sourceMetadata = data.catalog.provenance.freeExerciseDb;
 const relation = { exact: 'source.exact', related: 'source.related', 'local-definition': 'source.local' } as const;
 const visible = sources.filter((s) => s.source === 'free-exercise-db');
 const sports = sources.filter((s) => s.source === 'sports').length;
@@ -20,7 +20,7 @@ const sports = sources.filter((s) => s.source === 'sports').length;
     <ul>
       {visible.map((s) => (
         <li>
-          <a href={upstream.recordUrlTemplate.replace('{sourceId}', s.sourceId)}>{upstream.name}: {s.sourceId}</a>
+          <a href={sourceMetadata.recordUrlTemplate.replace('{sourceId}', s.sourceId)}>{sourceMetadata.name}: {s.sourceId}</a>
           <span class="muted"> · {t(locale, relation[s.relation])}</span>
         </li>
       ))}

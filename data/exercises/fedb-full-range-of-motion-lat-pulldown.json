@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-full-range-of-motion-lat-pulldown",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Full Range-Of-Motion Lat Pulldown"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Full_Range-Of-Motion_Lat_Pulldown",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "lat-pulldown"
+  ]
+}

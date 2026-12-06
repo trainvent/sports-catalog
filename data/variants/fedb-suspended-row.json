@@ -1,0 +1,47 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-suspended-row",
+  "exerciseId": "fedb-suspended-row",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Suspended Row"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "primaryMuscles": [
+    "middle-back"
+  ],
+  "secondaryMuscles": [
+    "biceps",
+    "lats"
+  ],
+  "instructions": {
+    "en": [
+      "Suspend your straps at around chest height. Take a handle in each hand and lean back. Keep your body erect and your head and chest up. Your arms should be fully extended. This will be your starting position.",
+      "Begin by flexing the elbow to initiate the movement. Protract your shoulder blades as you do so.",
+      "At the completion of the motion pause, and then return to the starting position."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "suspension-trainer",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Suspended_Row",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "inverted-row"
+  ]
+}

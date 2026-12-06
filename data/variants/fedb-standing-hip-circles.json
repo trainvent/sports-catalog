@@ -1,0 +1,44 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-standing-hip-circles",
+  "exerciseId": "fedb-standing-hip-circles",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Standing Hip Circles"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "primaryMuscles": [
+    "abductors"
+  ],
+  "secondaryMuscles": [
+    "adductors"
+  ],
+  "instructions": {
+    "en": [
+      "Begin standing on one leg, holding to a vertical support.",
+      "Raise the unsupported knee to 90 degrees. This will be your starting position.",
+      "Open the hip as far as possible, attempting to make a big circle with your knee.",
+      "Perform this movement slowly for a number of repetitions, and repeat on the other side."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "source-body-only",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Standing_Hip_Circles",
+      "relation": "exact"
+    }
+  ]
+}

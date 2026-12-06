@@ -1,0 +1,43 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-chair-lower-back-stretch",
+  "exerciseId": "fedb-chair-lower-back-stretch",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Chair Lower Back Stretch"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "primaryMuscles": [
+    "lats"
+  ],
+  "secondaryMuscles": [
+    "lower-back"
+  ],
+  "instructions": {
+    "en": [
+      "Sit upright on a chair.",
+      "Bend to one side with your arm over your head. You can hold onto the chair with your free hand.",
+      "Hold for 10 seconds, and repeat for your other side."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "chair",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Chair_Lower_Back_Stretch",
+      "relation": "exact"
+    }
+  ]
+}

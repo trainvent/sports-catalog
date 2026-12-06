@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-bosu-ball-cable-crunch-with-side-bends",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Bosu Ball Cable Crunch With Side Bends"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Bosu_Ball_Cable_Crunch_With_Side_Bends",
+      "relation": "exact"
+    }
+  ]
+}

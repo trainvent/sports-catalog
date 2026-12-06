@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-wide-grip-lat-pulldown",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Wide-Grip Lat Pulldown"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Wide-Grip_Lat_Pulldown",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "lat-pulldown"
+  ]
+}

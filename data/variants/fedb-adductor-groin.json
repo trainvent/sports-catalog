@@ -1,0 +1,42 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-adductor-groin",
+  "exerciseId": "fedb-adductor-groin",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Adductor/Groin"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "intermediate",
+  "primaryMuscles": [
+    "adductors"
+  ],
+  "secondaryMuscles": [],
+  "instructions": {
+    "en": [
+      "Lie on your back with your feet raised towards the ceiling.",
+      "Have your partner hold your feet or ankles. Abduct your legs as far as you can. This will be your starting position.",
+      "Attempt to squeeze your legs together for 10 or more seconds, while your partner prevents you from doing so.",
+      "Now, relax the muscles in your legs as your partner pushes your feet apart, stretching as far as is comfortable for you. Be sure to let your partner know when the stretch is adequate to prevent overstretching or injury."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "no-equipment",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Adductor_Groin",
+      "relation": "exact"
+    }
+  ]
+}

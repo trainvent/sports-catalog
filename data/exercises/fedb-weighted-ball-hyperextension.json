@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-weighted-ball-hyperextension",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Weighted Ball Hyperextension"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Weighted_Ball_Hyperextension",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "back-extension"
+  ]
+}

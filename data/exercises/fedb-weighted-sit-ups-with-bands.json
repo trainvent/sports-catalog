@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-weighted-sit-ups-with-bands",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Weighted Sit-Ups - With Bands"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Weighted_Sit-Ups_-_With_Bands",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "sit-up"
+  ]
+}

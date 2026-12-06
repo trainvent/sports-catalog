@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-bent-arm-dumbbell-pullover",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Bent-Arm Dumbbell Pullover"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "push",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Bent-Arm_Dumbbell_Pullover",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "pullover"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-calf-stretch-hands-against-wall",
+  "exerciseId": "fedb-calf-stretch-hands-against-wall",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Calf Stretch Hands Against Wall"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "primaryMuscles": [
+    "calves"
+  ],
+  "secondaryMuscles": [],
+  "instructions": {
+    "en": [
+      "Stand facing a wall from several feet away. Stagger your stance, placing one foot forward.",
+      "Lean forward and rest your hands on the wall, keeping your heel, hip and head in a straight line.",
+      "Attempt to keep your heel on the ground. Hold for 10-20 seconds and then switch sides."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "wall",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Calf_Stretch_Hands_Against_Wall",
+      "relation": "exact"
+    }
+  ]
+}

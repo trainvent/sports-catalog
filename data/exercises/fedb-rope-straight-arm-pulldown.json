@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "fedb-rope-straight-arm-pulldown",
+  "status": "deprecated",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "unresolved",
+  "name": {
+    "en": "Rope Straight-Arm Pulldown"
+  },
+  "balance": null,
+  "static": "unknown",
+  "sourceForce": "pull",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Rope_Straight-Arm_Pulldown",
+      "relation": "exact"
+    }
+  ],
+  "replacedBy": [
+    "straight-arm-pulldown"
+  ]
+}

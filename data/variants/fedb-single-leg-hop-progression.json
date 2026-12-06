@@ -1,0 +1,47 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "fedb-single-leg-hop-progression",
+  "exerciseId": "fedb-single-leg-hop-progression",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Single-Leg Hop Progression"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "unknown",
+  "countBasis": "unknown",
+  "loadConvention": "unknown",
+  "level": "beginner",
+  "primaryMuscles": [
+    "quadriceps"
+  ],
+  "secondaryMuscles": [
+    "abductors",
+    "adductors",
+    "calves",
+    "hamstrings"
+  ],
+  "instructions": {
+    "en": [
+      "Arrange a line of cones in front of you. Assume a relaxed standing position, balanced on one leg. Raise the knee of your opposite leg. This will be your starting position.",
+      "Hop forward, jumping and landing with the same leg over the cone.",
+      "Use a countermovement jump to hop from cone to cone.",
+      "At the end, turn around and go back on the other leg."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "cone",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Single-Leg_Hop_Progression",
+      "relation": "exact"
+    }
+  ]
+}
