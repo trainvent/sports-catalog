@@ -1,5 +1,35 @@
 # Data structure review
 
+## Movement identity and families — 2026-12-06
+
+Confirmed by the user after the calisthenics merge proposal:
+
+- Chin-up remains its own exercise.
+- High pull can join Pull-up. Both existing high-pull variants now belong to
+  Pull-up; the former exercise ID is retained as deprecated. Their unknown
+  balance remains explicit rather than inheriting Pull-up's balance.
+- A distinct movement sequence should retain its own exercise identity. Mike
+  Tyson push-up stays separate from Push-up and belongs to the broader push-up
+  family. The user's example combines a push-up phase with a rocking transition
+  towards a downward-dog position.
+- A composite exercise combines phases within a repetition. This differs from
+  the existing Composite workout, which describes timed stations and rounds.
+
+Proposed implementation, still requiring a stored-format decision: represent
+family membership separately from the exercise/variant relationship, and let an
+exercise describe ordered movement phases. A phase may reference a movement or
+position without claiming that a complete repetition of another exercise was
+performed. Transitions and their order belong to the composite exercise's own
+definition. Do not equate the user's example with an independently counted,
+fully specified Downward dog exercise.
+
+Keep the existing Mike Tyson ID, planning assumptions, translations and
+Cal-Intervals references. Do not add a timed workout station for each phase.
+No family or movement-phase fields have been added to stored records or exports.
+The previous broad merge proposal is superseded; its other rows remain unapproved.
+
+## Earlier structure proposal
+
 The broader data-structure review is a draft. The user clarified on 2026-12-06
 that current priorities are preset fitting, exercise-scoped filters and an option
 to bypass filters without clearing them. Combined resistance devices are not a

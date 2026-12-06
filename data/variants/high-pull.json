@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/variant.schema.json",
   "id": "high-pull",
-  "exerciseId": "high-pull",
+  "exerciseId": "pull-up",
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
@@ -15,6 +15,7 @@
   "countBasis": "bilateral",
   "loadConvention": "added",
   "level": "unknown",
+  "balance": null,
   "primaryMuscles": [
     "lats"
   ],

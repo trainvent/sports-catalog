@@ -8,6 +8,17 @@ The shared vocabulary for exercises, their equipment and their performed variant
 A recognisable movement independent of its apparatus, such as a muscle-up.
 _Avoid_: Using a particular apparatus as the identity of the entire exercise.
 
+**Exercise family**:
+A group of related exercises sharing a movement pattern, such as push-up-based
+movements. Membership does not make their movements or recorded results equivalent.
+_Avoid_: Treating every related exercise as a variant of one exercise.
+
+**Composite exercise**:
+An exercise whose repetition combines an ordered sequence of movement phases.
+The sequence has its own identity, and its phases need not be complete repetitions
+of other exercises.
+_Avoid_: A workout circuit, an equipment variant, counting each phase as a separate repetition.
+
 **Equipment**:
 The apparatus used to perform a movement, such as gymnastic rings or a straight bar.
 _Avoid_: Tool, exercise.

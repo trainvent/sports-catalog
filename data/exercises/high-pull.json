@@ -1,7 +1,10 @@
 {
   "$schema": "../../schemas/exercise.schema.json",
   "id": "high-pull",
-  "status": "active",
+  "status": "deprecated",
+  "replacedBy": [
+    "pull-up"
+  ],
   "reviewStatus": "reviewed",
   "familyStatus": "resolved",
   "name": {

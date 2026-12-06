@@ -35,6 +35,21 @@ describe('catalogue data', () => {
     expect(effects).toContainEqual({ device: 'assisted-pull-up-machine', effect: 'assisting' });
   });
 
+  it('groups high pulls under Pull-up without merging Chin-up or borrowing unknown facts', () => {
+    const pullUp = base.exercises.find((exercise) => exercise.id === 'pull-up')!;
+    expect(base.exercises.find((exercise) => exercise.id === 'high-pull')).toMatchObject({ status: 'deprecated', replacedBy: ['pull-up'] });
+    for (const id of ['high-pull', 'high-pull-chest-to-bar-intent']) {
+      const variant = base.variants.find((variant) => variant.id === id)!;
+      expect(variant.exerciseId).toBe('pull-up');
+      expect(variant.setups.map((pair) => pair.setupId)).toEqual(['straight-bar', 'straight-bar-band-assisted']);
+      expect(resolveMetadata(pullUp, variant).balance.value).toBeNull();
+      expect(variant.range).toBe('unknown');
+    }
+    expect(base.exercises.find((exercise) => exercise.id === 'chin-up')!.status).toBe('active');
+    expect(base.variants.find((variant) => variant.id === 'chin-up')!.exerciseId).toBe('chin-up');
+    expect(base.exercises.find((exercise) => exercise.id === 'mike-tyson-push-up')!.status).toBe('active');
+  });
+
   it('records explicit load and count conventions', () => {
     const byId = (id: string) => base.variants.find((v) => v.id === id)!;
     expect(byId('double-kettlebell-snatch').loadConvention).toBe('combined-pair');

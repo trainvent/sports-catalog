@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/variant.schema.json",
   "id": "high-pull-chest-to-bar-intent",
-  "exerciseId": "high-pull",
+  "exerciseId": "pull-up",
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
@@ -15,6 +15,7 @@
   "countBasis": "bilateral",
   "loadConvention": "added",
   "level": "unknown",
+  "balance": null,
   "description": {
     "en": "Aiming for the chest to reach the bar; reaching it is not required.",
     "de": "Ziel ist, mit der Brust die Stange zu erreichen; erreichen muss man sie nicht."
