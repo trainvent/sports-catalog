@@ -91,7 +91,10 @@ English for that entry. Keep `{placeholders}` in interface text as they are.
 | handstand-push-up/hand-support | Hand support |  |
 | handstand-push-up/hand-support/floor | Floor |  |
 | handstand-push-up/hand-support/blocks | Raised blocks |  |
-| handstand-push-up/wall-orientation | Wall support |  |
+| handstand-push-up/foot-support | Foot support |  |
+| handstand-push-up/foot-support/none | None |  |
+| handstand-push-up/foot-support/wall | Wall |  |
+| handstand-push-up/wall-orientation | Wall orientation |  |
 | handstand-push-up/wall-orientation/back-to-wall | Back to wall |  |
 | handstand-push-up/range | Depth |  |
 | handstand-push-up/range/head-to-floor | Head to floor |  |

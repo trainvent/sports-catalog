@@ -124,6 +124,9 @@ catalogue and missing facts retain their original explicit unknown values.
 Configuration controls keep required equipment visible even when only one
 option is available, so fixed wall support remains part of the displayed setup.
 Other fixed settings stay hidden unless the user needs to select or correct them.
+Handstand push-up separates foot support (`none` or `wall`) from wall
+orientation. Orientation is active only with wall contact. Existing presets
+select wall contact; freestanding combinations carry no wall-preset evidence.
 
 Definitions can also declare `filters`: named options with alternative matching
 scopes (OR between scopes, AND between each scope's conditions). These narrow

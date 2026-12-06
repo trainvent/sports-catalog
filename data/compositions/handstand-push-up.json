@@ -54,10 +54,37 @@
       ]
     },
     {
+      "id": "foot-support",
+      "category": "equipment",
+      "name": {
+        "en": "Foot support"
+      },
+      "type": "choice",
+      "default": "wall",
+      "options": [
+        {
+          "id": "none",
+          "name": {
+            "en": "None"
+          },
+          "equipmentIds": []
+        },
+        {
+          "id": "wall",
+          "name": {
+            "en": "Wall"
+          },
+          "equipmentIds": [
+            "wall"
+          ]
+        }
+      ]
+    },
+    {
       "id": "wall-orientation",
       "category": "equipment",
       "name": {
-        "en": "Wall support"
+        "en": "Wall orientation"
       },
       "type": "choice",
       "default": "back-to-wall",
@@ -68,6 +95,14 @@
             "en": "Back to wall"
           },
           "equipmentIds": [
+            "wall"
+          ]
+        }
+      ],
+      "when": [
+        {
+          "tunerId": "foot-support",
+          "values": [
             "wall"
           ]
         }
@@ -166,7 +201,8 @@
         "hand-support": "floor",
         "wall-orientation": "back-to-wall",
         "range": "head-to-floor",
-        "laterality": "bilateral"
+        "laterality": "bilateral",
+        "foot-support": "wall"
       }
     },
     {
@@ -176,7 +212,8 @@
         "hand-support": "blocks",
         "wall-orientation": "back-to-wall",
         "range": "below-hands",
-        "laterality": "bilateral"
+        "laterality": "bilateral",
+        "foot-support": "wall"
       }
     }
   ]

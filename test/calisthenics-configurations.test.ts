@@ -31,6 +31,27 @@ it('keeps new combinations selectable without borrowing neighbouring instruction
   expect(configured('pike-push-up', { 'hand-support': 'blocks', 'foot-support': 'box', range: 'below-hands' })).toMatchObject({ permitted: true, evidence: [] });
 });
 
+it('allows freestanding handstand push-ups without wall equipment or wall-preset evidence', async () => {
+  const composition = definition('handstand-push-up');
+  const footSupport = composition.tuners.find((tuner) => tuner.id === 'foot-support');
+  expect(footSupport).toMatchObject({ name: { en: 'Foot support' }, options: expect.arrayContaining([expect.objectContaining({ id: 'none', equipmentIds: [] }), expect.objectContaining({ id: 'wall', equipmentIds: ['wall'] })]) });
+  const data = await siteData();
+  const discovery = tunerData(data, composition, 'en').discovery;
+  const wallFilter = emptyDiscovery();
+  wallFilter.facets.equipment = ['wall'];
+  for (const [support, range] of [['floor', 'head-to-floor'], ['blocks', 'below-hands']]) {
+    const selected = { ...defaultSelections(composition), 'foot-support': 'none', 'hand-support': support!, range: range! };
+    const result = resolveConfiguration(composition, selected);
+    expect(result).toMatchObject({ permitted: true, evidence: [] });
+    expect(result.activeTuners.some((tuner) => tuner.id === 'wall-orientation')).toBe(false);
+    expect(result.selections).not.toHaveProperty('wall-orientation');
+    expect(configurationMatchesDiscovery(discovery, wallFilter, selected)).toBe(false);
+  }
+  const wall = defaultSelections(composition);
+  expect(resolveConfiguration(composition, wall).evidence[0]?.variantId).toBe('handstand-push-up-wall');
+  expect(configurationMatchesDiscovery(discovery, wallFilter, wall)).toBe(true);
+});
+
 it('rejects apparatus-incompatible ranges, grips and loads without changing selected values', () => {
   expect(configured('pike-push-up', { range: 'below-hands' }).problems).toContainEqual(expect.objectContaining({ tunerId: 'range', kind: 'incompatible' }));
   expect(configured('pull-up', { grip: 'neutral' }).problems).toContainEqual(expect.objectContaining({ tunerId: 'grip', kind: 'incompatible' }));
