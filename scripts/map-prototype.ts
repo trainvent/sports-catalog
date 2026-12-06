@@ -14,7 +14,7 @@ const MIME: Record<string, string> = {
   '.svg': 'image/svg+xml', '.json': 'application/json', '.glb': 'model/gltf-binary',
 };
 
-console.log('Building the map sketches…');
+console.log('Building the map preview…');
 execFileSync('node_modules/.bin/astro', ['build', '--root', 'site', '--outDir', OUTPUT], {
   env: { ...process.env, SPORTS_MAP_PROTOTYPE: '1' }, maxBuffer: MAX_BUILD_LOG_BYTES,
 });
@@ -28,4 +28,4 @@ createServer(async (request, response) => {
     response.writeHead(200, { 'Content-Type': MIME[extname(file)] ?? 'application/octet-stream', 'Cache-Control': 'no-store' });
     response.end(request.method === 'HEAD' ? undefined : body);
   } catch { response.writeHead(404); response.end(); }
-}).listen(PORT, HOST, () => console.log(`Map sketches: ${ORIGIN}${MAP_PATH}?variant=A`));
+}).listen(PORT, HOST, () => console.log(`Map preview: ${ORIGIN}${MAP_PATH}`));

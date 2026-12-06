@@ -1,9 +1,0 @@
----
-import { MAP_PROTOTYPE_UI as ui } from '../lib/map-prototype.ts';
-const enabled = import.meta.env.DEV || process.env.SPORTS_MAP_PROTOTYPE === '1';
----
-{enabled && <nav class="map-sketch-switcher" aria-label="Map sketches" lang="en">
-  <button type="button" data-sketch-step="-1" aria-label={ui.previous}>←</button>
-  <span data-sketch-label></span>
-  <button type="button" data-sketch-step="1" aria-label={ui.next}>→</button>
-</nav>}
