@@ -169,6 +169,11 @@ URL and language persistence, catalogue transfer and mobile overflow.
 
 ## Future animation
 
+Deferred on 2026-12-06: catalogue-wide animation/configuration coverage stays in
+[GitHub #1](https://github.com/trainvent/sports-catalog/issues/1), with grip detail
+in [GitHub #2](https://github.com/trainvent/sports-catalog/issues/2). Current work
+focuses on [data structure](data-model-structure.md).
+
 A first push-up reference animation now runs locally in the right-side preview,
 with 3D / Muscles switching, orbit/zoom, play/pause and seeking. Selecting Plate
 adds a plate that follows the back through playback and seeking. It uses the
