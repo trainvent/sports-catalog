@@ -3,7 +3,7 @@ import { defaultSelections } from '../lib/model/composition.ts';
 import { emptyDiscovery, projectDiscoveryChoices } from '../lib/model/discovery.ts';
 import { siteData } from '../site/src/lib/catalog.ts';
 import { tunerData } from '../site/src/lib/tuner-data.ts';
-import { hasTunerChoice, visibleTunerOptions } from '../site/src/lib/tuner-controls.ts';
+import { showTunerControl, visibleTunerOptions } from '../site/src/lib/tuner-controls.ts';
 
 const data = await siteData();
 const definition = data.catalog.compositions.find((definition) => definition.id === 'push-up')!;
@@ -13,7 +13,7 @@ const choice = (id: string) => definition.tuners.find((tuner) => tuner.id === id
 it('hides fixed range and hand direction controls', () => {
   for (const id of ['range', 'hand-direction']) {
     const tuner = choice(id);
-    expect(hasTunerChoice(tuner, selected, visibleTunerOptions(tuner, selected)), id).toBe(false);
+    expect(showTunerControl(tuner, selected, visibleTunerOptions(tuner, selected)), id).toBe(false);
   }
 });
 
@@ -22,7 +22,7 @@ it('hides a selected option that no longer meets its equipment requirement', () 
   const incompatible = { ...selected, 'hand-direction': 'underhand' };
   const options = visibleTunerOptions(tuner, incompatible);
   expect(options.map((option) => option.id)).toEqual(['forward']);
-  expect(hasTunerChoice(tuner, incompatible, options)).toBe(true);
+  expect(showTunerControl(tuner, incompatible, options)).toBe(true);
   expect(incompatible['hand-direction']).toBe('underhand');
 });
 
@@ -33,9 +33,9 @@ it('hides the selected resistance when filters exclude it and offers the matchin
   const tuner = choice('resistance');
   const options = visibleTunerOptions(tuner, selected, projection);
   expect(options.map((option) => option.id)).toEqual(['plate']);
-  expect(hasTunerChoice(tuner, selected, options)).toBe(true);
+  expect(showTunerControl(tuner, selected, options)).toBe(true);
   const plate = { ...selected, resistance: 'plate' };
-  expect(hasTunerChoice(tuner, plate, visibleTunerOptions(tuner, plate, projection))).toBe(false);
+  expect(showTunerControl(tuner, plate, visibleTunerOptions(tuner, plate, projection))).toBe(false);
   expect(selected.resistance).toBe('none');
 });
 
@@ -44,5 +44,18 @@ it('shows alternate grips on a bar and offers a missing fixed choice', () => {
   expect(visibleTunerOptions(tuner, { ...selected, equipment: 'bar' }).map((option) => option.id)).toEqual(['forward', 'underhand']);
   const range = choice('range');
   const missing = { ...selected, range: null };
-  expect(hasTunerChoice(range, missing, visibleTunerOptions(range, missing))).toBe(true);
+  expect(showTunerControl(range, missing, visibleTunerOptions(range, missing))).toBe(true);
+});
+
+it('keeps required wall support visible even when there is only one matching orientation', () => {
+  const walls = data.catalog.compositions.flatMap((definition) => definition.tuners.filter((tuner) => tuner.type === 'choice' && tuner.options.some((option) => option.equipmentIds?.includes('wall'))).map((tuner) => ({ definition, tuner })));
+  expect(walls.length).toBeGreaterThan(0);
+  for (const { definition, tuner } of walls) {
+    if (tuner.type !== 'choice') throw new Error('Expected choice tuner');
+    const selected = defaultSelections(definition);
+    for (const option of tuner.options.filter((option) => option.equipmentIds?.includes('wall'))) {
+      const current = { ...selected, [tuner.id]: option.id };
+      expect(showTunerControl(tuner, current, [option]), `${definition.id}: ${option.id}`).toBe(true);
+    }
+  }
 });

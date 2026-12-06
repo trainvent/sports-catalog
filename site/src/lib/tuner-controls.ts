@@ -4,6 +4,8 @@ export function visibleTunerOptions(tuner: ChoiceTuner, selections: Selections, 
   return tuner.options.filter((option) => optionAvailable(option, selections) && (!projection || projection.get(tuner.id)?.has(option.id)));
 }
 
-export function hasTunerChoice(tuner: ChoiceTuner, selections: Selections, options: ReturnType<typeof visibleTunerOptions>) {
-  return options.length > 1 || (options.length === 1 && selections[tuner.id] !== options[0]!.id);
+export function showTunerControl(tuner: ChoiceTuner, selections: Selections, options: ReturnType<typeof visibleTunerOptions>) {
+  if (options.length !== 1) return options.length > 1;
+  const option = options[0]!;
+  return selections[tuner.id] !== option.id || (tuner.category === 'equipment' && Boolean(option.equipmentIds?.length));
 }

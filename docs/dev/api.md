@@ -121,6 +121,9 @@ fewer than two distinct choices are hidden. The same projection applies on the
 initial page and after changing filters. Saved out-of-scope filters remain in
 the URL for navigation but do not constrain the current exercise. The raw
 catalogue and missing facts retain their original explicit unknown values.
+Configuration controls keep required equipment visible even when only one
+option is available, so fixed wall support remains part of the displayed setup.
+Other fixed settings stay hidden unless the user needs to select or correct them.
 
 Definitions can also declare `filters`: named options with alternative matching
 scopes (OR between scopes, AND between each scope's conditions). These narrow

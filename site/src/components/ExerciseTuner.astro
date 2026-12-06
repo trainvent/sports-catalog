@@ -5,14 +5,14 @@ import { localized, type Locale } from '../lib/i18n.ts';
 import { tunerData } from '../lib/tuner-data.ts';
 import { presetLabel } from '../lib/tuner-presets.ts';
 import { TEMPO_INPUT, TUNER_ICONS, TUNER_UI } from '../lib/tuner-ui.ts';
-import { hasTunerChoice, visibleTunerOptions } from '../lib/tuner-controls.ts';
+import { showTunerControl, visibleTunerOptions } from '../lib/tuner-controls.ts';
 
 interface Props { definition: CompositionDefinition; data: SiteData; locale: Locale }
 const { definition, data, locale } = Astro.props;
 const payload = tunerData(data, definition, locale);
 const defaults = defaultSelections(definition);
 const initial = resolveConfiguration(definition, defaults);
-const visibleTuners = initial.activeTuners.filter((tuner) => tuner.type === 'seconds' || hasTunerChoice(tuner, initial.selections, visibleTunerOptions(tuner, initial.selections)));
+const visibleTuners = initial.activeTuners.filter((tuner) => tuner.type === 'seconds' || showTunerControl(tuner, initial.selections, visibleTunerOptions(tuner, initial.selections)));
 const currentPreset = payload.presets.find((choice) => choice.key === initial.key);
 const text = (value: Parameters<typeof localized>[1]) => localized(locale, value)!;
 const serialized = JSON.stringify(payload).replaceAll('<', '\u003c');

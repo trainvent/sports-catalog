@@ -7,7 +7,7 @@ import { TUNER_UI } from '../lib/tuner-ui.ts';
 import { nameMode } from './names.ts';
 import { presetLabel } from '../lib/tuner-presets.ts';
 import { matchesSearch, prepareSearch, searchTokens } from '../../../lib/search.ts';
-import { hasTunerChoice, visibleTunerOptions } from '../lib/tuner-controls.ts';
+import { showTunerControl, visibleTunerOptions } from '../lib/tuner-controls.ts';
 
 export function initExerciseTuners() {
   for (const root of document.querySelectorAll<HTMLElement>('[data-exercise-tuner]')) init(root);
@@ -55,7 +55,7 @@ function init(root: HTMLElement) {
         input.setAttribute('aria-invalid', String(configuration.problems.some((problem) => problem.tunerId === tuner.id)));
       } else {
         const options = visibleTunerOptions(tuner, configuration.selections, projection);
-        fieldset.hidden ||= !hasTunerChoice(tuner, configuration.selections, options);
+        fieldset.hidden ||= !showTunerControl(tuner, configuration.selections, options);
         for (const button of fieldset.querySelectorAll<HTMLButtonElement>('[data-option]')) {
           const option = tuner.options.find((option) => option.id === button.dataset.option)!;
           const available = optionAvailable(option, configuration.selections);
