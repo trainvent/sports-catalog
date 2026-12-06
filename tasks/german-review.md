@@ -9,7 +9,6 @@ English for that entry. Keep `{placeholders}` in interface text as they are.
 |---|---|---|
 | hand-support-blocks | Hand-support blocks |  |
 | neutral-grip-handles | Neutral-grip handles |  |
-| towel | Towel |  |
 
 ## Positions
 
@@ -31,12 +30,6 @@ English for that entry. Keep `{placeholders}` in interface text as they are.
 | high-plank | Straight-arm support on hands and toes, with the body held in a straight line. |  |
 | tabletop | Hands and knees on the floor, with shoulders above wrists and knees below hips. |  |
 
-## Variants
-
-| ID | English | Deutsch |
-|---|---|---|
-| chin-up-one-arm | Towel-assisted chin-up |  |
-
 ## Exercise descriptions
 
 | ID | English | Deutsch |
@@ -44,19 +37,12 @@ English for that entry. Keep `{placeholders}` in interface text as they are.
 | hamstring-curl | Bending the knees against resistance, using a machine, band, sliders or an exercise ball. |  |
 | kettlebell-snatch | Swinging one or two kettlebells overhead in one motion. |  |
 
-## Variant descriptions
-
-| ID | English | Deutsch |
-|---|---|---|
-| chin-up-one-arm | A chin-up with one hand on the bar and the other pulling on a towel for assistance. |  |
-
 ## Equipment descriptions
 
 | ID | English | Deutsch |
 |---|---|---|
 | hand-support-blocks | Stable raised supports allowing the head to lower below hand level. |  |
 | neutral-grip-handles | Parallel handholds or a V-bar attachment for a pull-up bar. |  |
-| towel | A towel used as a handhold for assistance. |  |
 
 ## Exercise tuners
 
@@ -218,7 +204,6 @@ English for that entry. Keep `{placeholders}` in interface text as they are.
 | pull-up/equipment/machine | Assisted pull-up machine |  |
 | pull-up/bar-hands | Hands on bar |  |
 | pull-up/bar-hands/two | Both hands |  |
-| pull-up/bar-hands/one | One hand |  |
 | pull-up/grip | Hand direction |  |
 | pull-up/grip/overhand | Overhand |  |
 | pull-up/grip/mixed | Mixed grip |  |
@@ -244,7 +229,6 @@ English for that entry. Keep `{placeholders}` in interface text as they are.
 | pull-up/resistance/weighted-vest | Weighted vest |  |
 | pull-up/resistance/dip-belt | Dip belt |  |
 | pull-up/resistance/machine-assisted | Machine assistance |  |
-| pull-up/resistance/towel-assisted | Towel assistance |  |
 | pull-up/tempo-concentric | Concentric |  |
 | pull-up/tempo-eccentric | Eccentric |  |
 | push-up/equipment | Hand support |  |

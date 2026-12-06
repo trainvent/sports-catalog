@@ -108,13 +108,19 @@ than borrowing muscles, instructions or planning coefficients from a neighbour.
 
 Definitions now cover all 17 active exercises currently tagged Calisthenics or
 Streetlifting, including underhand, neutral and mixed grips within Pull-up.
-All 97 active variant/setup pairs remain presets; incomplete classifications
+All 96 active variant/setup pairs remain presets; incomplete classifications
 stay partial. Other categories retain their existing source-backed variants.
 Composition option equipment is included in browse facets and per-exercise
 equipment responses, including newly supported push-up handles.
 On an equipment tuner, an absent `equipmentIds` means the apparatus is
 unspecified; an explicit `[]` means no additional apparatus. A geometric load
 position can use `[]`, whereas unspecified hand support cannot imply no equipment.
+Exercise sidebars expose meaningful choices only: classification states such as
+`unknown`, `inapplicable` and generic `described` are omitted, and groups with
+fewer than two distinct choices are hidden. The same projection applies on the
+initial page and after changing filters. Saved out-of-scope filters remain in
+the URL for navigation but do not constrain the current exercise. The raw
+catalogue and missing facts retain their original explicit unknown values.
 
 Definitions can also declare `filters`: named options with alternative matching
 scopes (OR between scopes, AND between each scope's conditions). These narrow

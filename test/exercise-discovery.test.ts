@@ -39,10 +39,10 @@ it('derives exercise discovery from its configurations and facts', () => {
   expect(scope.facets.equipment).not.toContain('barbell');
   expect(scope.facets.muscle).toContain('chest');
   expect(scope.facets.muscle).not.toContain('quads');
-  expect(scope.facets.force).toEqual(['unknown']);
+  expect(scope.facets.force).toEqual([]);
   expect(scope.facets.execution).toEqual(expect.arrayContaining(['controlled', 'explosive']));
   expect(scope.facets.execution).not.toContain('kipping');
-  expect(scope.facets.level).toContain('unknown');
+  expect(scope.facets.level).not.toContain('unknown');
   expect(scope.composition['body-angle']).toContain('feet-elevated');
   expect(exerciseDiscoveryScope(data, 'muscle-up').composition['body-angle']).toBeUndefined();
 });

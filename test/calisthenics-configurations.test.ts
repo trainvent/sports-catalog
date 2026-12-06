@@ -7,7 +7,6 @@ import { validateCatalog } from '../lib/model/validate.ts';
 import { configurationMatchesDiscovery, emptyDiscovery } from '../lib/model/discovery.ts';
 import { siteData } from '../site/src/lib/catalog.ts';
 import { tunerData } from '../site/src/lib/tuner-data.ts';
-import { visibleTunerOptions } from '../site/src/lib/tuner-controls.ts';
 
 const catalog = await loadCatalog();
 const definition = (id: string) => catalog.compositions.find((entry) => entry.id === id)!;
@@ -77,9 +76,6 @@ it('applies the approved support corrections without inventing an unassisted one
   for (const [variantId, setupId] of [['chin-up-one-arm', 'straight-bar-towel-assisted'], ['pull-up-neutral', 'straight-bar-neutral-handles'], ['pike-push-up-deficit', 'hand-support-blocks'], ['handstand-push-up-wall-deeper', 'wall-hand-support-blocks'], ['fedb-bench-dips', 'bench-hand-support']]) {
     expect(catalog.variants.find((variant) => variant.id === variantId)!.setups.some((pair) => pair.setupId === setupId), variantId).toBe(true);
   }
-  const composition = definition('pull-up');
-  const assisted = composition.presets.find((preset) => preset.variantId === 'chin-up-one-arm')!;
-  expect(assisted.selections).toMatchObject({ 'bar-hands': 'one', resistance: 'towel-assisted' });
   expect(catalog.variants.find((variant) => variant.id === 'chin-up-one-arm')!.name.en).toBe('Towel-assisted chin-up');
 });
 
@@ -94,16 +90,11 @@ it('treats underhand and mixed grip as settings of Pull-up without borrowing Chi
   }
 });
 
-it('allows reaching towel assistance through the controls without circular dependencies', () => {
+it('retires the rejected towel-assisted variant without reinterpreting it as an unassisted chin-up', () => {
+  expect(catalog.variants.find((variant) => variant.id === 'chin-up-one-arm')).toMatchObject({ status: 'deprecated', replacedBy: ['chin-up'] });
   const composition = definition('pull-up');
-  const selected = defaultSelections(composition);
-  for (const [id, value] of [['grip', 'underhand'], ['bar-hands', 'one'], ['resistance', 'towel-assisted']]) {
-    const tuner = composition.tuners.find((tuner) => tuner.id === id)!;
-    if (tuner.type !== 'choice') throw new Error('Expected choice tuner');
-    expect(visibleTunerOptions(tuner, selected).map((option) => option.id)).toContain(value);
-    selected[id!] = value!;
-  }
-  expect(resolveConfiguration(composition, selected).permitted).toBe(true);
+  expect(composition.presets.some((preset) => preset.variantId === 'chin-up-one-arm')).toBe(false);
+  expect(composition.tuners.flatMap((tuner) => tuner.type === 'choice' ? tuner.options.flatMap((option) => option.equipmentIds ?? []) : [])).not.toContain('towel');
 });
 
 it('does not advertise unspecified hand support as no equipment', async () => {

@@ -1,4 +1,5 @@
 import { DISCOVERY_GROUPS, emptyDiscovery, writeDiscovery, writeExerciseFilters, type DiscoveryScope, type DiscoveryState } from '../../../lib/model/discovery.ts';
+import { exerciseFilterScope } from '../lib/filter-options.ts';
 
 export function updateDiscoveryLinks(state: DiscoveryState, applyFilters?: boolean) {
   for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-discovery-link], .brand, .site-header nav a')) {
@@ -62,6 +63,7 @@ export function bindFilterSidebar(sidebar: HTMLElement, onChange: (state: Discov
   };
   const change = () => { saved = read(); refresh(); onChange(read()); };
   const setAvailable = (available: DiscoveryScope) => {
+    if (scope) available = exerciseFilterScope(available);
     for (const input of sidebar.querySelectorAll<HTMLInputElement>('input[type="checkbox"], input[type="radio"]')) {
       const values = input.type === 'checkbox' ? available.facets[input.name as keyof typeof available.facets] : available.composition[input.name];
       input.closest('label')!.hidden = input.value !== '' && !values?.includes(input.value);
@@ -70,7 +72,8 @@ export function bindFilterSidebar(sidebar: HTMLElement, onChange: (state: Discov
     for (const details of longGroups) updateOptions(details);
     for (const details of sidebar.querySelectorAll<HTMLDetailsElement>('details')) {
       const inputs = [...details.querySelectorAll<HTMLInputElement>('input[type="checkbox"], input[type="radio"]')];
-      details.hidden = inputs.length > 0 && !inputs.some((input) => input.value !== '' && !input.closest('label')!.hidden);
+      const choices = inputs.filter((input) => input.value !== '' && !input.closest('label')!.hidden);
+      details.hidden = inputs.length > 0 && choices.length < (scope ? 2 : 1);
     }
   };
   for (const details of longGroups) {

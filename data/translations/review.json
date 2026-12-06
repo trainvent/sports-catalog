@@ -1862,18 +1862,6 @@
       "requestedOn": "2026-12-06",
       "entries": [
         {
-          "target": "equipment:towel",
-          "field": "name",
-          "en": "Towel",
-          "de": ""
-        },
-        {
-          "target": "equipment:towel",
-          "field": "description",
-          "en": "A towel used as a handhold for assistance.",
-          "de": ""
-        },
-        {
           "target": "equipment:neutral-grip-handles",
           "field": "name",
           "en": "Neutral-grip handles",
@@ -1895,18 +1883,6 @@
           "target": "equipment:hand-support-blocks",
           "field": "description",
           "en": "Stable raised supports allowing the head to lower below hand level.",
-          "de": ""
-        },
-        {
-          "target": "variant:chin-up-one-arm",
-          "field": "name",
-          "en": "Towel-assisted chin-up",
-          "de": ""
-        },
-        {
-          "target": "variant:chin-up-one-arm",
-          "field": "description",
-          "en": "A chin-up with one hand on the bar and the other pulling on a towel for assistance.",
           "de": ""
         }
       ]

@@ -5,6 +5,7 @@ import { tunerData } from './tuner-data.ts';
 import { indexEntry } from '../../../lib/export/build.ts';
 import { searchText } from './browse.ts';
 import { availableExerciseDiscovery, prepareExerciseDiscovery, type ExerciseDiscovery } from './discovery-results.ts';
+import { exerciseFilterScope } from './filter-options.ts';
 
 const cache = new WeakMap<SiteData, Map<string, DiscoveryScope>>();
 const models = new WeakMap<SiteData, Map<string, ExerciseDiscovery>>();
@@ -42,6 +43,7 @@ export function exerciseDiscoveryScope(data: SiteData, id: string): DiscoverySco
   let scope: DiscoveryScope;
   if (definition) scope = configurationDiscoveryScope(tunerData(data, definition, 'en').discovery);
   else scope = availableExerciseDiscovery(exerciseDiscovery(data, id), emptyDiscovery());
+  scope = exerciseFilterScope(scope);
   if (!cache.has(data)) cache.set(data, new Map());
   cache.get(data)!.set(id, scope);
   return scope;
