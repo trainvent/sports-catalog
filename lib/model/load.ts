@@ -8,6 +8,7 @@ import type {
   Composite,
   Equipment,
   Exercise,
+  Position,
   Setup,
   ImportMapping,
   ReferenceSource,
@@ -61,13 +62,14 @@ export function sha256(data: string | Uint8Array): string {
 }
 
 export async function loadCatalog(dataDir = DATA_DIR): Promise<Catalog> {
-  const [exercises, variants, setups, equipment, composites, compositions] = await Promise.all([
+  const [exercises, variants, setups, equipment, composites, compositions, positions] = await Promise.all([
     readRecords<Exercise>(join(dataDir, 'exercises')),
     readRecords<Variant>(join(dataDir, 'variants')),
     readRecords<Setup>(join(dataDir, 'setups')),
     readRecords<Equipment>(join(dataDir, 'equipment')),
     readRecords<Composite>(join(dataDir, 'composites')),
     readRecords<CompositionDefinition>(join(dataDir, 'compositions')),
+    readRecords<Position>(join(dataDir, 'positions')),
   ]);
   const vocabulary = stripSchema(await readJson<Vocabulary>(join(dataDir, 'vocabulary/vocabulary.json')));
   const assumptions = stripSchema(await readJson<SportsAssumptions>(join(dataDir, 'sports-assumptions/assumptions.json')));
@@ -80,6 +82,7 @@ export async function loadCatalog(dataDir = DATA_DIR): Promise<Catalog> {
   const references = await readJson<ReferenceSource[]>(join(dataDir, 'sources/references.json'));
 
   const catalog: Catalog = {
+    positions,
     compositions,
     exercises,
     variants,

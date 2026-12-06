@@ -16,13 +16,15 @@ const REVIEW = join(DATA_DIR, 'translations/review.json');
 const VOCABULARY = join(DATA_DIR, 'vocabulary/vocabulary.json');
 const MAX_BATCH = 10;
 
-type Kind = 'exercise' | 'equipment' | 'variant' | 'composite' | 'composition';
-const DIRS: Record<Kind, string> = { exercise: 'exercises', equipment: 'equipment', variant: 'variants', composite: 'composites', composition: 'compositions' };
-const NAME_KINDS = ['equipment', 'variant', 'composition'] as const;
-const DESCRIPTION_KINDS = ['exercise', 'variant', 'equipment', 'composite', 'composition'] as const;
+type Kind = 'exercise' | 'equipment' | 'variant' | 'composite' | 'composition' | 'position';
+const DIRS: Record<Kind, string> = { exercise: 'exercises', equipment: 'equipment', variant: 'variants', composite: 'composites', composition: 'compositions', position: 'positions' };
+const NAME_KINDS = ['equipment', 'variant', 'composition', 'position'] as const;
+const DESCRIPTION_KINDS = ['exercise', 'variant', 'equipment', 'composite', 'composition', 'position'] as const;
 type DescriptionSection = `${(typeof DESCRIPTION_KINDS)[number]}Description`;
 const SECTIONS = {
   equipment: 'Equipment',
+  position: 'Positions',
+  positionDescription: 'Position descriptions',
   variant: 'Variants',
   exerciseDescription: 'Exercise descriptions',
   variantDescription: 'Variant descriptions',
@@ -59,15 +61,16 @@ async function exportSheet() {
   const rows = emptyRows();
 
   const composition = catalog.compositions.flatMap((definition) => compositionTexts(definition).map((text) => ({ ...text, reviewStatus: definition.reviewStatus })));
-  const records = { exercise: catalog.exercises, variant: catalog.variants, equipment: catalog.equipment, composite: catalog.composites, composition };
+  const records = { exercise: catalog.exercises, variant: catalog.variants, equipment: catalog.equipment, composite: catalog.composites, composition, position: catalog.positions };
   for (const kind of DESCRIPTION_KINDS) {
     for (const r of records[kind] as { id: string; reviewStatus: string; description?: LocalizedText }[]) {
-      if (r.reviewStatus === 'reviewed' && r.description?.en && !r.description.de) {
+      if ((r.reviewStatus === 'reviewed' || kind === 'position') && r.description?.en && !r.description.de) {
         rows[`${kind}Description`].push({ id: r.id, en: r.description.en, de: drafts[`${kind}:${r.id}#description`] ?? '' });
       }
     }
   }
   for (const e of catalog.equipment) if (!e.name.de && e.reviewStatus === 'reviewed') rows.equipment.push({ id: e.id, en: e.name.en, de: drafts[`equipment:${e.id}`] ?? '' });
+  for (const p of catalog.positions) if (!p.name.de) rows.position.push({ id: p.id, en: p.name.en, de: drafts[`position:${p.id}`] ?? '' });
   for (const v of catalog.variants) if (!v.name.de && v.reviewStatus === 'reviewed') rows.variant.push({ id: v.id, en: v.name.en, de: drafts[`variant:${v.id}`] ?? '' });
   for (const text of composition) if (!text.name.de) rows.composition.push({ id: text.id, en: text.name.en, de: drafts[`composition:${text.id}`] ?? '' });
   for (const text of composition) if (text.description?.en && !text.description.de && text.reviewStatus !== 'reviewed') rows.compositionDescription.push({ id: text.id, en: text.description.en, de: drafts[`composition:${text.id}#description`] ?? '' });

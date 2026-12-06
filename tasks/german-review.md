@@ -3,6 +3,26 @@
 Edit the **Deutsch** column, then tell Claude the file is done. An empty cell keeps
 English for that entry. Keep `{placeholders}` in interface text as they are.
 
+## Positions
+
+| ID | English | Deutsch |
+|---|---|---|
+| childs-pose | Child’s pose |  |
+| cobra | Cobra |  |
+| downward-dog | Downward-facing dog |  |
+| high-plank | High plank |  |
+| tabletop | Tabletop |  |
+
+## Position descriptions
+
+| ID | English | Deutsch |
+|---|---|---|
+| childs-pose | Kneeling with hips toward the heels and torso folded forward. Arms may extend forward or rest alongside the body. |  |
+| cobra | A prone backbend with the chest lifted and legs resting on the floor. |  |
+| downward-dog | Hands and feet support the body, with hips lifted up and back. Knees may remain bent. |  |
+| high-plank | Straight-arm support on hands and toes, with the body held in a straight line. |  |
+| tabletop | Hands and knees on the floor, with shoulders above wrists and knees below hips. |  |
+
 ## Exercise descriptions
 
 | ID | English | Deutsch |
@@ -155,6 +175,7 @@ English for that entry. Keep `{placeholders}` in interface text as they are.
 | tags/ballistic | Ballistic | Ballistisch |
 | tags/ballistic#description | Moves a load explosively through the full motion. | Bewegt eine Last explosiv durch die ganze Bewegung. |
 | tags/streetlifting | Streetlifting |  |
+| tags/yoga | Yoga |  |
 | labels/no-equipment | No equipment | Ohne Ausrüstung |
 | labels/equipment-not-specified | Equipment not specified | Ausrüstung nicht angegeben |
 

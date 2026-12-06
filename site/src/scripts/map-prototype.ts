@@ -56,7 +56,7 @@ export function initMapPrototype() {
       { ids: ['handstand-push-up', 'wall-handstand', 'handstand-walk', 'inverted-ring-pike'], x: 520, y: 190, rx: 125, ry: 85 },
       { ids: ['muscle-up', 'muscle-up-transition', 'dip'], x: 175, y: 515, rx: 100, ry: 65 },
       { ids: ['pistol-squat', 'bear-crawl'], x: 380, y: 95, rx: 75, ry: 20 },
-      { ids: ['sketch:downward-dog'], x: 675, y: 320, rx: 0, ry: 0 },
+      { ids: ['position:downward-dog', 'position:high-plank', 'position:tabletop', 'position:childs-pose', 'position:cobra'], x: 650, y: 380, rx: 125, ry: 150 },
       { ids: ['squat'], x: 420, y: 600, rx: 0, ry: 0 },
       { ids: ['fedb-bench-dips'], x: 100, y: 650, rx: 0, ry: 0 },
     ];

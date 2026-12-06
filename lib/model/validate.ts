@@ -16,6 +16,7 @@ export interface ValidationIssue {
 }
 
 const RECORD_SCHEMAS = {
+  positions: 'position',
   exercises: 'exercise',
   variants: 'variant',
   setups: 'setup',
@@ -151,6 +152,7 @@ function checkReferences(catalog: Catalog): ValidationIssue[] {
   const setups = index(catalog.setups, 'setups', issues);
   const equipment = index(catalog.equipment, 'equipment', issues);
   const composites = index(catalog.composites, 'composites', issues);
+  const positions = index(catalog.positions, 'positions', issues);
   const v = catalog.vocabulary;
   const muscles = index(v.muscles, 'vocabulary/muscles', issues);
   const regions = index(v.regions, 'vocabulary/regions', issues);
@@ -183,6 +185,11 @@ function checkReferences(catalog: Catalog): ValidationIssue[] {
     muscleList(where, e.primaryMuscles);
     muscleList(where, e.secondaryMuscles);
     replacements(where, e, exercises);
+  }
+  for (const position of catalog.positions) {
+    const where = `positions/${position.id}`;
+    for (const tag of position.tags) ref(where, 'tag', tag, tags);
+    replacements(where, position, positions);
   }
   const variantsByExercise = new Map<string, Variant[]>();
   for (const variant of catalog.variants) {
@@ -280,7 +287,7 @@ function checkSources(catalog: Catalog): ValidationIssue[] {
   const sourceIds = new Set(catalog.provenance.importMappings.map((entry) => entry.sourceId));
   const references = index(catalog.provenance.references, 'sources/references', issues);
   for (const id of references.keys()) if (id === 'free-exercise-db' || id === 'sports') issues.push({ where: `sources/references/${id}`, message: 'source ID is reserved' });
-  const all = [...catalog.exercises, ...catalog.variants, ...catalog.setups, ...catalog.equipment, ...catalog.composites, ...catalog.compositions];
+  const all = [...catalog.positions, ...catalog.exercises, ...catalog.variants, ...catalog.setups, ...catalog.equipment, ...catalog.composites, ...catalog.compositions];
   for (const record of all) {
     for (const ref of record.sources) {
       if (ref.source === 'free-exercise-db' && !sourceIds.has(ref.sourceId)) {
@@ -315,6 +322,7 @@ function checkTranslations(catalog: Catalog): ValidationIssue[] {
     }
   }
   const kinds = {
+    position: catalog.positions,
     exercise: catalog.exercises,
     variant: catalog.variants,
     // Setup names are generated from approved equipment names.
@@ -349,6 +357,7 @@ function checkTranslations(catalog: Catalog): ValidationIssue[] {
 /** Published IDs must stay resolvable: every ID in a retained release exists now. */
 export function checkRetainedIds(catalog: Catalog, released: Record<string, Set<string>>): ValidationIssue[] {
   const current: Record<string, Set<string>> = {
+    positions: new Set(catalog.positions.map((r) => r.id)),
     exercises: new Set(catalog.exercises.map((r) => r.id)),
     variants: new Set(catalog.variants.map((r) => r.id)),
     setups: new Set(catalog.setups.map((r) => r.id)),

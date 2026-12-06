@@ -7,7 +7,7 @@ const issues = [...(await validateCatalog(catalog)), ...checkRetainedIds(catalog
 for (const issue of issues) console.error(`${issue.where}: ${issue.message}`);
 console.log(
   `${catalog.exercises.length} exercises, ${catalog.variants.length} variants, ${catalog.setups.length} setups, ` +
-    `${catalog.equipment.length} equipment, ${catalog.composites.length} composites.`,
+    `${catalog.equipment.length} equipment, ${catalog.composites.length} composites, ${catalog.positions.length} positions.`,
 );
 if (issues.length) {
   console.error(`${issues.length} validation issue(s).`);

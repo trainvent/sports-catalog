@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schemas/position.schema.json",
+  "id": "downward-dog",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Downward-facing dog"
+  },
+  "description": {
+    "en": "Hands and feet support the body, with hips lifted up and back. Knees may remain bent."
+  },
+  "tags": [
+    "yoga"
+  ],
+  "sources": [
+    {
+      "source": "yoga-international-downward-dog",
+      "sourceId": "setup-and-key-actions-of-downward-facing-dog",
+      "relation": "exact",
+      "revision": "retrieved-2026-12-06",
+      "path": "setup-and-key-actions-of-downward-facing-dog"
+    }
+  ]
+}

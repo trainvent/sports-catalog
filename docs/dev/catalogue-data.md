@@ -12,6 +12,11 @@ can evolve through our own records without matching the source's organisation.
 
 ## Historical sources
 
+Reusable body positions live in `data/positions/`, independently of exercises
+and variants. They use the shared lifecycle, source attribution and German review
+rules. The movement map reads active positions directly; it does not create
+workout prescriptions from them. See the [position API](api.md#positions-schema-130).
+
 For gymnastic elements, use FIG as the classification reference, with the
 relevant discipline and code edition. Push-up elements follow Floor Elements →
 Dynamic Strength → Push-Up in Aerobic Gymnastics 2025–2028. See the

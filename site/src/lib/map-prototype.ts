@@ -8,10 +8,12 @@ export const MAP_PROTOTYPE_UI = {
   reset: 'Reset view', zoomIn: 'Zoom in', zoomOut: 'Zoom out',
   connectionPrompt: 'Choose a dot to connect to {name}',
   status: '{nodes} movements · {edges} connections', related: 'Related movement',
+  positions: { en: 'Body positions for the movement map' },
+  position: { en: 'One body position' },
 } as const;
 
-const MAP_TAGS = ['calisthenics', 'streetlifting'] as const;
-export type MapCategory = (typeof MAP_TAGS)[number] | 'yoga';
+const MAP_TAGS = ['calisthenics', 'streetlifting', 'yoga'] as const;
+export type MapCategory = (typeof MAP_TAGS)[number];
 export interface MapCategoryLabel { id: MapCategory; label: string }
 export interface MapNode {
   id: string;
@@ -27,16 +29,18 @@ export interface MapPrototype { categories: MapCategoryLabel[]; nodes: MapNode[]
 
 export function mapPrototype(data: SiteData, locale: Locale): MapPrototype {
   const categories: MapCategoryLabel[] = MAP_TAGS.map((id) => ({ id, label: data.terms.get(id)!.name.en }));
-  categories.push({ id: 'yoga', label: 'Yoga' });
   const nodes: MapNode[] = data.catalog.exercises.filter((exercise) => exercise.status === 'active' && MAP_TAGS.some((tag) => exercise.tags?.includes(tag))).map((exercise) => ({
     id: exercise.id, name: exercise.name.en, description: exercise.description?.en ?? '',
     categories: MAP_TAGS.filter((tag) => exercise.tags?.includes(tag)), kind: 'Exercise', href: path(locale, 'exercises', exercise.id),
     variants: (data.variantsByExercise.get(exercise.id) ?? []).filter((variant) => variant.status === 'active').map((variant) => ({ name: variant.name.en, href: path(locale, 'variants', variant.id) })),
   }));
-  nodes.push({ id: 'sketch:downward-dog', name: 'Downward-dog position', description: 'The position approached during the rock-back phase in this movement sketch.', categories: ['yoga'], kind: 'Position', href: null, variants: [] });
+  nodes.push(...data.catalog.positions.filter((position) => position.status === 'active' && MAP_TAGS.some((tag) => position.tags.includes(tag))).map((position): MapNode => ({
+    id: `position:${position.id}`, name: position.name.en, description: position.description.en,
+    categories: MAP_TAGS.filter((tag) => position.tags.includes(tag)), kind: 'Position', href: null, variants: [],
+  })));
   const edges: MapEdge[] = [
     { from: 'mike-tyson-push-up', to: 'push-up', label: 'Includes a phase of' },
-    { from: 'mike-tyson-push-up', to: 'sketch:downward-dog', label: 'Moves toward' },
+    { from: 'mike-tyson-push-up', to: 'position:downward-dog', label: 'Moves toward' },
     { from: 'chin-up', to: 'pull-up', label: 'Related movement' },
     { from: 'fedb-bench-dips', to: 'dip', label: 'Related movement' },
     { from: 'scapular-pull-up', to: 'pull-up', label: 'Related movement' },
@@ -47,5 +51,6 @@ export function mapPrototype(data: SiteData, locale: Locale): MapPrototype {
     { from: 'inverted-row', to: 'pull-up', label: 'Related movement' },
     { from: 'pike-push-up', to: 'push-up', label: 'Related movement' },
   ];
-  return { categories, nodes, edges };
+  const ids = new Set(nodes.map((node) => node.id));
+  return { categories, nodes, edges: edges.filter((edge) => ids.has(edge.from) && ids.has(edge.to)) };
 }

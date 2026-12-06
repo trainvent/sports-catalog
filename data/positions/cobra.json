@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schemas/position.schema.json",
+  "id": "cobra",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Cobra"
+  },
+  "description": {
+    "en": "A prone backbend with the chest lifted and legs resting on the floor."
+  },
+  "tags": [
+    "yoga"
+  ],
+  "sources": [
+    {
+      "source": "yoga-international-cobra",
+      "sourceId": "setup-and-key-actions",
+      "relation": "exact",
+      "revision": "retrieved-2026-12-06",
+      "path": "setup-and-key-actions"
+    }
+  ]
+}

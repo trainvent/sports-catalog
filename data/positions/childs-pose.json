@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schemas/position.schema.json",
+  "id": "childs-pose",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Child’s pose"
+  },
+  "description": {
+    "en": "Kneeling with hips toward the heels and torso folded forward. Arms may extend forward or rest alongside the body."
+  },
+  "tags": [
+    "yoga"
+  ],
+  "sources": [
+    {
+      "source": "yoga-international-childs-pose",
+      "sourceId": "setup-and-key-actions",
+      "relation": "exact",
+      "revision": "retrieved-2026-12-06",
+      "path": "setup-and-key-actions"
+    }
+  ]
+}

@@ -17,6 +17,7 @@ export function headersFile(): string {
   return [
     rule(`${API_BASE}/:file`, CACHE_CURRENT),
     rule(`${API_BASE}/exercises/:file`, CACHE_CURRENT),
+    rule(`${API_BASE}/positions/:file`, CACHE_CURRENT),
     rule(`${API_BASE}/releases/:release/:file`, CACHE_IMMUTABLE),
     '',
   ].join('\n');

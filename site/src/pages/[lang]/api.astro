@@ -5,6 +5,7 @@ import { localePaths, t, type Key, type Locale } from '../../lib/i18n.ts';
 import Text from '../../components/Text.astro';
 import type { LocalizedText } from '../../../../lib/model/types.ts';
 import { TUNER_UI } from '../../lib/tuner-ui.ts';
+import { MAP_PROTOTYPE_UI } from '../../lib/map-prototype.ts';
 
 export const getStaticPaths = localePaths;
 const locale = Astro.params.lang as Locale;
@@ -12,6 +13,8 @@ const endpoints: [string, Key | LocalizedText][] = [
   ['manifest.json', 'api.e.manifest'],
   ['exercises.json', 'api.e.exercises'],
   ['exercises/{id}.json', 'api.e.exercise'],
+  ['positions.json', MAP_PROTOTYPE_UI.positions],
+  ['positions/{id}.json', MAP_PROTOTYPE_UI.position],
   ['variants.json', 'api.e.variants'],
   ['setups.json', 'api.e.setups'],
   ['equipment.json', 'api.e.equipment'],

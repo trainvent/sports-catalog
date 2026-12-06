@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trnvnt.com/schemas/v1/position.schema.json",
+  "title": "Position",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "status",
+    "reviewStatus",
+    "name",
+    "description",
+    "tags",
+    "sources"
+  ],
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/lifecycle"
+    }
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "status": {
+      "$ref": "common.schema.json#/$defs/status"
+    },
+    "replacedBy": {
+      "$ref": "common.schema.json#/$defs/ids"
+    },
+    "reviewStatus": {
+      "$ref": "common.schema.json#/$defs/reviewStatus"
+    },
+    "name": {
+      "$ref": "common.schema.json#/$defs/localizedText"
+    },
+    "description": {
+      "$ref": "common.schema.json#/$defs/localizedText"
+    },
+    "tags": {
+      "$ref": "common.schema.json#/$defs/ids"
+    },
+    "sources": {
+      "$ref": "common.schema.json#/$defs/sources"
+    }
+  }
+}

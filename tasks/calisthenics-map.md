@@ -1,7 +1,8 @@
 # Calisthenics map
 
 2026-12-06. Interface prototype using native exercise/category records.
-Relationships still use an in-code fixture; no relationship schema is stored.
+Positions are native records; exercise relationships still use an in-code
+fixture, with no stored relationship schema.
 
 Selected layout: A, Constellation. The user rejected variants appearing as
 exercise dots. Only separate exercises and contextual positions belong on the
@@ -29,12 +30,13 @@ or updates catalogue records.
 The original three rough layouts are retained in commit `ff8dee6`; the losing
 layouts and layout switcher have been removed from the current page.
 
-The sample contains active Calisthenics and Streetlifting exercises, plus a
-contextual downward-dog position. Wide, close-grip and one-arm push-ups do not
+The sample contains active Calisthenics and Streetlifting exercises, plus five
+native Yoga positions. Wide, close-grip and one-arm push-ups do not
 get dots; they stay under Push-up. High pulls stay under Pull-up. The sample
 does not expand general gym exercise coverage.
-Names and exercise links come from the current catalogue. The downward-dog
-position is a sketch-only node, without an invented catalogue ID or exercise page.
+Names and exercise links come from the current catalogue. Position dots read
+active records from `data/positions/`; their endpoints use
+`position:<id>` and do not imply an exercise page or workout prescription.
 
 Mike Tyson push-up remains a separate exercise in Calisthenics. Its Push-up and
 downward-dog connections illustrate the user's phase/transition example. A link
@@ -46,8 +48,9 @@ Next: revise the [native relationship proposal](proposals/movement-relationships
 around the accepted [FIG classification reference](../docs/adr/0004-fig-gymnastic-classification.md)
 before persisting relationships. Push-up elements use Floor Elements → Dynamic
 Strength → Push-Up; the proposed custom push-up family is withdrawn.
-The first five Yoga positions are approved in scope; see the
-[position-only storage proposal](basic-yoga-positions.md) before implementation.
+The first five Yoga positions are implemented; see the
+[completed position batch](archive/basic-yoga-positions.md). Their API and native
+records use schema 1.3.0. User-created connections still reset on reload.
 Keep the full sketches as design evidence when replacing them with a production
 page. User instructions require commits directly to main. The selected map is now
 accessible from Exercises, while connection editing still affects only the

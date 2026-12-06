@@ -173,6 +173,7 @@ export function buildExport(catalog: Catalog, release: string): Export {
     licensing: LICENSING,
     sources: sourcesBlock(catalog),
     vocabulary: catalog.vocabulary,
+    positions: catalog.positions,
     exercises: catalog.exercises.map(exportExercise),
     variants,
     setups: catalog.setups,
@@ -184,6 +185,10 @@ export function buildExport(catalog: Catalog, release: string): Export {
   };
 
   const files = new Map<string, string>();
+  files.set('positions.json', serialize({ ...head, positions: catalog.positions }));
+  for (const position of catalog.positions) {
+    files.set(`positions/${position.id}.json`, serialize({ ...head, position }));
+  }
   const compositions = new Map(catalog.compositions.map((definition) => [definition.id, definition]));
   files.set('exercises.json', serialize({ ...head, exercises: catalog.exercises.map((e) => indexEntry(e, variantsByExercise.get(e.id) ?? [], setups, compositions.get(e.id))) }));
   for (const exercise of catalog.exercises) {

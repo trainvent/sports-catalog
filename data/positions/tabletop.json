@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schemas/position.schema.json",
+  "id": "tabletop",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Tabletop"
+  },
+  "description": {
+    "en": "Hands and knees on the floor, with shoulders above wrists and knees below hips."
+  },
+  "tags": [
+    "yoga"
+  ],
+  "sources": [
+    {
+      "source": "yoga-international-plank",
+      "sourceId": "from-tabletop-to-plank",
+      "relation": "exact",
+      "revision": "retrieved-2026-12-06",
+      "path": "from-tabletop-to-plank"
+    }
+  ]
+}

@@ -601,6 +601,12 @@
       "name": {
         "en": "Streetlifting"
       }
+    },
+    {
+      "id": "yoga",
+      "name": {
+        "en": "Yoga"
+      }
     }
   ],
   "labels": [

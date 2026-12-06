@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schemas/position.schema.json",
+  "id": "high-plank",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "High plank"
+  },
+  "description": {
+    "en": "Straight-arm support on hands and toes, with the body held in a straight line."
+  },
+  "tags": [
+    "yoga"
+  ],
+  "sources": [
+    {
+      "source": "yoga-international-plank",
+      "sourceId": "helpful-refinements",
+      "relation": "exact",
+      "revision": "retrieved-2026-12-06",
+      "path": "helpful-refinements"
+    }
+  ]
+}

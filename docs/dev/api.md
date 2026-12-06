@@ -33,6 +33,26 @@ The site's API page lists the files; this page records the rules behind them.
   from the native records; source mappings never reconstruct them. Multiple
   native variants can cite one source record.
 
+## Positions (schema 1.3.0)
+
+`positions.json` contains reusable body positions; `positions/<id>.json` contains
+one under `position`. The combined catalogue also includes `positions`. Records
+use `id`, `status`, `reviewStatus`, localized `name` and `description`, category
+`tags`, `sources`, and lifecycle `replacedBy` when deprecated. Position IDs are
+retained independently of exercise IDs. These endpoints use the current-file
+cache and CORS policy.
+
+Positions describe body arrangements without exercise variants, repetition units
+or planning coefficients. The map namespaces their endpoints as `position:<id>`;
+its exercise endpoints retain their exercise IDs. The first five are Yoga
+positions: Downward-facing dog, Child's pose, Cobra, Tabletop and High plank.
+High plank is distinct from the existing imported forearm Plank exercise.
+
+The map derives position nodes from native records. Its illustrative exercise
+connections and user-created session links are not persisted by these endpoints.
+No transition, prerequisite or progression can be inferred from position or
+category membership. FIG classifications remain a separate reference.
+
 ## Registered reference evidence (schema 1.2.0)
 
 Source references can name IDs registered in `data/sources/references.json`,

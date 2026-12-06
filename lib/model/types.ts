@@ -42,6 +42,11 @@ export interface Exercise extends Lifecycle {
   sourceForce?: string;
 }
 
+export interface Position extends Lifecycle {
+  description: LocalizedText;
+  tags: string[];
+}
+
 export type Grip = 'unknown' | 'inapplicable' | { orientation?: 0 | 0.5 | 1; description?: LocalizedText };
 
 export interface CompatibleSetup {
@@ -207,6 +212,7 @@ export interface SportsMapping {
 }
 
 export interface Catalog {
+  positions: Position[];
   compositions: CompositionDefinition[];
   exercises: Exercise[];
   variants: Variant[];

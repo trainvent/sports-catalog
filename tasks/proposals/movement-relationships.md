@@ -6,9 +6,9 @@ and map integration must follow the
 [FIG decision](../../docs/adr/0004-fig-gymnastic-classification.md) and still need
 a concrete proposal.
 
-The user approved five basic Yoga positions as the first graph batch. Their
-[concrete position-only format proposal](../basic-yoga-positions.md) is separated
-from the remaining classification, phase and relation changes below.
+The first five native Yoga positions and their API endpoints are implemented in
+schema 1.3.0; see the [completed batch](../archive/basic-yoga-positions.md).
+Classification, phase and general relation changes below remain proposed.
 
 ## Purpose
 
@@ -18,12 +18,12 @@ turning Downward dog into an invented exercise or making Mike Tyson Yoga.
 The map should derive its initial connections from native catalogue data rather
 than an in-code demonstration fixture.
 
-## Additive schema 1.3.0
+## Proposed additive schema 1.4.0
 
 Keep API v1 and data release 0.4.0 (unreleased). Existing records and IDs remain.
 
-- Add `data/positions/*.json`: lifecycle fields plus optional category `tags`.
-  A position is a reference for a phase, not automatically a countable exercise.
+- Reference the existing `data/positions/*.json` records for position phases.
+  A position is not automatically a countable exercise.
 - Add optional ordered `phases` to an exercise. Each phase has a stable local
   `id`, localized `name`, `reviewStatus`, `sources`, and a typed reference:
   `{ "kind": "exercise" | "position", "id": "..." }`. Its relation is
@@ -40,8 +40,7 @@ classification and phases have their own meanings, separate from generic edges.
 
 ## First records
 
-- Position `downward-dog`: English name “Downward-dog position”, tagged Yoga.
-  It replaces the sketch-only node, without creating an exercise or variant.
+- Reuse the native `downward-dog` position, already displayed as a Yoga node.
 - Mike Tyson phases, both initially unreviewed: a Push-up movement phase, then
   a rocking phase that moves toward the downward-dog position. The user supplied
   this conceptual sequence; exact endpoints and timing remain unspecified.
@@ -59,7 +58,7 @@ classification and phases have their own meanings, separate from generic edges.
 ## Dependent changes in the same batch
 
 - Add schemas, loader/types, cross-reference validation and public export arrays
-  for positions and relations. Export exercise phases unchanged.
+  for relations. Existing position exports remain. Export exercise phases unchanged.
 - Reject dangling endpoints, active links to retired records, self-links,
   duplicate symmetric pairs, duplicate phase IDs,
   invalid category/source IDs and incompatible phase-reference kinds.
