@@ -52,10 +52,11 @@ export function tunerData(data: SiteData, definition: CompositionDefinition, loc
   }
   const translated = (key: Parameters<typeof t>[1]): LocalizedText => ({ en: t('en', key), ...(locale === 'de' ? { de: t('de', key) } : {}) });
   const force = forceFrom(exercise.balance, exercise.static);
+  const retiredNames = data.catalog.exercises.filter((entry) => entry.status === 'deprecated' && entry.replacedBy?.includes(exercise.id)).flatMap((entry) => Object.values(entry.name));
   const discovery: ConfigurationDiscovery = {
     definition,
     base: { force: force.filters.length ? force.filters : ['unknown'], level: ['unknown'], review: [definition.reviewStatus], muscle: [...regionStates(data, exercise.primaryMuscles ?? 'unknown', exercise.secondaryMuscles ?? 'unknown').keys()] },
-    text: [...Object.values(exercise.name), ...Object.values(exercise.aliases ?? {}).flat()].join(' '),
+    text: [...Object.values(exercise.name), ...Object.values(exercise.aliases ?? {}).flat(), ...retiredNames].join(' '),
     evidence: Object.fromEntries(definition.presets.map((preset) => {
       const key = `${preset.variantId}|${preset.setupId}`;
       const value = facts[key]!;

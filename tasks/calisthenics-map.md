@@ -7,6 +7,10 @@ Selected layout: A, Constellation. The user rejected variants appearing as
 exercise dots. Only separate exercises and contextual positions belong on the
 map; variants belong inside their exercise’s details.
 
+Category membership now comes from native tags. Streetlifting includes Pull-up,
+Chin-up, Dip, Muscle-up and Squat; categories overlap without duplicating dots.
+Mike Tyson remains Calisthenics. See [the current scope](calisthenics-streetlifting.md).
+
 The Exercises view has a List/Map switch. The map is available at
 `/en/map/` and `/de/map/` in normal builds, with Exercises remaining the active
 main navigation section. Switching views preserves the catalogue filter query
@@ -45,7 +49,7 @@ accessible from Exercises, while connection editing still affects only the
 current page session.
 
 Verified: TypeScript and Chrome checks for the selected constellation confirm
-17 exercise/position dots, no variant dots, and no layout switcher. Searching
+the exercise/position dots, no variant dots, and no layout switcher. Searching
 “wide” selects Push-up and opens its variant list; searching “high pull” selects
 Pull-up. Chin-up and Mike Tyson stay separate. Mobile has no horizontal overflow.
 Earlier checks covered exercise links, category

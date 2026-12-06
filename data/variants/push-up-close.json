@@ -50,6 +50,12 @@
       "sourceId": "Close-Grip_Push-Up_off_of_a_Dumbbell",
       "relation": "exact",
       "note": "Merged 2026-12-04 into push-up-close (family plan drafted while the user was away); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Pushups_Close_and_Wide_Hand_Positions",
+      "relation": "related",
+      "note": "The source describes both close and wide hand positions. Its original combined definition is retained under fedb-pushups-close-and-wide-hand-positions; existing variant-specific facts are unchanged."
     }
   ]
 }

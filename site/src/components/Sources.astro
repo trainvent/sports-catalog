@@ -11,7 +11,12 @@ const { locale, sources } = Astro.props;
 const data = await siteData();
 const sourceMetadata = data.catalog.provenance.freeExerciseDb;
 const relation = { exact: 'source.exact', related: 'source.related', 'local-definition': 'source.local' } as const;
-const visible = sources.filter((s) => s.source === 'free-exercise-db');
+const references = new Map(data.catalog.provenance.references.map((source) => [source.id, source]));
+const visible = sources.flatMap((source) => {
+  if (source.source === 'free-exercise-db') return [{ href: sourceMetadata.recordUrlTemplate.replace('{sourceId}', encodeURIComponent(source.sourceId)), label: `${sourceMetadata.name}: ${source.sourceId}`, relation: source.relation }];
+  const reference = references.get(source.source);
+  return reference ? [{ href: reference.url, label: `${reference.name}${source.path ? ` · § ${source.path}` : ''}`, relation: source.relation }] : [];
+});
 const sports = sources.filter((s) => s.source === 'sports').length;
 ---
 {(visible.length > 0 || sports > 0) && (
@@ -20,7 +25,7 @@ const sports = sources.filter((s) => s.source === 'sports').length;
     <ul>
       {visible.map((s) => (
         <li>
-          <a href={sourceMetadata.recordUrlTemplate.replace('{sourceId}', s.sourceId)}>{sourceMetadata.name}: {s.sourceId}</a>
+          <a href={s.href}>{s.label}</a>
           <span class="muted"> · {t(locale, relation[s.relation])}</span>
         </li>
       ))}

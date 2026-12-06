@@ -50,6 +50,7 @@ export async function validateCatalog(catalog: Catalog, schemaDir = SCHEMA_DIR):
   issues.push(...check('sports-assumptions', catalog.assumptions, 'sports-assumptions'));
   issues.push(...check('translation-review', catalog.review, 'translations/review'));
   issues.push(...check('sports-mapping', catalog.sportsMapping, 'sources/sports/mapping'));
+  issues.push(...check('reference-sources', catalog.provenance.references, 'sources/references'));
   if (issues.length) return issues; // reference checks assume well-formed records
   issues.push(...checkReferences(catalog));
   issues.push(...checkCompositions(catalog));
@@ -277,13 +278,18 @@ function checkReferences(catalog: Catalog): ValidationIssue[] {
 function checkSources(catalog: Catalog): ValidationIssue[] {
   const issues: ValidationIssue[] = [];
   const sourceIds = new Set(catalog.provenance.importMappings.map((entry) => entry.sourceId));
+  const references = index(catalog.provenance.references, 'sources/references', issues);
+  for (const id of references.keys()) if (id === 'free-exercise-db' || id === 'sports') issues.push({ where: `sources/references/${id}`, message: 'source ID is reserved' });
   const all = [...catalog.exercises, ...catalog.variants, ...catalog.setups, ...catalog.equipment, ...catalog.composites, ...catalog.compositions];
   for (const record of all) {
     for (const ref of record.sources) {
-      if (ref.source !== 'free-exercise-db') continue;
-      if (!sourceIds.has(ref.sourceId)) {
+      if (ref.source === 'free-exercise-db' && !sourceIds.has(ref.sourceId)) {
         issues.push({ where: record.id, message: `unknown source ID "${ref.sourceId}" (IDs are case-sensitive)` });
       }
+      if (ref.source === 'free-exercise-db' || ref.source === 'sports') continue;
+      const source = references.get(ref.source);
+      if (!source) issues.push({ where: record.id, message: `unknown reference source "${ref.source}"` });
+      else if (ref.revision !== source.revision) issues.push({ where: record.id, message: `reference revision must match "${source.revision}"` });
     }
   }
   return issues;

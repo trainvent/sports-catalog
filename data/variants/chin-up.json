@@ -40,6 +40,24 @@
     {
       "setupId": "straight-bar",
       "reviewStatus": "unreviewed"
+    },
+    {
+      "setupId": "straight-bar-dip-belt",
+      "reviewStatus": "unreviewed",
+      "level": "unknown",
+      "balance": null,
+      "primaryMuscles": "unknown",
+      "secondaryMuscles": "unknown",
+      "sources": [
+        {
+          "source": "usasl-rules-2026",
+          "sourceId": "section-3.7",
+          "relation": "related",
+          "revision": "V7-2026-02-10",
+          "path": "3.7",
+          "note": "Weighted setup compatibility. Instructions and judging requirements are not adopted as universal exercise rules."
+        }
+      ]
     }
   ],
   "sources": [

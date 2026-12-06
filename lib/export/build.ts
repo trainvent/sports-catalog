@@ -27,6 +27,7 @@ export function sourcesBlock(catalog: Catalog) {
       imagesImported: false,
     },
     { id: catalog.provenance.sports.id, name: catalog.provenance.sports.name, revision: catalog.provenance.sports.revision, public: false },
+    ...catalog.provenance.references.map((source) => ({ ...source, homepage: source.url, sourceUrl: source.url, public: true })),
   ];
 }
 

@@ -595,6 +595,12 @@
         "en": "Moves a load explosively through the full motion.",
         "de": "Bewegt eine Last explosiv durch die ganze Bewegung."
       }
+    },
+    {
+      "id": "streetlifting",
+      "name": {
+        "en": "Streetlifting"
+      }
     }
   ],
   "labels": [

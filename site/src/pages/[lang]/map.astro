@@ -21,7 +21,7 @@ const graph = mapPrototype(await siteData(), locale);
     <div class="map-workspace">
       <div class="map-canvas" data-map-canvas>
         <div class="map-categories" role="group" aria-label="Categories">
-          {[ui.all, 'Calisthenics', 'Yoga'].map((category) => <button type="button" data-map-category={category} aria-pressed={String(category === ui.all)}><span class="map-category-dot" data-category={category}></span>{category}</button>)}
+          {[{ id: 'all', label: ui.all }, ...graph.categories].map((category) => <button type="button" data-map-category={category.id} aria-pressed={String(category.id === 'all')}><span class="map-category-dot" data-category={category.id}></span>{category.label}</button>)}
         </div>
         <svg data-map-svg viewBox="0 0 1000 680" aria-label="Connected movements"><g data-map-transform><g data-map-edges></g><g data-map-nodes></g></g></svg>
         <p class="map-empty" data-map-empty hidden>{ui.empty}</p>
@@ -36,7 +36,7 @@ const graph = mapPrototype(await siteData(), locale);
       <aside class="map-inspector" data-map-inspector aria-label="Selected movement" aria-live="polite">
         <div class="map-selection-type" data-map-kind></div>
         <h2 data-map-name></h2>
-        <span class="map-category-badge" data-map-selected-category></span>
+        <div class="map-category-badges" data-map-selected-categories></div>
         <p class="map-description" data-map-description></p>
         <a class="button" data-map-open>{ui.open}</a>
         <details class="map-variants" data-map-variants>

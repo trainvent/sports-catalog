@@ -11,7 +11,7 @@ export type Balance = number | null;
 export type Classified = string; // vocabulary ID, 'unknown' or 'inapplicable'
 
 export interface SourceRef {
-  source: 'free-exercise-db' | 'sports';
+  source: string;
   sourceId: string;
   relation: 'exact' | 'related' | 'local-definition';
   revision?: string;
@@ -173,6 +173,15 @@ export interface SportsSource {
   consultedPaths: string[];
 }
 
+export interface ReferenceSource {
+  id: string;
+  name: string;
+  revision: string;
+  url: string;
+  sha256: string;
+  checkedOn: string;
+}
+
 /** Historical import treatment; it never generates or assigns current catalogue records. */
 export interface ImportMapping {
   source: 'free-exercise-db';
@@ -207,6 +216,6 @@ export interface Catalog {
   vocabulary: Vocabulary;
   assumptions: SportsAssumptions;
   review: TranslationReview;
-  provenance: { freeExerciseDb: ExerciseDbSource; sports: SportsSource; importMappings: ImportMapping[] };
+  provenance: { freeExerciseDb: ExerciseDbSource; sports: SportsSource; importMappings: ImportMapping[]; references: ReferenceSource[] };
   sportsMapping: SportsMapping;
 }

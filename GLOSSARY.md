@@ -6,6 +6,8 @@ The shared vocabulary for exercises, their equipment and their performed variant
 
 **Exercise**:
 A recognisable movement independent of its apparatus, such as a muscle-up.
+A support change that changes the movement pattern can define a separate
+exercise: Bench dip remains distinct from Dip. Added weight alone does not.
 _Avoid_: Using a particular apparatus as the identity of the entire exercise.
 
 **Exercise family**:

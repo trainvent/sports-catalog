@@ -3,7 +3,7 @@
   "id": "fedb-bench-dips",
   "status": "active",
   "reviewStatus": "unreviewed",
-  "familyStatus": "unresolved",
+  "familyStatus": "resolved",
   "name": {
     "en": "Bench Dips"
   },
@@ -16,5 +16,8 @@
       "sourceId": "Bench_Dips",
       "relation": "exact"
     }
+  ],
+  "tags": [
+    "calisthenics"
   ]
 }

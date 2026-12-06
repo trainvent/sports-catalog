@@ -33,6 +33,26 @@ The site's API page lists the files; this page records the rules behind them.
   from the native records; source mappings never reconstruct them. Multiple
   native variants can cite one source record.
 
+## Registered reference evidence (schema 1.2.0)
+
+Source references can name IDs registered in `data/sources/references.json`,
+alongside the retained `free-exercise-db` and private `sports` sources. The
+existing reference fields remain unchanged: `source`, `sourceId`, `relation`,
+and optional `revision`, `path` and `note`. A registered reference must pin the
+registry's revision. The registry records a public HTTPS document URL, checksum
+and checked date; it is local metadata and is never fetched during a build.
+
+The exported `sources` array includes registered sources with `public: true`.
+`sourceId` identifies the cited part and `path` can identify a document section.
+The website links to that document. Registration does not import records, make
+the source authoritative over exercise identity, or imply competition legality.
+
+The Streetlifting tag describes relevance to the sport, including its four-lift
+formats. Pull-up, Chin-up, Dip and Muscle-up can belong to both Calisthenics and
+Streetlifting. Squat's Streetlifting membership includes its back-squat setup;
+it does not certify every Squat variant for a meet. Added load remains a session
+value attached to a setup, rather than a new exercise identity.
+
 ## Composable configurations (schema 1.1.0)
 
 `compositions.json` contains exercise-owned tuner definitions. The combined

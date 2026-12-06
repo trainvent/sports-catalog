@@ -141,10 +141,7 @@
       ],
       "properties": {
         "source": {
-          "enum": [
-            "free-exercise-db",
-            "sports"
-          ]
+          "$ref": "#/$defs/id"
         },
         "sourceId": {
           "type": "string",

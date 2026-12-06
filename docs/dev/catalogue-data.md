@@ -33,6 +33,11 @@ them against the historical source-ID index. It does not impose source record
 counts, equipment mappings or exclusive claims on native variants. Several
 variants may cite the same source when their evidence warrants it.
 
+`data/sources/references.json` registers additional evidence such as rulebooks.
+Each entry pins a public document's revision, checksum and checked date. Native
+references to those documents are validated and exported, without introducing
+another data importer. See [the API contract](api.md#registered-reference-evidence-schema-120).
+
 ## Detachment on 2026-12-06
 
 The existing resolved catalogue was materialized before removing its import

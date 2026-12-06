@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "gymnastic-rings-dip-belt",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "equipment": [
+    "gymnastic-rings",
+    "dip-belt"
+  ],
+  "resistance": {
+    "device": "dip-belt",
+    "effect": "resisting"
+  },
+  "sources": [
+    {
+      "source": "usasl-rules-2026",
+      "sourceId": "section-3.5",
+      "relation": "related",
+      "revision": "V7-2026-02-10",
+      "path": "3.5",
+      "note": "Apparatus used for the weighted movement."
+    },
+    {
+      "source": "usasl-rules-2026",
+      "sourceId": "section-4.3",
+      "relation": "related",
+      "revision": "V7-2026-02-10",
+      "path": "4.3",
+      "note": "Dip belt and attachment equipment. Load amount is specified per session."
+    }
+  ]
+}

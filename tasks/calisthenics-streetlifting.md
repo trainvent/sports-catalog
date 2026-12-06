@@ -1,0 +1,71 @@
+# Calisthenics and Streetlifting
+
+2026-12-06. Today's user goal is clean exercise/variant separation for
+Calisthenics and Streetlifting. “Street type” was explicitly clarified as
+Streetlifting, rather than street-workout skill coverage.
+
+The user approved the [first batch](archive/streetlifting-first-batch.md),
+including native category membership, belt-loaded setups and additive registered
+rulebook evidence in schema 1.2.0.
+
+## Scope and invariants
+
+- Chin-up remains its own exercise. High pulls remain Pull-up variants.
+- Mike Tyson remains a separate composite Calisthenics movement. Its connection
+  to a downward-dog position does not make it Yoga.
+- Bench dip remains separate from parallel-bar Dip: the support arrangement and
+  movement pattern define the boundary. Weighted bench dip is a setup under Bench
+  dip. This supersedes the briefly selected merge into Dip.
+- Hand spacing, added resistance and other settings do not become exercise dots.
+- Category membership can overlap; sport context never certifies all variants
+  as competition legal.
+- Keep IDs, snapshots, source evidence and unknown facts intact. No new German
+  wording is approved automatically.
+
+## First batch
+
+- Push-up has a native Calisthenics tag. Pull-up, Chin-up, Dip and Muscle-up
+  also have Streetlifting; Squat has Streetlifting membership.
+- Belt-loaded Chin-up, parallel-bar Dip, and strict bar/ring Muscle-up use setup
+  pairings on existing variants. Back squat includes the existing rack setup.
+  New pairings remain unreviewed with explicit unknown level, balance and muscles.
+- Muscle-up's resistance control includes a dip belt and two weighted presets.
+- The map derives category membership from catalogue tags and keeps variants
+  inside their exercise. It has no separate weighted-exercise nodes.
+- Bench dip stays separate from Dip and appears as its own Calisthenics dot,
+  with a related-movement connection. The weighted import retires to Bench dip;
+  its loaded setup retains its own source level and unresolved source note.
+- The combined close/wide Push-up import is retired to the existing close and
+  wide variants; its original record remains, and its name finds Push-up.
+- Registered evidence cites USASL V7, updated 2026-02-10, with document checksum
+  and section references. Federation rules are not universal movement rules.
+
+The [source review](/home/leonmarq/Dokumente/Agents/sports-catalog/streetlifting-source-review.md)
+records first-party evidence and version caveats. The German review sheet has
+been re-exported. Adding the new vocabulary ID invalidates the UI digest even
+though no existing German wording changed; user review remains pending.
+
+## Next identity review
+
+Do not silently apply the earlier broad merge proposal. Still to settle:
+
+- Jump squat, Clock push-up and Push-up to side plank: distinct movements with
+  extra motion, with family/phase connections rather than width-like variants.
+- Kipping versus strict muscle-up: confirm the boundary consistently before
+  changing the existing execution choices.
+- Persisted family/phase/map relations need a separate stored-format decision.
+
+The weighted bench-dip source is internally inconsistent: its original photos
+show a plate on the lap; its written instructions say dumbbell. Retain the plate
+setup and the original evidence; do not silently substitute a dumbbell. The
+source photos were viewed on request, and are not imported into the catalogue.
+This setup is not used by the Streetlifting Dip definition.
+
+## Verification
+
+`npm run check` passed: schema validation, type checking, 92 Node tests, 24
+Worker tests, released snapshot integrity, production build and routing matrix.
+Chrome checks covered overlapping map categories, the five Streetlifting
+identities, belt-selected Muscle-up evidence, public rulebook citations, retired
+width-only name search and mobile overflow. Bench dip remains a separate map
+node and retains its loaded setup rather than becoming a second weighted node.

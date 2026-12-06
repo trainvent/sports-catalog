@@ -33,6 +33,26 @@
     {
       "setupId": "source-body-only",
       "reviewStatus": "unreviewed"
+    },
+    {
+      "setupId": "two-weight-benches-weight-plate",
+      "reviewStatus": "unreviewed",
+      "level": "intermediate",
+      "primaryMuscles": [
+        "triceps"
+      ],
+      "secondaryMuscles": [
+        "chest",
+        "shoulders"
+      ],
+      "sources": [
+        {
+          "source": "free-exercise-db",
+          "sourceId": "Weighted_Bench_Dip",
+          "relation": "related",
+          "note": "The original photographs show a plate on the lap, while the written instructions say dumbbell. The existing plate setup is retained; the source disagreement is unresolved. Original instructions remain in fedb-weighted-bench-dip."
+        }
+      ]
     }
   ],
   "sources": [

@@ -8,6 +8,8 @@
   filters and preserving catalogue filter context. Animation expansion is deferred
   in [GitHub #1](https://github.com/trainvent/sports-catalog/issues/1).
 - [Data structure review](data-model-structure.md): broader draft questions.
+- [Calisthenics and Streetlifting](calisthenics-streetlifting.md): today's agreed
+  scope, first batch and remaining movement-identity decisions.
 - Production origin: **https://trnvnt.com**.
 
 Keep active work here. Move completed task documents into `archive/` once their

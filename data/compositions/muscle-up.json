@@ -10,6 +10,14 @@
       "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
       "path": "templates/exercise-references.json",
       "note": "Balance 0.3 follows the user's approximate 70% pull / 30% push estimate."
+    },
+    {
+      "source": "usasl-rules-2026",
+      "sourceId": "section-4.3",
+      "relation": "related",
+      "revision": "V7-2026-02-10",
+      "path": "4.3",
+      "note": "Belt resistance is a configuration option. A named weighted preset does not validate all other combinations or establish competition legality."
     }
   ],
   "tuners": [
@@ -197,6 +205,20 @@
               "resistance-band:assisting"
             ]
           }
+        },
+        {
+          "id": "dip-belt",
+          "name": {
+            "en": "Dip belt"
+          },
+          "equipmentIds": [
+            "dip-belt"
+          ],
+          "facets": {
+            "resistance": [
+              "dip-belt:resisting"
+            ]
+          }
         }
       ]
     },
@@ -292,6 +314,30 @@
         "execution": "jumping",
         "range": "full",
         "resistance": "none",
+        "laterality": "bilateral"
+      }
+    },
+    {
+      "variantId": "muscle-up-strict-overhand",
+      "setupId": "straight-bar-dip-belt",
+      "selections": {
+        "equipment": "bar",
+        "execution": "strict",
+        "range": "full",
+        "grip": "overhand",
+        "resistance": "dip-belt",
+        "laterality": "bilateral"
+      }
+    },
+    {
+      "variantId": "muscle-up-strict-false-grip",
+      "setupId": "gymnastic-rings-dip-belt",
+      "selections": {
+        "equipment": "rings",
+        "execution": "strict",
+        "range": "full",
+        "grip": "false-grip",
+        "resistance": "dip-belt",
         "laterality": "bilateral"
       }
     }

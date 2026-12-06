@@ -12,5 +12,8 @@
   },
   "balance": null,
   "static": false,
-  "sources": []
+  "sources": [],
+  "tags": [
+    "calisthenics"
+  ]
 }

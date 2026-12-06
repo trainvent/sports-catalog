@@ -2,6 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import Name from '../../../components/Name.astro';
 import Text from '../../../components/Text.astro';
+import Sources from '../../../components/Sources.astro';
 import { LOCALES } from '../../../../../lib/config.ts';
 import { siteData } from '../../../lib/catalog.ts';
 import { resistanceLabel, sortByName } from '../../../lib/format.ts';
@@ -32,5 +33,6 @@ const variants = sortByName(locale, (data.variantsBySetup.get(setup.id) ?? []).f
     </dl>
     <h2>{t(locale, 'setup.usedBy')} <span class="muted">({variants.length})</span></h2>
     <ul>{variants.map((v) => <li><a href={path(locale, 'variants', v.id)}><Name locale={locale} value={v.name} /></a></li>)}</ul>
+    <Sources locale={locale} sources={setup.sources} />
   </article>
 </Base>

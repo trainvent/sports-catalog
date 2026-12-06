@@ -10,6 +10,7 @@ import type {
   Exercise,
   Setup,
   ImportMapping,
+  ReferenceSource,
   SportsAssumptions,
   SportsMapping,
   SportsSource,
@@ -76,6 +77,7 @@ export async function loadCatalog(dataDir = DATA_DIR): Promise<Catalog> {
 
   const freeExerciseDb = await readJson<ExerciseDbSource>(join(dataDir, 'sources/free-exercise-db/source.json'));
   const importMappings = await readJson<ImportMapping[]>(join(dataDir, 'sources/free-exercise-db/mapping.json'));
+  const references = await readJson<ReferenceSource[]>(join(dataDir, 'sources/references.json'));
 
   const catalog: Catalog = {
     compositions,
@@ -87,7 +89,7 @@ export async function loadCatalog(dataDir = DATA_DIR): Promise<Catalog> {
     vocabulary,
     assumptions,
     review,
-    provenance: { freeExerciseDb, sports, importMappings },
+    provenance: { freeExerciseDb, sports, importMappings, references },
     sportsMapping,
   };
   const equipmentById = new Map(equipment.map((e) => [e.id, e]));

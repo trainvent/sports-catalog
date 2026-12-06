@@ -8,6 +8,7 @@ const GEOMETRY = {
 } as const;
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const INITIAL_SELECTION = 'mike-tyson-push-up';
+const ALL_CATEGORIES = 'all';
 type Point = { x: number; y: number };
 
 export function initMapPrototype() {
@@ -22,7 +23,7 @@ export function initMapPrototype() {
   const search = root.querySelector<HTMLInputElement>('[data-map-search]')!;
   const inspector = root.querySelector<HTMLElement>('[data-map-inspector]')!;
   let selected = INITIAL_SELECTION;
-  let category = ui.all as string;
+  let category = ALL_CATEGORIES;
   let connecting = false;
   let zoom = 1;
   let pan: Point = { x: 0, y: 0 };
@@ -56,6 +57,8 @@ export function initMapPrototype() {
       { ids: ['muscle-up', 'muscle-up-transition', 'dip'], x: 175, y: 515, rx: 100, ry: 65 },
       { ids: ['pistol-squat', 'bear-crawl'], x: 380, y: 95, rx: 75, ry: 20 },
       { ids: ['sketch:downward-dog'], x: 675, y: 320, rx: 0, ry: 0 },
+      { ids: ['squat'], x: 420, y: 600, rx: 0, ry: 0 },
+      { ids: ['fedb-bench-dips'], x: 100, y: 650, rx: 0, ry: 0 },
     ];
     for (const group of groups) for (const [index, id] of group.ids.entries()) {
       const angle = index / group.ids.length * Math.PI * 2;
@@ -69,8 +72,12 @@ export function initMapPrototype() {
     const node = byId.get(selected)!;
     inspector.querySelector('[data-map-name]')!.textContent = node.name;
     inspector.querySelector('[data-map-kind]')!.textContent = node.kind;
-    inspector.querySelector('[data-map-selected-category]')!.textContent = node.category;
-    (inspector.querySelector('[data-map-selected-category]') as HTMLElement).dataset.category = node.category;
+    inspector.querySelector('[data-map-selected-categories]')!.replaceChildren(...node.categories.map((id) => {
+      const badge = document.createElement('span');
+      badge.className = 'map-category-badge'; badge.dataset.category = id;
+      badge.textContent = graph.categories.find((category) => category.id === id)!.label;
+      return badge;
+    }));
     inspector.querySelector('[data-map-description]')!.textContent = node.description;
     const open = inspector.querySelector<HTMLAnchorElement>('[data-map-open]')!;
     open.hidden = !node.href;
@@ -114,7 +121,7 @@ export function initMapPrototype() {
 
   function render() {
     const query = search.value.toLowerCase().trim();
-    const matches = graph.nodes.filter((node) => (!query || node.name.toLowerCase().includes(query) || node.variants.some((variant) => variant.name.toLowerCase().includes(query))) && (category === ui.all || node.category === category));
+    const matches = graph.nodes.filter((node) => (!query || node.name.toLowerCase().includes(query) || node.variants.some((variant) => variant.name.toLowerCase().includes(query))) && (category === ALL_CATEGORIES || node.categories.some((id) => id === category)));
     if (matches.length && !matches.some((node) => node.id === selected)) selected = matches[0]!.id;
     const adjacent = neighbors(selected);
     const nodes = matches;
@@ -128,7 +135,8 @@ export function initMapPrototype() {
     }
     for (const node of nodes) {
       const point = points.get(node.id)!;
-      const group = make('g', { transform: `translate(${point.x} ${point.y})`, role: 'button', tabindex: 0, 'aria-label': `${node.name}, ${node.kind}, ${node.category}`, 'aria-pressed': String(node.id === selected), class: `map-node${node.id === selected ? ' is-selected' : adjacent.has(node.id) ? ' is-neighbor' : ' is-dim'}`, 'data-node': node.id, 'data-category': node.category });
+      const labels = node.categories.map((id) => graph.categories.find((category) => category.id === id)!.label);
+      const group = make('g', { transform: `translate(${point.x} ${point.y})`, role: 'button', tabindex: 0, 'aria-label': `${node.name}, ${node.kind}, ${labels.join(', ')}`, 'aria-pressed': String(node.id === selected), class: `map-node${node.id === selected ? ' is-selected' : adjacent.has(node.id) ? ' is-neighbor' : ' is-dim'}`, 'data-node': node.id, 'data-categories': node.categories.join(' ') });
       const title = make('title'); title.textContent = node.name;
       group.append(title, make('circle', { r: GEOMETRY.hitRadius, fill: 'transparent' }), make('circle', { r: GEOMETRY.haloRadius, class: 'node-halo' }), make('circle', { r: GEOMETRY.nodeRadius, class: 'node-dot' }));
       const label = make('text', { y: GEOMETRY.labelY, 'text-anchor': 'middle' }); label.textContent = shorten(node.name);

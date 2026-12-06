@@ -15,7 +15,17 @@
   "balance": 0,
   "static": false,
   "tags": [
-    "calisthenics"
+    "calisthenics",
+    "streetlifting"
   ],
-  "sources": []
+  "sources": [
+    {
+      "source": "usasl-rules-2026",
+      "sourceId": "section-2.3",
+      "relation": "related",
+      "revision": "V7-2026-02-10",
+      "path": "2.3",
+      "note": "Streetlifting category membership. Event grouping does not merge exercise identities or certify every configuration as competition legal."
+    }
+  ]
 }

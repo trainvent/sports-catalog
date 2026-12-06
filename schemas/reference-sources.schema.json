@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trnvnt.com/schemas/v1/reference-sources.schema.json",
+  "title": "Registered reference sources",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["id", "name", "revision", "url", "sha256", "checkedOn"],
+    "properties": {
+      "id": { "$ref": "common.schema.json#/$defs/id" },
+      "name": { "type": "string", "minLength": 1 },
+      "revision": { "type": "string", "minLength": 1 },
+      "url": { "type": "string", "format": "uri", "pattern": "^https://" },
+      "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+      "checkedOn": { "type": "string", "format": "date" }
+    }
+  }
+}

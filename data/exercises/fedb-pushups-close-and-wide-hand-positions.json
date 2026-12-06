@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/exercise.schema.json",
   "id": "fedb-pushups-close-and-wide-hand-positions",
-  "status": "active",
+  "status": "deprecated",
   "reviewStatus": "unreviewed",
   "familyStatus": "unresolved",
   "name": {
@@ -16,5 +16,8 @@
       "sourceId": "Pushups_Close_and_Wide_Hand_Positions",
       "relation": "exact"
     }
+  ],
+  "replacedBy": [
+    "push-up"
   ]
 }

@@ -2,7 +2,7 @@
   "$schema": "../../schemas/variant.schema.json",
   "id": "fedb-weighted-bench-dip",
   "exerciseId": "fedb-weighted-bench-dip",
-  "status": "active",
+  "status": "deprecated",
   "reviewStatus": "unreviewed",
   "name": {
     "en": "Weighted Bench Dip"
@@ -42,5 +42,8 @@
       "sourceId": "Weighted_Bench_Dip",
       "relation": "exact"
     }
+  ],
+  "replacedBy": [
+    "fedb-bench-dips"
   ]
 }
