@@ -12,3 +12,7 @@ does not establish competition recognition, equivalent technique or a training
 prerequisite. In particular, Mike Tyson push-up has no verified FIG element
 mapping here. Classification storage and map presentation remain to be designed;
 this decision replaces the proposed standalone `push-up-family` record.
+
+The user explicitly rejected Calistree as a reference for this project. Do not
+use its classification, exercise selection or movement relationships to guide
+catalogue decisions. The earlier research recommendation to use it is superseded.
