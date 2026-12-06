@@ -94,6 +94,21 @@ unprefixed parameters only as settings. Clearing discovery retains settings and
 tempo. Catalogue navigation retains filters only; language navigation retains
 both settings and filters.
 
+Exercise sidebars are scoped to that exercise's possible configurations and
+source presets. Unavailable options and groups that cannot narrow the exercise
+are omitted. Catalogue filter values outside that scope remain in the URL but
+are ignored inside the exercise. Editing the scoped controls preserves those
+hidden catalogue values. The `apply-filters=off` view parameter bypasses discovery
+for settings and presets without changing either selections or saved filters.
+It follows language and related-exercise navigation; catalogue links retain the
+saved filters and omit this exercise-only switch.
+
+Presets appear in a searchable dropdown. Same-named choices get qualifiers from
+their actual selections; unspecified support is labelled explicitly. Identical
+configuration/filter mappings are grouped for display while every source
+reference stays in the catalogue. Preset search is local to the picker and is
+independent of catalogue search and the apply-filters switch.
+
 `lib/model/discovery.ts` projects matching choices from permitted compositions,
 including combinations without presets. It uses explicit option classifications,
 exercise-wide facts and exact configuration evidence. Missing factual metadata

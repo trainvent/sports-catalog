@@ -3,6 +3,11 @@ import type { LocalizedText } from '../../../lib/model/types.ts';
 
 export const TUNER_UI = {
   presets: { en: 'Presets' },
+  applyFilters: { en: 'Apply filters' },
+  searchPresets: { en: 'Search presets' },
+  customPreset: { en: 'Custom configuration' },
+  unspecifiedPreset: { en: '{name} unspecified' },
+  noPresets: { en: 'No matching presets.' },
   unverified: { en: 'Details for this combination have not been checked yet.' },
   choose: { en: 'Choose {name}.' },
   invalid: { en: 'Check {name}.' },

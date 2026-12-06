@@ -3,31 +3,42 @@ import MuscleMap from './MuscleMap.astro';
 import type { SiteData } from '../lib/catalog.ts';
 import { compositionFilterGroups, filterGroups } from '../lib/browse.ts';
 import { regionNames } from '../lib/format.ts';
-import { localized, t, type Locale } from '../lib/i18n.ts';
-import { TUNER_UI } from '../lib/tuner-ui.ts';
+import { t, type Locale } from '../lib/i18n.ts';
+import CompositionFilters from './CompositionFilters.astro';
+import { exerciseDiscoveryScope } from '../lib/exercise-discovery.ts';
+import type { DiscoveryFacet } from '../../../lib/model/discovery.ts';
 
-interface Props { locale: Locale; data: SiteData; showMap?: boolean }
-const { locale, data, showMap = true } = Astro.props;
-const groups = filterGroups(locale, data);
-const custom = compositionFilterGroups(data);
+interface Props { locale: Locale; data: SiteData; showMap?: boolean; exerciseId?: string }
+const { locale, data, showMap = true, exerciseId } = Astro.props;
+const scope = exerciseId ? exerciseDiscoveryScope(data, exerciseId) : undefined;
+const groups = filterGroups(locale, data).map((group) => {
+  if (!scope) return group;
+  const options = group.options.filter((option) => scope.facets[group.key as DiscoveryFacet]?.includes(option.value));
+  return { ...group, options, common: undefined };
+}).filter((group) => !scope || group.options.length > 1);
+const allCustom = compositionFilterGroups(data);
+const custom = allCustom.filter((filter) => !scope || scope.composition[filter.id]?.length).map((filter) => ({ ...filter, options: filter.options.filter((option) => !scope || scope.composition[filter.id]?.includes(option.id)) }));
 const names = regionNames(locale, data);
-const regions = data.catalog.vocabulary.regions.map((region) => ({ value: region.id, label: names.get(region.id)! })).sort((a, b) => a.label.localeCompare(b.label, locale));
+const regions = data.catalog.vocabulary.regions.filter((region) => !scope || scope.facets.muscle?.includes(region.id)).map((region) => ({ value: region.id, label: names.get(region.id)! })).sort((a, b) => a.label.localeCompare(b.label, locale));
+const serialized = JSON.stringify({ scope, customIds: allCustom.map((filter) => filter.id) }).replaceAll('<', '\u003c');
 ---
 <aside class="sidebar" data-filter-sidebar data-collapsed="true" aria-label={t(locale, 'browse.filters')}>
+  <script type="application/json" data-sidebar-data set:html={serialized} />
   <div class="search">
     <label for="q" class="visually-hidden">{t(locale, 'browse.search')}</label>
     <input id="q" type="search" name="q" placeholder={t(locale, 'browse.searchPlaceholder')} autocomplete="off" />
   </div>
   <button type="button" class="button secondary filters-toggle" aria-expanded="false" aria-controls="filter-panel">{t(locale, 'browse.filters')}</button>
   <div class="collapsible" id="filter-panel">
-    <details open={showMap}>
+    {regions.length > 0 && <details open={showMap}>
       <summary>{t(locale, 'muscles.title')}</summary>
       {showMap && <MuscleMap locale={locale} interactive regionNames={names} />}
       <fieldset class="muscle-list">
         <legend class="visually-hidden">{t(locale, 'muscles.title')}</legend>
         {regions.map((region) => <label><input type="checkbox" name="muscle" value={region.value} /> {region.label}</label>)}
       </fieldset>
-    </details>
+    </details>}
+    {!groups.some((group) => group.key === 'equipment') && <CompositionFilters filters={custom} locale={locale} open={!showMap} />}
     {groups.map((group) => <>
       <details open={group.open}>
         <summary>{group.label}</summary>
@@ -40,20 +51,7 @@ const regions = data.catalog.vocabulary.regions.map((region) => ({ value: region
         </fieldset>
         {group.common && <button type="button" class="link-button show-all" data-all={t(locale, 'filter.showAll', { count: group.options.length })} data-fewer={t(locale, 'filter.showFewer')}>{t(locale, 'filter.showAll', { count: group.options.length })}</button>}
       </details>
-      {group.key === 'equipment' && custom.map((filter) => {
-        const label = localized(locale, filter.name)!;
-        return <details open={!showMap} data-sidebar-composition={filter.id}>
-          <summary lang={label.lang}>{label.text}</summary>
-          <fieldset>
-            <legend class="visually-hidden" lang={label.lang}>{label.text}</legend>
-            <label lang="en"><input type="radio" name={filter.id} value="" checked /> {TUNER_UI.any.en}</label>
-            {filter.options.map((option) => {
-              const text = localized(locale, option.name)!;
-              return <label lang={text.lang}><input type="radio" name={filter.id} value={option.id} /> {text.text}</label>;
-            })}
-          </fieldset>
-        </details>;
-      })}
+      {group.key === 'equipment' && <CompositionFilters filters={custom} locale={locale} open={!showMap} />}
     </>)}
     <button type="button" class="link-button" data-sidebar-clear hidden>{t(locale, 'browse.clear')}</button>
   </div>

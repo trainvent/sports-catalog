@@ -9,6 +9,7 @@ import Text from '../../../components/Text.astro';
 import ExerciseTuner from '../../../components/ExerciseTuner.astro';
 import TunerPreview from '../../../components/TunerPreview.astro';
 import FilterSidebar from '../../../components/FilterSidebar.astro';
+import ExerciseFilterToggle from '../../../components/ExerciseFilterToggle.astro';
 import { API_BASE, LOCALES } from '../../../../../lib/config.ts';
 import { gripFacet, indexEntry } from '../../../../../lib/export/build.ts';
 import { cardAttributes, searchText } from '../../../lib/browse.ts';
@@ -41,7 +42,7 @@ const name = localized(locale, exercise.name)!.text;
 ---
 <Base locale={locale} title={name} description={localized(locale, exercise.description)?.text} section="catalogue" titleEn={exercise.name.en} noindex={exercise.status !== 'active'}>
   <div class="catalogue-workspace" data-exercise-workspace>
-    <FilterSidebar locale={locale} data={data} showMap={false} />
+    <FilterSidebar locale={locale} data={data} showMap={false} exerciseId={exercise.id} />
     <div class="detail">
     <article class="stack">
       <Name locale={locale} value={exercise.name} as="h1" flag />
@@ -62,6 +63,7 @@ const name = localized(locale, exercise.name)!.text;
         </dl>
       )}
 
+      <ExerciseFilterToggle />
       {composition ? <ExerciseTuner definition={composition} data={data} locale={locale} /> : <>
       <h2>{t(locale, 'exercise.variants')}</h2>
       <div class="variant-list">

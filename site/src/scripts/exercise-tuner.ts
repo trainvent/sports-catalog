@@ -1,10 +1,12 @@
 import { configurationQuery, optionAvailable, presetSelections, readSelections, resolveConfiguration, type Selections } from '../../../lib/model/composition.ts';
-import { configurationMatchesDiscovery, presetMatchesDiscovery, projectDiscoveryChoices, readDiscovery, writeDiscovery } from '../../../lib/model/discovery.ts';
+import { configurationMatchesDiscovery, emptyDiscovery, exerciseFiltersEnabled, presetMatchesDiscovery, projectDiscoveryChoices, readDiscovery, scopedDiscovery, writeDiscovery, writeExerciseFilters } from '../../../lib/model/discovery.ts';
 import { bindFilterSidebar, updateDiscoveryLinks } from './filter-sidebar.ts';
 import type { LocalizedText } from '../../../lib/model/types.ts';
 import type { TunerPayload } from '../lib/tuner-data.ts';
 import { TUNER_UI } from '../lib/tuner-ui.ts';
 import { nameMode } from './names.ts';
+import { presetLabel } from '../lib/tuner-presets.ts';
+import { matchesSearch, prepareSearch, searchTokens } from '../../../lib/search.ts';
 
 export function initExerciseTuners() {
   for (const root of document.querySelectorAll<HTMLElement>('[data-exercise-tuner]')) init(root);
@@ -17,6 +19,13 @@ function init(root: HTMLElement) {
   const sidebar = document.querySelector<HTMLElement>('[data-filter-sidebar]')!;
   const control = bindFilterSidebar(sidebar, (updated) => { discovery = updated; render(); });
   let discovery = readDiscovery(new URLSearchParams(location.search), control.customIds);
+  const applyControl = document.querySelector<HTMLInputElement>('[data-apply-exercise-filters]')!;
+  let applyFilters = exerciseFiltersEnabled(new URLSearchParams(location.search));
+  applyControl.checked = applyFilters;
+  applyControl.addEventListener('change', () => { applyFilters = applyControl.checked; render(); });
+  const picker = root.querySelector<HTMLDetailsElement>('[data-preset-picker]')!;
+  const presetSearch = root.querySelector<HTMLInputElement>('[data-preset-search]')!;
+  presetSearch.addEventListener('input', () => renderPresets());
   let projectionKey = '';
   let projection = new Map<string, Set<string>>();
   control.set(discovery);
@@ -28,9 +37,10 @@ function init(root: HTMLElement) {
 
   function render(writeUrl = true) {
     const configuration = resolveConfiguration(definition, selected);
-    const nextKey = JSON.stringify(discovery);
+    const effective = applyFilters ? scopedDiscovery(discovery, control.scope!) : emptyDiscovery();
+    const nextKey = JSON.stringify(effective);
     if (projectionKey !== nextKey) {
-      projection = projectDiscoveryChoices(payload.discovery, discovery);
+      projection = projectDiscoveryChoices(payload.discovery, effective);
       projectionKey = nextKey;
     }
     const active = new Set(configuration.activeTuners.map((tuner) => tuner.id));
@@ -46,7 +56,7 @@ function init(root: HTMLElement) {
           const option = tuner.options.find((option) => option.id === button.dataset.option)!;
           const available = optionAvailable(option, configuration.selections);
           const matchesFilter = projection.get(tuner.id)?.has(option.id) ?? false;
-          button.hidden = !matchesFilter && configuration.selections[tuner.id] !== option.id;
+          button.hidden = (!available || !matchesFilter) && configuration.selections[tuner.id] !== option.id;
           button.disabled = !available;
           button.setAttribute('aria-pressed', String(configuration.selections[tuner.id] === option.id));
           button.title = !available && option.explanation ? local(option.explanation).text : '';
@@ -58,14 +68,9 @@ function init(root: HTMLElement) {
       category.hidden = visible.length === 0;
       for (const fieldset of visible) fieldset.classList.toggle('tuner-single', visible.length === 1 || fieldset.querySelector('input[type="number"]') !== null);
     }
-    for (const button of root.querySelectorAll<HTMLButtonElement>('[data-preset]')) {
-      const preset = definition.presets[Number(button.dataset.preset)]!;
-      const expected = resolveConfiguration(definition, presetSelections(definition, preset));
-      button.setAttribute('aria-pressed', String(expected.key === configuration.key));
-      button.hidden = !presetMatchesDiscovery(payload.discovery, discovery, preset);
-    }
+    renderPresets();
     const filterNotice = root.querySelector<HTMLElement>('[data-filter-notice]')!;
-    filterNotice.hidden = !configuration.permitted || configurationMatchesDiscovery(payload.discovery, discovery, selected);
+    filterNotice.hidden = !configuration.permitted || configurationMatchesDiscovery(payload.discovery, effective, selected);
 
     const problem = root.querySelector<HTMLElement>('[data-tuner-problem]')!;
     const first = configuration.problems[0];
@@ -117,18 +122,75 @@ function init(root: HTMLElement) {
     secondaryText.hidden = secondary.length === 0;
     preview.querySelector<HTMLElement>('[data-tuner-secondary-label]')!.hidden = secondary.length === 0;
     if (writeUrl) {
-      const params = writeDiscovery(new URLSearchParams(configurationQuery(definition, selected)), discovery);
+      const params = writeExerciseFilters(writeDiscovery(new URLSearchParams(configurationQuery(definition, selected)), discovery), applyFilters);
       const query = params.toString();
       history.replaceState(null, '', query ? `${location.pathname}?${query}${location.hash}` : `${location.pathname}${location.hash}`);
-      updateDiscoveryLinks(discovery);
+      updateDiscoveryLinks(discovery, applyFilters);
     }
     root.dispatchEvent(new CustomEvent('configurationchange', { detail: configuration.selections }));
   }
 
+  function renderPresets() {
+    const effective = applyFilters ? scopedDiscovery(discovery, control.scope!) : emptyDiscovery();
+    const configuration = resolveConfiguration(definition, selected);
+    const terms = searchTokens(presetSearch.value);
+    let visible = 0;
+    for (const button of root.querySelectorAll<HTMLButtonElement>('[data-preset]')) {
+      const choice = payload.presets.find((choice) => choice.index === Number(button.dataset.preset))!;
+      const label = presetLabel(choice, locale, nameMode() === 'en');
+      button.textContent = label;
+      button.setAttribute('aria-pressed', String(choice.key === configuration.key));
+      const matchesFilters = choice.indices.some((index) => presetMatchesDiscovery(payload.discovery, effective, definition.presets[index]!));
+      const matchesText = matchesSearch(prepareSearch(`${label} ${presetLabel(choice, 'en')}`), terms);
+      button.hidden = !matchesFilters || !matchesText;
+      if (!button.hidden) visible++;
+    }
+    root.querySelector<HTMLElement>('[data-presets-empty]')!.hidden = visible > 0;
+    const current = payload.presets.find((choice) => choice.key === configuration.key);
+    const summary = root.querySelector<HTMLElement>('[data-preset-current]')!;
+    summary.textContent = current ? presetLabel(current, locale, nameMode() === 'en') : TUNER_UI.customPreset.en;
+    summary.lang = current && locale === 'de' && nameMode() !== 'en' ? locale : 'en';
+  }
+  const placePresetMenu = () => {
+    const summary = picker.querySelector('summary')!.getBoundingClientRect();
+    const menu = picker.querySelector<HTMLElement>('.preset-menu')!;
+    const below = innerHeight - summary.bottom;
+    picker.toggleAttribute('data-open-up', below < menu.offsetHeight && summary.top > below);
+  };
+  picker.addEventListener('toggle', () => {
+    if (picker.open) { placePresetMenu(); presetSearch.focus(); }
+    else { presetSearch.value = ''; renderPresets(); }
+  });
+  window.addEventListener('resize', () => { if (picker.open) placePresetMenu(); });
+  document.addEventListener('click', (event) => {
+    if (picker.open && !picker.contains(event.target as Node)) picker.open = false;
+  });
+  picker.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') { picker.open = false; picker.querySelector('summary')!.focus(); }
+    else if (event.key === 'ArrowDown' && event.target === presetSearch) {
+      event.preventDefault();
+      picker.querySelector<HTMLButtonElement>('[data-preset]:not([hidden])')?.focus();
+    } else if (['ArrowDown', 'ArrowUp'].includes(event.key) && event.target instanceof HTMLButtonElement) {
+      const buttons = [...picker.querySelectorAll<HTMLButtonElement>('[data-preset]:not([hidden])')];
+      const index = buttons.indexOf(event.target);
+      if (index >= 0) {
+        event.preventDefault();
+        const next = index + (event.key === 'ArrowDown' ? 1 : -1);
+        if (next < 0) presetSearch.focus();
+        else buttons[Math.min(next, buttons.length - 1)]?.focus();
+      }
+    }
+  });
+
   root.addEventListener('click', (event) => {
     const button = (event.target as Element).closest<HTMLButtonElement>('button');
     if (!button || !root.contains(button) || button.disabled) return;
-    if (button.dataset.preset !== undefined) selected = presetSelections(definition, definition.presets[Number(button.dataset.preset)]!);
+    if (button.dataset.preset !== undefined) {
+      selected = presetSelections(definition, definition.presets[Number(button.dataset.preset)]!);
+      picker.open = false;
+      presetSearch.value = '';
+      picker.querySelector('summary')!.focus();
+    }
     else if (button.dataset.option !== undefined) {
       const id = button.closest<HTMLFieldSetElement>('[data-tuner]')!.dataset.tuner!;
       selected = { ...selected, [id]: button.dataset.option };
@@ -145,6 +207,8 @@ function init(root: HTMLElement) {
     const query = new URLSearchParams(location.search);
     selected = readSelections(definition, query);
     discovery = readDiscovery(query, control.customIds);
+    applyFilters = exerciseFiltersEnabled(query);
+    applyControl.checked = applyFilters;
     control.set(discovery);
     render();
   });

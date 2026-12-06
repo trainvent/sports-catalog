@@ -103,6 +103,17 @@ actual settings separately. Filtering never silently changes a selected setup;
 retain excluded selections and show a compact notice. Keep the body preview on
 the right, without duplicating it in the exercise sidebar.
 
+Derive the exercise sidebar from its available configurations and preset facts.
+Hide irrelevant muscles, equipment, force choices and other unavailable options;
+omit groups that cannot narrow anything. Saved catalogue filters that do not
+apply to this exercise are ignored here and retained for catalogue navigation.
+An Apply filters switch above the exercise settings bypasses the relevant
+filters without clearing them or changing the selected configuration.
+
+Use a compact searchable preset dropdown. Qualify repeated names by the actual
+setup choices, including explicitly unspecified support. Group identical choices
+for display without deleting source records or published identities.
+
 Use **Equipment**, rather than Setup, for the first group. Setup retains its
 session-specific meaning: band placement, box height, grip width where relevant
 and similar recorded conditions. A reusable setup profile can supply shared

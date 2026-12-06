@@ -3,6 +3,7 @@ import { COMPOSITION_CATEGORIES, defaultSelections, resolveConfiguration, type C
 import type { SiteData } from '../lib/catalog.ts';
 import { localized, type Locale } from '../lib/i18n.ts';
 import { tunerData } from '../lib/tuner-data.ts';
+import { presetLabel } from '../lib/tuner-presets.ts';
 import { TEMPO_INPUT, TUNER_ICONS, TUNER_UI } from '../lib/tuner-ui.ts';
 
 interface Props { definition: CompositionDefinition; data: SiteData; locale: Locale }
@@ -10,6 +11,7 @@ const { definition, data, locale } = Astro.props;
 const payload = tunerData(data, definition, locale);
 const defaults = defaultSelections(definition);
 const initial = resolveConfiguration(definition, defaults);
+const currentPreset = payload.presets.find((choice) => choice.key === initial.key);
 const text = (value: Parameters<typeof localized>[1]) => localized(locale, value)!;
 const serialized = JSON.stringify(payload).replaceAll('<', '\u003c');
 ---
@@ -47,18 +49,16 @@ const serialized = JSON.stringify(payload).replaceAll('<', '\u003c');
   </div>
   <section class="tuner-row tuner-presets">
     <h2 class="tuner-label" lang="en">{TUNER_UI.presets.en}</h2>
-    <div class="tuner-options">
-      {definition.presets.map((preset, index) => {
-        const facts = payload.facts[`${preset.variantId}|${preset.setupId}`]!;
-        const first = definition.presets.find((candidate) => candidate.variantId === preset.variantId)!;
-        const qualifiers = preset === first ? [] : definition.tuners.flatMap((tuner) => {
-          if (tuner.type !== 'choice' || preset.selections[tuner.id] === first.selections[tuner.id]) return [];
-          const option = tuner.options.find((option) => option.id === preset.selections[tuner.id]);
-          return option ? [option.name] : [];
-        });
-        return <button type="button" class="tuner-option" data-preset={index} aria-pressed="false" title={text(facts.setup).text}><span lang={text(facts.name).lang}>{text(facts.name).text}</span>{qualifiers.map((qualifier) => <span class="tuner-preset-setup" lang={text(qualifier).lang}> · {text(qualifier).text}</span>)}</button>;
-      })}
-    </div>
+    <details class="preset-picker" data-preset-picker>
+      <summary><span data-preset-current>{currentPreset ? presetLabel(currentPreset, locale) : TUNER_UI.customPreset.en}</span></summary>
+      <div class="preset-menu">
+        <input type="search" data-preset-search placeholder={TUNER_UI.searchPresets.en} aria-label={TUNER_UI.searchPresets.en} lang="en" autocomplete="off" />
+        <div class="preset-list">
+          {payload.presets.map((choice) => <button type="button" class="tuner-option" data-preset={choice.index} aria-pressed="false">{presetLabel(choice, locale)}</button>)}
+        </div>
+        <p class="hint" data-presets-empty lang="en" hidden>{TUNER_UI.noPresets.en}</p>
+      </div>
+    </details>
   </section>
   <section class="tuner-result" aria-live="polite" aria-atomic="true">
     <h2 data-tuner-result-title>{text(payload.exerciseName).text}</h2>

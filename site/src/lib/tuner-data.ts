@@ -6,6 +6,7 @@ import type { SiteData } from './catalog.ts';
 import { regionStates } from './format.ts';
 import { path, t, type Locale } from './i18n.ts';
 import { TUNER_UI } from './tuner-ui.ts';
+import { presetChoices, type PresetChoice } from './tuner-presets.ts';
 
 export interface TunerFacts {
   name: LocalizedText;
@@ -27,6 +28,7 @@ export interface TunerPayload {
   muscles: Record<string, LocalizedText>;
   labels: { unknownMuscles: string; primary: string; secondary: string; unreviewed: string };
   discovery: ConfigurationDiscovery;
+  presets: PresetChoice[];
 }
 
 export function tunerData(data: SiteData, definition: CompositionDefinition, locale: Locale): TunerPayload {
@@ -64,7 +66,7 @@ export function tunerData(data: SiteData, definition: CompositionDefinition, loc
     })),
   };
   return {
-    definition, locale, exerciseName: exercise.name, facts, discovery,
+    definition, locale, exerciseName: exercise.name, facts, discovery, presets: presetChoices(definition, facts),
     categories: {
       equipment: translated('filter.equipment'), execution: translated('filter.execution'), range: translated('filter.range'),
       grip: translated('filter.grip'), resistance: translated('filter.resistance'), laterality: TUNER_UI.laterality, tempo: TUNER_UI.tempo,

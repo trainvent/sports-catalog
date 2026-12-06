@@ -1,6 +1,9 @@
 # Data structure review
 
-Current focus, agreed 2026-12-06: get the catalogue data structure right.
+The broader data-structure review is a draft. The user clarified on 2026-12-06
+that current priorities are preset fitting, exercise-scoped filters and an option
+to bypass filters without clearing them. Combined resistance devices are not a
+current priority.
 Exercise-by-exercise animation expansion is deferred in
 [GitHub #1](https://github.com/trainvent/sports-catalog/issues/1);
 handle-grip refinement is deferred in

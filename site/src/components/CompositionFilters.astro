@@ -1,0 +1,21 @@
+---
+import type { CompositionFilter } from '../../../lib/model/composition.ts';
+import { localized, type Locale } from '../lib/i18n.ts';
+import { TUNER_UI } from '../lib/tuner-ui.ts';
+interface Props { filters: CompositionFilter[]; locale: Locale; open: boolean }
+const { filters: custom, locale, open } = Astro.props;
+---
+      {custom.map((filter) => {
+        const label = localized(locale, filter.name)!;
+        return <details open={open} data-sidebar-composition={filter.id}>
+          <summary lang={label.lang}>{label.text}</summary>
+          <fieldset>
+            <legend class="visually-hidden" lang={label.lang}>{label.text}</legend>
+            <label lang="en"><input type="radio" name={filter.id} value="" checked /> {TUNER_UI.any.en}</label>
+            {filter.options.map((option) => {
+              const text = localized(locale, option.name)!;
+              return <label lang={text.lang}><input type="radio" name={filter.id} value={option.id} /> {text.text}</label>;
+            })}
+          </fieldset>
+        </details>;
+      })}

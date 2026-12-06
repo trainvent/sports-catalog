@@ -167,6 +167,27 @@ Legacy exercise pages filter their existing variant cards. The right-side body
 preview stays in place. Browser checks cover shared controls, filter intersection,
 URL and language persistence, catalogue transfer and mobile overflow.
 
+## Preset and filter fitting
+
+Exercise sidebars now show only the exercise's available facet values and custom
+filters. Groups that cannot narrow its configurations are omitted. The scope is
+derived from permitted compositions and source presets; legacy families use
+their existing variant facts. Saved catalogue values outside the exercise remain
+in the URL and are ignored here. Editing scoped controls preserves those values.
+
+Apply filters bypasses discovery for settings and presets, retaining actual
+settings, tempo and saved filters. Its off state is shareable through
+`apply-filters=off` and follows language/related-exercise navigation. Catalogue
+navigation retains filters without configuration settings or the bypass flag.
+
+Presets use a searchable dropdown with the current choice in its summary.
+Repeated names are qualified on every choice, so Floor, Suspension trainer,
+Bench and unspecified foot support are distinguishable. Identical selection and
+filter mappings are grouped only for display. Choosing an incomplete preset
+still leaves its unspecified fields unknown. Browser checks cover scoping,
+preserved hidden filters, bypass/reload, preset search and selection, keyboard
+handling, legacy pages and mobile overflow.
+
 ## Future animation
 
 Deferred on 2026-12-06: catalogue-wide animation/configuration coverage stays in

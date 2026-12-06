@@ -94,8 +94,7 @@ export function presetMatchesDiscovery(data: ConfigurationDiscovery, state: Disc
 }
 
 /** Search finite declared choices in memory; never create or persist variant records. */
-export function projectDiscoveryChoices(data: ConfigurationDiscovery, state: DiscoveryState): Map<string, Set<string>> {
-  const found = new Map<string, Set<string>>();
+function visitConfigurations(data: ConfigurationDiscovery, consume: (selections: Selections) => void) {
   const choices = data.definition.tuners.filter((tuner) => tuner.type === 'choice');
   const byId = new Map(choices.map((tuner) => [tuner.id, tuner]));
   const ordered: typeof choices = [];
@@ -113,13 +112,7 @@ export function projectDiscoveryChoices(data: ConfigurationDiscovery, state: Dis
   const walk = (index: number) => {
     const tuner = ordered[index];
     if (!tuner) {
-      if (configurationMatchesDiscovery(data, state, selected)) {
-        const result = resolveConfiguration(data.definition, selected);
-        for (const [id, value] of Object.entries(result.selections)) if (typeof value === 'string') {
-          if (!found.has(id)) found.set(id, new Set());
-          found.get(id)!.add(value);
-        }
-      }
+      consume(selected);
       return;
     }
     if ((tuner.when ?? []).some((condition) => !condition.values.includes(String(selected[condition.tunerId])))) {
@@ -131,5 +124,59 @@ export function projectDiscoveryChoices(data: ConfigurationDiscovery, state: Dis
     selected[tuner.id] = null;
   };
   walk(0);
+}
+
+export interface DiscoveryScope {
+  facets: DiscoveryFacets;
+  composition: Record<string, string[]>;
+}
+
+export function configurationDiscoveryScope(data: ConfigurationDiscovery): DiscoveryScope {
+  const facets: DiscoveryFacets = {};
+  const add = (values: DiscoveryFacets) => {
+    for (const key of DISCOVERY_GROUPS) facets[key] = [...new Set([...(facets[key] ?? []), ...(values[key] ?? [])])];
+  };
+  visitConfigurations(data, (input) => {
+    const result = resolveConfiguration(data.definition, input);
+    if (!result.permitted) return;
+    const exact = result.evidence[0];
+    add({ ...selectedFacets(data, result.selections), ...exact && data.evidence[presetDiscoveryKey(exact)]?.facets });
+  });
+  for (const preset of data.definition.presets) add({
+    ...selectedFacets(data, resolveConfiguration(data.definition, preset.selections).selections),
+    ...data.evidence[presetDiscoveryKey(preset)]?.facets,
+  });
+  return { facets, composition: Object.fromEntries((data.definition.filters ?? []).map((filter) => [filter.id, filter.options.map((option) => option.id)])) };
+}
+
+/** Apply only the part of catalogue discovery that exists in this exercise. */
+export function scopedDiscovery(state: DiscoveryState, scope: DiscoveryScope): DiscoveryState {
+  return {
+    q: state.q,
+    facets: Object.fromEntries(DISCOVERY_GROUPS.map((key) => [key, state.facets[key]?.filter((value) => scope.facets[key]?.includes(value)) ?? []])),
+    composition: Object.fromEntries(Object.entries(state.composition).map(([id, value]) => [id, value && scope.composition[id]?.includes(value) ? value : null])),
+  };
+}
+
+export const EXERCISE_FILTERS_PARAMETER = 'apply-filters';
+export const exerciseFiltersEnabled = (query: URLSearchParams) => query.get(EXERCISE_FILTERS_PARAMETER) !== 'off';
+export function writeExerciseFilters(query: URLSearchParams, enabled: boolean) {
+  const result = new URLSearchParams(query);
+  if (enabled) result.delete(EXERCISE_FILTERS_PARAMETER);
+  else result.set(EXERCISE_FILTERS_PARAMETER, 'off');
+  return result;
+}
+
+/** Search finite declared choices in memory; never create or persist variant records. */
+export function projectDiscoveryChoices(data: ConfigurationDiscovery, state: DiscoveryState): Map<string, Set<string>> {
+  const found = new Map<string, Set<string>>();
+  visitConfigurations(data, (selected) => {
+    if (!configurationMatchesDiscovery(data, state, selected)) return;
+    const result = resolveConfiguration(data.definition, selected);
+    for (const [id, value] of Object.entries(result.selections)) if (typeof value === 'string') {
+      if (!found.has(id)) found.set(id, new Set());
+      found.get(id)!.add(value);
+    }
+  });
   return found;
 }

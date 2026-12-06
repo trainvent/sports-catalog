@@ -1,10 +1,11 @@
-import { DISCOVERY_GROUPS, emptyDiscovery, writeDiscovery, type DiscoveryState } from '../../../lib/model/discovery.ts';
+import { DISCOVERY_GROUPS, emptyDiscovery, writeDiscovery, writeExerciseFilters, type DiscoveryScope, type DiscoveryState } from '../../../lib/model/discovery.ts';
 
-export function updateDiscoveryLinks(state: DiscoveryState) {
+export function updateDiscoveryLinks(state: DiscoveryState, applyFilters?: boolean) {
   for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-discovery-link], .brand, .site-header nav a')) {
     const url = new URL(link.href);
     if (!link.hasAttribute('data-discovery-link') && !/^\/(en|de)\/$/.test(url.pathname)) continue;
-    url.search = writeDiscovery(new URLSearchParams(), state).toString();
+    const query = writeDiscovery(new URLSearchParams(), state);
+    url.search = (applyFilters !== undefined && /^\/(en|de)\/exercises\//.test(url.pathname) ? writeExerciseFilters(query, applyFilters) : query).toString();
     link.href = url.href;
   }
   for (const link of document.querySelectorAll<HTMLAnchorElement>('.lang a')) {
@@ -17,12 +18,20 @@ export function updateDiscoveryLinks(state: DiscoveryState) {
 export function bindFilterSidebar(sidebar: HTMLElement, onChange: (state: DiscoveryState) => void) {
   const search = sidebar.querySelector<HTMLInputElement>('.search input')!;
   const longGroups = [...sidebar.querySelectorAll('details')].filter((details) => details.querySelector('fieldset.long'));
-  const customIds = [...sidebar.querySelectorAll<HTMLElement>('[data-sidebar-composition]')].map((group) => group.dataset.sidebarComposition!);
-  const read = (): DiscoveryState => ({
-    q: search.value.trim(),
-    facets: Object.fromEntries(DISCOVERY_GROUPS.map((key) => [key, [...sidebar.querySelectorAll<HTMLInputElement>(`input[type="checkbox"][name="${key}"]:checked`)].map((input) => input.value)])),
-    composition: Object.fromEntries(customIds.map((id) => [id, sidebar.querySelector<HTMLInputElement>(`input[type="radio"][name="${id}"]:checked`)?.value || null])),
-  });
+  const metadata = JSON.parse(sidebar.querySelector('[data-sidebar-data]')!.textContent!) as { customIds: string[]; scope?: DiscoveryScope };
+  const { customIds, scope } = metadata;
+  let saved = emptyDiscovery();
+  const read = (): DiscoveryState => {
+    const next = structuredClone(saved);
+    next.q = search.value.trim();
+    for (const key of DISCOVERY_GROUPS) {
+      const inputs = [...sidebar.querySelectorAll<HTMLInputElement>(`input[type="checkbox"][name="${key}"]`)];
+      const represented = new Set(inputs.map((input) => input.value));
+      next.facets[key] = [...(saved.facets[key] ?? []).filter((value) => !represented.has(value)), ...inputs.filter((input) => input.checked).map((input) => input.value)];
+    }
+    for (const id of customIds) if (sidebar.querySelector(`input[type="radio"][name="${id}"]`)) next.composition[id] = sidebar.querySelector<HTMLInputElement>(`input[type="radio"][name="${id}"]:checked`)?.value || null;
+    return next;
+  };
   const updateOptions = (details: Element) => {
     const fieldset = details.querySelector<HTMLElement>('fieldset.long')!;
     const term = details.querySelector<HTMLInputElement>('.option-search')!.value.trim().toLowerCase();
@@ -43,13 +52,14 @@ export function bindFilterSidebar(sidebar: HTMLElement, onChange: (state: Discov
     sidebar.querySelector<HTMLElement>('[data-sidebar-clear]')!.hidden = !selected.q && !Object.values(selected.facets).some((values) => values?.length) && !Object.values(selected.composition).some(Boolean);
   };
   const set = (state: DiscoveryState) => {
+    saved = structuredClone(state);
     search.value = state.q;
     for (const input of sidebar.querySelectorAll<HTMLInputElement>('input[type="checkbox"]')) input.checked = (state.facets[input.name as keyof typeof state.facets] ?? []).includes(input.value);
     for (const input of sidebar.querySelectorAll<HTMLInputElement>('input[type="radio"]')) input.checked = input.value === (state.composition[input.name] ?? '');
     for (const details of sidebar.querySelectorAll<HTMLDetailsElement>('details')) if (details.querySelector('input:checked:not([value=""])')) details.open = true;
     refresh();
   };
-  const change = () => { refresh(); onChange(read()); };
+  const change = () => { saved = read(); refresh(); onChange(read()); };
   for (const details of longGroups) {
     details.querySelector('.option-search')!.addEventListener('input', () => updateOptions(details));
     details.querySelector('.show-all')!.addEventListener('click', () => {
@@ -75,5 +85,5 @@ export function bindFilterSidebar(sidebar: HTMLElement, onChange: (state: Discov
     toggle.setAttribute('aria-expanded', String(collapsed));
   });
   sidebar.querySelector('[data-sidebar-clear]')!.addEventListener('click', () => { set(emptyDiscovery()); onChange(read()); });
-  return { set, read, customIds };
+  return { set, read, customIds, scope };
 }
