@@ -1,0 +1,53 @@
+---
+import Base from '../../layouts/Base.astro';
+import MapPrototypeSwitcher from '../../components/MapPrototypeSwitcher.astro';
+import { siteData } from '../../lib/catalog.ts';
+import { localePaths, type Locale } from '../../lib/i18n.ts';
+import { mapPrototype, MAP_PROTOTYPE_UI as ui } from '../../lib/map-prototype.ts';
+import '../../styles/map-prototype.css';
+
+// Compare a global graph, category bands and a local graph before choosing a production layout.
+export const getStaticPaths = () => import.meta.env.DEV || process.env.SPORTS_MAP_PROTOTYPE === '1' ? localePaths() : [];
+const locale = Astro.params.lang as Locale;
+const graph = mapPrototype(await siteData(), locale);
+---
+<Base locale={locale} title={ui.title} noindex>
+  <section class="map-prototype" data-map-prototype data-layout="A" lang="en">
+    <script type="application/json" data-map-data set:html={JSON.stringify(graph).replaceAll('<', '\u003c')} />
+    <header class="map-heading">
+      <div><p class="map-eyebrow">{ui.sketch}</p><h1>{ui.title}</h1></div>
+      <label class="map-search"><span class="visually-hidden">{ui.search}</span><input type="search" data-map-search placeholder={ui.search} autocomplete="off" /></label>
+    </header>
+    <div class="map-workspace">
+      <aside class="map-directory" aria-label="Movements"><div data-map-directory></div></aside>
+      <div class="map-canvas" data-map-canvas>
+        <div class="map-categories" role="group" aria-label="Categories">
+          {[ui.all, 'Calisthenics', 'Yoga'].map((category) => <button type="button" data-map-category={category} aria-pressed={String(category === ui.all)}><span class="map-category-dot" data-category={category}></span>{category}</button>)}
+        </div>
+        <svg data-map-svg viewBox="0 0 1000 680" aria-label="Connected movements"><g data-map-transform><g data-map-bands></g><g data-map-edges></g><g data-map-nodes></g></g></svg>
+        <p class="map-empty" data-map-empty hidden>{ui.empty}</p>
+        <p class="map-connect-prompt" data-map-connect-prompt hidden role="status"></p>
+        <output class="map-status" data-map-status></output>
+        <div class="map-zoom" role="group" aria-label="Map view">
+          <button type="button" data-map-zoom="out" aria-label={ui.zoomOut}>−</button>
+          <button type="button" data-map-zoom="reset">{ui.reset}</button>
+          <button type="button" data-map-zoom="in" aria-label={ui.zoomIn}>+</button>
+        </div>
+      </div>
+      <aside class="map-inspector" data-map-inspector aria-label="Selected movement" aria-live="polite">
+        <div class="map-selection-type" data-map-kind></div>
+        <h2 data-map-name></h2>
+        <span class="map-category-badge" data-map-selected-category></span>
+        <p class="map-description" data-map-description></p>
+        <a class="button" data-map-open>{ui.open}</a>
+        <div class="map-connections-head"><h3>{ui.connections}</h3><button type="button" class="link-button" data-map-connect>{ui.connect}</button></div>
+        <ul class="map-connection-list" data-map-connections></ul>
+      </aside>
+    </div>
+    <MapPrototypeSwitcher />
+  </section>
+</Base>
+<script>
+  import { initMapPrototype } from '../../scripts/map-prototype.ts';
+  initMapPrototype();
+</script>
