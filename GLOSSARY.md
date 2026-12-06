@@ -28,6 +28,12 @@ The sequence has its own identity, and its phases need not be complete repetitio
 of other exercises.
 _Avoid_: A workout circuit, an equipment variant, counting each phase as a separate repetition.
 
+**Position**:
+A defined body arrangement, such as Tabletop or Downward-facing dog, that may be
+held or approached during a movement. It does not by itself prescribe a counted
+exercise or a transition to another position.
+_Avoid_: An exercise variant, a training progression, an entire movement sequence.
+
 **Equipment**:
 The apparatus used to perform a movement, such as gymnastic rings or a straight bar.
 _Avoid_: Tool, exercise.

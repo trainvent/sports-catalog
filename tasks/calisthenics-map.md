@@ -46,6 +46,8 @@ Next: revise the [native relationship proposal](proposals/movement-relationships
 around the accepted [FIG classification reference](../docs/adr/0004-fig-gymnastic-classification.md)
 before persisting relationships. Push-up elements use Floor Elements → Dynamic
 Strength → Push-Up; the proposed custom push-up family is withdrawn.
+The first five Yoga positions are approved in scope; see the
+[position-only storage proposal](basic-yoga-positions.md) before implementation.
 Keep the full sketches as design evidence when replacing them with a production
 page. User instructions require commits directly to main. The selected map is now
 accessible from Exercises, while connection editing still affects only the

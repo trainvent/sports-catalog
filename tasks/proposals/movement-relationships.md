@@ -6,6 +6,10 @@ and map integration must follow the
 [FIG decision](../../docs/adr/0004-fig-gymnastic-classification.md) and still need
 a concrete proposal.
 
+The user approved five basic Yoga positions as the first graph batch. Their
+[concrete position-only format proposal](../basic-yoga-positions.md) is separated
+from the remaining classification, phase and relation changes below.
+
 ## Purpose
 
 Keep exercise identity, FIG classification and sport/category membership
