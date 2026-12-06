@@ -132,21 +132,44 @@ export interface DiscoveryScope {
 }
 
 export function configurationDiscoveryScope(data: ConfigurationDiscovery): DiscoveryScope {
-  const facets: DiscoveryFacets = {};
-  const add = (values: DiscoveryFacets) => {
-    for (const key of DISCOVERY_GROUPS) facets[key] = [...new Set([...(facets[key] ?? []), ...(values[key] ?? [])])];
+  return projectDiscoveryScope(data, emptyDiscovery());
+}
+
+/** Each filter offers alternatives compatible with all the other filter groups. */
+export function projectDiscoveryScope(data: ConfigurationDiscovery, state: DiscoveryState): DiscoveryScope {
+  const facets: DiscoveryFacets = Object.fromEntries(DISCOVERY_GROUPS.map((key) => [key, []]));
+  const filters = data.definition.filters ?? [];
+  const composition: DiscoveryScope['composition'] = Object.fromEntries(filters.map((filter) => [filter.id, []]));
+  const terms = searchTokens(state.q);
+  const add = (selections: Selections, values: DiscoveryFacets, evidence: DiscoveryEvidence | undefined, preset?: CompositionPreset) => {
+    if (!matchesSearch(prepareSearch(`${configuredText(data, selections)} ${evidence?.text ?? ''}`), terms)) return;
+    const failedFacets = DISCOVERY_GROUPS.filter((key) => !facetsMatch(values, { [key]: state.facets[key] }));
+    const matchesFilter = (id: string, value: string) => preset
+      ? presetMatchesFilters(data.definition, { [id]: value }, preset)
+      : matchesCompositionFilters(data.definition, { [id]: value }, selections);
+    const failedFilters = filters.filter((filter) => state.composition[filter.id] && !matchesFilter(filter.id, state.composition[filter.id]!));
+    if (!failedFilters.length) for (const key of DISCOVERY_GROUPS) {
+      if (failedFacets.some((failed) => failed !== key)) continue;
+      facets[key] = [...new Set([...facets[key]!, ...(values[key] ?? [])])];
+    }
+    if (!failedFacets.length) for (const filter of filters) {
+      if (failedFilters.some((failed) => failed.id !== filter.id)) continue;
+      for (const option of filter.options) if (!composition[filter.id]!.includes(option.id) && matchesFilter(filter.id, option.id)) composition[filter.id]!.push(option.id);
+    }
   };
   visitConfigurations(data, (input) => {
     const result = resolveConfiguration(data.definition, input);
     if (!result.permitted) return;
     const exact = result.evidence[0];
-    add({ ...selectedFacets(data, result.selections), ...exact && data.evidence[presetDiscoveryKey(exact)]?.facets });
+    const evidence = exact ? data.evidence[presetDiscoveryKey(exact)] : undefined;
+    add(result.selections, { ...selectedFacets(data, result.selections), ...evidence?.facets }, evidence);
   });
-  for (const preset of data.definition.presets) add({
-    ...selectedFacets(data, resolveConfiguration(data.definition, preset.selections).selections),
-    ...data.evidence[presetDiscoveryKey(preset)]?.facets,
-  });
-  return { facets, composition: Object.fromEntries((data.definition.filters ?? []).map((filter) => [filter.id, filter.options.map((option) => option.id)])) };
+  for (const preset of data.definition.presets) {
+    const selections = resolveConfiguration(data.definition, preset.selections).selections;
+    const evidence = data.evidence[presetDiscoveryKey(preset)];
+    add(selections, { ...selectedFacets(data, selections), ...evidence?.facets }, evidence, preset);
+  }
+  return { facets, composition };
 }
 
 /** Apply only the part of catalogue discovery that exists in this exercise. */

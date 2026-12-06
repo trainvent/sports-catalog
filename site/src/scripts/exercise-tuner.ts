@@ -1,5 +1,5 @@
 import { configurationQuery, optionAvailable, presetSelections, readSelections, resolveConfiguration, type Selections } from '../../../lib/model/composition.ts';
-import { configurationMatchesDiscovery, emptyDiscovery, exerciseFiltersEnabled, presetMatchesDiscovery, projectDiscoveryChoices, readDiscovery, scopedDiscovery, writeDiscovery, writeExerciseFilters } from '../../../lib/model/discovery.ts';
+import { configurationMatchesDiscovery, emptyDiscovery, exerciseFiltersEnabled, presetMatchesDiscovery, projectDiscoveryChoices, projectDiscoveryScope, readDiscovery, scopedDiscovery, writeDiscovery, writeExerciseFilters } from '../../../lib/model/discovery.ts';
 import { bindFilterSidebar, updateDiscoveryLinks } from './filter-sidebar.ts';
 import type { LocalizedText } from '../../../lib/model/types.ts';
 import type { TunerPayload } from '../lib/tuner-data.ts';
@@ -7,6 +7,7 @@ import { TUNER_UI } from '../lib/tuner-ui.ts';
 import { nameMode } from './names.ts';
 import { presetLabel } from '../lib/tuner-presets.ts';
 import { matchesSearch, prepareSearch, searchTokens } from '../../../lib/search.ts';
+import { hasTunerChoice, visibleTunerOptions } from '../lib/tuner-controls.ts';
 
 export function initExerciseTuners() {
   for (const root of document.querySelectorAll<HTMLElement>('[data-exercise-tuner]')) init(root);
@@ -41,6 +42,7 @@ function init(root: HTMLElement) {
     const nextKey = JSON.stringify(effective);
     if (projectionKey !== nextKey) {
       projection = projectDiscoveryChoices(payload.discovery, effective);
+      control.setAvailable(projectDiscoveryScope(payload.discovery, effective));
       projectionKey = nextKey;
     }
     const active = new Set(configuration.activeTuners.map((tuner) => tuner.id));
@@ -52,12 +54,13 @@ function init(root: HTMLElement) {
         if (document.activeElement !== input) input.value = selected[tuner.id] === null ? '' : String(selected[tuner.id]);
         input.setAttribute('aria-invalid', String(configuration.problems.some((problem) => problem.tunerId === tuner.id)));
       } else {
+        const options = visibleTunerOptions(tuner, configuration.selections, projection);
+        fieldset.hidden ||= !hasTunerChoice(tuner, configuration.selections, options);
         for (const button of fieldset.querySelectorAll<HTMLButtonElement>('[data-option]')) {
           const option = tuner.options.find((option) => option.id === button.dataset.option)!;
           const available = optionAvailable(option, configuration.selections);
-          const matchesFilter = projection.get(tuner.id)?.has(option.id) ?? false;
-          button.hidden = (!available || !matchesFilter) && configuration.selections[tuner.id] !== option.id;
-          button.disabled = !available;
+          button.hidden = !options.some((visible) => visible.id === option.id);
+          button.disabled = button.hidden;
           button.setAttribute('aria-pressed', String(configuration.selections[tuner.id] === option.id));
           button.title = !available && option.explanation ? local(option.explanation).text : '';
         }

@@ -60,6 +60,16 @@ export function bindFilterSidebar(sidebar: HTMLElement, onChange: (state: Discov
     refresh();
   };
   const change = () => { saved = read(); refresh(); onChange(read()); };
+  const setAvailable = (available: DiscoveryScope) => {
+    for (const input of sidebar.querySelectorAll<HTMLInputElement>('input[type="checkbox"], input[type="radio"]')) {
+      const values = input.type === 'checkbox' ? available.facets[input.name as keyof typeof available.facets] : available.composition[input.name];
+      input.closest('label')!.hidden = input.value !== '' && !values?.includes(input.value);
+    }
+    for (const details of sidebar.querySelectorAll<HTMLDetailsElement>('details')) {
+      const inputs = [...details.querySelectorAll<HTMLInputElement>('input[type="checkbox"], input[type="radio"]')];
+      details.hidden = inputs.length > 0 && !inputs.some((input) => input.value !== '' && !input.closest('label')!.hidden);
+    }
+  };
   for (const details of longGroups) {
     details.querySelector('.option-search')!.addEventListener('input', () => updateOptions(details));
     details.querySelector('.show-all')!.addEventListener('click', () => {
@@ -85,5 +95,5 @@ export function bindFilterSidebar(sidebar: HTMLElement, onChange: (state: Discov
     toggle.setAttribute('aria-expanded', String(collapsed));
   });
   sidebar.querySelector('[data-sidebar-clear]')!.addEventListener('click', () => { set(emptyDiscovery()); onChange(read()); });
-  return { set, read, customIds, scope };
+  return { set, read, setAvailable, customIds, scope };
 }

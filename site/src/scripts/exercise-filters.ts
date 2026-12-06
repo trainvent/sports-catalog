@@ -22,6 +22,12 @@ export function initLegacyExerciseFilters() {
     let visible = 0;
     const effective = applyFilters ? scopedDiscovery(state, control.scope!) : emptyDiscovery();
     const terms = searchTokens(effective.q);
+    control.setAvailable({
+      facets: Object.fromEntries(DISCOVERY_GROUPS.map((key) => [key, [...new Set(cards.filter((card) =>
+        facetsMatch(card.facets, { ...effective.facets, [key]: [] }) && matchesSearch(card.text, terms),
+      ).flatMap((card) => card.facets[key] ?? []))]])),
+      composition: {},
+    });
     for (const card of cards) {
       const show = facetsMatch(card.facets, effective.facets) && matchesSearch(card.text, terms) && !Object.values(effective.composition).some(Boolean);
       card.element.hidden = !show;

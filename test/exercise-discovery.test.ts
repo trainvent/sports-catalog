@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { emptyDiscovery, exerciseFiltersEnabled, scopedDiscovery, writeExerciseFilters } from '../lib/model/discovery.ts';
+import { emptyDiscovery, exerciseFiltersEnabled, projectDiscoveryScope, scopedDiscovery, writeExerciseFilters } from '../lib/model/discovery.ts';
 import { defaultSelections, resolveConfiguration } from '../lib/model/composition.ts';
 import { siteData } from '../site/src/lib/catalog.ts';
 import { exerciseDiscoveryScope } from '../site/src/lib/exercise-discovery.ts';
@@ -9,6 +9,28 @@ import { tunerData } from '../site/src/lib/tuner-data.ts';
 const data = await siteData();
 const definition = data.catalog.compositions.find((definition) => definition.id === 'push-up')!;
 const payload = tunerData(data, definition, 'en');
+
+it('hides sidebar facts unavailable under other filters while retaining alternatives in the same group', () => {
+  const state = emptyDiscovery();
+  state.facets.equipment = ['weight-plate'];
+  const scope = projectDiscoveryScope(payload.discovery, state);
+  expect(scope.facets.level).toEqual(['unknown']);
+  expect(scope.facets.muscle).toEqual([]);
+  expect(scope.facets.resistance).toEqual(['weight-plate:resisting']);
+  expect(scope.facets.equipment).toContain('weighted-vest');
+  expect(state.facets.equipment).toEqual(['weight-plate']);
+});
+
+it('projects custom sidebar options under combined equipment and body-angle filters', () => {
+  const state = emptyDiscovery();
+  state.facets.equipment = ['none'];
+  state.composition['body-angle'] = 'level';
+  const scope = projectDiscoveryScope(payload.discovery, state);
+  expect(scope.composition['body-angle']).toEqual(['level']);
+  expect(scope.facets.equipment).toContain('push-up-handles');
+  expect(scope.facets.equipment).not.toContain('weight-bench');
+  expect(scope.facets.equipment).toContain('none');
+});
 
 it('derives exercise discovery from its configurations and facts', () => {
   const scope = exerciseDiscoveryScope(data, 'push-up');
