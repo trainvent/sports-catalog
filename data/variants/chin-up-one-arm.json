@@ -1,11 +1,11 @@
 {
   "$schema": "../../schemas/variant.schema.json",
   "id": "chin-up-one-arm",
-  "exerciseId": "chin-up",
+  "exerciseId": "pull-up",
   "status": "active",
   "reviewStatus": "unreviewed",
   "name": {
-    "en": "One-arm chin-up"
+    "en": "Towel-assisted chin-up"
   },
   "execution": "unknown",
   "range": "unknown",
@@ -17,7 +17,7 @@
   "loadConvention": "added",
   "level": "expert",
   "description": {
-    "en": "A chin-up pulled by one arm; the other hand may hold a towel hung from the bar for help."
+    "en": "A chin-up with one hand on the bar and the other pulling on a towel for assistance."
   },
   "primaryMuscles": [
     "lats"
@@ -40,7 +40,7 @@
   },
   "setups": [
     {
-      "setupId": "straight-bar",
+      "setupId": "straight-bar-towel-assisted",
       "reviewStatus": "unreviewed"
     }
   ],
@@ -51,5 +51,6 @@
       "relation": "exact",
       "note": "Drafted 2026-12-04 from the source record; awaiting the user's review. Muscles aligned with the pull-up: the source lists middle back as primary."
     }
-  ]
+  ],
+  "balance": null
 }

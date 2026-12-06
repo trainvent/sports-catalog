@@ -1,0 +1,183 @@
+{
+  "$schema": "../../schemas/composition.schema.json",
+  "id": "handstand-push-up",
+  "reviewStatus": "unreviewed",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Handstand_Push-Ups",
+      "relation": "exact"
+    },
+    {
+      "source": "sports",
+      "sourceId": "Handstand_Push-Ups",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "templates/exercise-references.json",
+      "note": "Approved: back-to-wall, head-to-floor repetitions (Full-ROM wall HSPU)."
+    },
+    {
+      "source": "sports",
+      "sourceId": "local:deeper_wall_hspu",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "templates/exercise-references.json",
+      "note": "Floor or raised handles not confirmed."
+    }
+  ],
+  "tuners": [
+    {
+      "id": "hand-support",
+      "category": "equipment",
+      "name": {
+        "en": "Hand support"
+      },
+      "type": "choice",
+      "default": "floor",
+      "options": [
+        {
+          "id": "floor",
+          "name": {
+            "en": "Floor"
+          },
+          "equipmentIds": []
+        },
+        {
+          "id": "blocks",
+          "name": {
+            "en": "Raised blocks"
+          },
+          "equipmentIds": [
+            "hand-support-blocks"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wall-orientation",
+      "category": "equipment",
+      "name": {
+        "en": "Wall support"
+      },
+      "type": "choice",
+      "default": "back-to-wall",
+      "options": [
+        {
+          "id": "back-to-wall",
+          "name": {
+            "en": "Back to wall"
+          },
+          "equipmentIds": [
+            "wall"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "range",
+      "category": "range",
+      "name": {
+        "en": "Depth"
+      },
+      "type": "choice",
+      "default": "head-to-floor",
+      "options": [
+        {
+          "id": "head-to-floor",
+          "name": {
+            "en": "Head to floor"
+          },
+          "requires": [
+            {
+              "tunerId": "hand-support",
+              "values": [
+                "floor"
+              ]
+            }
+          ],
+          "facets": {
+            "range": [
+              "handstand-push-up-head-to-floor"
+            ]
+          }
+        },
+        {
+          "id": "below-hands",
+          "name": {
+            "en": "Head below hands"
+          },
+          "requires": [
+            {
+              "tunerId": "hand-support",
+              "values": [
+                "blocks"
+              ]
+            }
+          ],
+          "facets": {
+            "range": [
+              "handstand-push-up-deeper"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "laterality",
+      "category": "laterality",
+      "name": {
+        "en": "Arm use"
+      },
+      "type": "choice",
+      "default": "bilateral",
+      "options": [
+        {
+          "id": "bilateral",
+          "name": {
+            "en": "Bilateral"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tempo-concentric",
+      "category": "tempo",
+      "name": {
+        "en": "Concentric"
+      },
+      "type": "seconds",
+      "default": null
+    },
+    {
+      "id": "tempo-eccentric",
+      "category": "tempo",
+      "name": {
+        "en": "Eccentric"
+      },
+      "type": "seconds",
+      "default": null
+    }
+  ],
+  "presets": [
+    {
+      "variantId": "handstand-push-up-wall",
+      "setupId": "wall",
+      "selections": {
+        "hand-support": "floor",
+        "wall-orientation": "back-to-wall",
+        "range": "head-to-floor",
+        "laterality": "bilateral"
+      }
+    },
+    {
+      "variantId": "handstand-push-up-wall-deeper",
+      "setupId": "wall-hand-support-blocks",
+      "selections": {
+        "hand-support": "blocks",
+        "wall-orientation": "back-to-wall",
+        "range": "below-hands",
+        "laterality": "bilateral"
+      }
+    }
+  ]
+}

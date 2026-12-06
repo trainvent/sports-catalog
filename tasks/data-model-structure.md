@@ -1,5 +1,13 @@
 # Data structure review
 
+## Pull-up identity update — 2026-12-06
+
+The user's latest decision supersedes the earlier separate Chin-up identity:
+Chin-up is an underhand Pull-up variation, alongside overhand, neutral and mixed
+grips. Retain its old exercise ID as deprecated, keep both named variants under
+Pull-up, and preserve their explicit unknown balance. See the
+[decision](../docs/adr/0005-pull-up-grip-variants.md).
+
 ## FIG classification reference — 2026-12-06
 
 After reviewing existing systems, the user chose FIG as the reference for
@@ -57,9 +65,10 @@ Keep the existing preview as a limited consumer of catalogue configurations.
   equipment, setup profile, source references and planning assumptions.
 - `lib/model/composition.ts`: exercise-owned tuners, applicability/dependencies,
   actual selections, preset mappings, filter scopes and exact evidence matching.
-- Composition definitions currently cover push-up and muscle-up. Their presets
-  reference legacy variant/setup pairs for names, instructions and factual data.
-  Other families still use variants directly.
+- Composition definitions now cover all 17 active Calisthenics and Streetlifting
+  exercises. Their presets reference legacy variant/setup pairs for names,
+  instructions and factual data, with unclassified settings left partial.
+  Other categories still use variants directly.
 - Discovery and animation consume these records. Filter state is already separate
   from configuration identity; animation support is not catalogue validity.
 

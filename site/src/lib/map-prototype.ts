@@ -41,7 +41,6 @@ export function mapPrototype(data: SiteData, locale: Locale): MapPrototype {
   const edges: MapEdge[] = [
     { from: 'mike-tyson-push-up', to: 'push-up', label: 'Includes a phase of' },
     { from: 'mike-tyson-push-up', to: 'position:downward-dog', label: 'Moves toward' },
-    { from: 'chin-up', to: 'pull-up', label: 'Related movement' },
     { from: 'fedb-bench-dips', to: 'dip', label: 'Related movement' },
     { from: 'scapular-pull-up', to: 'pull-up', label: 'Related movement' },
     { from: 'muscle-up-transition', to: 'muscle-up', label: 'Related movement' },

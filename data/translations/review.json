@@ -1854,6 +1854,62 @@
       "approval": "User confirmed the handoff decisions and German translations in chat, 2026-12-05.",
       "uiDictionarySha256": "f43b2a82b413c9b68e954f6055533053ddf317c1cb026c5c2b95146dad7271bc",
       "entries": []
+    },
+    {
+      "id": "calisthenics-configurations-2026-12-06",
+      "kind": "entries",
+      "status": "pending",
+      "requestedOn": "2026-12-06",
+      "entries": [
+        {
+          "target": "equipment:towel",
+          "field": "name",
+          "en": "Towel",
+          "de": ""
+        },
+        {
+          "target": "equipment:towel",
+          "field": "description",
+          "en": "A towel used as a handhold for assistance.",
+          "de": ""
+        },
+        {
+          "target": "equipment:neutral-grip-handles",
+          "field": "name",
+          "en": "Neutral-grip handles",
+          "de": ""
+        },
+        {
+          "target": "equipment:neutral-grip-handles",
+          "field": "description",
+          "en": "Parallel handholds or a V-bar attachment for a pull-up bar.",
+          "de": ""
+        },
+        {
+          "target": "equipment:hand-support-blocks",
+          "field": "name",
+          "en": "Hand-support blocks",
+          "de": ""
+        },
+        {
+          "target": "equipment:hand-support-blocks",
+          "field": "description",
+          "en": "Stable raised supports allowing the head to lower below hand level.",
+          "de": ""
+        },
+        {
+          "target": "variant:chin-up-one-arm",
+          "field": "name",
+          "en": "Towel-assisted chin-up",
+          "de": ""
+        },
+        {
+          "target": "variant:chin-up-one-arm",
+          "field": "description",
+          "en": "A chin-up with one hand on the bar and the other pulling on a towel for assistance.",
+          "de": ""
+        }
+      ]
     }
   ]
 }

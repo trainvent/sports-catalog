@@ -1,0 +1,113 @@
+{
+  "$schema": "../../schemas/composition.schema.json",
+  "id": "wall-handstand",
+  "reviewStatus": "unreviewed",
+  "sources": [
+    {
+      "source": "sports",
+      "sourceId": "local:wall_handstand",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "templates/exercise-references.json"
+    },
+    {
+      "source": "sports",
+      "sourceId": "local:chest_to_wall_handstand",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "templates/exercise-references.json",
+      "note": "Grouped per user decision 2026-12-03."
+    }
+  ],
+  "tuners": [
+    {
+      "id": "surface",
+      "category": "equipment",
+      "name": {
+        "en": "Surface"
+      },
+      "type": "choice",
+      "default": "floor",
+      "options": [
+        {
+          "id": "floor",
+          "name": {
+            "en": "Floor"
+          },
+          "equipmentIds": []
+        }
+      ]
+    },
+    {
+      "id": "wall-orientation",
+      "category": "equipment",
+      "name": {
+        "en": "Wall support"
+      },
+      "type": "choice",
+      "default": "back-to-wall",
+      "options": [
+        {
+          "id": "back-to-wall",
+          "name": {
+            "en": "Back to wall"
+          },
+          "equipmentIds": [
+            "wall"
+          ]
+        },
+        {
+          "id": "chest-to-wall",
+          "name": {
+            "en": "Chest to wall"
+          },
+          "equipmentIds": [
+            "wall"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arm-position",
+      "category": "execution",
+      "name": {
+        "en": "Arms"
+      },
+      "type": "choice",
+      "default": "straight",
+      "options": [
+        {
+          "id": "straight",
+          "name": {
+            "en": "Straight arms"
+          },
+          "facets": {
+            "execution": [
+              "composition:wall-handstand/arm-position/straight"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "variantId": "wall-handstand",
+      "setupId": "wall",
+      "selections": {
+        "surface": "floor",
+        "wall-orientation": "back-to-wall",
+        "arm-position": "straight"
+      }
+    },
+    {
+      "variantId": "wall-handstand-chest-to-wall",
+      "setupId": "wall",
+      "selections": {
+        "surface": "floor",
+        "wall-orientation": "chest-to-wall",
+        "arm-position": "straight"
+      }
+    }
+  ]
+}

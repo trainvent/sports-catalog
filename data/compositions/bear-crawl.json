@@ -1,0 +1,101 @@
+{
+  "$schema": "../../schemas/composition.schema.json",
+  "id": "bear-crawl",
+  "reviewStatus": "unreviewed",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Bear_Crawl_Sled_Drags",
+      "relation": "related",
+      "note": "Adds a sled."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Spider_Crawl",
+      "relation": "related",
+      "note": "Bent-arm knee-to-elbow movement."
+    },
+    {
+      "source": "sports",
+      "sourceId": "local:bear_crawl",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "templates/exercise-references.json"
+    }
+  ],
+  "tuners": [
+    {
+      "id": "surface",
+      "category": "equipment",
+      "name": {
+        "en": "Surface"
+      },
+      "type": "choice",
+      "default": "floor",
+      "options": [
+        {
+          "id": "floor",
+          "name": {
+            "en": "Floor"
+          },
+          "equipmentIds": []
+        }
+      ]
+    },
+    {
+      "id": "direction",
+      "category": "execution",
+      "name": {
+        "en": "Direction"
+      },
+      "type": "choice",
+      "default": "forward",
+      "options": [
+        {
+          "id": "forward",
+          "name": {
+            "en": "Forward"
+          },
+          "facets": {
+            "execution": [
+              "composition:bear-crawl/direction/forward"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "coordination",
+      "category": "execution",
+      "name": {
+        "en": "Steps"
+      },
+      "type": "choice",
+      "default": "opposite-limbs",
+      "options": [
+        {
+          "id": "opposite-limbs",
+          "name": {
+            "en": "Opposite hand and foot"
+          },
+          "facets": {
+            "execution": [
+              "composition:bear-crawl/coordination/opposite-limbs"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "variantId": "bear-crawl",
+      "setupId": "no-equipment",
+      "selections": {
+        "surface": "floor",
+        "direction": "forward",
+        "coordination": "opposite-limbs"
+      }
+    }
+  ]
+}

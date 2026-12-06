@@ -32,8 +32,8 @@
   },
   "setups": [
     {
-      "setupId": "no-equipment",
-      "reviewStatus": "reviewed"
+      "setupId": "hand-support-blocks",
+      "reviewStatus": "unreviewed"
     }
   ],
   "sources": [

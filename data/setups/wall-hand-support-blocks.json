@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "wall-hand-support-blocks",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "equipment": [
+    "wall",
+    "hand-support-blocks"
+  ],
+  "resistance": {
+    "device": null,
+    "effect": "none"
+  },
+  "sources": [
+    {
+      "source": "sports",
+      "sourceId": "local:deeper_wall_hspu",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "templates/exercise-references.json",
+      "note": "Floor or raised handles not confirmed."
+    }
+  ]
+}

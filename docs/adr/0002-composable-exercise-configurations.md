@@ -10,8 +10,10 @@ Definitions and the shared resolver are available offline alongside the existing
 records. Missing classifications remain missing, new combinations retain unknown
 metadata, and source facts are never borrowed from a neighbouring preset.
 Published IDs and snapshots retain their existing meanings. The initial
-definitions cover muscle-up and push-up; other families need source-based
-classification before enabling composition.
+definitions covered muscle-up and push-up; the same model now covers the 17
+active Calisthenics and Streetlifting exercises. Partial source classifications
+remain partial presets; other categories need source-based classification before
+enabling composition.
 
 Body angle is separate filter context: it narrows compatible support arrangements
 and presets without changing the configured exercise or its identity. Equipment

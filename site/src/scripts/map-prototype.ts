@@ -52,7 +52,7 @@ export function initMapPrototype() {
     const result = new Map<string, Point>();
     const groups = [
       { ids: ['push-up', 'mike-tyson-push-up', 'pike-push-up'], x: 245, y: 260, rx: 135, ry: 120 },
-      { ids: ['pull-up', 'chin-up', 'scapular-pull-up', 'inverted-row'], x: 505, y: 475, rx: 135, ry: 100 },
+      { ids: ['pull-up', 'scapular-pull-up', 'inverted-row'], x: 505, y: 475, rx: 135, ry: 100 },
       { ids: ['handstand-push-up', 'wall-handstand', 'handstand-walk', 'inverted-ring-pike'], x: 520, y: 190, rx: 125, ry: 85 },
       { ids: ['muscle-up', 'muscle-up-transition', 'dip'], x: 175, y: 515, rx: 100, ry: 65 },
       { ids: ['pistol-squat', 'bear-crawl'], x: 380, y: 95, rx: 75, ry: 20 },

@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/exercise.schema.json",
   "id": "chin-up",
-  "status": "active",
+  "status": "deprecated",
   "reviewStatus": "unreviewed",
   "familyStatus": "resolved",
   "name": {
@@ -25,5 +25,8 @@
       "path": "3.7",
       "note": "Streetlifting category membership. Event grouping does not merge exercise identities or certify every configuration as competition legal."
     }
+  ],
+  "replacedBy": [
+    "pull-up"
   ]
 }

@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/variant.schema.json",
   "id": "chin-up",
-  "exerciseId": "chin-up",
+  "exerciseId": "pull-up",
   "status": "active",
   "reviewStatus": "unreviewed",
   "name": {
@@ -67,5 +67,6 @@
       "relation": "exact",
       "note": "Drafted 2026-12-04 from the source record; awaiting the user's review."
     }
-  ]
+  ],
+  "balance": null
 }

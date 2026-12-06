@@ -1,8 +1,10 @@
 # Composable exercise tuners
 
-Work in progress, 2026-12-05. The production resolver, export and interface now
-cover muscle-up and push-up. The remaining families still need classified
-composition definitions.
+Updated 2026-12-06. The production resolver, export and interface now cover all
+17 active Calisthenics and Streetlifting exercises, including Chin-up as a
+Pull-up grip variation. See the [category rollout](archive/calisthenics-configurations.md)
+for source gaps, corrections and verification. The original Push-up/Muscle-up
+implementation and design history follow below.
 
 ## Confirmed direction
 

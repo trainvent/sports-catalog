@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "neutral-grip-handles",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Neutral-grip handles"
+  },
+  "description": {
+    "en": "Parallel handholds or a V-bar attachment for a pull-up bar."
+  },
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "V-Bar_Pullup",
+      "relation": "exact",
+      "note": "Drafted 2026-12-04 from the source record; awaiting the user's review."
+    }
+  ]
+}

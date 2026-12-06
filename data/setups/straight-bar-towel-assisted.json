@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "straight-bar-towel-assisted",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "equipment": [
+    "straight-bar",
+    "towel"
+  ],
+  "resistance": {
+    "device": "towel",
+    "effect": "assisting"
+  },
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "One_Arm_Chin-Up",
+      "relation": "exact",
+      "note": "Drafted 2026-12-04 from the source record; awaiting the user's review. Muscles aligned with the pull-up: the source lists middle back as primary."
+    }
+  ]
+}

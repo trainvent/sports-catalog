@@ -1,0 +1,212 @@
+{
+  "$schema": "../../schemas/composition.schema.json",
+  "id": "inverted-row",
+  "reviewStatus": "unreviewed",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Inverted_Row",
+      "relation": "exact"
+    },
+    {
+      "source": "sports",
+      "sourceId": "Inverted_Row",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "templates/exercise-references.json"
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Inverted_Row_with_Straps",
+      "relation": "exact",
+      "note": "Drafted 2026-12-04: the same variant on setup suspension-trainer; the setup pairing awaits the user's review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Suspended_Row",
+      "relation": "exact",
+      "note": "User-approved family plan 2026-12-04: the bar row on the suspension trainer."
+    }
+  ],
+  "tuners": [
+    {
+      "id": "equipment",
+      "category": "equipment",
+      "name": {
+        "en": "Hand support"
+      },
+      "type": "choice",
+      "default": "bar",
+      "options": [
+        {
+          "id": "bar",
+          "name": {
+            "en": "Straight bar"
+          },
+          "equipmentIds": [
+            "straight-bar"
+          ]
+        },
+        {
+          "id": "suspension",
+          "name": {
+            "en": "Suspension trainer"
+          },
+          "equipmentIds": [
+            "suspension-trainer"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "foot-support",
+      "category": "equipment",
+      "name": {
+        "en": "Foot support"
+      },
+      "type": "choice",
+      "default": "floor",
+      "options": [
+        {
+          "id": "floor",
+          "name": {
+            "en": "Floor"
+          },
+          "equipmentIds": []
+        }
+      ]
+    },
+    {
+      "id": "body-line",
+      "category": "execution",
+      "name": {
+        "en": "Body line"
+      },
+      "type": "choice",
+      "default": "straight",
+      "options": [
+        {
+          "id": "straight",
+          "name": {
+            "en": "Straight body"
+          },
+          "facets": {
+            "execution": [
+              "composition:inverted-row/body-line/straight"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "hand-spacing",
+      "category": "grip",
+      "name": {
+        "en": "Hand spacing"
+      },
+      "type": "choice",
+      "default": "wide",
+      "options": [
+        {
+          "id": "wide",
+          "name": {
+            "en": "Wider than shoulders"
+          },
+          "facets": {
+            "grip": [
+              "composition:inverted-row/hand-spacing/wide"
+            ]
+          }
+        }
+      ],
+      "when": [
+        {
+          "tunerId": "equipment",
+          "values": [
+            "bar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "range",
+      "category": "range",
+      "name": {
+        "en": "Pull endpoint"
+      },
+      "type": "choice",
+      "default": "chest-to-support",
+      "options": [
+        {
+          "id": "chest-to-support",
+          "name": {
+            "en": "Chest to hand support"
+          },
+          "facets": {
+            "range": [
+              "composition:inverted-row/range/chest-to-support"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "laterality",
+      "category": "laterality",
+      "name": {
+        "en": "Arm use"
+      },
+      "type": "choice",
+      "default": "bilateral",
+      "options": [
+        {
+          "id": "bilateral",
+          "name": {
+            "en": "Bilateral"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tempo-concentric",
+      "category": "tempo",
+      "name": {
+        "en": "Concentric"
+      },
+      "type": "seconds",
+      "default": null
+    },
+    {
+      "id": "tempo-eccentric",
+      "category": "tempo",
+      "name": {
+        "en": "Eccentric"
+      },
+      "type": "seconds",
+      "default": null
+    }
+  ],
+  "presets": [
+    {
+      "variantId": "inverted-row",
+      "setupId": "straight-bar",
+      "selections": {
+        "equipment": "bar",
+        "foot-support": "floor",
+        "body-line": "straight",
+        "hand-spacing": "wide",
+        "range": "chest-to-support",
+        "laterality": "bilateral"
+      }
+    },
+    {
+      "variantId": "inverted-row",
+      "setupId": "suspension-trainer",
+      "selections": {
+        "equipment": "suspension",
+        "body-line": "straight",
+        "laterality": "bilateral"
+      }
+    }
+  ]
+}

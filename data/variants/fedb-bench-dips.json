@@ -31,7 +31,7 @@
   },
   "setups": [
     {
-      "setupId": "source-body-only",
+      "setupId": "bench-hand-support",
       "reviewStatus": "unreviewed"
     },
     {

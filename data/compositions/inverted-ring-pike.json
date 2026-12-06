@@ -1,0 +1,141 @@
+{
+  "$schema": "../../schemas/composition.schema.json",
+  "id": "inverted-ring-pike",
+  "reviewStatus": "unreviewed",
+  "sources": [
+    {
+      "source": "sports",
+      "sourceId": "local:upside_down_hanging_shoulder_ab_work",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "tasks/archive/exercise-catalog-matches.md",
+      "note": "User confirmed arms straight, torso inverted, hips folding from straight to 90\u00b0."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Hanging_Pike",
+      "relation": "related",
+      "note": "Starts from an upright hang; not equivalent."
+    },
+    {
+      "source": "sports",
+      "sourceId": "local:upside_down_hanging_shoulder_ab_work",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "templates/exercise-references.json"
+    }
+  ],
+  "tuners": [
+    {
+      "id": "equipment",
+      "category": "equipment",
+      "name": {
+        "en": "Hand support"
+      },
+      "type": "choice",
+      "default": "rings",
+      "options": [
+        {
+          "id": "rings",
+          "name": {
+            "en": "Gymnastic rings"
+          },
+          "equipmentIds": [
+            "gymnastic-rings"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arm-position",
+      "category": "execution",
+      "name": {
+        "en": "Arms"
+      },
+      "type": "choice",
+      "default": "straight",
+      "options": [
+        {
+          "id": "straight",
+          "name": {
+            "en": "Straight arms"
+          },
+          "facets": {
+            "execution": [
+              "composition:inverted-ring-pike/arm-position/straight"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "range",
+      "category": "range",
+      "name": {
+        "en": "Hip movement"
+      },
+      "type": "choice",
+      "default": "straight-to-right-angle",
+      "options": [
+        {
+          "id": "straight-to-right-angle",
+          "name": {
+            "en": "Straight to a right angle"
+          },
+          "facets": {
+            "range": [
+              "inverted-pike-straight-to-90"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "laterality",
+      "category": "laterality",
+      "name": {
+        "en": "Arm use"
+      },
+      "type": "choice",
+      "default": "bilateral",
+      "options": [
+        {
+          "id": "bilateral",
+          "name": {
+            "en": "Bilateral"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tempo-concentric",
+      "category": "tempo",
+      "name": {
+        "en": "Concentric"
+      },
+      "type": "seconds",
+      "default": null
+    },
+    {
+      "id": "tempo-eccentric",
+      "category": "tempo",
+      "name": {
+        "en": "Eccentric"
+      },
+      "type": "seconds",
+      "default": null
+    }
+  ],
+  "presets": [
+    {
+      "variantId": "inverted-ring-pike",
+      "setupId": "gymnastic-rings",
+      "selections": {
+        "equipment": "rings",
+        "arm-position": "straight",
+        "range": "straight-to-right-angle",
+        "laterality": "bilateral"
+      }
+    }
+  ]
+}

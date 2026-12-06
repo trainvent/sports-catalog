@@ -1,0 +1,165 @@
+{
+  "$schema": "../../schemas/composition.schema.json",
+  "id": "muscle-up-transition",
+  "reviewStatus": "unreviewed",
+  "sources": [
+    {
+      "source": "sports",
+      "sourceId": "local:band_assisted_transition",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "templates/exercise-references.json"
+    },
+    {
+      "source": "sports",
+      "sourceId": "local:band_transition_drill",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "templates/exercise-references.json"
+    },
+    {
+      "source": "sports",
+      "sourceId": "local:low_bar_transition",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "templates/exercise-references.json"
+    }
+  ],
+  "tuners": [
+    {
+      "id": "equipment",
+      "category": "equipment",
+      "name": {
+        "en": "Hand support"
+      },
+      "type": "choice",
+      "default": "bar",
+      "options": [
+        {
+          "id": "bar",
+          "name": {
+            "en": "Straight bar"
+          },
+          "equipmentIds": [
+            "straight-bar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "support",
+      "category": "equipment",
+      "name": {
+        "en": "Support"
+      },
+      "type": "choice",
+      "default": "band",
+      "options": [
+        {
+          "id": "band",
+          "name": {
+            "en": "Band assistance"
+          },
+          "equipmentIds": [
+            "resistance-band"
+          ]
+        },
+        {
+          "id": "feet",
+          "name": {
+            "en": "Feet on floor"
+          },
+          "equipmentIds": []
+        }
+      ]
+    },
+    {
+      "id": "finish",
+      "category": "range",
+      "name": {
+        "en": "Finish"
+      },
+      "type": "choice",
+      "default": "support",
+      "options": [
+        {
+          "id": "support",
+          "name": {
+            "en": "Straight-arm support"
+          },
+          "facets": {
+            "range": [
+              "composition:muscle-up-transition/finish/support"
+            ]
+          }
+        },
+        {
+          "id": "transition",
+          "name": {
+            "en": "Dip position"
+          },
+          "requires": [
+            {
+              "tunerId": "support",
+              "values": [
+                "band"
+              ]
+            }
+          ],
+          "facets": {
+            "range": [
+              "composition:muscle-up-transition/finish/transition"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "tempo-concentric",
+      "category": "tempo",
+      "name": {
+        "en": "Concentric"
+      },
+      "type": "seconds",
+      "default": null
+    },
+    {
+      "id": "tempo-eccentric",
+      "category": "tempo",
+      "name": {
+        "en": "Eccentric"
+      },
+      "type": "seconds",
+      "default": null
+    }
+  ],
+  "presets": [
+    {
+      "variantId": "muscle-up-transition",
+      "setupId": "straight-bar-band-assisted",
+      "selections": {
+        "equipment": "bar",
+        "support": "band",
+        "finish": "support"
+      }
+    },
+    {
+      "variantId": "muscle-up-transition-band-drill",
+      "setupId": "straight-bar-band-assisted",
+      "selections": {
+        "equipment": "bar",
+        "support": "band",
+        "finish": "transition"
+      }
+    },
+    {
+      "variantId": "muscle-up-transition-low-bar",
+      "setupId": "straight-bar",
+      "selections": {
+        "equipment": "bar",
+        "support": "feet",
+        "finish": "support"
+      }
+    }
+  ]
+}

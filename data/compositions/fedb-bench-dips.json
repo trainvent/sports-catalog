@@ -1,0 +1,187 @@
+{
+  "$schema": "../../schemas/composition.schema.json",
+  "id": "fedb-bench-dips",
+  "reviewStatus": "unreviewed",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Bench_Dips",
+      "relation": "exact"
+    }
+  ],
+  "tuners": [
+    {
+      "id": "hand-support",
+      "category": "equipment",
+      "name": {
+        "en": "Hand support"
+      },
+      "type": "choice",
+      "default": "bench",
+      "options": [
+        {
+          "id": "bench",
+          "name": {
+            "en": "Bench"
+          },
+          "equipmentIds": [
+            "weight-bench"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "foot-support",
+      "category": "equipment",
+      "name": {
+        "en": "Foot support"
+      },
+      "type": "choice",
+      "default": "floor",
+      "options": [
+        {
+          "id": "floor",
+          "name": {
+            "en": "Floor"
+          },
+          "equipmentIds": []
+        },
+        {
+          "id": "bench",
+          "name": {
+            "en": "Second bench"
+          },
+          "equipmentIds": [
+            "weight-bench"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hand-spacing",
+      "category": "grip",
+      "name": {
+        "en": "Hand spacing"
+      },
+      "type": "choice",
+      "default": "shoulder-width",
+      "options": [
+        {
+          "id": "shoulder-width",
+          "name": {
+            "en": "Shoulder width"
+          },
+          "facets": {
+            "grip": [
+              "composition:fedb-bench-dips/hand-spacing/shoulder-width"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "range",
+      "category": "range",
+      "name": {
+        "en": "Depth"
+      },
+      "type": "choice",
+      "default": "past-right-angle",
+      "options": [
+        {
+          "id": "past-right-angle",
+          "name": {
+            "en": "Elbows just past a right angle"
+          },
+          "facets": {
+            "range": [
+              "composition:fedb-bench-dips/range/past-right-angle"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "resistance",
+      "category": "resistance",
+      "name": {
+        "en": "Resistance"
+      },
+      "type": "choice",
+      "default": "none",
+      "options": [
+        {
+          "id": "none",
+          "name": {
+            "en": "None"
+          }
+        },
+        {
+          "id": "plate",
+          "name": {
+            "en": "Plate on lap"
+          },
+          "equipmentIds": [
+            "weight-plate"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "laterality",
+      "category": "laterality",
+      "name": {
+        "en": "Arm use"
+      },
+      "type": "choice",
+      "default": "bilateral",
+      "options": [
+        {
+          "id": "bilateral",
+          "name": {
+            "en": "Bilateral"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tempo-concentric",
+      "category": "tempo",
+      "name": {
+        "en": "Concentric"
+      },
+      "type": "seconds",
+      "default": null
+    },
+    {
+      "id": "tempo-eccentric",
+      "category": "tempo",
+      "name": {
+        "en": "Eccentric"
+      },
+      "type": "seconds",
+      "default": null
+    }
+  ],
+  "presets": [
+    {
+      "variantId": "fedb-bench-dips",
+      "setupId": "bench-hand-support",
+      "selections": {
+        "hand-support": "bench",
+        "hand-spacing": "shoulder-width",
+        "range": "past-right-angle",
+        "resistance": "none",
+        "laterality": "bilateral"
+      }
+    },
+    {
+      "variantId": "fedb-bench-dips",
+      "setupId": "two-weight-benches-weight-plate",
+      "selections": {
+        "hand-support": "bench",
+        "laterality": "bilateral"
+      }
+    }
+  ]
+}

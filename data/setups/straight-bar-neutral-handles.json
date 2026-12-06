@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "straight-bar-neutral-handles",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "equipment": [
+    "straight-bar",
+    "neutral-grip-handles"
+  ],
+  "resistance": {
+    "device": null,
+    "effect": "none"
+  },
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "V-Bar_Pullup",
+      "relation": "exact",
+      "note": "Drafted 2026-12-04 from the source record; awaiting the user's review."
+    }
+  ]
+}

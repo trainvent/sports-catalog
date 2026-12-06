@@ -31,8 +31,8 @@
   },
   "setups": [
     {
-      "setupId": "wall",
-      "reviewStatus": "reviewed"
+      "setupId": "wall-hand-support-blocks",
+      "reviewStatus": "unreviewed"
     }
   ],
   "sources": [

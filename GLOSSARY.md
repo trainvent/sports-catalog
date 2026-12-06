@@ -16,6 +16,12 @@ follow the relevant FIG discipline and edition, such as Dynamic Strength in
 Aerobic Gymnastics. Membership does not make movements or results equivalent.
 _Avoid_: An invented push-up family, a variant, a training progression.
 
+**Pull-up**:
+A vertical pulling exercise whose configurations include overhand, underhand
+(Chin-up), neutral and mixed grips. Grip and assistance distinguish performances
+within the exercise.
+_Avoid_: Chin-up as a separate exercise identity, mixed grip as an ambiguous category.
+
 **FIG base name**:
 A named element type within a FIG family, such as Push-Up within Dynamic Strength
 in Aerobic Gymnastics. A related catalogue movement is not automatically a

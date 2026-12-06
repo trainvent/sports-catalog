@@ -72,7 +72,7 @@
       "targets": [
         {
           "variantId": "handstand-push-up-wall-deeper",
-          "setupId": "wall"
+          "setupId": "wall-hand-support-blocks"
         }
       ]
     },
@@ -86,7 +86,7 @@
       "targets": [
         {
           "variantId": "pike-push-up-deficit",
-          "setupId": "no-equipment"
+          "setupId": "hand-support-blocks"
         }
       ]
     },

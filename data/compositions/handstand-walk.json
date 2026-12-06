@@ -1,0 +1,80 @@
+{
+  "$schema": "../../schemas/composition.schema.json",
+  "id": "handstand-walk",
+  "reviewStatus": "unreviewed",
+  "sources": [
+    {
+      "source": "sports",
+      "sourceId": "local:handstand_walk",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "templates/exercise-references.json"
+    },
+    {
+      "source": "sports",
+      "sourceId": "local:strict_handstand_walk",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "templates/exercise-references.json"
+    }
+  ],
+  "tuners": [
+    {
+      "id": "surface",
+      "category": "equipment",
+      "name": {
+        "en": "Surface"
+      },
+      "type": "choice",
+      "default": "floor",
+      "options": [
+        {
+          "id": "floor",
+          "name": {
+            "en": "Floor"
+          },
+          "equipmentIds": []
+        }
+      ]
+    },
+    {
+      "id": "body-line",
+      "category": "execution",
+      "name": {
+        "en": "Body line"
+      },
+      "type": "choice",
+      "default": null,
+      "options": [
+        {
+          "id": "straight",
+          "name": {
+            "en": "Straight body"
+          },
+          "facets": {
+            "execution": [
+              "composition:handstand-walk/body-line/straight"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "variantId": "handstand-walk",
+      "setupId": "no-equipment",
+      "selections": {
+        "surface": "floor"
+      }
+    },
+    {
+      "variantId": "handstand-walk-strict",
+      "setupId": "no-equipment",
+      "selections": {
+        "surface": "floor",
+        "body-line": "straight"
+      }
+    }
+  ]
+}

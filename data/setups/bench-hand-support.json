@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "bench-hand-support",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "equipment": [
+    "weight-bench"
+  ],
+  "resistance": {
+    "device": null,
+    "effect": "none"
+  },
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Bench_Dips",
+      "relation": "exact"
+    }
+  ]
+}

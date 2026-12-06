@@ -9,7 +9,8 @@ exercise dots. Only separate exercises and contextual positions belong on the
 map; variants belong inside their exercise’s details.
 
 Category membership now comes from native tags. Streetlifting includes Pull-up,
-Chin-up, Dip, Muscle-up and Squat; categories overlap without duplicating dots.
+Dip, Muscle-up and Squat; categories overlap without duplicating dots. Chin-up
+is an underhand variation inside Pull-up, following the user's latest decision.
 Mike Tyson remains Calisthenics. See [the current scope](calisthenics-streetlifting.md).
 
 The Exercises view has a List/Map switch. The map is available at
@@ -59,7 +60,8 @@ current page session.
 Verified: TypeScript and Chrome checks for the selected constellation confirm
 the exercise/position dots, no variant dots, and no layout switcher. Searching
 “wide” selects Push-up and opens its variant list; searching “high pull” selects
-Pull-up. Chin-up and Mike Tyson stay separate. Mobile has no horizontal overflow.
+Pull-up. Chin-up now belongs inside Pull-up; Mike Tyson stays separate.
+Mobile has no horizontal overflow.
 Earlier checks covered exercise links, category
 membership, temporary links, reload reset, zoom and drag-to-pan.
 

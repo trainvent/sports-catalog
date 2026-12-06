@@ -1,0 +1,335 @@
+{
+  "$schema": "../../schemas/composition.schema.json",
+  "id": "dip",
+  "reviewStatus": "unreviewed",
+  "sources": [
+    {
+      "source": "usasl-rules-2026",
+      "sourceId": "section-2.3",
+      "relation": "related",
+      "revision": "V7-2026-02-10",
+      "path": "2.3",
+      "note": "Streetlifting category membership. Event grouping does not merge exercise identities or certify every configuration as competition legal."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Dips_-_Chest_Version",
+      "relation": "exact",
+      "note": "Drafted 2026-12-04 from the source record; awaiting the user's review."
+    },
+    {
+      "source": "sports",
+      "sourceId": "local:straight_bar_dip",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "templates/exercise-references.json"
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Dips_-_Triceps_Version",
+      "relation": "related",
+      "note": "Parallel bars; not equivalent."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Dips_-_Triceps_Version",
+      "relation": "exact"
+    },
+    {
+      "source": "sports",
+      "sourceId": "Dips_-_Triceps_Version",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "templates/exercise-references.json",
+      "note": "Approved: upright torso, elbows close."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Parallel_Bar_Dip",
+      "relation": "exact",
+      "note": "User decision 2026-12-04: the upright dip on parallel bars; setup parallel-bars."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Ring_Dips",
+      "relation": "exact",
+      "note": "Drafted 2026-12-04: the same variant on setup gymnastic-rings; the setup pairing awaits the user's review."
+    }
+  ],
+  "tuners": [
+    {
+      "id": "equipment",
+      "category": "equipment",
+      "name": {
+        "en": "Hand support"
+      },
+      "type": "choice",
+      "default": "parallel-bars",
+      "options": [
+        {
+          "id": "parallel-bars",
+          "name": {
+            "en": "Parallel bars"
+          },
+          "equipmentIds": [
+            "parallel-bars"
+          ]
+        },
+        {
+          "id": "rings",
+          "name": {
+            "en": "Gymnastic rings"
+          },
+          "equipmentIds": [
+            "gymnastic-rings"
+          ]
+        },
+        {
+          "id": "bar",
+          "name": {
+            "en": "Straight bar"
+          },
+          "equipmentIds": [
+            "straight-bar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "torso",
+      "category": "execution",
+      "name": {
+        "en": "Torso"
+      },
+      "type": "choice",
+      "default": "upright",
+      "options": [
+        {
+          "id": "upright",
+          "name": {
+            "en": "Upright"
+          },
+          "requires": [
+            {
+              "tunerId": "equipment",
+              "values": [
+                "parallel-bars",
+                "rings"
+              ]
+            }
+          ],
+          "facets": {
+            "execution": [
+              "composition:dip/torso/upright"
+            ]
+          }
+        },
+        {
+          "id": "leaning",
+          "name": {
+            "en": "Forward lean"
+          },
+          "facets": {
+            "execution": [
+              "composition:dip/torso/leaning"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "range",
+      "category": "range",
+      "name": {
+        "en": "Depth"
+      },
+      "type": "choice",
+      "default": "elbows-right-angle",
+      "options": [
+        {
+          "id": "elbows-right-angle",
+          "name": {
+            "en": "Elbows to a right angle"
+          },
+          "facets": {
+            "range": [
+              "composition:dip/range/elbows-right-angle"
+            ]
+          }
+        },
+        {
+          "id": "past-right-angle",
+          "name": {
+            "en": "Past a right angle"
+          },
+          "requires": [
+            {
+              "tunerId": "equipment",
+              "values": [
+                "rings"
+              ]
+            }
+          ],
+          "facets": {
+            "range": [
+              "composition:dip/range/past-right-angle"
+            ]
+          }
+        },
+        {
+          "id": "chest-stretch",
+          "name": {
+            "en": "Until a chest stretch"
+          },
+          "requires": [
+            {
+              "tunerId": "equipment",
+              "values": [
+                "parallel-bars"
+              ]
+            }
+          ],
+          "facets": {
+            "range": [
+              "composition:dip/range/chest-stretch"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "resistance",
+      "category": "resistance",
+      "name": {
+        "en": "Resistance"
+      },
+      "type": "choice",
+      "default": "none",
+      "options": [
+        {
+          "id": "none",
+          "name": {
+            "en": "None"
+          },
+          "facets": {
+            "resistance": [
+              "none"
+            ]
+          }
+        },
+        {
+          "id": "dip-belt",
+          "name": {
+            "en": "Dip belt"
+          },
+          "equipmentIds": [
+            "dip-belt"
+          ],
+          "requires": [
+            {
+              "tunerId": "equipment",
+              "values": [
+                "parallel-bars"
+              ]
+            }
+          ],
+          "facets": {
+            "resistance": [
+              "dip-belt:resisting"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "laterality",
+      "category": "laterality",
+      "name": {
+        "en": "Arm use"
+      },
+      "type": "choice",
+      "default": "bilateral",
+      "options": [
+        {
+          "id": "bilateral",
+          "name": {
+            "en": "Bilateral"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tempo-concentric",
+      "category": "tempo",
+      "name": {
+        "en": "Concentric"
+      },
+      "type": "seconds",
+      "default": null
+    },
+    {
+      "id": "tempo-eccentric",
+      "category": "tempo",
+      "name": {
+        "en": "Eccentric"
+      },
+      "type": "seconds",
+      "default": null
+    }
+  ],
+  "presets": [
+    {
+      "variantId": "dip-forward-lean",
+      "setupId": "parallel-bars",
+      "selections": {
+        "equipment": "parallel-bars",
+        "laterality": "bilateral",
+        "resistance": "none",
+        "torso": "leaning",
+        "range": "chest-stretch"
+      }
+    },
+    {
+      "variantId": "dip-straight-bar",
+      "setupId": "straight-bar",
+      "selections": {
+        "equipment": "bar",
+        "laterality": "bilateral",
+        "resistance": "none",
+        "torso": "leaning",
+        "range": "elbows-right-angle"
+      }
+    },
+    {
+      "variantId": "dip-upright",
+      "setupId": "parallel-bars",
+      "selections": {
+        "equipment": "parallel-bars",
+        "laterality": "bilateral",
+        "resistance": "none",
+        "torso": "upright",
+        "range": "elbows-right-angle"
+      }
+    },
+    {
+      "variantId": "dip-upright",
+      "setupId": "gymnastic-rings",
+      "selections": {
+        "equipment": "rings",
+        "laterality": "bilateral",
+        "resistance": "none"
+      }
+    },
+    {
+      "variantId": "dip-upright",
+      "setupId": "parallel-bars-dip-belt",
+      "selections": {
+        "equipment": "parallel-bars",
+        "laterality": "bilateral",
+        "resistance": "dip-belt",
+        "torso": "upright",
+        "range": "elbows-right-angle"
+      }
+    }
+  ]
+}

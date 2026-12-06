@@ -59,6 +59,7 @@ function selectedFacets(data: ConfigurationDiscovery, selections: Selections): D
     if (tuner.type !== 'choice' || selections[tuner.id] === undefined) continue;
     const option = tuner.options.find((option) => option.id === selections[tuner.id]);
     if (!option && (tuner.category === 'equipment' || tuner.category === 'resistance')) unknownEquipment = true;
+    if (tuner.category === 'equipment' && option?.equipmentIds === undefined) unknownEquipment = true;
     for (const id of option?.equipmentIds ?? []) equipment.add(id);
     for (const [key, values] of Object.entries(option?.facets ?? {})) {
       const facet = key as DiscoveryFacet;

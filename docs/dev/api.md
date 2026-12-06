@@ -68,10 +68,12 @@ The website links to that document. Registration does not import records, make
 the source authoritative over exercise identity, or imply competition legality.
 
 The Streetlifting tag describes relevance to the sport, including its four-lift
-formats. Pull-up, Chin-up, Dip and Muscle-up can belong to both Calisthenics and
+formats. Pull-up, Dip and Muscle-up can belong to both Calisthenics and
 Streetlifting. Squat's Streetlifting membership includes its back-squat setup;
 it does not certify every Squat variant for a meet. Added load remains a session
 value attached to a setup, rather than a new exercise identity.
+Chin-up and mixed grip are configurations of Pull-up. The former Chin-up exercise
+ID remains deprecated with Pull-up as its replacement; named variant IDs remain.
 
 ## Composable configurations (schema 1.1.0)
 
@@ -104,10 +106,15 @@ unreviewed tempo prescription; it is resolved through the referenced legacy
 variant/setup pair. A new combination returns no matching evidence, rather
 than borrowing muscles, instructions or planning coefficients from a neighbour.
 
-The initial definitions cover muscle-up and push-up. Other exercises retain
-their existing source-backed variants until definitions have been classified.
+Definitions now cover all 17 active exercises currently tagged Calisthenics or
+Streetlifting, including underhand, neutral and mixed grips within Pull-up.
+All 97 active variant/setup pairs remain presets; incomplete classifications
+stay partial. Other categories retain their existing source-backed variants.
 Composition option equipment is included in browse facets and per-exercise
 equipment responses, including newly supported push-up handles.
+On an equipment tuner, an absent `equipmentIds` means the apparatus is
+unspecified; an explicit `[]` means no additional apparatus. A geometric load
+position can use `[]`, whereas unspecified hand support cannot imply no equipment.
 
 Definitions can also declare `filters`: named options with alternative matching
 scopes (OR between scopes, AND between each scope's conditions). These narrow

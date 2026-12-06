@@ -1,0 +1,472 @@
+{
+  "$schema": "../../schemas/composition.schema.json",
+  "id": "pistol-squat",
+  "reviewStatus": "unreviewed",
+  "sources": [
+    {
+      "source": "sports",
+      "sourceId": "local:unassisted_pistol",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "templates/exercise-references.json",
+      "note": "Grouped per user decision 2026-12-03."
+    },
+    {
+      "source": "sports",
+      "sourceId": "local:assisted_pistol",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "templates/exercise-references.json",
+      "note": "Assistance is the support-assisted setup."
+    },
+    {
+      "source": "sports",
+      "sourceId": "local:counterweight_pistol",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "templates/exercise-references.json",
+      "note": "Counterweight setup; its mass is not negative assistance."
+    },
+    {
+      "source": "sports",
+      "sourceId": "local:light_counterweight_pistol",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "templates/exercise-references.json",
+      "note": "A lighter counterweight is a session amount."
+    },
+    {
+      "source": "sports",
+      "sourceId": "local:pistol_clusters",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "templates/exercise-references.json",
+      "note": "Clusters are session protocol context, not a variant."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Kettlebell_Pistol_Squat",
+      "relation": "related",
+      "note": "Holds a kettlebell in front; not equivalent."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Smith_Machine_Pistol_Squat",
+      "relation": "related",
+      "note": "Loaded Smith bar; not equivalent."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Kettlebell_Pistol_Squat",
+      "relation": "exact",
+      "note": "User decision 2026-12-04: the pistol squat with a kettlebell held in front as counterweight; setup counterweight."
+    },
+    {
+      "source": "sports",
+      "sourceId": "local:assisted_smooth_pistol",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "templates/exercise-references.json",
+      "note": "Grouped per user decision 2026-12-03."
+    },
+    {
+      "source": "sports",
+      "sourceId": "local:assisted_full_depth_pistol",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "templates/exercise-references.json",
+      "note": "Grouped per user decision 2026-12-03."
+    },
+    {
+      "source": "sports",
+      "sourceId": "local:box_pistol",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "templates/exercise-references.json",
+      "note": "Grouped per user decision 2026-12-03."
+    },
+    {
+      "source": "sports",
+      "sourceId": "local:lower_box_pistol_with_counterweight",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "templates/exercise-references.json",
+      "note": "Box height is a session setup."
+    },
+    {
+      "source": "sports",
+      "sourceId": "local:unassisted_pistol_to_target",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "templates/exercise-references.json",
+      "note": "Grouped per user decision 2026-12-03."
+    }
+  ],
+  "tuners": [
+    {
+      "id": "support",
+      "category": "equipment",
+      "name": {
+        "en": "Support"
+      },
+      "type": "choice",
+      "default": "none",
+      "options": [
+        {
+          "id": "none",
+          "name": {
+            "en": "No hand support"
+          },
+          "equipmentIds": []
+        },
+        {
+          "id": "hand",
+          "name": {
+            "en": "Hand support"
+          }
+        },
+        {
+          "id": "smith",
+          "name": {
+            "en": "Smith machine"
+          },
+          "equipmentIds": [
+            "smith-machine"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth-target",
+      "category": "equipment",
+      "name": {
+        "en": "Depth target"
+      },
+      "type": "choice",
+      "default": "none",
+      "options": [
+        {
+          "id": "none",
+          "name": {
+            "en": "No box"
+          },
+          "equipmentIds": []
+        },
+        {
+          "id": "box",
+          "name": {
+            "en": "Box"
+          },
+          "equipmentIds": [
+            "box"
+          ],
+          "requires": [
+            {
+              "tunerId": "support",
+              "values": [
+                "none"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "resistance",
+      "category": "resistance",
+      "name": {
+        "en": "Load"
+      },
+      "type": "choice",
+      "default": "none",
+      "options": [
+        {
+          "id": "none",
+          "name": {
+            "en": "None"
+          },
+          "requires": [
+            {
+              "tunerId": "support",
+              "values": [
+                "none",
+                "hand"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "counterweight",
+          "name": {
+            "en": "Counterweight"
+          },
+          "equipmentIds": [
+            "counterweight"
+          ],
+          "requires": [
+            {
+              "tunerId": "support",
+              "values": [
+                "none"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "smith-bar",
+          "name": {
+            "en": "Smith bar"
+          },
+          "equipmentIds": [
+            "smith-machine"
+          ],
+          "requires": [
+            {
+              "tunerId": "support",
+              "values": [
+                "smith"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "execution",
+      "category": "execution",
+      "name": {
+        "en": "Technique"
+      },
+      "type": "choice",
+      "default": "controlled",
+      "options": [
+        {
+          "id": "controlled",
+          "name": {
+            "en": "Controlled"
+          },
+          "facets": {
+            "execution": [
+              "controlled"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "range",
+      "category": "range",
+      "name": {
+        "en": "Depth"
+      },
+      "type": "choice",
+      "default": "controlled-depth",
+      "options": [
+        {
+          "id": "controlled-depth",
+          "name": {
+            "en": "As far as controlled"
+          },
+          "facets": {
+            "range": [
+              "composition:pistol-squat/range/controlled-depth"
+            ]
+          }
+        },
+        {
+          "id": "full-depth",
+          "name": {
+            "en": "Full depth"
+          },
+          "requires": [
+            {
+              "tunerId": "depth-target",
+              "values": [
+                "none"
+              ]
+            }
+          ],
+          "facets": {
+            "range": [
+              "pistol-full-depth"
+            ]
+          }
+        },
+        {
+          "id": "box",
+          "name": {
+            "en": "To the box"
+          },
+          "requires": [
+            {
+              "tunerId": "depth-target",
+              "values": [
+                "box"
+              ]
+            }
+          ],
+          "facets": {
+            "range": [
+              "pistol-to-box"
+            ]
+          }
+        },
+        {
+          "id": "target",
+          "name": {
+            "en": "To a set target"
+          },
+          "requires": [
+            {
+              "tunerId": "depth-target",
+              "values": [
+                "none"
+              ]
+            }
+          ],
+          "facets": {
+            "range": [
+              "pistol-to-target"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "laterality",
+      "category": "laterality",
+      "name": {
+        "en": "Leg use"
+      },
+      "type": "choice",
+      "default": "unilateral",
+      "options": [
+        {
+          "id": "unilateral",
+          "name": {
+            "en": "One leg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tempo-concentric",
+      "category": "tempo",
+      "name": {
+        "en": "Concentric"
+      },
+      "type": "seconds",
+      "default": null
+    },
+    {
+      "id": "tempo-eccentric",
+      "category": "tempo",
+      "name": {
+        "en": "Eccentric"
+      },
+      "type": "seconds",
+      "default": null
+    }
+  ],
+  "presets": [
+    {
+      "variantId": "pistol-squat",
+      "setupId": "no-equipment",
+      "selections": {
+        "laterality": "unilateral",
+        "support": "none",
+        "resistance": "none",
+        "depth-target": "none",
+        "range": "controlled-depth"
+      }
+    },
+    {
+      "variantId": "pistol-squat",
+      "setupId": "support-assisted",
+      "selections": {
+        "laterality": "unilateral",
+        "support": "hand",
+        "resistance": "none",
+        "depth-target": "none",
+        "range": "controlled-depth"
+      }
+    },
+    {
+      "variantId": "pistol-squat",
+      "setupId": "counterweight",
+      "selections": {
+        "laterality": "unilateral",
+        "support": "none",
+        "resistance": "counterweight",
+        "depth-target": "none",
+        "range": "controlled-depth"
+      }
+    },
+    {
+      "variantId": "pistol-squat",
+      "setupId": "smith-machine",
+      "selections": {
+        "laterality": "unilateral",
+        "support": "smith",
+        "resistance": "smith-bar",
+        "depth-target": "none",
+        "range": "controlled-depth"
+      }
+    },
+    {
+      "variantId": "pistol-squat-controlled",
+      "setupId": "support-assisted",
+      "selections": {
+        "laterality": "unilateral",
+        "support": "hand",
+        "resistance": "none",
+        "depth-target": "none",
+        "execution": "controlled"
+      }
+    },
+    {
+      "variantId": "pistol-squat-full-depth",
+      "setupId": "support-assisted",
+      "selections": {
+        "laterality": "unilateral",
+        "support": "hand",
+        "resistance": "none",
+        "depth-target": "none",
+        "range": "full-depth"
+      }
+    },
+    {
+      "variantId": "pistol-squat-to-box",
+      "setupId": "box",
+      "selections": {
+        "laterality": "unilateral",
+        "support": "none",
+        "resistance": "none",
+        "depth-target": "box",
+        "range": "box"
+      }
+    },
+    {
+      "variantId": "pistol-squat-to-box",
+      "setupId": "box-counterweight",
+      "selections": {
+        "laterality": "unilateral",
+        "support": "none",
+        "resistance": "counterweight",
+        "depth-target": "box",
+        "range": "box"
+      }
+    },
+    {
+      "variantId": "pistol-squat-to-target",
+      "setupId": "no-equipment",
+      "selections": {
+        "laterality": "unilateral",
+        "support": "none",
+        "resistance": "none",
+        "depth-target": "none",
+        "range": "target"
+      }
+    }
+  ]
+}

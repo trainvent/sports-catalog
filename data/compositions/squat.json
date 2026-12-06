@@ -1,0 +1,1029 @@
+{
+  "$schema": "../../schemas/composition.schema.json",
+  "id": "squat",
+  "reviewStatus": "unreviewed",
+  "sources": [
+    {
+      "source": "usasl-rules-2026",
+      "sourceId": "section-2.3",
+      "relation": "related",
+      "revision": "V7-2026-02-10",
+      "path": "2.3",
+      "note": "Streetlifting category membership. Event grouping does not merge exercise identities or certify every configuration as competition legal."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Barbell_Squat",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into squat-back (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Barbell_Full_Squat",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into squat-back (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Olympic_Squat",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into squat-back (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Smith_Machine_Squat",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into squat-back (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Squat_with_Bands",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into squat-back (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Squat_with_Chains",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into squat-back (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Squat_with_Plate_Movers",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into squat-back (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Weighted_Squat",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into squat-belt (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Bodyweight_Squat",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into squat-bodyweight (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Squats_-_With_Bands",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into squat-bodyweight (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Dumbbell_Squat",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into squat-dumbbell (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Front_Barbell_Squat",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into squat-front (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Front_Squat_Clean_Grip",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into squat-front (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Front_Squats_With_Two_Kettlebells",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into squat-front (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Frankenstein_Squat",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into squat-front (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Front_Barbell_Squat_To_A_Bench",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into squat-front (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Goblet_Squat",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into squat-goblet (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Freehand_Jump_Squat",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into squat-jump (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Weighted_Jump_Squat",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into squat-jump (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Narrow_Stance_Squats",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into squat-narrow-stance (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Overhead_Squat",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into squat-overhead (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "One-Arm_Overhead_Kettlebell_Squats",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into squat-overhead-one-arm (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Speed_Squats",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into squat-speed (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Reverse_Band_Power_Squat",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into squat-speed (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Box_Squat",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into squat-to-target (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Box_Squat_with_Bands",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into squat-to-target (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Box_Squat_with_Chains",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into squat-to-target (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Reverse_Band_Box_Squat",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into squat-to-target (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Speed_Box_Squat",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into squat-to-target (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Barbell_Squat_To_A_Bench",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into squat-to-target (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Dumbbell_Squat_To_A_Bench",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into squat-to-target (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Chair_Squat",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into squat-to-target (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Wide_Stance_Barbell_Squat",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into squat-wide-stance (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Plie_Dumbbell_Squat",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into squat-wide-stance (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Zercher_Squats",
+      "relation": "exact",
+      "note": "Merged 2026-12-04 into squat-zercher (user-approved family plan); awaiting review."
+    }
+  ],
+  "tuners": [
+    {
+      "id": "surface",
+      "category": "equipment",
+      "name": {
+        "en": "Surface"
+      },
+      "type": "choice",
+      "default": "floor",
+      "options": [
+        {
+          "id": "floor",
+          "name": {
+            "en": "Floor"
+          },
+          "equipmentIds": []
+        }
+      ]
+    },
+    {
+      "id": "load-device",
+      "category": "resistance",
+      "name": {
+        "en": "Load device"
+      },
+      "type": "choice",
+      "default": "none",
+      "options": [
+        {
+          "id": "none",
+          "name": {
+            "en": "Bodyweight"
+          },
+          "equipmentIds": []
+        },
+        {
+          "id": "barbell",
+          "name": {
+            "en": "Barbell"
+          },
+          "equipmentIds": [
+            "barbell"
+          ]
+        },
+        {
+          "id": "dumbbell",
+          "name": {
+            "en": "Dumbbell"
+          },
+          "equipmentIds": [
+            "dumbbell"
+          ]
+        },
+        {
+          "id": "kettlebell",
+          "name": {
+            "en": "Kettlebell"
+          },
+          "equipmentIds": [
+            "kettlebell"
+          ]
+        },
+        {
+          "id": "smith",
+          "name": {
+            "en": "Smith machine"
+          },
+          "equipmentIds": [
+            "smith-machine"
+          ]
+        },
+        {
+          "id": "belt",
+          "name": {
+            "en": "Dip belt"
+          },
+          "equipmentIds": [
+            "dip-belt",
+            "weight-bench"
+          ]
+        },
+        {
+          "id": "band",
+          "name": {
+            "en": "Resistance band"
+          },
+          "equipmentIds": [
+            "resistance-band"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "load-position",
+      "category": "equipment",
+      "name": {
+        "en": "Load position"
+      },
+      "type": "choice",
+      "default": "none",
+      "options": [
+        {
+          "id": "none",
+          "name": {
+            "en": "No held weight"
+          },
+          "requires": [
+            {
+              "tunerId": "load-device",
+              "values": [
+                "none",
+                "band"
+              ]
+            }
+          ],
+          "equipmentIds": []
+        },
+        {
+          "id": "back",
+          "name": {
+            "en": "On back"
+          },
+          "requires": [
+            {
+              "tunerId": "load-device",
+              "values": [
+                "barbell",
+                "smith"
+              ]
+            }
+          ],
+          "equipmentIds": []
+        },
+        {
+          "id": "front",
+          "name": {
+            "en": "Front rack"
+          },
+          "requires": [
+            {
+              "tunerId": "load-device",
+              "values": [
+                "barbell",
+                "kettlebell"
+              ]
+            }
+          ],
+          "equipmentIds": []
+        },
+        {
+          "id": "goblet",
+          "name": {
+            "en": "Goblet"
+          },
+          "requires": [
+            {
+              "tunerId": "load-device",
+              "values": [
+                "kettlebell"
+              ]
+            }
+          ],
+          "equipmentIds": []
+        },
+        {
+          "id": "sides",
+          "name": {
+            "en": "At sides"
+          },
+          "requires": [
+            {
+              "tunerId": "load-device",
+              "values": [
+                "dumbbell"
+              ]
+            }
+          ],
+          "equipmentIds": []
+        },
+        {
+          "id": "between-legs",
+          "name": {
+            "en": "Between legs"
+          },
+          "requires": [
+            {
+              "tunerId": "load-device",
+              "values": [
+                "dumbbell"
+              ]
+            }
+          ],
+          "equipmentIds": []
+        },
+        {
+          "id": "overhead",
+          "name": {
+            "en": "Overhead"
+          },
+          "requires": [
+            {
+              "tunerId": "load-device",
+              "values": [
+                "barbell",
+                "kettlebell"
+              ]
+            }
+          ],
+          "equipmentIds": []
+        },
+        {
+          "id": "zercher",
+          "name": {
+            "en": "Elbow crooks"
+          },
+          "requires": [
+            {
+              "tunerId": "load-device",
+              "values": [
+                "barbell"
+              ]
+            }
+          ],
+          "equipmentIds": []
+        },
+        {
+          "id": "belt",
+          "name": {
+            "en": "Hanging from belt"
+          },
+          "requires": [
+            {
+              "tunerId": "load-device",
+              "values": [
+                "belt"
+              ]
+            }
+          ],
+          "equipmentIds": []
+        }
+      ]
+    },
+    {
+      "id": "rack",
+      "category": "equipment",
+      "name": {
+        "en": "Rack"
+      },
+      "type": "choice",
+      "default": "none",
+      "options": [
+        {
+          "id": "none",
+          "name": {
+            "en": "No rack"
+          },
+          "equipmentIds": []
+        },
+        {
+          "id": "rack",
+          "name": {
+            "en": "Squat rack"
+          },
+          "equipmentIds": [
+            "squat-rack"
+          ]
+        }
+      ],
+      "when": [
+        {
+          "tunerId": "load-device",
+          "values": [
+            "barbell"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "target",
+      "category": "equipment",
+      "name": {
+        "en": "Depth target"
+      },
+      "type": "choice",
+      "default": "none",
+      "options": [
+        {
+          "id": "none",
+          "name": {
+            "en": "No target"
+          },
+          "equipmentIds": []
+        },
+        {
+          "id": "box",
+          "name": {
+            "en": "Box"
+          },
+          "equipmentIds": [
+            "box"
+          ]
+        },
+        {
+          "id": "bench",
+          "name": {
+            "en": "Bench"
+          },
+          "equipmentIds": [
+            "weight-bench"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stance",
+      "category": "execution",
+      "name": {
+        "en": "Foot spacing"
+      },
+      "type": "choice",
+      "default": "shoulder-width",
+      "options": [
+        {
+          "id": "narrow",
+          "name": {
+            "en": "Narrow"
+          },
+          "facets": {
+            "execution": [
+              "composition:squat/stance/narrow"
+            ]
+          }
+        },
+        {
+          "id": "shoulder-width",
+          "name": {
+            "en": "Shoulder width"
+          },
+          "facets": {
+            "execution": [
+              "composition:squat/stance/shoulder-width"
+            ]
+          }
+        },
+        {
+          "id": "wide",
+          "name": {
+            "en": "Wide"
+          },
+          "facets": {
+            "execution": [
+              "composition:squat/stance/wide"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "execution",
+      "category": "execution",
+      "name": {
+        "en": "Technique"
+      },
+      "type": "choice",
+      "default": "controlled",
+      "options": [
+        {
+          "id": "controlled",
+          "name": {
+            "en": "Controlled"
+          },
+          "facets": {
+            "execution": [
+              "controlled"
+            ]
+          }
+        },
+        {
+          "id": "explosive",
+          "name": {
+            "en": "Explosive"
+          },
+          "facets": {
+            "execution": [
+              "explosive"
+            ]
+          }
+        },
+        {
+          "id": "jumping",
+          "name": {
+            "en": "Jumping"
+          },
+          "requires": [
+            {
+              "tunerId": "load-device",
+              "values": [
+                "none",
+                "barbell"
+              ]
+            },
+            {
+              "tunerId": "target",
+              "values": [
+                "none"
+              ]
+            }
+          ],
+          "facets": {
+            "execution": [
+              "jumping"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "range",
+      "category": "range",
+      "name": {
+        "en": "Depth"
+      },
+      "type": "choice",
+      "default": "comfortable",
+      "options": [
+        {
+          "id": "comfortable",
+          "name": {
+            "en": "As far as controlled"
+          },
+          "requires": [
+            {
+              "tunerId": "target",
+              "values": [
+                "none"
+              ]
+            }
+          ],
+          "facets": {
+            "range": [
+              "composition:squat/range/comfortable"
+            ]
+          }
+        },
+        {
+          "id": "full-depth",
+          "name": {
+            "en": "Full depth"
+          },
+          "requires": [
+            {
+              "tunerId": "target",
+              "values": [
+                "none"
+              ]
+            }
+          ],
+          "facets": {
+            "range": [
+              "composition:squat/range/full-depth"
+            ]
+          }
+        },
+        {
+          "id": "to-target",
+          "name": {
+            "en": "To the target"
+          },
+          "requires": [
+            {
+              "tunerId": "target",
+              "values": [
+                "box",
+                "bench"
+              ]
+            }
+          ],
+          "facets": {
+            "range": [
+              "composition:squat/range/to-target"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "load-hand-use",
+      "category": "laterality",
+      "name": {
+        "en": "Hands on load"
+      },
+      "type": "choice",
+      "default": "two",
+      "options": [
+        {
+          "id": "two",
+          "name": {
+            "en": "Both hands"
+          }
+        },
+        {
+          "id": "one",
+          "name": {
+            "en": "One hand"
+          },
+          "requires": [
+            {
+              "tunerId": "load-device",
+              "values": [
+                "kettlebell"
+              ]
+            },
+            {
+              "tunerId": "load-position",
+              "values": [
+                "overhead"
+              ]
+            }
+          ]
+        }
+      ],
+      "when": [
+        {
+          "tunerId": "load-device",
+          "values": [
+            "barbell",
+            "dumbbell",
+            "kettlebell"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tempo-concentric",
+      "category": "tempo",
+      "name": {
+        "en": "Concentric"
+      },
+      "type": "seconds",
+      "default": null
+    },
+    {
+      "id": "tempo-eccentric",
+      "category": "tempo",
+      "name": {
+        "en": "Eccentric"
+      },
+      "type": "seconds",
+      "default": null
+    }
+  ],
+  "presets": [
+    {
+      "variantId": "squat-back",
+      "setupId": "source-barbell",
+      "selections": {
+        "surface": "floor",
+        "load-device": "barbell",
+        "target": "none",
+        "load-hand-use": "two",
+        "load-position": "back"
+      }
+    },
+    {
+      "variantId": "squat-back",
+      "setupId": "smith-machine",
+      "selections": {
+        "surface": "floor",
+        "load-device": "smith",
+        "target": "none",
+        "load-position": "back"
+      }
+    },
+    {
+      "variantId": "squat-back",
+      "setupId": "barbell-squat-rack",
+      "selections": {
+        "surface": "floor",
+        "load-device": "barbell",
+        "rack": "rack",
+        "target": "none",
+        "load-hand-use": "two",
+        "load-position": "back"
+      }
+    },
+    {
+      "variantId": "squat-belt",
+      "setupId": "two-weight-benches-dip-belt",
+      "selections": {
+        "surface": "floor",
+        "load-device": "belt",
+        "target": "none",
+        "load-position": "belt"
+      }
+    },
+    {
+      "variantId": "squat-bodyweight",
+      "setupId": "source-body-only",
+      "selections": {
+        "surface": "floor",
+        "load-device": "none",
+        "target": "none",
+        "load-position": "none",
+        "stance": "shoulder-width",
+        "range": "comfortable"
+      }
+    },
+    {
+      "variantId": "squat-bodyweight",
+      "setupId": "source-bands",
+      "selections": {
+        "surface": "floor",
+        "load-device": "band",
+        "target": "none",
+        "load-position": "none",
+        "stance": "shoulder-width",
+        "range": "comfortable"
+      }
+    },
+    {
+      "variantId": "squat-dumbbell",
+      "setupId": "source-dumbbell",
+      "selections": {
+        "surface": "floor",
+        "load-device": "dumbbell",
+        "target": "none",
+        "load-hand-use": "two",
+        "load-position": "sides",
+        "stance": "shoulder-width"
+      }
+    },
+    {
+      "variantId": "squat-front",
+      "setupId": "source-barbell",
+      "selections": {
+        "surface": "floor",
+        "load-device": "barbell",
+        "target": "none",
+        "load-hand-use": "two",
+        "load-position": "front"
+      }
+    },
+    {
+      "variantId": "squat-front",
+      "setupId": "source-kettlebells",
+      "selections": {
+        "surface": "floor",
+        "load-device": "kettlebell",
+        "target": "none",
+        "load-hand-use": "two",
+        "load-position": "front"
+      }
+    },
+    {
+      "variantId": "squat-goblet",
+      "setupId": "source-kettlebells",
+      "selections": {
+        "surface": "floor",
+        "load-device": "kettlebell",
+        "target": "none",
+        "load-hand-use": "two",
+        "load-position": "goblet",
+        "range": "full-depth"
+      }
+    },
+    {
+      "variantId": "squat-jump",
+      "setupId": "source-body-only",
+      "selections": {
+        "surface": "floor",
+        "load-device": "none",
+        "target": "none",
+        "load-position": "none",
+        "stance": "shoulder-width",
+        "execution": "jumping"
+      }
+    },
+    {
+      "variantId": "squat-jump",
+      "setupId": "source-barbell",
+      "selections": {
+        "surface": "floor",
+        "load-device": "barbell",
+        "target": "none",
+        "load-hand-use": "two",
+        "load-position": "back",
+        "stance": "shoulder-width",
+        "execution": "jumping"
+      }
+    },
+    {
+      "variantId": "squat-narrow-stance",
+      "setupId": "source-barbell",
+      "selections": {
+        "surface": "floor",
+        "load-device": "barbell",
+        "target": "none",
+        "load-hand-use": "two",
+        "load-position": "back",
+        "stance": "narrow"
+      }
+    },
+    {
+      "variantId": "squat-overhead",
+      "setupId": "source-barbell",
+      "selections": {
+        "surface": "floor",
+        "load-device": "barbell",
+        "target": "none",
+        "load-hand-use": "two",
+        "load-position": "overhead",
+        "stance": "wide"
+      }
+    },
+    {
+      "variantId": "squat-overhead-one-arm",
+      "setupId": "source-kettlebells",
+      "selections": {
+        "surface": "floor",
+        "load-device": "kettlebell",
+        "target": "none",
+        "load-hand-use": "one",
+        "load-position": "overhead"
+      }
+    },
+    {
+      "variantId": "squat-speed",
+      "setupId": "source-barbell",
+      "selections": {
+        "surface": "floor",
+        "load-device": "barbell",
+        "target": "none",
+        "load-hand-use": "two",
+        "load-position": "back",
+        "execution": "explosive"
+      }
+    },
+    {
+      "variantId": "squat-to-target",
+      "setupId": "source-barbell",
+      "selections": {
+        "surface": "floor",
+        "load-device": "barbell",
+        "load-hand-use": "two",
+        "load-position": "back"
+      }
+    },
+    {
+      "variantId": "squat-to-target",
+      "setupId": "source-dumbbell",
+      "selections": {
+        "surface": "floor",
+        "load-device": "dumbbell",
+        "load-hand-use": "two",
+        "load-position": "sides"
+      }
+    },
+    {
+      "variantId": "squat-to-target",
+      "setupId": "barbell-squat-rack",
+      "selections": {
+        "surface": "floor",
+        "load-device": "barbell",
+        "rack": "rack",
+        "load-hand-use": "two",
+        "load-position": "back"
+      }
+    },
+    {
+      "variantId": "squat-wide-stance",
+      "setupId": "source-barbell",
+      "selections": {
+        "surface": "floor",
+        "load-device": "barbell",
+        "target": "none",
+        "load-hand-use": "two",
+        "load-position": "back",
+        "stance": "wide"
+      }
+    },
+    {
+      "variantId": "squat-wide-stance",
+      "setupId": "source-dumbbell",
+      "selections": {
+        "surface": "floor",
+        "load-device": "dumbbell",
+        "target": "none",
+        "load-hand-use": "two",
+        "load-position": "between-legs",
+        "stance": "wide"
+      }
+    },
+    {
+      "variantId": "squat-zercher",
+      "setupId": "source-barbell",
+      "selections": {
+        "surface": "floor",
+        "load-device": "barbell",
+        "target": "none",
+        "load-hand-use": "two",
+        "load-position": "zercher"
+      }
+    }
+  ]
+}

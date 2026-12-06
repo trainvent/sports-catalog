@@ -1,0 +1,79 @@
+{
+  "$schema": "../../schemas/composition.schema.json",
+  "id": "mike-tyson-push-up",
+  "reviewStatus": "unreviewed",
+  "sources": [
+    {
+      "source": "sports",
+      "sourceId": "local:mike_tyson_push_up",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "tasks/archive/exercise-catalog-matches.md"
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Pushups",
+      "relation": "related",
+      "note": "Standard push-up omits the rocking movement."
+    },
+    {
+      "source": "sports",
+      "sourceId": "local:mike_tyson_push_up",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "templates/exercise-references.json"
+    }
+  ],
+  "tuners": [
+    {
+      "id": "surface",
+      "category": "equipment",
+      "name": {
+        "en": "Surface"
+      },
+      "type": "choice",
+      "default": "floor",
+      "options": [
+        {
+          "id": "floor",
+          "name": {
+            "en": "Floor"
+          },
+          "equipmentIds": []
+        }
+      ]
+    },
+    {
+      "id": "sequence",
+      "category": "execution",
+      "name": {
+        "en": "Movement"
+      },
+      "type": "choice",
+      "default": "push-up-with-rocking",
+      "options": [
+        {
+          "id": "push-up-with-rocking",
+          "name": {
+            "en": "Push-up with rocking"
+          },
+          "facets": {
+            "execution": [
+              "composition:mike-tyson-push-up/sequence/push-up-with-rocking"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "variantId": "mike-tyson-push-up",
+      "setupId": "no-equipment",
+      "selections": {
+        "surface": "floor",
+        "sequence": "push-up-with-rocking"
+      }
+    }
+  ]
+}

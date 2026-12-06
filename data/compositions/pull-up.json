@@ -1,0 +1,950 @@
+{
+  "$schema": "../../schemas/composition.schema.json",
+  "id": "pull-up",
+  "reviewStatus": "unreviewed",
+  "sources": [
+    {
+      "source": "usasl-rules-2026",
+      "sourceId": "section-2.3",
+      "relation": "related",
+      "revision": "V7-2026-02-10",
+      "path": "2.3",
+      "note": "Streetlifting category membership. Event grouping does not merge exercise identities or certify every configuration as competition legal."
+    },
+    {
+      "source": "sports",
+      "sourceId": "local:high_pull",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "templates/exercise-references.json"
+    },
+    {
+      "source": "sports",
+      "sourceId": "local:high_pull_chest_to_bar_intent",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "templates/exercise-references.json"
+    },
+    {
+      "source": "sports",
+      "sourceId": "Pullups",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "templates/exercise-references.json"
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Pullups",
+      "relation": "exact",
+      "note": "User decision 2026-12-03: the ordinary pull-up; range is the distinguishing property, chest-to-bar is the separate harder range."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Band_Assisted_Pull-Up",
+      "relation": "exact",
+      "note": "User decision 2026-12-04: the pull-up on the band-assisted straight-bar setup; setup straight-bar-band-assisted."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Weighted_Pull_Ups",
+      "relation": "exact",
+      "note": "User decision 2026-12-04: the pull-up on the straight bar with a dip belt; setup straight-bar-dip-belt."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Wide-Grip_Rear_Pull-Up",
+      "relation": "exact",
+      "note": "Drafted 2026-12-04 from the source record; awaiting the user's review."
+    },
+    {
+      "source": "sports",
+      "sourceId": "local:chest_to_bar_pull_up",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "templates/exercise-references.json"
+    },
+    {
+      "source": "sports",
+      "sourceId": "local:explosive_pull_up",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "templates/exercise-references.json",
+      "note": "Grouped per user decision 2026-12-03."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Mixed_Grip_Chin",
+      "relation": "exact",
+      "note": "Drafted 2026-12-04 from the source record; awaiting the user's review. Muscles aligned with the pull-up: the source lists middle back as primary."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "V-Bar_Pullup",
+      "relation": "exact",
+      "note": "Drafted 2026-12-04 from the source record; awaiting the user's review."
+    },
+    {
+      "source": "usasl-rules-2026",
+      "sourceId": "section-3.7",
+      "relation": "related",
+      "revision": "V7-2026-02-10",
+      "path": "3.7",
+      "note": "Streetlifting category membership. Event grouping does not merge exercise identities or certify every configuration as competition legal."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Chin-Up",
+      "relation": "exact",
+      "note": "Drafted 2026-12-04 from the source record; awaiting the user's review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "One_Arm_Chin-Up",
+      "relation": "exact",
+      "note": "Drafted 2026-12-04 from the source record; awaiting the user's review. Muscles aligned with the pull-up: the source lists middle back as primary."
+    }
+  ],
+  "tuners": [
+    {
+      "id": "equipment",
+      "category": "equipment",
+      "name": {
+        "en": "Hand support"
+      },
+      "type": "choice",
+      "default": "bar",
+      "options": [
+        {
+          "id": "bar",
+          "name": {
+            "en": "Straight bar"
+          },
+          "equipmentIds": [
+            "straight-bar"
+          ]
+        },
+        {
+          "id": "neutral-handles",
+          "name": {
+            "en": "Neutral-grip handles"
+          },
+          "equipmentIds": [
+            "straight-bar",
+            "neutral-grip-handles"
+          ]
+        },
+        {
+          "id": "machine",
+          "name": {
+            "en": "Assisted pull-up machine"
+          },
+          "equipmentIds": [
+            "assisted-pull-up-machine"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bar-hands",
+      "category": "laterality",
+      "name": {
+        "en": "Hands on bar"
+      },
+      "type": "choice",
+      "default": "two",
+      "options": [
+        {
+          "id": "two",
+          "name": {
+            "en": "Both hands"
+          }
+        },
+        {
+          "id": "one",
+          "name": {
+            "en": "One hand"
+          },
+          "requires": [
+            {
+              "tunerId": "equipment",
+              "values": [
+                "bar"
+              ]
+            },
+            {
+              "tunerId": "grip",
+              "values": [
+                "underhand"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grip",
+      "category": "grip",
+      "name": {
+        "en": "Hand direction"
+      },
+      "type": "choice",
+      "default": "overhand",
+      "options": [
+        {
+          "id": "overhand",
+          "name": {
+            "en": "Overhand"
+          },
+          "requires": [
+            {
+              "tunerId": "equipment",
+              "values": [
+                "bar",
+                "machine"
+              ]
+            },
+            {
+              "tunerId": "bar-hands",
+              "values": [
+                "two"
+              ]
+            }
+          ],
+          "facets": {
+            "grip": [
+              "overhand"
+            ]
+          }
+        },
+        {
+          "id": "mixed",
+          "name": {
+            "en": "Mixed grip"
+          },
+          "requires": [
+            {
+              "tunerId": "equipment",
+              "values": [
+                "bar"
+              ]
+            },
+            {
+              "tunerId": "bar-hands",
+              "values": [
+                "two"
+              ]
+            }
+          ],
+          "facets": {
+            "grip": [
+              "described"
+            ]
+          }
+        },
+        {
+          "id": "neutral",
+          "name": {
+            "en": "Neutral"
+          },
+          "requires": [
+            {
+              "tunerId": "equipment",
+              "values": [
+                "neutral-handles"
+              ]
+            },
+            {
+              "tunerId": "bar-hands",
+              "values": [
+                "two"
+              ]
+            }
+          ],
+          "facets": {
+            "grip": [
+              "neutral"
+            ]
+          }
+        },
+        {
+          "id": "underhand",
+          "name": {
+            "en": "Underhand"
+          },
+          "requires": [
+            {
+              "tunerId": "equipment",
+              "values": [
+                "bar"
+              ]
+            }
+          ],
+          "facets": {
+            "grip": [
+              "underhand"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "hand-spacing",
+      "category": "grip",
+      "name": {
+        "en": "Hand spacing"
+      },
+      "type": "choice",
+      "default": "shoulder-width",
+      "options": [
+        {
+          "id": "narrow",
+          "name": {
+            "en": "Narrow"
+          },
+          "facets": {
+            "grip": [
+              "composition:pull-up/hand-spacing/narrow"
+            ]
+          }
+        },
+        {
+          "id": "shoulder-width",
+          "name": {
+            "en": "Shoulder width"
+          },
+          "facets": {
+            "grip": [
+              "composition:pull-up/hand-spacing/shoulder-width"
+            ]
+          }
+        },
+        {
+          "id": "wide",
+          "name": {
+            "en": "Wide"
+          },
+          "facets": {
+            "grip": [
+              "composition:pull-up/hand-spacing/wide"
+            ]
+          }
+        }
+      ],
+      "when": [
+        {
+          "tunerId": "grip",
+          "values": [
+            "overhand",
+            "underhand"
+          ]
+        },
+        {
+          "tunerId": "bar-hands",
+          "values": [
+            "two"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "execution",
+      "category": "execution",
+      "name": {
+        "en": "Technique"
+      },
+      "type": "choice",
+      "default": "strict",
+      "options": [
+        {
+          "id": "strict",
+          "name": {
+            "en": "Strict"
+          },
+          "facets": {
+            "execution": [
+              "strict"
+            ]
+          }
+        },
+        {
+          "id": "explosive",
+          "name": {
+            "en": "Explosive"
+          },
+          "facets": {
+            "execution": [
+              "explosive"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pull-target",
+      "category": "range",
+      "name": {
+        "en": "Pull target"
+      },
+      "type": "choice",
+      "default": "chin-over-bar",
+      "options": [
+        {
+          "id": "chin-over-bar",
+          "name": {
+            "en": "Chin over bar"
+          },
+          "requires": [
+            {
+              "tunerId": "equipment",
+              "values": [
+                "bar",
+                "machine"
+              ]
+            }
+          ],
+          "facets": {
+            "range": [
+              "pull-up-standard"
+            ]
+          }
+        },
+        {
+          "id": "chest-contact",
+          "name": {
+            "en": "Chest touches bar"
+          },
+          "requires": [
+            {
+              "tunerId": "equipment",
+              "values": [
+                "bar"
+              ]
+            }
+          ],
+          "facets": {
+            "range": [
+              "pull-up-chest-to-bar"
+            ]
+          }
+        },
+        {
+          "id": "behind-neck",
+          "name": {
+            "en": "Behind head"
+          },
+          "requires": [
+            {
+              "tunerId": "equipment",
+              "values": [
+                "bar"
+              ]
+            },
+            {
+              "tunerId": "grip",
+              "values": [
+                "overhand"
+              ]
+            },
+            {
+              "tunerId": "hand-spacing",
+              "values": [
+                "wide"
+              ]
+            }
+          ],
+          "facets": {
+            "range": [
+              "composition:pull-up/pull-target/behind-neck"
+            ]
+          }
+        },
+        {
+          "id": "highest",
+          "name": {
+            "en": "As high as possible"
+          },
+          "requires": [
+            {
+              "tunerId": "execution",
+              "values": [
+                "explosive"
+              ]
+            }
+          ],
+          "facets": {
+            "range": [
+              "composition:pull-up/pull-target/highest"
+            ]
+          }
+        },
+        {
+          "id": "aim-chest",
+          "name": {
+            "en": "Aim for chest to bar"
+          },
+          "requires": [
+            {
+              "tunerId": "execution",
+              "values": [
+                "explosive"
+              ]
+            },
+            {
+              "tunerId": "equipment",
+              "values": [
+                "bar"
+              ]
+            }
+          ],
+          "facets": {
+            "range": [
+              "composition:pull-up/pull-target/aim-chest"
+            ]
+          }
+        },
+        {
+          "id": "near-handles",
+          "name": {
+            "en": "Chest near handles"
+          },
+          "requires": [
+            {
+              "tunerId": "equipment",
+              "values": [
+                "neutral-handles"
+              ]
+            }
+          ],
+          "facets": {
+            "range": [
+              "composition:pull-up/pull-target/near-handles"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "resistance",
+      "category": "resistance",
+      "name": {
+        "en": "Resistance"
+      },
+      "type": "choice",
+      "default": "none",
+      "options": [
+        {
+          "id": "none",
+          "name": {
+            "en": "None"
+          },
+          "requires": [
+            {
+              "tunerId": "equipment",
+              "values": [
+                "bar",
+                "neutral-handles"
+              ]
+            },
+            {
+              "tunerId": "bar-hands",
+              "values": [
+                "two"
+              ]
+            }
+          ],
+          "facets": {
+            "resistance": [
+              "none"
+            ]
+          }
+        },
+        {
+          "id": "band-assisted",
+          "name": {
+            "en": "Band assistance"
+          },
+          "equipmentIds": [
+            "resistance-band"
+          ],
+          "requires": [
+            {
+              "tunerId": "equipment",
+              "values": [
+                "bar"
+              ]
+            },
+            {
+              "tunerId": "bar-hands",
+              "values": [
+                "two"
+              ]
+            }
+          ],
+          "facets": {
+            "resistance": [
+              "resistance-band:assisting"
+            ]
+          }
+        },
+        {
+          "id": "weighted-vest",
+          "name": {
+            "en": "Weighted vest"
+          },
+          "equipmentIds": [
+            "weighted-vest"
+          ],
+          "requires": [
+            {
+              "tunerId": "equipment",
+              "values": [
+                "bar"
+              ]
+            },
+            {
+              "tunerId": "bar-hands",
+              "values": [
+                "two"
+              ]
+            }
+          ],
+          "facets": {
+            "resistance": [
+              "weighted-vest:resisting"
+            ]
+          }
+        },
+        {
+          "id": "dip-belt",
+          "name": {
+            "en": "Dip belt"
+          },
+          "equipmentIds": [
+            "dip-belt"
+          ],
+          "requires": [
+            {
+              "tunerId": "equipment",
+              "values": [
+                "bar"
+              ]
+            },
+            {
+              "tunerId": "bar-hands",
+              "values": [
+                "two"
+              ]
+            }
+          ],
+          "facets": {
+            "resistance": [
+              "dip-belt:resisting"
+            ]
+          }
+        },
+        {
+          "id": "machine-assisted",
+          "name": {
+            "en": "Machine assistance"
+          },
+          "equipmentIds": [
+            "assisted-pull-up-machine"
+          ],
+          "requires": [
+            {
+              "tunerId": "equipment",
+              "values": [
+                "machine"
+              ]
+            },
+            {
+              "tunerId": "bar-hands",
+              "values": [
+                "two"
+              ]
+            }
+          ],
+          "facets": {
+            "resistance": [
+              "assisted-pull-up-machine:assisting"
+            ]
+          }
+        },
+        {
+          "id": "towel-assisted",
+          "name": {
+            "en": "Towel assistance"
+          },
+          "equipmentIds": [
+            "towel"
+          ],
+          "requires": [
+            {
+              "tunerId": "equipment",
+              "values": [
+                "bar"
+              ]
+            },
+            {
+              "tunerId": "bar-hands",
+              "values": [
+                "one"
+              ]
+            },
+            {
+              "tunerId": "grip",
+              "values": [
+                "underhand"
+              ]
+            }
+          ],
+          "facets": {
+            "resistance": [
+              "towel:assisting"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "tempo-concentric",
+      "category": "tempo",
+      "name": {
+        "en": "Concentric"
+      },
+      "type": "seconds",
+      "default": null
+    },
+    {
+      "id": "tempo-eccentric",
+      "category": "tempo",
+      "name": {
+        "en": "Eccentric"
+      },
+      "type": "seconds",
+      "default": null
+    }
+  ],
+  "presets": [
+    {
+      "variantId": "high-pull",
+      "setupId": "straight-bar",
+      "selections": {
+        "equipment": "bar",
+        "resistance": "none",
+        "execution": "explosive",
+        "pull-target": "highest",
+        "bar-hands": "two"
+      }
+    },
+    {
+      "variantId": "high-pull",
+      "setupId": "straight-bar-band-assisted",
+      "selections": {
+        "equipment": "bar",
+        "resistance": "band-assisted",
+        "execution": "explosive",
+        "pull-target": "highest",
+        "bar-hands": "two"
+      }
+    },
+    {
+      "variantId": "high-pull-chest-to-bar-intent",
+      "setupId": "straight-bar",
+      "selections": {
+        "equipment": "bar",
+        "resistance": "none",
+        "execution": "explosive",
+        "pull-target": "aim-chest",
+        "bar-hands": "two"
+      }
+    },
+    {
+      "variantId": "high-pull-chest-to-bar-intent",
+      "setupId": "straight-bar-band-assisted",
+      "selections": {
+        "equipment": "bar",
+        "resistance": "band-assisted",
+        "execution": "explosive",
+        "pull-target": "aim-chest",
+        "bar-hands": "two"
+      }
+    },
+    {
+      "variantId": "pull-up",
+      "setupId": "straight-bar",
+      "selections": {
+        "equipment": "bar",
+        "resistance": "none",
+        "execution": "strict",
+        "pull-target": "chin-over-bar",
+        "grip": "overhand",
+        "bar-hands": "two"
+      }
+    },
+    {
+      "variantId": "pull-up",
+      "setupId": "straight-bar-band-assisted",
+      "selections": {
+        "equipment": "bar",
+        "resistance": "band-assisted",
+        "execution": "strict",
+        "pull-target": "chin-over-bar",
+        "grip": "overhand",
+        "bar-hands": "two"
+      }
+    },
+    {
+      "variantId": "pull-up",
+      "setupId": "assisted-pull-up-machine",
+      "selections": {
+        "equipment": "machine",
+        "resistance": "machine-assisted",
+        "execution": "strict",
+        "pull-target": "chin-over-bar",
+        "grip": "overhand",
+        "bar-hands": "two"
+      }
+    },
+    {
+      "variantId": "pull-up",
+      "setupId": "straight-bar-weighted-vest",
+      "selections": {
+        "equipment": "bar",
+        "resistance": "weighted-vest",
+        "execution": "strict",
+        "pull-target": "chin-over-bar",
+        "grip": "overhand",
+        "bar-hands": "two"
+      }
+    },
+    {
+      "variantId": "pull-up",
+      "setupId": "straight-bar-dip-belt",
+      "selections": {
+        "equipment": "bar",
+        "resistance": "dip-belt",
+        "execution": "strict",
+        "pull-target": "chin-over-bar",
+        "grip": "overhand",
+        "bar-hands": "two"
+      }
+    },
+    {
+      "variantId": "pull-up-behind-neck",
+      "setupId": "straight-bar",
+      "selections": {
+        "equipment": "bar",
+        "resistance": "none",
+        "pull-target": "behind-neck",
+        "grip": "overhand",
+        "hand-spacing": "wide",
+        "bar-hands": "two"
+      }
+    },
+    {
+      "variantId": "pull-up-chest-to-bar",
+      "setupId": "straight-bar",
+      "selections": {
+        "equipment": "bar",
+        "resistance": "none",
+        "pull-target": "chest-contact",
+        "bar-hands": "two"
+      }
+    },
+    {
+      "variantId": "pull-up-chest-to-bar",
+      "setupId": "straight-bar-band-assisted",
+      "selections": {
+        "equipment": "bar",
+        "resistance": "band-assisted",
+        "pull-target": "chest-contact",
+        "bar-hands": "two"
+      }
+    },
+    {
+      "variantId": "pull-up-chest-to-bar",
+      "setupId": "straight-bar-weighted-vest",
+      "selections": {
+        "equipment": "bar",
+        "resistance": "weighted-vest",
+        "pull-target": "chest-contact",
+        "bar-hands": "two"
+      }
+    },
+    {
+      "variantId": "pull-up-explosive",
+      "setupId": "straight-bar",
+      "selections": {
+        "equipment": "bar",
+        "resistance": "none",
+        "execution": "explosive",
+        "bar-hands": "two"
+      }
+    },
+    {
+      "variantId": "pull-up-explosive",
+      "setupId": "straight-bar-band-assisted",
+      "selections": {
+        "equipment": "bar",
+        "resistance": "band-assisted",
+        "execution": "explosive",
+        "bar-hands": "two"
+      }
+    },
+    {
+      "variantId": "pull-up-mixed-grip",
+      "setupId": "straight-bar",
+      "selections": {
+        "equipment": "bar",
+        "resistance": "none",
+        "grip": "mixed",
+        "bar-hands": "two"
+      }
+    },
+    {
+      "variantId": "pull-up-neutral",
+      "setupId": "straight-bar-neutral-handles",
+      "selections": {
+        "equipment": "neutral-handles",
+        "resistance": "none",
+        "grip": "neutral",
+        "pull-target": "near-handles",
+        "bar-hands": "two"
+      }
+    },
+    {
+      "variantId": "chin-up",
+      "setupId": "straight-bar",
+      "selections": {
+        "equipment": "bar",
+        "grip": "underhand",
+        "resistance": "none",
+        "bar-hands": "two",
+        "hand-spacing": "narrow"
+      }
+    },
+    {
+      "variantId": "chin-up",
+      "setupId": "straight-bar-dip-belt",
+      "selections": {
+        "equipment": "bar",
+        "grip": "underhand",
+        "resistance": "dip-belt",
+        "bar-hands": "two",
+        "hand-spacing": "narrow"
+      }
+    },
+    {
+      "variantId": "chin-up-one-arm",
+      "setupId": "straight-bar-towel-assisted",
+      "selections": {
+        "equipment": "bar",
+        "grip": "underhand",
+        "resistance": "towel-assisted",
+        "bar-hands": "one",
+        "pull-target": "chest-contact"
+      }
+    }
+  ]
+}

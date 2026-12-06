@@ -3,6 +3,14 @@
 Edit the **Deutsch** column, then tell Claude the file is done. An empty cell keeps
 English for that entry. Keep `{placeholders}` in interface text as they are.
 
+## Equipment
+
+| ID | English | Deutsch |
+|---|---|---|
+| hand-support-blocks | Hand-support blocks |  |
+| neutral-grip-handles | Neutral-grip handles |  |
+| towel | Towel |  |
+
 ## Positions
 
 | ID | English | Deutsch |
@@ -23,6 +31,12 @@ English for that entry. Keep `{placeholders}` in interface text as they are.
 | high-plank | Straight-arm support on hands and toes, with the body held in a straight line. |  |
 | tabletop | Hands and knees on the floor, with shoulders above wrists and knees below hips. |  |
 
+## Variants
+
+| ID | English | Deutsch |
+|---|---|---|
+| chin-up-one-arm | Towel-assisted chin-up |  |
+
 ## Exercise descriptions
 
 | ID | English | Deutsch |
@@ -30,10 +44,119 @@ English for that entry. Keep `{placeholders}` in interface text as they are.
 | hamstring-curl | Bending the knees against resistance, using a machine, band, sliders or an exercise ball. |  |
 | kettlebell-snatch | Swinging one or two kettlebells overhead in one motion. |  |
 
+## Variant descriptions
+
+| ID | English | Deutsch |
+|---|---|---|
+| chin-up-one-arm | A chin-up with one hand on the bar and the other pulling on a towel for assistance. |  |
+
+## Equipment descriptions
+
+| ID | English | Deutsch |
+|---|---|---|
+| hand-support-blocks | Stable raised supports allowing the head to lower below hand level. |  |
+| neutral-grip-handles | Parallel handholds or a V-bar attachment for a pull-up bar. |  |
+| towel | A towel used as a handhold for assistance. |  |
+
 ## Exercise tuners
 
 | ID | English | Deutsch |
 |---|---|---|
+| bear-crawl/surface | Surface |  |
+| bear-crawl/surface/floor | Floor |  |
+| bear-crawl/direction | Direction |  |
+| bear-crawl/direction/forward | Forward |  |
+| bear-crawl/coordination | Steps |  |
+| bear-crawl/coordination/opposite-limbs | Opposite hand and foot |  |
+| dip/equipment | Hand support |  |
+| dip/equipment/parallel-bars | Parallel bars |  |
+| dip/equipment/rings | Gymnastic rings |  |
+| dip/equipment/bar | Straight bar |  |
+| dip/torso | Torso |  |
+| dip/torso/upright | Upright |  |
+| dip/torso/leaning | Forward lean |  |
+| dip/range | Depth |  |
+| dip/range/elbows-right-angle | Elbows to a right angle |  |
+| dip/range/past-right-angle | Past a right angle |  |
+| dip/range/chest-stretch | Until a chest stretch |  |
+| dip/resistance | Resistance |  |
+| dip/resistance/none | None |  |
+| dip/resistance/dip-belt | Dip belt |  |
+| dip/laterality | Arm use |  |
+| dip/laterality/bilateral | Bilateral |  |
+| dip/tempo-concentric | Concentric |  |
+| dip/tempo-eccentric | Eccentric |  |
+| fedb-bench-dips/hand-support | Hand support |  |
+| fedb-bench-dips/hand-support/bench | Bench |  |
+| fedb-bench-dips/foot-support | Foot support |  |
+| fedb-bench-dips/foot-support/floor | Floor |  |
+| fedb-bench-dips/foot-support/bench | Second bench |  |
+| fedb-bench-dips/hand-spacing | Hand spacing |  |
+| fedb-bench-dips/hand-spacing/shoulder-width | Shoulder width |  |
+| fedb-bench-dips/range | Depth |  |
+| fedb-bench-dips/range/past-right-angle | Elbows just past a right angle |  |
+| fedb-bench-dips/resistance | Resistance |  |
+| fedb-bench-dips/resistance/none | None |  |
+| fedb-bench-dips/resistance/plate | Plate on lap |  |
+| fedb-bench-dips/laterality | Arm use |  |
+| fedb-bench-dips/laterality/bilateral | Bilateral |  |
+| fedb-bench-dips/tempo-concentric | Concentric |  |
+| fedb-bench-dips/tempo-eccentric | Eccentric |  |
+| handstand-push-up/hand-support | Hand support |  |
+| handstand-push-up/hand-support/floor | Floor |  |
+| handstand-push-up/hand-support/blocks | Raised blocks |  |
+| handstand-push-up/wall-orientation | Wall support |  |
+| handstand-push-up/wall-orientation/back-to-wall | Back to wall |  |
+| handstand-push-up/range | Depth |  |
+| handstand-push-up/range/head-to-floor | Head to floor |  |
+| handstand-push-up/range/below-hands | Head below hands |  |
+| handstand-push-up/laterality | Arm use |  |
+| handstand-push-up/laterality/bilateral | Bilateral |  |
+| handstand-push-up/tempo-concentric | Concentric |  |
+| handstand-push-up/tempo-eccentric | Eccentric |  |
+| handstand-walk/surface | Surface |  |
+| handstand-walk/surface/floor | Floor |  |
+| handstand-walk/body-line | Body line |  |
+| handstand-walk/body-line/straight | Straight body |  |
+| inverted-ring-pike/equipment | Hand support |  |
+| inverted-ring-pike/equipment/rings | Gymnastic rings |  |
+| inverted-ring-pike/arm-position | Arms |  |
+| inverted-ring-pike/arm-position/straight | Straight arms |  |
+| inverted-ring-pike/range | Hip movement |  |
+| inverted-ring-pike/range/straight-to-right-angle | Straight to a right angle |  |
+| inverted-ring-pike/laterality | Arm use |  |
+| inverted-ring-pike/laterality/bilateral | Bilateral |  |
+| inverted-ring-pike/tempo-concentric | Concentric |  |
+| inverted-ring-pike/tempo-eccentric | Eccentric |  |
+| inverted-row/equipment | Hand support |  |
+| inverted-row/equipment/bar | Straight bar |  |
+| inverted-row/equipment/suspension | Suspension trainer |  |
+| inverted-row/foot-support | Foot support |  |
+| inverted-row/foot-support/floor | Floor |  |
+| inverted-row/body-line | Body line |  |
+| inverted-row/body-line/straight | Straight body |  |
+| inverted-row/hand-spacing | Hand spacing |  |
+| inverted-row/hand-spacing/wide | Wider than shoulders |  |
+| inverted-row/range | Pull endpoint |  |
+| inverted-row/range/chest-to-support | Chest to hand support |  |
+| inverted-row/laterality | Arm use |  |
+| inverted-row/laterality/bilateral | Bilateral |  |
+| inverted-row/tempo-concentric | Concentric |  |
+| inverted-row/tempo-eccentric | Eccentric |  |
+| mike-tyson-push-up/surface | Surface |  |
+| mike-tyson-push-up/surface/floor | Floor |  |
+| mike-tyson-push-up/sequence | Movement |  |
+| mike-tyson-push-up/sequence/push-up-with-rocking | Push-up with rocking |  |
+| muscle-up-transition/equipment | Hand support |  |
+| muscle-up-transition/equipment/bar | Straight bar |  |
+| muscle-up-transition/support | Support |  |
+| muscle-up-transition/support/band | Band assistance |  |
+| muscle-up-transition/support/feet | Feet on floor |  |
+| muscle-up-transition/finish | Finish |  |
+| muscle-up-transition/finish/support | Straight-arm support |  |
+| muscle-up-transition/finish/transition | Dip position |  |
+| muscle-up-transition/tempo-concentric | Concentric |  |
+| muscle-up-transition/tempo-eccentric | Eccentric |  |
 | muscle-up/equipment | Apparatus |  |
 | muscle-up/equipment/bar | Straight bar |  |
 | muscle-up/equipment/rings | Rings |  |
@@ -54,6 +177,76 @@ English for that entry. Keep `{placeholders}` in interface text as they are.
 | muscle-up/laterality/bilateral | Bilateral |  |
 | muscle-up/tempo-concentric | Concentric |  |
 | muscle-up/tempo-eccentric | Eccentric |  |
+| pike-push-up/hand-support | Hand support |  |
+| pike-push-up/hand-support/floor | Floor |  |
+| pike-push-up/hand-support/blocks | Raised blocks |  |
+| pike-push-up/foot-support | Foot support |  |
+| pike-push-up/foot-support/floor | Floor |  |
+| pike-push-up/foot-support/box | Box |  |
+| pike-push-up/range | Depth |  |
+| pike-push-up/range/towards-floor | Head towards floor |  |
+| pike-push-up/range/below-hands | Head below hands |  |
+| pike-push-up/laterality | Arm use |  |
+| pike-push-up/laterality/bilateral | Bilateral |  |
+| pike-push-up/tempo-concentric | Concentric |  |
+| pike-push-up/tempo-eccentric | Eccentric |  |
+| pistol-squat/support | Support |  |
+| pistol-squat/support/none | No hand support |  |
+| pistol-squat/support/hand | Hand support |  |
+| pistol-squat/support/smith | Smith machine |  |
+| pistol-squat/depth-target | Depth target |  |
+| pistol-squat/depth-target/none | No box |  |
+| pistol-squat/depth-target/box | Box |  |
+| pistol-squat/resistance | Load |  |
+| pistol-squat/resistance/none | None |  |
+| pistol-squat/resistance/counterweight | Counterweight |  |
+| pistol-squat/resistance/smith-bar | Smith bar |  |
+| pistol-squat/execution | Technique |  |
+| pistol-squat/execution/controlled | Controlled |  |
+| pistol-squat/range | Depth |  |
+| pistol-squat/range/controlled-depth | As far as controlled |  |
+| pistol-squat/range/full-depth | Full depth |  |
+| pistol-squat/range/box | To the box |  |
+| pistol-squat/range/target | To a set target |  |
+| pistol-squat/laterality | Leg use |  |
+| pistol-squat/laterality/unilateral | One leg |  |
+| pistol-squat/tempo-concentric | Concentric |  |
+| pistol-squat/tempo-eccentric | Eccentric |  |
+| pull-up/equipment | Hand support |  |
+| pull-up/equipment/bar | Straight bar |  |
+| pull-up/equipment/neutral-handles | Neutral-grip handles |  |
+| pull-up/equipment/machine | Assisted pull-up machine |  |
+| pull-up/bar-hands | Hands on bar |  |
+| pull-up/bar-hands/two | Both hands |  |
+| pull-up/bar-hands/one | One hand |  |
+| pull-up/grip | Hand direction |  |
+| pull-up/grip/overhand | Overhand |  |
+| pull-up/grip/mixed | Mixed grip |  |
+| pull-up/grip/neutral | Neutral |  |
+| pull-up/grip/underhand | Underhand |  |
+| pull-up/hand-spacing | Hand spacing |  |
+| pull-up/hand-spacing/narrow | Narrow |  |
+| pull-up/hand-spacing/shoulder-width | Shoulder width |  |
+| pull-up/hand-spacing/wide | Wide |  |
+| pull-up/execution | Technique |  |
+| pull-up/execution/strict | Strict |  |
+| pull-up/execution/explosive | Explosive |  |
+| pull-up/pull-target | Pull target |  |
+| pull-up/pull-target/chin-over-bar | Chin over bar |  |
+| pull-up/pull-target/chest-contact | Chest touches bar |  |
+| pull-up/pull-target/behind-neck | Behind head |  |
+| pull-up/pull-target/highest | As high as possible |  |
+| pull-up/pull-target/aim-chest | Aim for chest to bar |  |
+| pull-up/pull-target/near-handles | Chest near handles |  |
+| pull-up/resistance | Resistance |  |
+| pull-up/resistance/none | None |  |
+| pull-up/resistance/band-assisted | Band assistance |  |
+| pull-up/resistance/weighted-vest | Weighted vest |  |
+| pull-up/resistance/dip-belt | Dip belt |  |
+| pull-up/resistance/machine-assisted | Machine assistance |  |
+| pull-up/resistance/towel-assisted | Towel assistance |  |
+| pull-up/tempo-concentric | Concentric |  |
+| pull-up/tempo-eccentric | Eccentric |  |
 | push-up/equipment | Hand support |  |
 | push-up/equipment/floor | Floor |  |
 | push-up/equipment/bench | Bench |  |
@@ -91,6 +284,69 @@ English for that entry. Keep `{placeholders}` in interface text as they are.
 | push-up/body-angle/level | Level |  |
 | push-up/body-angle/hands-elevated | Hands elevated |  |
 | push-up/body-angle/feet-elevated | Feet elevated |  |
+| scapular-pull-up/equipment | Hand support |  |
+| scapular-pull-up/equipment/bar | Straight bar |  |
+| scapular-pull-up/arm-position | Arms |  |
+| scapular-pull-up/arm-position/straight | Straight arms |  |
+| scapular-pull-up/grip | Hand direction |  |
+| scapular-pull-up/grip/overhand | Overhand |  |
+| scapular-pull-up/range | Movement |  |
+| scapular-pull-up/range/scapular | Shoulder-blade movement |  |
+| scapular-pull-up/laterality | Arm use |  |
+| scapular-pull-up/laterality/bilateral | Bilateral |  |
+| scapular-pull-up/tempo-concentric | Concentric |  |
+| scapular-pull-up/tempo-eccentric | Eccentric |  |
+| squat/surface | Surface |  |
+| squat/surface/floor | Floor |  |
+| squat/load-device | Load device |  |
+| squat/load-device/none | Bodyweight |  |
+| squat/load-device/barbell | Barbell |  |
+| squat/load-device/dumbbell | Dumbbell |  |
+| squat/load-device/kettlebell | Kettlebell |  |
+| squat/load-device/smith | Smith machine |  |
+| squat/load-device/belt | Dip belt |  |
+| squat/load-device/band | Resistance band |  |
+| squat/load-position | Load position |  |
+| squat/load-position/none | No held weight |  |
+| squat/load-position/back | On back |  |
+| squat/load-position/front | Front rack |  |
+| squat/load-position/goblet | Goblet |  |
+| squat/load-position/sides | At sides |  |
+| squat/load-position/between-legs | Between legs |  |
+| squat/load-position/overhead | Overhead |  |
+| squat/load-position/zercher | Elbow crooks |  |
+| squat/load-position/belt | Hanging from belt |  |
+| squat/rack | Rack |  |
+| squat/rack/none | No rack |  |
+| squat/rack/rack | Squat rack |  |
+| squat/target | Depth target |  |
+| squat/target/none | No target |  |
+| squat/target/box | Box |  |
+| squat/target/bench | Bench |  |
+| squat/stance | Foot spacing |  |
+| squat/stance/narrow | Narrow |  |
+| squat/stance/shoulder-width | Shoulder width |  |
+| squat/stance/wide | Wide |  |
+| squat/execution | Technique |  |
+| squat/execution/controlled | Controlled |  |
+| squat/execution/explosive | Explosive |  |
+| squat/execution/jumping | Jumping |  |
+| squat/range | Depth |  |
+| squat/range/comfortable | As far as controlled |  |
+| squat/range/full-depth | Full depth |  |
+| squat/range/to-target | To the target |  |
+| squat/load-hand-use | Hands on load |  |
+| squat/load-hand-use/two | Both hands |  |
+| squat/load-hand-use/one | One hand |  |
+| squat/tempo-concentric | Concentric |  |
+| squat/tempo-eccentric | Eccentric |  |
+| wall-handstand/surface | Surface |  |
+| wall-handstand/surface/floor | Floor |  |
+| wall-handstand/wall-orientation | Wall support |  |
+| wall-handstand/wall-orientation/back-to-wall | Back to wall |  |
+| wall-handstand/wall-orientation/chest-to-wall | Chest to wall |  |
+| wall-handstand/arm-position | Arms |  |
+| wall-handstand/arm-position/straight | Straight arms |  |
 
 ## Tuner explanations
 

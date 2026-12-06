@@ -23,17 +23,17 @@ it('finds Push-up using the retired combined hand-spacing name', () => {
   expect(matchesExerciseDiscovery(exerciseDiscovery(data, 'push-up'), state)).toBe(true);
 });
 
-it('preserves the agreed separate movements and High pull variants', () => {
-  expect(data.exercises.get('chin-up')!.status).toBe('active');
+it('keeps Mike Tyson separate and groups Chin-up and High pull variants under Pull-up', () => {
+  expect(data.exercises.get('chin-up')).toMatchObject({ status: 'deprecated', replacedBy: ['pull-up'] });
   expect(data.exercises.get('mike-tyson-push-up')!.status).toBe('active');
-  expect(data.variants.get('chin-up')!.exerciseId).toBe('chin-up');
+  expect(data.variants.get('chin-up')!.exerciseId).toBe('pull-up');
   expect(data.variants.get('high-pull')!.exerciseId).toBe('pull-up');
 });
 
 it('derives overlapping Calisthenics and Streetlifting membership from native tags', () => {
   const graph = mapPrototype(data, 'en');
   const streetlifting = graph.nodes.filter((node) => node.categories.includes('streetlifting')).map((node) => node.id);
-  expect(streetlifting.sort()).toEqual(['chin-up', 'dip', 'muscle-up', 'pull-up', 'squat']);
+  expect(streetlifting.sort()).toEqual(['dip', 'muscle-up', 'pull-up', 'squat']);
   expect(graph.nodes.find((node) => node.id === 'push-up')!.categories).toEqual(['calisthenics']);
   expect(graph.nodes.find((node) => node.id === 'mike-tyson-push-up')!.categories).toEqual(['calisthenics']);
   expect(graph.nodes.some((node) => node.id.startsWith('variant:'))).toBe(false);

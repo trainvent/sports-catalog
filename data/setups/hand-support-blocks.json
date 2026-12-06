@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "hand-support-blocks",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "equipment": [
+    "hand-support-blocks"
+  ],
+  "resistance": {
+    "device": null,
+    "effect": "none"
+  },
+  "sources": [
+    {
+      "source": "sports",
+      "sourceId": "local:deficit_pike_push_up",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "templates/exercise-references.json",
+      "note": "Grouped per user decision 2026-12-03."
+    }
+  ]
+}

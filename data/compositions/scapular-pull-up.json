@@ -1,0 +1,155 @@
+{
+  "$schema": "../../schemas/composition.schema.json",
+  "id": "scapular-pull-up",
+  "reviewStatus": "unreviewed",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Scapular_Pull-Up",
+      "relation": "exact"
+    },
+    {
+      "source": "sports",
+      "sourceId": "Scapular_Pull-Up",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "templates/exercise-references.json"
+    }
+  ],
+  "tuners": [
+    {
+      "id": "equipment",
+      "category": "equipment",
+      "name": {
+        "en": "Hand support"
+      },
+      "type": "choice",
+      "default": "bar",
+      "options": [
+        {
+          "id": "bar",
+          "name": {
+            "en": "Straight bar"
+          },
+          "equipmentIds": [
+            "straight-bar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arm-position",
+      "category": "execution",
+      "name": {
+        "en": "Arms"
+      },
+      "type": "choice",
+      "default": "straight",
+      "options": [
+        {
+          "id": "straight",
+          "name": {
+            "en": "Straight arms"
+          },
+          "facets": {
+            "execution": [
+              "composition:scapular-pull-up/arm-position/straight"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "grip",
+      "category": "grip",
+      "name": {
+        "en": "Hand direction"
+      },
+      "type": "choice",
+      "default": "overhand",
+      "options": [
+        {
+          "id": "overhand",
+          "name": {
+            "en": "Overhand"
+          },
+          "facets": {
+            "grip": [
+              "overhand"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "range",
+      "category": "range",
+      "name": {
+        "en": "Movement"
+      },
+      "type": "choice",
+      "default": "scapular",
+      "options": [
+        {
+          "id": "scapular",
+          "name": {
+            "en": "Shoulder-blade movement"
+          },
+          "facets": {
+            "range": [
+              "composition:scapular-pull-up/range/scapular"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "laterality",
+      "category": "laterality",
+      "name": {
+        "en": "Arm use"
+      },
+      "type": "choice",
+      "default": "bilateral",
+      "options": [
+        {
+          "id": "bilateral",
+          "name": {
+            "en": "Bilateral"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tempo-concentric",
+      "category": "tempo",
+      "name": {
+        "en": "Concentric"
+      },
+      "type": "seconds",
+      "default": null
+    },
+    {
+      "id": "tempo-eccentric",
+      "category": "tempo",
+      "name": {
+        "en": "Eccentric"
+      },
+      "type": "seconds",
+      "default": null
+    }
+  ],
+  "presets": [
+    {
+      "variantId": "scapular-pull-up",
+      "setupId": "straight-bar",
+      "selections": {
+        "equipment": "bar",
+        "arm-position": "straight",
+        "grip": "overhand",
+        "range": "scapular",
+        "laterality": "bilateral"
+      }
+    }
+  ]
+}

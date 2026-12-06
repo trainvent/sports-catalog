@@ -8,9 +8,17 @@ The user approved the [first batch](archive/streetlifting-first-batch.md),
 including native category membership, belt-loaded setups and additive registered
 rulebook evidence in schema 1.2.0.
 
+## Configuration rollout
+
+All 17 remaining active category exercises now have Push-up-style configuration
+definitions, including underhand and mixed grips within Pull-up. See the
+[completed rollout](archive/calisthenics-configurations.md) for the approved setup
+corrections, preserved partial evidence and verification.
+
 ## Scope and invariants
 
-- Chin-up remains its own exercise. High pulls remain Pull-up variants.
+- Chin-up is now an underhand Pull-up variation, alongside neutral and mixed
+  grips. The old exercise ID redirects to Pull-up. High pulls remain Pull-up variants.
 - Mike Tyson remains a separate composite Calisthenics movement. Its connection
   to a downward-dog position does not make it Yoga.
 - Bench dip remains separate from parallel-bar Dip: the support arrangement and
@@ -54,9 +62,10 @@ Do not silently apply the earlier broad merge proposal. Still to settle:
 - Kipping versus strict muscle-up: confirm the boundary consistently before
   changing the existing execution choices.
 - Persisted family/phase/map relations need a separate stored-format decision.
-  The [schema 1.3.0 proposal](proposals/movement-relationships.md) needs revision
+  The [movement-relationship proposal](proposals/movement-relationships.md) needs revision
   around the accepted [FIG classification reference](../docs/adr/0004-fig-gymnastic-classification.md);
-  the custom push-up family is withdrawn. Nothing in it has been applied.
+  the custom push-up family is withdrawn. Native positions are implemented;
+  persisted phases and general relations remain proposed.
 
 The weighted bench-dip source is internally inconsistent: its original photos
 show a plate on the lap; its written instructions say dumbbell. Retain the plate
