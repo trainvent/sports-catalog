@@ -12,6 +12,12 @@ can evolve through our own records without matching the source's organisation.
 
 ## Historical sources
 
+For gymnastic elements, use FIG as the classification reference, with the
+relevant discipline and code edition. Push-up elements follow Floor Elements →
+Dynamic Strength → Push-Up in Aerobic Gymnastics 2025–2028. See the
+[classification decision](../adr/0004-fig-gymnastic-classification.md) before
+adding groupings or element mappings.
+
 `data/sources/free-exercise-db/` retains:
 
 - `source.json` and `LICENSE.md`: source identity, pinned revision and licence.

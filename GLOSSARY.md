@@ -11,9 +11,16 @@ exercise: Bench dip remains distinct from Dip. Added weight alone does not.
 _Avoid_: Using a particular apparatus as the identity of the entire exercise.
 
 **Exercise family**:
-A group of related exercises sharing a movement pattern, such as push-up-based
-movements. Membership does not make their movements or recorded results equivalent.
-_Avoid_: Treating every related exercise as a variant of one exercise.
+A grouping within a named movement classification; for gymnastic elements,
+follow the relevant FIG discipline and edition, such as Dynamic Strength in
+Aerobic Gymnastics. Membership does not make movements or results equivalent.
+_Avoid_: An invented push-up family, a variant, a training progression.
+
+**FIG base name**:
+A named element type within a FIG family, such as Push-Up within Dynamic Strength
+in Aerobic Gymnastics. A related catalogue movement is not automatically a
+recognised competition element.
+_Avoid_: Exercise family, automatic competition recognition.
 
 **Composite exercise**:
 An exercise whose repetition combines an ordered sequence of movement phases.

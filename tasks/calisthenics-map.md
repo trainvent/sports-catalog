@@ -42,7 +42,10 @@ to a Yoga position does not change Mike Tyson's category. Other demonstration
 movement links are illustrative; variant lists come from existing catalogue
 parent relationships. No edge represents a progression or prerequisite.
 
-Next: review the concrete [native relationship proposal](proposals/movement-relationships.md) before persisting relationships.
+Next: revise the [native relationship proposal](proposals/movement-relationships.md)
+around the accepted [FIG classification reference](../docs/adr/0004-fig-gymnastic-classification.md)
+before persisting relationships. Push-up elements use Floor Elements → Dynamic
+Strength → Push-Up; the proposed custom push-up family is withdrawn.
 Keep the full sketches as design evidence when replacing them with a production
 page. User instructions require commits directly to main. The selected map is now
 accessible from Exercises, while connection editing still affects only the

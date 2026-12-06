@@ -1,11 +1,15 @@
 # Native movement relationships
 
-Status: proposed; no stored-format changes applied.
+Status: requires revision after the FIG reference decision; no stored-format
+changes applied. The custom family entity is withdrawn. Classification storage
+and map integration must follow the
+[FIG decision](../../docs/adr/0004-fig-gymnastic-classification.md) and still need
+a concrete proposal.
 
 ## Purpose
 
-Keep three things separate: exercise identity, exercise-family membership and
-sport/category membership. Represent Mike Tyson's movement phases without
+Keep exercise identity, FIG classification and sport/category membership
+separate. Represent Mike Tyson's movement phases without
 turning Downward dog into an invented exercise or making Mike Tyson Yoga.
 The map should derive its initial connections from native catalogue data rather
 than an in-code demonstration fixture.
@@ -14,10 +18,6 @@ than an in-code demonstration fixture.
 
 Keep API v1 and data release 0.4.0 (unreleased). Existing records and IDs remain.
 
-- Add `data/families/*.json`: lifecycle fields (`id`, `status`, `reviewStatus`,
-  localized `name`, optional `description`, `sources`, optional `replacedBy`),
-  plus `exerciseIds`. Family membership is stored here only. A family does not
-  combine results or change an exercise's variants.
 - Add `data/positions/*.json`: lifecycle fields plus optional category `tags`.
   A position is a reference for a phase, not automatically a countable exercise.
 - Add optional ordered `phases` to an exercise. Each phase has a stable local
@@ -31,13 +31,11 @@ Keep API v1 and data release 0.4.0 (unreleased). Existing records and IDs remain
   (`from`, `to`) and `sources`. Related is symmetric; endpoint order carries no
   easier/harder, prerequisite, technique-equivalence or category meaning.
 
-`related` is deliberately the only general edge type in this batch. Families
-and phases have their own meanings and are not disguised as generic edges.
+`related` is deliberately the only general edge type in this draft. FIG
+classification and phases have their own meanings, separate from generic edges.
 
 ## First records
 
-- Family `push-up-family`: Push-up and Mike Tyson push-up. Other membership is
-  added only as its classification is confirmed; no blanket merge is implied.
 - Position `downward-dog`: English name “Downward-dog position”, tagged Yoga.
   It replaces the sketch-only node, without creating an exercise or variant.
 - Mike Tyson phases, both initially unreviewed: a Push-up movement phase, then
@@ -57,22 +55,21 @@ and phases have their own meanings and are not disguised as generic edges.
 ## Dependent changes in the same batch
 
 - Add schemas, loader/types, cross-reference validation and public export arrays
-  for families, positions and relations. Export exercise phases unchanged.
+  for positions and relations. Export exercise phases unchanged.
 - Reject dangling endpoints, active links to retired records, self-links,
-  duplicate symmetric pairs, duplicate phase IDs, family duplicate members,
+  duplicate symmetric pairs, duplicate phase IDs,
   invalid category/source IDs and incompatible phase-reference kinds.
 - Add corresponding read endpoints and include their IDs in future release
   retention checks. Never change existing released snapshots.
 - Make the map read positions, phases and related links from the catalogue.
-  Exercise and position dots stay distinct. Families appear in the selected
-  exercise's details, not as extra exercise dots. Category filters continue to
+  Exercise and position dots stay distinct. Category filters continue to
   read only the dot's own tags; no category propagates across any link.
 - English labels fall back on German routes until approved. Include new names
   and descriptions in the German review workflow, without approving a batch.
 - Map connection clicks remain session sketches in this batch. Persisted public
   connections are maintained as native catalogue records; a public write API,
   account flow or browser-specific saved graph is outside this proposal.
-- Test validation failures, ordered phase export, family/category independence,
+- Test validation failures, ordered phase export, category independence,
   released-ID retention and map derivation; run the full project checks and
   verify the rendered map in Chrome.
 

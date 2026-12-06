@@ -54,8 +54,9 @@ Do not silently apply the earlier broad merge proposal. Still to settle:
 - Kipping versus strict muscle-up: confirm the boundary consistently before
   changing the existing execution choices.
 - Persisted family/phase/map relations need a separate stored-format decision.
-  The concrete [schema 1.3.0 proposal](proposals/movement-relationships.md) is
-  ready for approval; nothing in it has been applied.
+  The [schema 1.3.0 proposal](proposals/movement-relationships.md) needs revision
+  around the accepted [FIG classification reference](../docs/adr/0004-fig-gymnastic-classification.md);
+  the custom push-up family is withdrawn. Nothing in it has been applied.
 
 The weighted bench-dip source is internally inconsistent: its original photos
 show a plate on the lap; its written instructions say dumbbell. Retain the plate

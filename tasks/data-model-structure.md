@@ -1,5 +1,16 @@
 # Data structure review
 
+## FIG classification reference — 2026-12-06
+
+After reviewing existing systems, the user chose FIG as the reference for
+gymnastic elements: Floor Elements → Dynamic Strength → Push-Up for the push-up
+elements in Aerobic Gymnastics. This supersedes the custom `push-up-family`
+proposal and the grouping terminology below; separate movement identities and
+the phase example remain. See the
+[decision](../docs/adr/0004-fig-gymnastic-classification.md). Classification
+storage and map integration remain pending; no FIG mapping for Mike Tyson
+push-up has been verified.
+
 ## Movement identity and families — 2026-12-06
 
 Confirmed by the user after the calisthenics merge proposal:
