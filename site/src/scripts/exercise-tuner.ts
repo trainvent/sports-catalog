@@ -7,7 +7,7 @@ import { TUNER_UI } from '../lib/tuner-ui.ts';
 import { nameMode } from './names.ts';
 import { presetLabel } from '../lib/tuner-presets.ts';
 import { matchesSearch, prepareSearch, searchTokens } from '../../../lib/search.ts';
-import { showTunerControl, visibleTunerOptions } from '../lib/tuner-controls.ts';
+import { availableTunerOptions } from '../lib/tuner-controls.ts';
 
 export function initExerciseTuners() {
   for (const root of document.querySelectorAll<HTMLElement>('[data-exercise-tuner]')) init(root);
@@ -48,28 +48,21 @@ function init(root: HTMLElement) {
     const active = new Set(configuration.activeTuners.map((tuner) => tuner.id));
     for (const tuner of definition.tuners) {
       const fieldset = fieldsets.get(tuner.id)!;
-      fieldset.hidden = !active.has(tuner.id);
+      fieldset.disabled = !active.has(tuner.id);
       if (tuner.type === 'seconds') {
         const input = fieldset.querySelector('input')!;
         if (document.activeElement !== input) input.value = selected[tuner.id] === null ? '' : String(selected[tuner.id]);
         input.setAttribute('aria-invalid', String(configuration.problems.some((problem) => problem.tunerId === tuner.id)));
       } else {
-        const options = visibleTunerOptions(tuner, configuration.selections, projection);
-        fieldset.hidden ||= !showTunerControl(tuner, configuration.selections, options);
+        const options = availableTunerOptions(tuner, configuration.selections, projection);
         for (const button of fieldset.querySelectorAll<HTMLButtonElement>('[data-option]')) {
           const option = tuner.options.find((option) => option.id === button.dataset.option)!;
           const available = optionAvailable(option, configuration.selections);
-          button.hidden = !options.some((visible) => visible.id === option.id);
-          button.disabled = button.hidden;
-          button.setAttribute('aria-pressed', String(configuration.selections[tuner.id] === option.id));
+          button.disabled = fieldset.disabled || !options.some((available) => available.id === option.id);
+          button.setAttribute('aria-pressed', String(selected[tuner.id] === option.id));
           button.title = !available && option.explanation ? local(option.explanation).text : '';
         }
       }
-    }
-    for (const category of root.querySelectorAll<HTMLElement>('[data-tuner-category]')) {
-      const visible = [...category.querySelectorAll<HTMLFieldSetElement>('[data-tuner]')].filter((fieldset) => !fieldset.hidden);
-      category.hidden = visible.length === 0;
-      for (const fieldset of visible) fieldset.classList.toggle('tuner-single', visible.length === 1 || fieldset.querySelector('input[type="number"]') !== null);
     }
     renderPresets();
     const filterNotice = root.querySelector<HTMLElement>('[data-filter-notice]')!;

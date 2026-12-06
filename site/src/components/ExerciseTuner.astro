@@ -5,14 +5,14 @@ import { localized, type Locale } from '../lib/i18n.ts';
 import { tunerData } from '../lib/tuner-data.ts';
 import { presetLabel } from '../lib/tuner-presets.ts';
 import { TEMPO_INPUT, TUNER_ICONS, TUNER_UI } from '../lib/tuner-ui.ts';
-import { showTunerControl, visibleTunerOptions } from '../lib/tuner-controls.ts';
+import { availableTunerOptions } from '../lib/tuner-controls.ts';
 
 interface Props { definition: CompositionDefinition; data: SiteData; locale: Locale }
 const { definition, data, locale } = Astro.props;
 const payload = tunerData(data, definition, locale);
 const defaults = defaultSelections(definition);
 const initial = resolveConfiguration(definition, defaults);
-const visibleTuners = initial.activeTuners.filter((tuner) => tuner.type === 'seconds' || showTunerControl(tuner, initial.selections, visibleTunerOptions(tuner, initial.selections)));
+const activeTuners = new Set(initial.activeTuners.map((tuner) => tuner.id));
 const currentPreset = payload.presets.find((choice) => choice.key === initial.key);
 const text = (value: Parameters<typeof localized>[1]) => localized(locale, value)!;
 const serialized = JSON.stringify(payload).replaceAll('<', '\u003c');
@@ -25,7 +25,7 @@ const serialized = JSON.stringify(payload).replaceAll('<', '\u003c');
       const tuners = definition.tuners.filter((tuner) => tuner.category === category);
       if (!tuners.length) return null;
       const label = text(payload.categories[category]);
-      return <section class="tuner-row" data-tuner-category={category} hidden={!visibleTuners.some((tuner) => tuner.category === category)}>
+      return <section class="tuner-row" data-tuner-category={category}>
         <h2 class="tuner-label">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" set:html={TUNER_ICONS[category]} />
           <span lang={label.lang}>{label.text}</span>
@@ -33,15 +33,15 @@ const serialized = JSON.stringify(payload).replaceAll('<', '\u003c');
         <div class:list={['tuner-fields', { 'tuner-tempo': category === 'tempo' }]}>
           {tuners.map((tuner) => {
             const name = text(tuner.name);
-            return <fieldset class:list={['tuner-field', { 'tuner-single': visibleTuners.filter((active) => active.category === category).length === 1 || tuner.type === 'seconds' }]} data-tuner={tuner.id} hidden={!visibleTuners.some((active) => active.id === tuner.id)}>
+            return <fieldset class:list={['tuner-field', { 'tuner-single': tuners.length === 1 || tuner.type === 'seconds' }]} data-tuner={tuner.id} disabled={!activeTuners.has(tuner.id)}>
               <legend lang={name.lang}>{name.text}</legend>
               {tuner.type === 'seconds'
                 ? <label class="tuner-duration"><span lang={name.lang}>{name.text}</span><input type="number" name={tuner.id} min={TEMPO_INPUT.min} step={TEMPO_INPUT.step} placeholder={TEMPO_INPUT.placeholder} aria-label={`${name.text} (${TUNER_UI.seconds.en})`} /><span>{TUNER_UI.seconds.en}</span></label>
                 : <div class="tuner-options">
                     {tuner.options.map((option) => {
                       const optionName = text(option.name);
-                      const hidden = !visibleTunerOptions(tuner, initial.selections).some((visible) => visible.id === option.id);
-                      return <button type="button" class="tuner-option" data-option={option.id} hidden={hidden} disabled={hidden} aria-pressed={String(defaults[tuner.id] === option.id)} lang={optionName.lang}>{optionName.text}</button>;
+                      const disabled = !activeTuners.has(tuner.id) || !availableTunerOptions(tuner, initial.selections).some((available) => available.id === option.id);
+                      return <button type="button" class="tuner-option" data-option={option.id} disabled={disabled} aria-pressed={String(defaults[tuner.id] === option.id)} lang={optionName.lang}>{optionName.text}</button>;
                     })}
                   </div>}
             </fieldset>;

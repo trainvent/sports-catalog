@@ -121,11 +121,13 @@ fewer than two distinct choices are hidden. The same projection applies on the
 initial page and after changing filters. Saved out-of-scope filters remain in
 the URL for navigation but do not constrain the current exercise. The raw
 catalogue and missing facts retain their original explicit unknown values.
-Configuration controls keep required equipment visible even when only one
-option is available, so fixed wall support remains part of the displayed setup.
-Other fixed settings stay hidden unless the user needs to select or correct them.
+Configuration controls keep every exercise-defined setting and option visible,
+including fixed choices. Compatibility, conditional activation and sidebar
+filters disable options rather than removing controls. Selected values remain
+visible even when incompatible; rows and field labels do not change after a
+click. This policy applies both to initial rendering and client updates.
 Handstand push-up separates foot support (`none` or `wall`) from wall
-orientation. Orientation is active only with wall contact. Existing presets
+orientation. Orientation is enabled only with wall contact. Existing presets
 select wall contact; freestanding combinations carry no wall-preset evidence.
 
 Definitions can also declare `filters`: named options with alternative matching
