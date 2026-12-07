@@ -1,0 +1,56 @@
+{
+  "version": 2,
+  "template": "catalog-library-2",
+  "idPrefix": "catalog:",
+  "pairSeparator": "|",
+  "unknownValues": [
+    "",
+    "unknown",
+    "inapplicable"
+  ],
+  "emptyList": "none",
+  "units": [
+    "reps",
+    "seconds",
+    "metres"
+  ],
+  "forces": [
+    "pull",
+    "push",
+    "mixed",
+    "static"
+  ],
+  "countBasis": [
+    "bilateral",
+    "per-side",
+    "inapplicable",
+    "unknown"
+  ],
+  "loadConvention": [
+    "added",
+    "total-external",
+    "combined-pair",
+    "inapplicable",
+    "unknown"
+  ],
+  "choices": {
+    "de": {
+      "reps": "Wdh.",
+      "seconds": "Sekunden",
+      "metres": "m",
+      "pull": "Ziehen",
+      "push": "Drücken",
+      "static": "Statisch"
+    }
+  },
+  "columns": [
+    "Exercise",
+    "Unit",
+    "Exercise ID",
+    "Force",
+    "Default difficulty (0–10)",
+    "Default weight factor (% per kg)",
+    "Primary muscles",
+    "Secondary muscles"
+  ]
+}

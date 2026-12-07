@@ -2,9 +2,9 @@ import { resolveWorkbookConfiguration, resolveWorkbookPair, type ResolvedWorkboo
 import { resolveConfiguration, type Selections } from '../model/composition.ts';
 import { validateWorkbookRequest, WORKBOOK_LIMITS, type WorkbookExerciseReference, type WorkbookIssue, type WorkbookRequest, type WorkbookStation } from './request.ts';
 import { workbookChoice, workbookText } from './localization.ts';
-import contract from '../../contracts/library-v1.json' with { type: 'json' };
+import contract from '../../contracts/library-v2.json' with { type: 'json' };
 
-export const WORKBOOK_VERSIONS = { request: 1, libraryContract: contract.version, template: contract.template, generator: '1.2.0', calculations: 'none' } as const;
+export const WORKBOOK_VERSIONS = { request: 1, libraryContract: contract.version, template: contract.template, generator: '2.0.0', calculations: 'none' } as const;
 export interface PreparedExercise {
   key: string;
   exerciseId: string;
@@ -15,7 +15,7 @@ export interface PreparedExercise {
   name: string;
   setupName: string;
   source: ResolvedWorkbookExercise | null;
-  display: { unit: string; force: string; level: string; primaryMuscles: string; secondaryMuscles: string; instructions: string };
+  display: { unit: string; force: string; primaryMuscles: string; secondaryMuscles: string; instructions: string };
 }
 export interface PreparedStation { workoutKey: string; index: number; exerciseKey: string; prescription: WorkbookStation; rounds?: number }
 export interface WorkbookPreparation {
@@ -56,7 +56,6 @@ export function prepareWorkbook(catalog: WorkbookCatalog, input: unknown): Workb
     return {
       unit: workbookChoice(source?.unit ?? 'unknown', language),
       force: force ? [dynamic, force.static === true ? 'static' : null].filter((value): value is string => value != null).map((value) => workbookChoice(value, language)).join(', ') || 'unknown' : 'unknown',
-      level: workbookChoice(source?.metadata.level.value ?? 'unknown', language),
       primaryMuscles: muscles(source?.metadata.primaryMuscles.value), secondaryMuscles: muscles(source?.metadata.secondaryMuscles.value),
       instructions: steps ? steps.length ? steps.join('\n') : 'none' : 'unknown',
     };

@@ -2,7 +2,7 @@ import {readFile, writeFile} from 'node:fs/promises';
 import {consumerCases} from '../lib/workbook/consumer-cases.ts';
 import type {WorkbookCatalog} from '../lib/audit/workbook-coverage.ts';
 
-const path = 'contracts/library-v1-cases.json';
+const path = 'contracts/library-v2-cases.json';
 const snapshot = JSON.parse(await readFile('releases/0.4.0/catalog.json', 'utf8')) as WorkbookCatalog;
 const text = JSON.stringify(consumerCases(snapshot), null, 2) + '\n';
 if (process.argv.includes('--check')) {

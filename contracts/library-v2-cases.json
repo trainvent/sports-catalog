@@ -1,0 +1,128 @@
+{
+  "version": 2,
+  "catalogRelease": "0.4.0",
+  "cases": [
+    {
+      "language": "en",
+      "libraryContract": 2,
+      "template": "catalog-library-2",
+      "title": "Exercise library",
+      "sheet": "Library",
+      "headers": [
+        "Exercise",
+        "Unit",
+        "Exercise ID",
+        "Force",
+        "Default difficulty (0–10)",
+        "Default weight factor (% per kg)",
+        "Primary muscles",
+        "Secondary muscles",
+        "Setup",
+        "Count basis",
+        "Load convention"
+      ],
+      "rows": [
+        [
+          "Pull-up",
+          "reps",
+          "catalog:pull-up|straight-bar",
+          "pull",
+          2,
+          "unknown",
+          "lats",
+          "biceps, middle-back",
+          "Straight bar",
+          "bilateral",
+          "added"
+        ],
+        [
+          "Parallel-bar dip (upright torso)",
+          "reps",
+          "catalog:dip-upright|parallel-bars",
+          "push",
+          2,
+          "unknown",
+          "triceps",
+          "chest, shoulders",
+          "Parallel bars",
+          "bilateral",
+          "added"
+        ],
+        [
+          "Pull-up",
+          "unknown",
+          "catalog:pull-up?bar-hands=two&equipment=bar&execution=strict&grip=overhand&hand-spacing=shoulder-width&pull-target=chin-over-bar&resistance=none",
+          "unknown",
+          "unknown",
+          "unknown",
+          "unknown",
+          "unknown",
+          "straight-bar",
+          "unknown",
+          "unknown"
+        ]
+      ]
+    },
+    {
+      "language": "de",
+      "libraryContract": 2,
+      "template": "catalog-library-2",
+      "title": "Übungsauswahl",
+      "sheet": "Übungsbibliothek",
+      "headers": [
+        "Übung",
+        "Einheit",
+        "Übungs-ID",
+        "Kraftrichtung",
+        "Standardschwierigkeit (0–10)",
+        "Standardgewichtsfaktor (% je kg)",
+        "Hauptmuskeln",
+        "Weitere Muskeln",
+        "Setup",
+        "Count basis",
+        "Load convention"
+      ],
+      "rows": [
+        [
+          "Klimmzug",
+          "Wdh.",
+          "catalog:pull-up|straight-bar",
+          "Ziehen",
+          2,
+          "unknown",
+          "Latissimus",
+          "Bizeps, Mittlerer Rücken",
+          "Gerade Stange",
+          "bilateral",
+          "added"
+        ],
+        [
+          "Barrendip (aufrechter Oberkörper)",
+          "Wdh.",
+          "catalog:dip-upright|parallel-bars",
+          "Drücken",
+          2,
+          "unknown",
+          "Trizeps",
+          "Brust, Schultern",
+          "Barren",
+          "bilateral",
+          "added"
+        ],
+        [
+          "Klimmzug",
+          "unknown",
+          "catalog:pull-up?bar-hands=two&equipment=bar&execution=strict&grip=overhand&hand-spacing=shoulder-width&pull-target=chin-over-bar&resistance=none",
+          "unknown",
+          "unknown",
+          "unknown",
+          "unknown",
+          "unknown",
+          "straight-bar",
+          "unknown",
+          "unknown"
+        ]
+      ]
+    }
+  ]
+}

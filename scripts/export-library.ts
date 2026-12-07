@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
 import { validateWorkbookRequest, WORKBOOK_LIMITS, type WorkbookIssue } from '../lib/workbook/request.ts';
 import { prepareWorkbook } from '../lib/workbook/prepare.ts';
-import { generateWorkbook, libraryRowValues } from '../lib/workbook/generate.ts';
+import { generateWorkbook, libraryCoreRowValues } from '../lib/workbook/generate.ts';
 import type { WorkbookCatalog } from '../lib/audit/workbook-coverage.ts';
 import { scoringRequirements } from '../lib/workbook/scoring-requirements.ts';
 
@@ -67,7 +67,7 @@ async function main() {
       const rowsPath = join(temporary, 'rows.json');
       const rows = preparation.exercises.map((exercise) => ({
         key: exercise.key,
-        values: libraryRowValues(exercise).slice(0, 9),
+        values: libraryCoreRowValues(exercise),
         metadata: { exerciseId: exercise.exerciseId, variantId: exercise.variantId, setupId: exercise.setupId, configurationKey: exercise.configurationKey, selections: exercise.selections, source: exercise.source },
       }));
       await writeFile(rowsPath, JSON.stringify({ versions: preparation.versions, rows }), { mode: 0o600 });

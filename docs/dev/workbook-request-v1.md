@@ -1,4 +1,4 @@
-# Library export contract v1
+# Request v1 and Library format v2
 
 Status: approved first milestone implemented; later API delivery and plugin
 integration remain separate. Updated: 2026-12-07.
@@ -54,18 +54,17 @@ matches are not silently selected.
 
 `generateWorkbook(preparation)` returns a deterministic browser-compatible XLSX
 with exactly one sheet named Library (English) or Übungsbibliothek (German). It is not a training-plan workbook. The
-first nine columns preserve the existing ExerciseArsenal convention, with the
+first eight columns preserve the existing ExerciseArsenal convention, with the
 matching German headings when requested:
 
 1. Exercise
 2. Unit
 3. Exercise ID
 4. Force
-5. Level
-6. Default difficulty (0–10)
-7. Default weight factor (% per kg)
-8. Primary muscles
-9. Secondary muscles
+5. Default difficulty (0–10)
+6. Default weight factor (% per kg)
+7. Primary muscles
+8. Secondary muscles
 
 Visible additional columns are Setup, Count basis and Load convention.
 Instructions and raw identity, configuration, review/value-state and provenance
@@ -89,17 +88,17 @@ request, notes or workout prescriptions are stored in those properties.
 `scripts/populate-workbook.py` accepts resolved row payloads from the shared
 Node command and requires Python 3 standard library only. It supports the known
 English Library or German Übungsbibliothek sheet and ExerciseArsenal table
-whose first nine headers match the worksheet language. Shared layout definitions
+whose first eight headers match the worksheet language. Shared layout definitions
 live in `lib/workbook/layouts.json`. It does not import, migrate or translate arbitrary workbooks.
 
 Fill wholly empty table rows first. A selected existing ID is unchanged only
-when all nine typed values match. Duplicate/conflicting selected IDs stop the
+when all eight typed values match. Duplicate/conflicting selected IDs stop the
 operation without overwriting. Preserve unrelated rows and extra table columns.
 If needed, extend the table into empty rows only; refuse growth into other cell
 content, formulas, merged ranges or tables. Never shift existing worksheet rows.
 Original workbook/table capacity can therefore limit a request.
 
-Write only the first nine selected row values. Preserve all unrelated OOXML
+Write only the first eight selected row values. Preserve all unrelated OOXML
 parts byte-for-byte in content, including other sheets, formulas, validations,
 relationships and named ranges. ZIP member metadata and archive comment are
 retained where possible; recompression may change container bytes. Add scoped

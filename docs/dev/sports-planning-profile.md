@@ -32,7 +32,7 @@ remain unknown; this display fallback must never create a numeric balance.
 Known quantitative force takes precedence. Source references remain in row
 provenance, rather than a second reference table.
 
-Skill levels are not reverse-engineered from planning difficulty. Unclear muscle
+Library format v2 omits skill levels entirely. Upstream skill classifications remain catalogue source metadata and are not reverse-engineered from planning difficulty. Unclear muscle
 roles, incomplete movement ranges and instructions for nonspecific mobility
 blocks remain unknown until their definitions are reviewed. This is separate
 from scoring completeness. `--require-scoring` enforces only scoring inputs;

@@ -17,6 +17,7 @@ VT_NS = 'http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes'
 CONTENT_NS = 'http://schemas.openxmlformats.org/package/2006/content-types'
 with (Path(__file__).resolve().parent.parent / 'lib/workbook/layouts.json').open(encoding='utf-8') as file:
     LIBRARY_LAYOUTS = {layout['sheet']: layout['headers'] for layout in json.load(file).values()}
+CORE_COLUMNS = len(next(iter(LIBRARY_LAYOUTS.values())))
 LIMITS = {'parts': 2000, 'uncompressed': 64 * 1024 * 1024, 'part': 16 * 1024 * 1024, 'rows': 100}
 CELL = re.compile(r'^([A-Z]+)([1-9][0-9]*)$')
 
@@ -165,7 +166,7 @@ def merge(args):
     if not isinstance(row_records, list) or any(not isinstance(row, dict) for row in row_records):
         fail('invalid_rows', 'Supply resolved row objects.')
     incoming = [row.get('values') for row in row_records]
-    if not isinstance(incoming, list) or not incoming or len(incoming) > LIMITS['rows'] or any(not isinstance(row, list) or len(row) != 9 for row in incoming):
+    if not isinstance(incoming, list) or not incoming or len(incoming) > LIMITS['rows'] or any(not isinstance(row, list) or len(row) != CORE_COLUMNS for row in incoming):
         fail('invalid_rows', 'Supply one to 100 resolved nine-column library rows.')
     if any(not isinstance(row[2], str) or not row[2].startswith('catalog:') for row in incoming) or len({row[2] for row in incoming}) != len(incoming):
         fail('invalid_ids', 'Resolved export rows need unique catalogue IDs.')
@@ -205,8 +206,8 @@ def merge(args):
         fail('missing_exercise_table', 'Library needs the ExerciseArsenal table.')
     table_path, table_document, table = selected
     headers = [attribute(node, 'name') for node in elements(table, SHEET_NS, 'tableColumn')]
-    if headers[:9] != LIBRARY_LAYOUTS[library_name]:
-        fail('unsupported_headers', 'ExerciseArsenal needs the supported nine library columns in the worksheet language.')
+    if headers[:CORE_COLUMNS] != LIBRARY_LAYOUTS[library_name]:
+        fail('unsupported_headers', 'ExerciseArsenal needs the supported library columns in the worksheet language.')
     if attribute(table, 'totalsRowCount') not in ('', '0') or attribute(table, 'totalsRowShown') == '1':
         fail('unsupported_totals', 'ExerciseArsenal totals rows are not supported for population.')
     start_col, header_row, end_col, end_row = bounds(attribute(table, 'ref'))

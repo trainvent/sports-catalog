@@ -33,7 +33,7 @@ it('retains reviewed qualitative force without fabricating a numeric balance or 
   expect(high.display.force).toBe('pull');
   expect(high.source!.metadata.balance.value).toBeNull();
   expect(high.source!.metadata.force.dynamic).toBeNull();
-  expect(high.display.level).toBe('unknown');
+  expect(high.display).not.toHaveProperty('level');
   expect(high.source!.gaps.map((gap) => gap.field)).toContain('balance');
 });
 

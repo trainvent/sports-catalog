@@ -2,8 +2,8 @@ import {readFile} from 'node:fs/promises';
 import {expect, it} from 'vitest';
 import {consumerCases} from '../lib/workbook/consumer-cases.ts';
 import type {WorkbookCatalog} from '../lib/audit/workbook-coverage.ts';
-import contract from '../contracts/library-v1.json' with {type: 'json'};
-import fixtures from '../contracts/library-v1-cases.json' with {type: 'json'};
+import contract from '../contracts/library-v2.json' with {type: 'json'};
+import fixtures from '../contracts/library-v2-cases.json' with {type: 'json'};
 
 it('keeps checked-in public consumer cases aligned with real exporter output', async () => {
  const snapshot = JSON.parse(await readFile('releases/0.4.0/catalog.json', 'utf8')) as WorkbookCatalog;

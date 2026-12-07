@@ -6,7 +6,7 @@ import { afterEach, expect, it } from 'vitest';
 import { loadCatalog } from '../lib/model/load.ts';
 import { buildExport } from '../lib/export/build.ts';
 import { prepareWorkbook } from '../lib/workbook/prepare.ts';
-import { generateWorkbook, libraryRowValues } from '../lib/workbook/generate.ts';
+import { generateWorkbook, libraryCoreRowValues } from '../lib/workbook/generate.ts';
 import { zipFiles } from '../lib/workbook/zip.ts';
 import type { WorkbookCatalog } from '../lib/audit/workbook-coverage.ts';
 
@@ -28,7 +28,7 @@ async function fixture(language: 'en' | 'de' = 'en') {
   original['customXml/unrelated.xml'] = '<?xml version="1.0"?><unrelated keep="exact">retained bytes</unrelated>';
   await writeFile(input, zipFiles(original));
   const run = async (preparation = prepare('dip-upright', 'parallel-bars', language), extra: Record<string, unknown> = {}) => {
-    await writeFile(rows, JSON.stringify({ versions: preparation.versions, rows: preparation.exercises.map((entry) => ({ key: entry.key, values: libraryRowValues(entry).slice(0, 9), metadata: { variantId: entry.variantId, setupId: entry.setupId } })), ...extra }));
+    await writeFile(rows, JSON.stringify({ versions: preparation.versions, rows: preparation.exercises.map((entry) => ({ key: entry.key, values: libraryCoreRowValues(entry), metadata: { variantId: entry.variantId, setupId: entry.setupId } })), ...extra }));
     const process = spawnSync('python3', ['scripts/populate-workbook.py', '--input', input, '--rows', rows, '--output', output], { encoding: 'utf8' });
     return { exit: process.status, result: JSON.parse(process.stdout) };
   };
@@ -44,7 +44,7 @@ it('merges into new output, safely extends the table and preserves every unrelat
   const original = parts(input), generated = parts(output);
   const changed = new Set(['xl/worksheets/sheet1.xml', 'xl/tables/table1.xml', 'docProps/custom.xml']);
   for (const [name, value] of Object.entries(original)) if (!changed.has(name)) expect(generated[name], name).toBe(value);
-  expect(generated['xl/tables/table1.xml']).toContain('ref="A2:M4"');
+  expect(generated['xl/tables/table1.xml']).toContain('ref="A2:L4"');
   expect(generated['xl/worksheets/sheet1.xml']).toContain('catalog:dip-upright|parallel-bars');
   expect(generated['docProps/custom.xml']).toContain('selected catalogue rows only');
 });

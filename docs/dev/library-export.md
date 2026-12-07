@@ -20,10 +20,10 @@ other sections, merged cells or tables. A full table with occupied space below
 requires more room in the input workbook before generation; the tool reports
 that condition instead of changing its layout.
 
-The supported first nine table columns are Exercise, Unit, Exercise ID, Force,
-Level, Default difficulty (0–10), Default weight factor (% per kg), Primary
+The supported first eight table columns are Exercise, Unit, Exercise ID, Force,
+Default difficulty (0–10), Default weight factor (% per kg), Primary
 muscles and Secondary muscles. Unsupported headers/structures are reported,
-not silently migrated. ODS remains outside this XLSX feature.
+not silently migrated. ODS remains outside this XLSX feature. Library format v2 removes the redundant Level column; difficulty is the workbook’s numerical scoring input.
 Unknown facts remain `unknown`; an explicit zero coefficient remains numeric
 zero. Coefficients use fractional storage, such as `0.02` for 2% per kg.
 

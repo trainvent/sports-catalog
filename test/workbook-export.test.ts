@@ -123,12 +123,15 @@ it('writes exactly one Library sheet with typed zero, unknown states, literal te
   expect(wb).toContain('name="Library"');
   const xml = files.get('xl/worksheets/sheet1.xml')!;
   expect(xml).toContain('<c r="A3" s="0" t="inlineStr"><is><t xml:space="preserve">=1+2 &amp; &lt;literal&gt;</t>');
-  expect(xml).toContain('<c r="F3" s="4"><v>0</v></c>');
-  expect(xml).toContain('<c r="G3" s="3"><v>0</v></c>');
+  expect(xml).toContain('<c r="E3" s="4"><v>0</v></c>');
+  expect(xml).toContain('<c r="F3" s="3"><v>0</v></c>');
   expect(xml).toContain('hidden="1"');
   expect([...files.values()].join('\n')).not.toContain('<f>');
   expect(files.get('docProps/custom.xml')).toContain('SportsCatalog.Release');
   expect(files.get('docProps/custom.xml')).toContain('0.4.0');
   expect(files.get('xl/tables/table1.xml')).toContain('name="ExerciseArsenal"');
+  expect(files.get('xl/tables/table1.xml')).not.toContain('name="Level"');
+  expect(files.get('xl/tables/table1.xml')).toContain('<tableColumns count="12">');
+  expect(files.get('docProps/custom.xml')).toContain('catalog-library-2');
   expect(files.get('xl/styles.xml')).toContain('formatCode="0.0%"');
 });
