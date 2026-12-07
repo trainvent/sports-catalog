@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "template": "catalog-library-1",
+  "idPrefix": "catalog:",
+  "pairSeparator": "|",
+  "unknownValues": ["", "unknown", "inapplicable"],
+  "emptyList": "none",
+  "units": ["reps", "seconds", "metres"],
+  "forces": ["pull", "push", "mixed", "static"],
+  "levels": ["beginner", "intermediate", "expert"],
+  "countBasis": ["bilateral", "per-side", "inapplicable", "unknown"],
+  "loadConvention": ["added", "total-external", "combined-pair", "inapplicable", "unknown"],
+  "choices": {
+    "de": {"reps":"Wdh.","seconds":"Sekunden","metres":"m","pull":"Ziehen","push":"Drücken","static":"Statisch","beginner":"Anfänger","intermediate":"Fortgeschritten","expert":"Experte"}
+  }
+}
