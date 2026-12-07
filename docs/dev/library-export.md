@@ -51,6 +51,19 @@ The CLI reads the pinned snapshot from `releases/<version>/catalog.json`, or
 from an explicit `--catalog /path/catalog.json` file. Its version must match the
 request. A published GitHub snapshot does not imply the live API is deployed.
 
+For current native data, first run
+`node scripts/export-current-catalog.ts --output /new/path/catalog.json`, then
+pass that file with `--catalog` and use its `release` in the request. This validates
+native data and retained IDs, refuses existing files, and does not cut a release
+or deploy anything. The current development data version is `0.4.1`.
+
+Add `--require-scoring` to reject any selected definition missing a unit,
+default difficulty or weight factor. This applies to composite stations too.
+It returns `missing_scoring_data` errors before creating an output; explicit
+zero coefficients pass. Without this option, general Library exports can still
+carry incomplete research metadata. Optional gaps remain reported as warnings.
+See [Sports planning defaults](sports-planning-profile.md) for coefficient sources.
+
 Use `{ "key": "local-key", "exerciseId": "pull-up", "selections": { ... } }`
 for a complete permitted composition. Missing or incompatible selections block
 export; new combinations without exact preset evidence retain unknown facts.

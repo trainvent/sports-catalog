@@ -1,0 +1,202 @@
+{
+  "revision": "061c5d942654606105e48ac8ebd89ad316293e36",
+  "path": "templates/Training-Example.xlsx#Library",
+  "note": "Exercise planning defaults only; no prescriptions, schedules, personal measurements, results or workbook copied. Strict handstand walk has no historical difficulty; conflicting cluster values are retained here as evidence, not silently chosen.",
+  "entries": [
+    {
+      "sportsId": "local:mike_tyson_push_up",
+      "defaultDifficulty": 4.0,
+      "weightFactor": 0.0
+    },
+    {
+      "sportsId": "Double_Kettlebell_Snatch",
+      "defaultDifficulty": 9.0,
+      "weightFactor": 0.02
+    },
+    {
+      "sportsId": "local:upside_down_hanging_shoulder_ab_work",
+      "defaultDifficulty": 5.0,
+      "weightFactor": 0.0
+    },
+    {
+      "sportsId": "local:chest_to_wall_handstand",
+      "defaultDifficulty": 4.0,
+      "weightFactor": 0.0
+    },
+    {
+      "sportsId": "local:deeper_wall_hspu",
+      "defaultDifficulty": 7.0,
+      "weightFactor": 0.0
+    },
+    {
+      "sportsId": "local:deficit_pike_push_up",
+      "defaultDifficulty": 6.0,
+      "weightFactor": 0.0
+    },
+    {
+      "sportsId": "local:bear_crawl",
+      "defaultDifficulty": 1.0,
+      "weightFactor": 0.0
+    },
+    {
+      "sportsId": "local:handstand_walk",
+      "defaultDifficulty": 3.0,
+      "weightFactor": 0.0
+    },
+    {
+      "sportsId": "local:strict_handstand_walk",
+      "defaultDifficulty": null,
+      "weightFactor": 0.0
+    },
+    {
+      "sportsId": "local:wall_handstand",
+      "defaultDifficulty": 1.0,
+      "weightFactor": 0.0
+    },
+    {
+      "sportsId": "local:elevated_pike_push_up",
+      "defaultDifficulty": 4.0,
+      "weightFactor": 0.0
+    },
+    {
+      "sportsId": "Handstand_Push-Ups",
+      "defaultDifficulty": 9.0,
+      "weightFactor": 0.0
+    },
+    {
+      "sportsId": "local:pike_push_up",
+      "defaultDifficulty": 4.0,
+      "weightFactor": 0.0
+    },
+    {
+      "sportsId": "local:wrist_shoulder_mobility",
+      "defaultDifficulty": 1.0,
+      "weightFactor": 0.0
+    },
+    {
+      "sportsId": "local:band_transition_drill",
+      "defaultDifficulty": 4.0,
+      "weightFactor": 0.03
+    },
+    {
+      "sportsId": "local:bar_muscle_up",
+      "defaultDifficulty": 8.0,
+      "weightFactor": 0.04
+    },
+    {
+      "sportsId": "local:band_assisted_transition",
+      "defaultDifficulty": 4.0,
+      "weightFactor": 0.03
+    },
+    {
+      "sportsId": "local:chest_to_bar_pull_up",
+      "defaultDifficulty": 6.0,
+      "weightFactor": 0.04
+    },
+    {
+      "sportsId": "Inverted_Row",
+      "defaultDifficulty": 2.0,
+      "weightFactor": 0.04
+    },
+    {
+      "sportsId": "local:straight_bar_dip",
+      "defaultDifficulty": 4.0,
+      "weightFactor": 0.02
+    },
+    {
+      "sportsId": "local:high_pull",
+      "defaultDifficulty": 4.0,
+      "weightFactor": 0.04
+    },
+    {
+      "sportsId": "local:low_bar_transition",
+      "defaultDifficulty": 4.0,
+      "weightFactor": 0.0
+    },
+    {
+      "sportsId": "Scapular_Pull-Up",
+      "defaultDifficulty": 2.0,
+      "weightFactor": 0.04
+    },
+    {
+      "sportsId": "local:explosive_pull_up",
+      "defaultDifficulty": 4.0,
+      "weightFactor": 0.04
+    },
+    {
+      "sportsId": "local:high_pull_chest_to_bar_intent",
+      "defaultDifficulty": 6.0,
+      "weightFactor": 0.04
+    },
+    {
+      "sportsId": "local:jumping_muscle_up",
+      "defaultDifficulty": 4.0,
+      "weightFactor": 0.04
+    },
+    {
+      "sportsId": "Dips_-_Triceps_Version",
+      "defaultDifficulty": 2.0,
+      "weightFactor": 0.02
+    },
+    {
+      "sportsId": "Pullups",
+      "defaultDifficulty": 2.0,
+      "weightFactor": 0.04
+    },
+    {
+      "sportsId": "local:assisted_full_depth_pistol",
+      "defaultDifficulty": 4.0,
+      "weightFactor": 0.03
+    },
+    {
+      "sportsId": "local:assisted_pistol",
+      "defaultDifficulty": 2.0,
+      "weightFactor": 0.03
+    },
+    {
+      "sportsId": "local:assisted_smooth_pistol",
+      "defaultDifficulty": 2.0,
+      "weightFactor": 0.03
+    },
+    {
+      "sportsId": "local:box_pistol",
+      "defaultDifficulty": 2.0,
+      "weightFactor": 0.03
+    },
+    {
+      "sportsId": "local:sliding_hamstring_curl",
+      "defaultDifficulty": 4.0,
+      "weightFactor": 0.0
+    },
+    {
+      "sportsId": "local:counterweight_pistol",
+      "defaultDifficulty": 4.0,
+      "weightFactor": 0.03
+    },
+    {
+      "sportsId": "local:light_counterweight_pistol",
+      "defaultDifficulty": 4.0,
+      "weightFactor": 0.03
+    },
+    {
+      "sportsId": "local:lower_box_pistol_with_counterweight",
+      "defaultDifficulty": 2.0,
+      "weightFactor": 0.03
+    },
+    {
+      "sportsId": "local:pistol_clusters",
+      "defaultDifficulty": 8.0,
+      "weightFactor": 0.03
+    },
+    {
+      "sportsId": "local:unassisted_pistol",
+      "defaultDifficulty": 2.0,
+      "weightFactor": 0.03
+    },
+    {
+      "sportsId": "local:unassisted_pistol_to_target",
+      "defaultDifficulty": 2.0,
+      "weightFactor": 0.03
+    }
+  ]
+}

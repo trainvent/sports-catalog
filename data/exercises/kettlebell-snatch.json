@@ -20,6 +20,14 @@
       "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
       "path": "templates/exercise-references.json",
       "note": "Sports station formerly named Manmaker; the user clarified two kettlebells lifted together overhead, like a snatch."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Double_Kettlebell_Snatch",
+      "relation": "exact",
+      "revision": "f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5",
+      "note": "Qualitative force label only; no numerical balance inferred."
     }
-  ]
+  ],
+  "sourceForce": "pull"
 }

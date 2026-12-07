@@ -9,8 +9,8 @@ export const REQUESTS_PATH = '/api/requests';
 export const ADMIN_PATH = '/api/admin';
 
 export const SCHEMA_VERSION = '1.3.0';
-export const DATA_RELEASE = '0.4.0';
-export const SPORTS_PROFILE_VERSION = '1.0.0';
+export const DATA_RELEASE = '0.4.1';
+export const SPORTS_PROFILE_VERSION = '1.1.0';
 export const LEVEL_DIFFICULTY_MAPPING_VERSION = '1';
 
 // Real repository URLs are a launch blocker; scripts/check-launch.ts reports them.

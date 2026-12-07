@@ -11,8 +11,8 @@
   "execution": "unknown",
   "range": "inverted-pike-straight-to-90",
   "grip": "unknown",
-  "unit": "unknown",
-  "countBasis": "unknown",
+  "unit": "reps",
+  "countBasis": "bilateral",
   "loadConvention": "added",
   "level": "unknown",
   "instructions": {
@@ -35,6 +35,14 @@
       "relation": "local-definition",
       "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
       "path": "templates/exercise-references.json"
+    },
+    {
+      "source": "sports",
+      "sourceId": "local:upside_down_hanging_shoulder_ab_work",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "templates/exercise-references.json",
+      "note": "Curated on 2026-12-07 from this approved movement definition: Measurement conventions curated from the existing movement definition. Repeated movements count completed cycles; timed blocks use duration. Circuit work/rest seconds remain station prescriptions, independent of the exercise unit."
     }
   ]
 }

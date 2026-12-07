@@ -34,6 +34,15 @@
       "revision": "V7-2026-02-10",
       "path": "3.7",
       "note": "Streetlifting category membership. Event grouping does not merge exercise identities or certify every configuration as competition legal."
+    },
+    {
+      "source": "sports",
+      "sourceId": "local:high_pull",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "templates/exercise-references.json",
+      "note": "Reviewed qualitative pull classification; not a numerical balance for the high-pull variants."
     }
-  ]
+  ],
+  "sourceForce": "pull"
 }

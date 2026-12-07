@@ -50,10 +50,12 @@ export function prepareWorkbook(catalog: WorkbookCatalog, input: unknown): Workb
       return term ? workbookText(term.name, language) : id;
     }).join(', ') : 'none' : 'unknown';
     const force = source?.metadata.force;
+    const sourceForce = source ? catalog.exercises.find((exercise) => exercise.id === source.exerciseId)?.sourceForce : undefined;
+    const dynamic = force?.dynamic ?? (['pull', 'push', 'mixed'].includes(sourceForce ?? '') ? sourceForce : null);
     const steps = source?.instructions?.[language] ?? source?.instructions?.en;
     return {
       unit: workbookChoice(source?.unit ?? 'unknown', language),
-      force: force ? [force.dynamic, force.static === true ? 'static' : null].filter((value) => value !== null).map((value) => workbookChoice(value, language)).join(', ') || 'unknown' : 'unknown',
+      force: force ? [dynamic, force.static === true ? 'static' : null].filter((value): value is string => value != null).map((value) => workbookChoice(value, language)).join(', ') || 'unknown' : 'unknown',
       level: workbookChoice(source?.metadata.level.value ?? 'unknown', language),
       primaryMuscles: muscles(source?.metadata.primaryMuscles.value), secondaryMuscles: muscles(source?.metadata.secondaryMuscles.value),
       instructions: steps ? steps.length ? steps.join('\n') : 'none' : 'unknown',

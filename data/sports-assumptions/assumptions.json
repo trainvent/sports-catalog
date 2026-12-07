@@ -1,6 +1,6 @@
 {
   "$schema": "../../schemas/sports-assumptions.schema.json",
-  "profileVersion": "1.0.0",
+  "profileVersion": "1.1.0",
   "levelMapping": {
     "version": "1",
     "beginner": 2,
@@ -39,28 +39,486 @@
       "variantId": "inverted-ring-pike",
       "setupId": null,
       "defaultDifficulty": 5,
-      "weightFactor": null,
+      "weightFactor": 0.0,
       "provenance": {
         "source": "sports",
         "sourceId": "local:upside_down_hanging_shoulder_ab_work",
         "relation": "local-definition",
-        "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
-        "path": "tasks/archive/exercise-catalog-matches.md",
-        "note": "Approved: difficulty 5."
+        "revision": "061c5d942654606105e48ac8ebd89ad316293e36",
+        "path": "templates/Training-Example.xlsx#Library",
+        "note": "Existing editable exercise planning defaults; imported independently of prescriptions and results on 2026-12-07. Not a measured physiological coefficient."
       }
     },
     {
       "variantId": "handstand-walk-strict",
       "setupId": null,
-      "defaultDifficulty": null,
+      "defaultDifficulty": 4,
       "weightFactor": 0,
       "provenance": {
         "source": "sports",
         "sourceId": "local:strict_handstand_walk",
         "relation": "local-definition",
-        "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
-        "path": "templates/exercise-references.json",
-        "note": "No approved numerical difficulty yet."
+        "note": "User approved on 2026-12-07: difficulty 4 and factor 0 as editable planning assumptions; not measured exercise intensity."
+      }
+    },
+    {
+      "variantId": "bear-crawl",
+      "setupId": "no-equipment",
+      "defaultDifficulty": 1.0,
+      "weightFactor": 0.0,
+      "provenance": {
+        "source": "sports",
+        "sourceId": "local:bear_crawl",
+        "relation": "local-definition",
+        "revision": "061c5d942654606105e48ac8ebd89ad316293e36",
+        "path": "templates/Training-Example.xlsx#Library",
+        "note": "Existing editable exercise planning defaults; imported independently of prescriptions and results on 2026-12-07. Not a measured physiological coefficient."
+      }
+    },
+    {
+      "variantId": "dip-straight-bar",
+      "setupId": "straight-bar",
+      "defaultDifficulty": 4.0,
+      "weightFactor": 0.02,
+      "provenance": {
+        "source": "sports",
+        "sourceId": "local:straight_bar_dip",
+        "relation": "local-definition",
+        "revision": "061c5d942654606105e48ac8ebd89ad316293e36",
+        "path": "templates/Training-Example.xlsx#Library",
+        "note": "Existing editable exercise planning defaults; imported independently of prescriptions and results on 2026-12-07. Not a measured physiological coefficient."
+      }
+    },
+    {
+      "variantId": "dip-upright",
+      "setupId": "parallel-bars",
+      "defaultDifficulty": 2.0,
+      "weightFactor": 0.02,
+      "provenance": {
+        "source": "sports",
+        "sourceId": "Dips_-_Triceps_Version",
+        "relation": "local-definition",
+        "revision": "061c5d942654606105e48ac8ebd89ad316293e36",
+        "path": "templates/Training-Example.xlsx#Library",
+        "note": "Existing editable exercise planning defaults; imported independently of prescriptions and results on 2026-12-07. Not a measured physiological coefficient."
+      }
+    },
+    {
+      "variantId": "double-kettlebell-snatch",
+      "setupId": "two-kettlebells",
+      "defaultDifficulty": 9.0,
+      "weightFactor": 0.02,
+      "provenance": {
+        "source": "sports",
+        "sourceId": "Double_Kettlebell_Snatch",
+        "relation": "local-definition",
+        "revision": "061c5d942654606105e48ac8ebd89ad316293e36",
+        "path": "templates/Training-Example.xlsx#Library",
+        "note": "Existing editable exercise planning defaults; imported independently of prescriptions and results on 2026-12-07. Not a measured physiological coefficient."
+      }
+    },
+    {
+      "variantId": "handstand-push-up-wall",
+      "setupId": "wall",
+      "defaultDifficulty": 9.0,
+      "weightFactor": 0.0,
+      "provenance": {
+        "source": "sports",
+        "sourceId": "Handstand_Push-Ups",
+        "relation": "local-definition",
+        "revision": "061c5d942654606105e48ac8ebd89ad316293e36",
+        "path": "templates/Training-Example.xlsx#Library",
+        "note": "Existing editable exercise planning defaults; imported independently of prescriptions and results on 2026-12-07. Not a measured physiological coefficient."
+      }
+    },
+    {
+      "variantId": "handstand-push-up-wall-deeper",
+      "setupId": "wall-hand-support-blocks",
+      "defaultDifficulty": 7.0,
+      "weightFactor": 0.0,
+      "provenance": {
+        "source": "sports",
+        "sourceId": "local:deeper_wall_hspu",
+        "relation": "local-definition",
+        "revision": "061c5d942654606105e48ac8ebd89ad316293e36",
+        "path": "templates/Training-Example.xlsx#Library",
+        "note": "Existing editable exercise planning defaults; imported independently of prescriptions and results on 2026-12-07. Not a measured physiological coefficient."
+      }
+    },
+    {
+      "variantId": "handstand-walk",
+      "setupId": "no-equipment",
+      "defaultDifficulty": 3.0,
+      "weightFactor": 0.0,
+      "provenance": {
+        "source": "sports",
+        "sourceId": "local:handstand_walk",
+        "relation": "local-definition",
+        "revision": "061c5d942654606105e48ac8ebd89ad316293e36",
+        "path": "templates/Training-Example.xlsx#Library",
+        "note": "Existing editable exercise planning defaults; imported independently of prescriptions and results on 2026-12-07. Not a measured physiological coefficient."
+      }
+    },
+    {
+      "variantId": "high-pull",
+      "setupId": "straight-bar",
+      "defaultDifficulty": 4.0,
+      "weightFactor": 0.04,
+      "provenance": {
+        "source": "sports",
+        "sourceId": "local:high_pull",
+        "relation": "local-definition",
+        "revision": "061c5d942654606105e48ac8ebd89ad316293e36",
+        "path": "templates/Training-Example.xlsx#Library",
+        "note": "Existing editable exercise planning defaults; imported independently of prescriptions and results on 2026-12-07. Not a measured physiological coefficient."
+      }
+    },
+    {
+      "variantId": "high-pull-chest-to-bar-intent",
+      "setupId": "straight-bar",
+      "defaultDifficulty": 6.0,
+      "weightFactor": 0.04,
+      "provenance": {
+        "source": "sports",
+        "sourceId": "local:high_pull_chest_to_bar_intent",
+        "relation": "local-definition",
+        "revision": "061c5d942654606105e48ac8ebd89ad316293e36",
+        "path": "templates/Training-Example.xlsx#Library",
+        "note": "Existing editable exercise planning defaults; imported independently of prescriptions and results on 2026-12-07. Not a measured physiological coefficient."
+      }
+    },
+    {
+      "variantId": "inverted-row",
+      "setupId": "straight-bar",
+      "defaultDifficulty": 2.0,
+      "weightFactor": 0.04,
+      "provenance": {
+        "source": "sports",
+        "sourceId": "Inverted_Row",
+        "relation": "local-definition",
+        "revision": "061c5d942654606105e48ac8ebd89ad316293e36",
+        "path": "templates/Training-Example.xlsx#Library",
+        "note": "Existing editable exercise planning defaults; imported independently of prescriptions and results on 2026-12-07. Not a measured physiological coefficient."
+      }
+    },
+    {
+      "variantId": "muscle-up-jumping",
+      "setupId": "apparatus-unspecified",
+      "defaultDifficulty": 4.0,
+      "weightFactor": 0.04,
+      "provenance": {
+        "source": "sports",
+        "sourceId": "local:jumping_muscle_up",
+        "relation": "local-definition",
+        "revision": "061c5d942654606105e48ac8ebd89ad316293e36",
+        "path": "templates/Training-Example.xlsx#Library",
+        "note": "Existing editable exercise planning defaults; imported independently of prescriptions and results on 2026-12-07. Not a measured physiological coefficient."
+      }
+    },
+    {
+      "variantId": "muscle-up-transition",
+      "setupId": "straight-bar-band-assisted",
+      "defaultDifficulty": 4.0,
+      "weightFactor": 0.03,
+      "provenance": {
+        "source": "sports",
+        "sourceId": "local:band_assisted_transition",
+        "relation": "local-definition",
+        "revision": "061c5d942654606105e48ac8ebd89ad316293e36",
+        "path": "templates/Training-Example.xlsx#Library",
+        "note": "Existing editable exercise planning defaults; imported independently of prescriptions and results on 2026-12-07. Not a measured physiological coefficient."
+      }
+    },
+    {
+      "variantId": "muscle-up-transition-band-drill",
+      "setupId": "straight-bar-band-assisted",
+      "defaultDifficulty": 4.0,
+      "weightFactor": 0.03,
+      "provenance": {
+        "source": "sports",
+        "sourceId": "local:band_transition_drill",
+        "relation": "local-definition",
+        "revision": "061c5d942654606105e48ac8ebd89ad316293e36",
+        "path": "templates/Training-Example.xlsx#Library",
+        "note": "Existing editable exercise planning defaults; imported independently of prescriptions and results on 2026-12-07. Not a measured physiological coefficient."
+      }
+    },
+    {
+      "variantId": "muscle-up-transition-low-bar",
+      "setupId": "straight-bar",
+      "defaultDifficulty": 4.0,
+      "weightFactor": 0.0,
+      "provenance": {
+        "source": "sports",
+        "sourceId": "local:low_bar_transition",
+        "relation": "local-definition",
+        "revision": "061c5d942654606105e48ac8ebd89ad316293e36",
+        "path": "templates/Training-Example.xlsx#Library",
+        "note": "Existing editable exercise planning defaults; imported independently of prescriptions and results on 2026-12-07. Not a measured physiological coefficient."
+      }
+    },
+    {
+      "variantId": "pike-push-up",
+      "setupId": "no-equipment",
+      "defaultDifficulty": 4.0,
+      "weightFactor": 0.0,
+      "provenance": {
+        "source": "sports",
+        "sourceId": "local:pike_push_up",
+        "relation": "local-definition",
+        "revision": "061c5d942654606105e48ac8ebd89ad316293e36",
+        "path": "templates/Training-Example.xlsx#Library",
+        "note": "Existing editable exercise planning defaults; imported independently of prescriptions and results on 2026-12-07. Not a measured physiological coefficient."
+      }
+    },
+    {
+      "variantId": "pike-push-up-deficit",
+      "setupId": "hand-support-blocks",
+      "defaultDifficulty": 6.0,
+      "weightFactor": 0.0,
+      "provenance": {
+        "source": "sports",
+        "sourceId": "local:deficit_pike_push_up",
+        "relation": "local-definition",
+        "revision": "061c5d942654606105e48ac8ebd89ad316293e36",
+        "path": "templates/Training-Example.xlsx#Library",
+        "note": "Existing editable exercise planning defaults; imported independently of prescriptions and results on 2026-12-07. Not a measured physiological coefficient."
+      }
+    },
+    {
+      "variantId": "pike-push-up-elevated",
+      "setupId": "box",
+      "defaultDifficulty": 4.0,
+      "weightFactor": 0.0,
+      "provenance": {
+        "source": "sports",
+        "sourceId": "local:elevated_pike_push_up",
+        "relation": "local-definition",
+        "revision": "061c5d942654606105e48ac8ebd89ad316293e36",
+        "path": "templates/Training-Example.xlsx#Library",
+        "note": "Existing editable exercise planning defaults; imported independently of prescriptions and results on 2026-12-07. Not a measured physiological coefficient."
+      }
+    },
+    {
+      "variantId": "pistol-squat",
+      "setupId": "counterweight",
+      "defaultDifficulty": 4.0,
+      "weightFactor": 0.03,
+      "provenance": {
+        "source": "sports",
+        "sourceId": "local:counterweight_pistol",
+        "relation": "local-definition",
+        "revision": "061c5d942654606105e48ac8ebd89ad316293e36",
+        "path": "templates/Training-Example.xlsx#Library",
+        "note": "Existing editable exercise planning defaults; imported independently of prescriptions and results on 2026-12-07. Not a measured physiological coefficient."
+      }
+    },
+    {
+      "variantId": "pistol-squat",
+      "setupId": "support-assisted",
+      "defaultDifficulty": 2.0,
+      "weightFactor": 0.03,
+      "provenance": {
+        "source": "sports",
+        "sourceId": "local:assisted_pistol",
+        "relation": "local-definition",
+        "revision": "061c5d942654606105e48ac8ebd89ad316293e36",
+        "path": "templates/Training-Example.xlsx#Library",
+        "note": "Existing editable exercise planning defaults; imported independently of prescriptions and results on 2026-12-07. Not a measured physiological coefficient."
+      }
+    },
+    {
+      "variantId": "pistol-squat-controlled",
+      "setupId": "support-assisted",
+      "defaultDifficulty": 2.0,
+      "weightFactor": 0.03,
+      "provenance": {
+        "source": "sports",
+        "sourceId": "local:assisted_smooth_pistol",
+        "relation": "local-definition",
+        "revision": "061c5d942654606105e48ac8ebd89ad316293e36",
+        "path": "templates/Training-Example.xlsx#Library",
+        "note": "Existing editable exercise planning defaults; imported independently of prescriptions and results on 2026-12-07. Not a measured physiological coefficient."
+      }
+    },
+    {
+      "variantId": "pistol-squat-full-depth",
+      "setupId": "support-assisted",
+      "defaultDifficulty": 4.0,
+      "weightFactor": 0.03,
+      "provenance": {
+        "source": "sports",
+        "sourceId": "local:assisted_full_depth_pistol",
+        "relation": "local-definition",
+        "revision": "061c5d942654606105e48ac8ebd89ad316293e36",
+        "path": "templates/Training-Example.xlsx#Library",
+        "note": "Existing editable exercise planning defaults; imported independently of prescriptions and results on 2026-12-07. Not a measured physiological coefficient."
+      }
+    },
+    {
+      "variantId": "pistol-squat-to-box",
+      "setupId": "box",
+      "defaultDifficulty": 2.0,
+      "weightFactor": 0.03,
+      "provenance": {
+        "source": "sports",
+        "sourceId": "local:box_pistol",
+        "relation": "local-definition",
+        "revision": "061c5d942654606105e48ac8ebd89ad316293e36",
+        "path": "templates/Training-Example.xlsx#Library",
+        "note": "Existing editable exercise planning defaults; imported independently of prescriptions and results on 2026-12-07. Not a measured physiological coefficient."
+      }
+    },
+    {
+      "variantId": "pistol-squat-to-box",
+      "setupId": "box-counterweight",
+      "defaultDifficulty": 2.0,
+      "weightFactor": 0.03,
+      "provenance": {
+        "source": "sports",
+        "sourceId": "local:lower_box_pistol_with_counterweight",
+        "relation": "local-definition",
+        "revision": "061c5d942654606105e48ac8ebd89ad316293e36",
+        "path": "templates/Training-Example.xlsx#Library",
+        "note": "Existing editable exercise planning defaults; imported independently of prescriptions and results on 2026-12-07. Not a measured physiological coefficient."
+      }
+    },
+    {
+      "variantId": "pistol-squat-to-target",
+      "setupId": "no-equipment",
+      "defaultDifficulty": 2.0,
+      "weightFactor": 0.03,
+      "provenance": {
+        "source": "sports",
+        "sourceId": "local:unassisted_pistol_to_target",
+        "relation": "local-definition",
+        "revision": "061c5d942654606105e48ac8ebd89ad316293e36",
+        "path": "templates/Training-Example.xlsx#Library",
+        "note": "Existing editable exercise planning defaults; imported independently of prescriptions and results on 2026-12-07. Not a measured physiological coefficient."
+      }
+    },
+    {
+      "variantId": "pull-up",
+      "setupId": "straight-bar",
+      "defaultDifficulty": 2.0,
+      "weightFactor": 0.04,
+      "provenance": {
+        "source": "sports",
+        "sourceId": "Pullups",
+        "relation": "local-definition",
+        "revision": "061c5d942654606105e48ac8ebd89ad316293e36",
+        "path": "templates/Training-Example.xlsx#Library",
+        "note": "Existing editable exercise planning defaults; imported independently of prescriptions and results on 2026-12-07. Not a measured physiological coefficient."
+      }
+    },
+    {
+      "variantId": "pull-up-chest-to-bar",
+      "setupId": "straight-bar",
+      "defaultDifficulty": 6.0,
+      "weightFactor": 0.04,
+      "provenance": {
+        "source": "sports",
+        "sourceId": "local:chest_to_bar_pull_up",
+        "relation": "local-definition",
+        "revision": "061c5d942654606105e48ac8ebd89ad316293e36",
+        "path": "templates/Training-Example.xlsx#Library",
+        "note": "Existing editable exercise planning defaults; imported independently of prescriptions and results on 2026-12-07. Not a measured physiological coefficient."
+      }
+    },
+    {
+      "variantId": "pull-up-explosive",
+      "setupId": "straight-bar",
+      "defaultDifficulty": 4.0,
+      "weightFactor": 0.04,
+      "provenance": {
+        "source": "sports",
+        "sourceId": "local:explosive_pull_up",
+        "relation": "local-definition",
+        "revision": "061c5d942654606105e48ac8ebd89ad316293e36",
+        "path": "templates/Training-Example.xlsx#Library",
+        "note": "Existing editable exercise planning defaults; imported independently of prescriptions and results on 2026-12-07. Not a measured physiological coefficient."
+      }
+    },
+    {
+      "variantId": "scapular-pull-up",
+      "setupId": "straight-bar",
+      "defaultDifficulty": 2.0,
+      "weightFactor": 0.04,
+      "provenance": {
+        "source": "sports",
+        "sourceId": "Scapular_Pull-Up",
+        "relation": "local-definition",
+        "revision": "061c5d942654606105e48ac8ebd89ad316293e36",
+        "path": "templates/Training-Example.xlsx#Library",
+        "note": "Existing editable exercise planning defaults; imported independently of prescriptions and results on 2026-12-07. Not a measured physiological coefficient."
+      }
+    },
+    {
+      "variantId": "sliding-hamstring-curl",
+      "setupId": "sliders",
+      "defaultDifficulty": 4.0,
+      "weightFactor": 0.0,
+      "provenance": {
+        "source": "sports",
+        "sourceId": "local:sliding_hamstring_curl",
+        "relation": "local-definition",
+        "revision": "061c5d942654606105e48ac8ebd89ad316293e36",
+        "path": "templates/Training-Example.xlsx#Library",
+        "note": "Existing editable exercise planning defaults; imported independently of prescriptions and results on 2026-12-07. Not a measured physiological coefficient."
+      }
+    },
+    {
+      "variantId": "wall-handstand",
+      "setupId": "wall",
+      "defaultDifficulty": 1.0,
+      "weightFactor": 0.0,
+      "provenance": {
+        "source": "sports",
+        "sourceId": "local:wall_handstand",
+        "relation": "local-definition",
+        "revision": "061c5d942654606105e48ac8ebd89ad316293e36",
+        "path": "templates/Training-Example.xlsx#Library",
+        "note": "Existing editable exercise planning defaults; imported independently of prescriptions and results on 2026-12-07. Not a measured physiological coefficient."
+      }
+    },
+    {
+      "variantId": "wall-handstand-chest-to-wall",
+      "setupId": "wall",
+      "defaultDifficulty": 4.0,
+      "weightFactor": 0.0,
+      "provenance": {
+        "source": "sports",
+        "sourceId": "local:chest_to_wall_handstand",
+        "relation": "local-definition",
+        "revision": "061c5d942654606105e48ac8ebd89ad316293e36",
+        "path": "templates/Training-Example.xlsx#Library",
+        "note": "Existing editable exercise planning defaults; imported independently of prescriptions and results on 2026-12-07. Not a measured physiological coefficient."
+      }
+    },
+    {
+      "variantId": "wrist-shoulder-mobility",
+      "setupId": "no-equipment",
+      "defaultDifficulty": 1.0,
+      "weightFactor": 0.0,
+      "provenance": {
+        "source": "sports",
+        "sourceId": "local:wrist_shoulder_mobility",
+        "relation": "local-definition",
+        "revision": "061c5d942654606105e48ac8ebd89ad316293e36",
+        "path": "templates/Training-Example.xlsx#Library",
+        "note": "Existing editable exercise planning defaults; imported independently of prescriptions and results on 2026-12-07. Not a measured physiological coefficient."
+      }
+    },
+    {
+      "variantId": "pistol-squat",
+      "setupId": "no-equipment",
+      "defaultDifficulty": 8,
+      "weightFactor": 0.03,
+      "provenance": {
+        "source": "sports",
+        "sourceId": "local:unassisted_pistol",
+        "relation": "local-definition",
+        "note": "User approved on 2026-12-07: use shared base difficulty 8 for ordinary and cluster prescriptions, retaining the existing 0.03 planning factor. Clustering remains prescription context."
       }
     }
   ]

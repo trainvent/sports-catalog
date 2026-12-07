@@ -17,5 +17,15 @@
   "tags": [
     "calisthenics"
   ],
-  "sources": []
+  "sources": [
+    {
+      "source": "sports",
+      "sourceId": "local:band_transition_drill",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "templates/exercise-references.json",
+      "note": "Approved qualitative force label retained separately from unknown numerical balance."
+    }
+  ],
+  "sourceForce": "pull"
 }

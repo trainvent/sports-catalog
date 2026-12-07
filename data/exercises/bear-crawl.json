@@ -29,6 +29,15 @@
       "sourceId": "Spider_Crawl",
       "relation": "related",
       "note": "Bent-arm knee-to-elbow movement."
+    },
+    {
+      "source": "sports",
+      "sourceId": "local:bear_crawl",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "templates/exercise-references.json",
+      "note": "Approved qualitative force label retained separately from unknown numerical balance."
     }
-  ]
+  ],
+  "sourceForce": "push"
 }

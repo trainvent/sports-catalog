@@ -208,7 +208,7 @@ describe('resolution', () => {
     const bar = entries.find((e) => e.variantId === 'muscle-up-strict-overhand' && e.setupId === 'straight-bar')!;
     expect(bar).toMatchObject({ defaultDifficulty: 8, weightFactor: 0.04, difficultyProvenance: { kind: 'sports-reviewed', scope: 'variant' } });
     const strict = entries.find((e) => e.variantId === 'handstand-walk-strict')!;
-    expect(strict).toMatchObject({ defaultDifficulty: null, weightFactor: 0 });
+    expect(strict).toMatchObject({ defaultDifficulty: 4, weightFactor: 0 });
   });
 
   it('applies the Sports load adjustment with the upper bound', () => {

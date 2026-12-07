@@ -8,19 +8,20 @@ import { validateWorkbookRequest, WORKBOOK_LIMITS, type WorkbookIssue } from '..
 import { prepareWorkbook } from '../lib/workbook/prepare.ts';
 import { generateWorkbook, libraryRowValues } from '../lib/workbook/generate.ts';
 import type { WorkbookCatalog } from '../lib/audit/workbook-coverage.ts';
+import { scoringRequirements } from '../lib/workbook/scoring-requirements.ts';
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const WORKBOOK_BYTE_LIMIT = 64 * 1024 * 1024;
 const PROCESS_OUTPUT_LIMIT = 8 * 1024 * 1024;
 const VALIDATION_EXIT = 2;
-const USAGE = 'node scripts/export-library.ts --request request.json [--workbook existing.xlsx] --output populated.xlsx [--catalog catalog.json] [--check] [--json]';
+const USAGE = 'node scripts/export-library.ts --request request.json [--workbook existing.xlsx] --output populated.xlsx [--catalog catalog.json] [--require-scoring] [--check] [--json]';
 interface MergeResult { ok: boolean; issues: WorkbookIssue[]; added: number; unchanged: number }
 interface ExportResult { ok: boolean; issues: WorkbookIssue[]; exercises?: number; added?: number; unchanged?: number; output?: string; checked?: boolean }
 
 async function main() {
   const { values } = parseArgs({ options: {
     request: { type: 'string' }, workbook: { type: 'string' }, output: { type: 'string' }, catalog: { type: 'string' },
-    python: { type: 'string', default: 'python3' }, check: { type: 'boolean' }, json: { type: 'boolean' }, help: { type: 'boolean' },
+    python: { type: 'string', default: 'python3' }, check: { type: 'boolean' }, json: { type: 'boolean' }, help: { type: 'boolean' }, 'require-scoring': { type: 'boolean' },
   } });
   const report = (result: ExportResult) => {
     if (values.json) console.log(JSON.stringify(result));
@@ -44,6 +45,10 @@ async function main() {
   const catalogPath = values.catalog ? resolve(values.catalog) : join(REPO, 'releases', request.catalogRelease, 'catalog.json');
   const catalog = JSON.parse(await readFile(catalogPath, 'utf8')) as WorkbookCatalog;
   const preparation = prepareWorkbook(catalog, request);
+  if (values['require-scoring']) {
+    preparation.issues.push(...scoringRequirements(preparation));
+    preparation.ok = !preparation.issues.some((issue) => issue.severity === 'error');
+  }
   if (!preparation.ok) { report({ ok: false, issues: preparation.issues }); return; }
   const output = values.output ? resolve(values.output) : undefined;
   if (output && [requestPath, catalogPath, values.workbook ? resolve(values.workbook) : null].includes(output)) throw new Error('The output must be a new file, separate from every input.');

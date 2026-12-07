@@ -8,7 +8,7 @@
     "en": "High pull",
     "de": "Hoher Zug"
   },
-  "execution": "unknown",
+  "execution": "explosive",
   "range": "unknown",
   "grip": "unknown",
   "unit": "reps",
@@ -47,6 +47,14 @@
       "relation": "local-definition",
       "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
       "path": "templates/exercise-references.json"
+    },
+    {
+      "source": "sports",
+      "sourceId": "local:high_pull",
+      "relation": "local-definition",
+      "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
+      "path": "templates/exercise-references.json",
+      "note": "Curated on 2026-12-07 from this approved movement definition: Classification made explicit from the existing English execution instructions; no skill level or numerical balance inferred."
     }
   ]
 }
