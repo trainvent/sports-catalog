@@ -11,7 +11,7 @@ import { zipFiles } from '../lib/workbook/zip.ts';
 import type { WorkbookCatalog } from '../lib/audit/workbook-coverage.ts';
 
 const catalog = JSON.parse(buildExport(await loadCatalog(), '0.4.0').catalog) as WorkbookCatalog;
-const prepare = (variantId: string, setupId: string) => prepareWorkbook(catalog, { version: 1, catalogRelease: '0.4.0', language: 'en', exercises: [{ key: variantId, variantId, setupId }] });
+const prepare = (variantId: string, setupId: string, language: 'en' | 'de' = 'en') => prepareWorkbook(catalog, { version: 1, catalogRelease: '0.4.0', language, exercises: [{ key: variantId, variantId, setupId }] });
 const pull = prepare('pull-up', 'straight-bar');
 const dip = prepare('dip-upright', 'parallel-bars');
 const folders: string[] = [];
@@ -19,15 +19,15 @@ afterEach(async () => { await Promise.all(folders.splice(0).map((folder) => rm(f
 function parts(path: string): Record<string, string> {
   return JSON.parse(execFileSync('python3', ['-c', 'import zipfile,json,sys;z=zipfile.ZipFile(sys.argv[1]);print(json.dumps({n:z.read(n).decode("utf-8") for n in z.namelist()}))', path], { encoding: 'utf8' }));
 }
-async function fixture() {
+async function fixture(language: 'en' | 'de' = 'en') {
   const folder = await mkdtemp(join(tmpdir(), 'catalog-workbook-'));
   folders.push(folder);
   const input = join(folder, 'input.xlsx'), rows = join(folder, 'rows.json'), output = join(folder, 'output.xlsx');
-  await writeFile(input, generateWorkbook(pull));
+  await writeFile(input, generateWorkbook(prepare('pull-up', 'straight-bar', language)));
   const original = parts(input);
   original['customXml/unrelated.xml'] = '<?xml version="1.0"?><unrelated keep="exact">retained bytes</unrelated>';
   await writeFile(input, zipFiles(original));
-  const run = async (preparation = dip, extra: Record<string, unknown> = {}) => {
+  const run = async (preparation = prepare('dip-upright', 'parallel-bars', language), extra: Record<string, unknown> = {}) => {
     await writeFile(rows, JSON.stringify({ versions: preparation.versions, rows: preparation.exercises.map((entry) => ({ key: entry.key, values: libraryRowValues(entry).slice(0, 9), metadata: { variantId: entry.variantId, setupId: entry.setupId } })), ...extra }));
     const process = spawnSync('python3', ['scripts/populate-workbook.py', '--input', input, '--rows', rows, '--output', output], { encoding: 'utf8' });
     return { exit: process.status, result: JSON.parse(process.stdout) };
@@ -47,6 +47,28 @@ it('merges into new output, safely extends the table and preserves every unrelat
   expect(generated['xl/tables/table1.xml']).toContain('ref="A2:M4"');
   expect(generated['xl/worksheets/sheet1.xml']).toContain('catalog:dip-upright|parallel-bars');
   expect(generated['docProps/custom.xml']).toContain('selected catalogue rows only');
+});
+
+it('merges German workbooks while preserving German headers, IDs and unrelated parts', async () => {
+  const { input, output, run } = await fixture('de');
+  const before = await readFile(input);
+  expect(await run()).toMatchObject({ exit: 0, result: { ok: true, added: 1 } });
+  expect(await readFile(input)).toEqual(before);
+  const original = parts(input), merged = parts(output);
+  for (const [name, value] of Object.entries(original)) if (!['xl/worksheets/sheet1.xml', 'xl/tables/table1.xml', 'docProps/custom.xml'].includes(name)) expect(merged[name], name).toBe(value);
+  expect(merged['xl/workbook.xml']).toContain('Übungsbibliothek');
+  expect(merged['xl/tables/table1.xml']).toContain('Standardgewichtsfaktor (% je kg)');
+  expect(merged['xl/worksheets/sheet1.xml']).toContain('Drücken');
+  expect(merged['xl/worksheets/sheet1.xml']).toContain('catalog:dip-upright|parallel-bars');
+});
+
+it('rejects mixed-language table headings rather than rewriting the workbook', async () => {
+  const { input, output, run } = await fixture('de');
+  const original = parts(input);
+  original['xl/tables/table1.xml'] = original['xl/tables/table1.xml']!.replace('name="Übung"', 'name="Exercise"');
+  await writeFile(input, zipFiles(original));
+  expect(await run()).toMatchObject({ exit: 1, result: { issues: [{ code: 'unsupported_headers' }] } });
+  await expect(readFile(output)).rejects.toMatchObject({ code: 'ENOENT' });
 });
 
 it('does not overwrite a conflicting ID or create partial output', async () => {

@@ -1,0 +1,32 @@
+{
+  "en": {
+    "sheet": "Library",
+    "title": "Exercise library",
+    "headers": [
+      "Exercise",
+      "Unit",
+      "Exercise ID",
+      "Force",
+      "Level",
+      "Default difficulty (0–10)",
+      "Default weight factor (% per kg)",
+      "Primary muscles",
+      "Secondary muscles"
+    ]
+  },
+  "de": {
+    "sheet": "Übungsbibliothek",
+    "title": "Übungsauswahl",
+    "headers": [
+      "Übung",
+      "Einheit",
+      "Übungs-ID",
+      "Kraftrichtung",
+      "Niveau",
+      "Standardschwierigkeit (0–10)",
+      "Standardgewichtsfaktor (% je kg)",
+      "Hauptmuskeln",
+      "Weitere Muskeln"
+    ]
+  }
+}

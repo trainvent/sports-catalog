@@ -1,9 +1,10 @@
+import { LIBRARY_LAYOUTS } from './localization.ts';
 import { zipFiles } from './zip.ts';
 import type { PreparedExercise, WorkbookPreparation } from './prepare.ts';
 
 export const WORKBOOK_MIME = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 const NS = { sheet: 'http://schemas.openxmlformats.org/spreadsheetml/2006/main', relationship: 'http://schemas.openxmlformats.org/package/2006/relationships', office: 'http://schemas.openxmlformats.org/officeDocument/2006/relationships', content: 'http://schemas.openxmlformats.org/package/2006/content-types' } as const;
-const HEADERS = ['Exercise', 'Unit', 'Exercise ID', 'Force', 'Level', 'Default difficulty (0–10)', 'Default weight factor (% per kg)', 'Primary muscles', 'Secondary muscles', 'Setup', 'Count basis', 'Load convention', 'Instructions', 'Catalogue exercise ID', 'Catalogue variant ID', 'Catalogue setup ID', 'Configuration key', 'Configuration selections', 'Review status', 'Value states', 'Provenance'] as const;
+const EXTRA_HEADERS = ['Setup', 'Count basis', 'Load convention', 'Instructions', 'Catalogue exercise ID', 'Catalogue variant ID', 'Catalogue setup ID', 'Configuration key', 'Configuration selections', 'Review status', 'Value states', 'Provenance'] as const;
 const WIDTHS = [30, 12, 46, 14, 17, 24, 27, 38, 38, 32, 18, 22, 80];
 const COLORS = { text: '26352E', header: '2D7153', white: 'FFFFFF' } as const;
 const LAYOUT = { bodyFont: 10, titleFont: 14, titleHeight: 28, headerHeight: 34, defaultHeight: 20, minimumHeight: 32, lineHeight: 13, rowPadding: 8, maxHeight: 409.5, visibleColumns: 12, technicalWidth: 30 } as const;
@@ -24,16 +25,13 @@ function cell(value: CellValue, row: number, col: number, style = 0): string {
   if (typeof value === 'boolean') return `<c r="${address}" s="${style}" t="b"><v>${Number(value)}</v></c>`;
   return `<c r="${address}" s="${style}" t="inlineStr"><is><t xml:space="preserve">${escape(value)}</t></is></c>`;
 }
-const list = (value: string[] | 'unknown' | null | undefined): string => Array.isArray(value) ? value.length ? value.join(', ') : 'none' : 'unknown';
 export function libraryRowValues(exercise: PreparedExercise): CellValue[] {
   const source = exercise.source;
   const force = source?.metadata.force;
-  const forceText = force ? [force.dynamic, force.static === true ? 'static' : null].filter(Boolean).join(', ') || 'unknown' : 'unknown';
-  const instructions = source?.instructions?.en;
   const raw = source ? { unit: source.unit, countBasis: source.countBasis, loadConvention: source.loadConvention, balance: source.metadata.balance.value, static: force?.static, level: source.metadata.level.value, primaryMuscles: source.metadata.primaryMuscles.value, secondaryMuscles: source.metadata.secondaryMuscles.value, instructions: source.instructions, defaultDifficulty: source.planning.defaultDifficulty, weightFactor: source.planning.weightFactor } : { unit: 'unknown', countBasis: 'unknown', loadConvention: 'unknown', balance: null, static: 'unknown', level: 'unknown', primaryMuscles: 'unknown', secondaryMuscles: 'unknown', instructions: null, defaultDifficulty: null, weightFactor: null };
   return [
-    exercise.name, source?.unit ?? 'unknown', exercise.key, forceText, source?.metadata.level.value ?? 'unknown', source?.planning.defaultDifficulty ?? 'unknown', source?.planning.weightFactor ?? 'unknown',
-    list(source?.metadata.primaryMuscles.value), list(source?.metadata.secondaryMuscles.value), exercise.setupName, source?.countBasis ?? 'unknown', source?.loadConvention ?? 'unknown', instructions ? instructions.length ? instructions.join('\n') : 'none' : 'unknown',
+    exercise.name, exercise.display.unit, exercise.key, exercise.display.force, exercise.display.level, source?.planning.defaultDifficulty ?? 'unknown', source?.planning.weightFactor ?? 'unknown',
+    exercise.display.primaryMuscles, exercise.display.secondaryMuscles, exercise.setupName, source?.countBasis ?? 'unknown', source?.loadConvention ?? 'unknown', exercise.display.instructions,
     exercise.exerciseId, exercise.variantId, exercise.setupId, exercise.configurationKey, exercise.selections ? JSON.stringify(exercise.selections) : null, source ? JSON.stringify(source.review) : 'unverified', JSON.stringify(raw), source ? JSON.stringify({ metadata: source.metadata, instructionsOrigin: source.instructionsOrigin, assumptions: source.planning, sources: source.sources }) : JSON.stringify({ source: null, note: 'Permitted configuration without exact source evidence.' }),
   ];
 }
@@ -44,6 +42,8 @@ function styles(): string {
 /** A single-sheet portable library export. Strings are always literal OOXML values. */
 export function generateWorkbook(preparation: WorkbookPreparation): Uint8Array {
   if (!preparation.ok || !preparation.request || !preparation.exercises.length) throw new Error(LABELS.validation);
+  const layout = LIBRARY_LAYOUTS[preparation.request.language];
+  const HEADERS = [...layout.headers, ...EXTRA_HEADERS];
   const last = preparation.exercises.length + 2;
   const rows = preparation.exercises.map((exercise, index) => {
     const data = libraryRowValues(exercise);
@@ -52,12 +52,12 @@ export function generateWorkbook(preparation: WorkbookPreparation): Uint8Array {
     return `<row r="${index + 3}" ht="${height}" customHeight="1">${data.map((value, col) => cell(value, index + 3, col, col === 6 ? 3 : typeof value === 'number' ? 4 : 0)).join('')}</row>`;
   }).join('');
   const columns = WIDTHS.slice(0, LAYOUT.visibleColumns).map((width, index) => `<col min="${index + 1}" max="${index + 1}" width="${width}" customWidth="1"/>`).join('') + `<col min="${LAYOUT.visibleColumns + 1}" max="${HEADERS.length}" width="${LAYOUT.technicalWidth}" hidden="1" customWidth="1"/>`;
-  const sheet = `${XML}<worksheet xmlns="${NS.sheet}" xmlns:r="${NS.office}"><dimension ref="A1:U${last}"/><sheetViews><sheetView workbookViewId="0" showGridLines="0"><pane xSplit="3" ySplit="2" topLeftCell="D3" activePane="bottomRight" state="frozen"/><selection pane="bottomRight" activeCell="D3" sqref="D3"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="${LAYOUT.defaultHeight}"/><cols>${columns}</cols><sheetData><row r="1" ht="${LAYOUT.titleHeight}" customHeight="1">${cell(LABELS.title, 1, 0, 2)}</row><row r="2" ht="${LAYOUT.headerHeight}" customHeight="1">${HEADERS.map((name, col) => cell(name, 2, col, 1)).join('')}</row>${rows}</sheetData><autoFilter ref="A2:M${last}"/><pageMargins left="0.3" right="0.3" top="0.4" bottom="0.4" header="0.2" footer="0.2"/><tableParts count="1"><tablePart r:id="rId1"/></tableParts></worksheet>`;
+  const sheet = `${XML}<worksheet xmlns="${NS.sheet}" xmlns:r="${NS.office}"><dimension ref="A1:U${last}"/><sheetViews><sheetView workbookViewId="0" showGridLines="0"><pane xSplit="3" ySplit="2" topLeftCell="D3" activePane="bottomRight" state="frozen"/><selection pane="bottomRight" activeCell="D3" sqref="D3"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="${LAYOUT.defaultHeight}"/><cols>${columns}</cols><sheetData><row r="1" ht="${LAYOUT.titleHeight}" customHeight="1">${cell(layout.title, 1, 0, 2)}</row><row r="2" ht="${LAYOUT.headerHeight}" customHeight="1">${HEADERS.map((name, col) => cell(name, 2, col, 1)).join('')}</row>${rows}</sheetData><autoFilter ref="A2:M${last}"/><pageMargins left="0.3" right="0.3" top="0.4" bottom="0.4" header="0.2" footer="0.2"/><tableParts count="1"><tablePart r:id="rId1"/></tableParts></worksheet>`;
   const properties = Object.entries({ 'SportsCatalog.Release': preparation.versions.catalogRelease, 'SportsCatalog.Schema': preparation.versions.catalogSchema, 'SportsCatalog.Assumptions': preparation.versions.assumptions, 'SportsCatalog.LevelMapping': preparation.versions.levelMapping, 'SportsCatalog.RequestVersion': preparation.versions.request, 'SportsCatalog.Template': preparation.versions.template, 'SportsCatalog.Generator': preparation.versions.generator, 'SportsCatalog.Calculations': preparation.versions.calculations, 'SportsCatalog.Language': preparation.request.language }).map(([name, value], index) => `<property fmtid="{D5CDD505-2E9C-101B-9397-08002B2CF9AE}" pid="${index + 2}" name="${escape(name)}"><vt:lpwstr>${escape(String(value))}</vt:lpwstr></property>`).join('');
   const files = {
     '[Content_Types].xml': `${XML}<Types xmlns="${NS.content}"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/><Override PartName="/xl/tables/table1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.table+xml"/><Override PartName="/docProps/custom.xml" ContentType="application/vnd.openxmlformats-officedocument.custom-properties+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>`,
     '_rels/.rels': `${XML}<Relationships xmlns="${NS.relationship}"><Relationship Id="rId1" Type="${NS.office}/officeDocument" Target="xl/workbook.xml"/><Relationship Id="rId2" Type="${NS.office}/custom-properties" Target="docProps/custom.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>`,
-    'xl/workbook.xml': `${XML}<workbook xmlns="${NS.sheet}" xmlns:r="${NS.office}"><bookViews><workbookView/></bookViews><sheets><sheet name="Library" sheetId="1" r:id="rId1"/></sheets></workbook>`,
+    'xl/workbook.xml': `${XML}<workbook xmlns="${NS.sheet}" xmlns:r="${NS.office}"><bookViews><workbookView/></bookViews><sheets><sheet name="${escape(layout.sheet)}" sheetId="1" r:id="rId1"/></sheets></workbook>`,
     'xl/_rels/workbook.xml.rels': `${XML}<Relationships xmlns="${NS.relationship}"><Relationship Id="rId1" Type="${NS.office}/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${NS.office}/styles" Target="styles.xml"/></Relationships>`,
     'xl/worksheets/sheet1.xml': sheet,
     'xl/worksheets/_rels/sheet1.xml.rels': `${XML}<Relationships xmlns="${NS.relationship}"><Relationship Id="rId1" Type="${NS.office}/table" Target="../tables/table1.xml"/></Relationships>`,

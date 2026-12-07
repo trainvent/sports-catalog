@@ -6,7 +6,7 @@ import os
 import re
 import sys
 import zipfile
-from pathlib import PurePosixPath
+from pathlib import Path, PurePosixPath
 from xml.dom import minidom
 
 SHEET_NS = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main'
@@ -15,7 +15,8 @@ OFFICE_NS = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships
 CUSTOM_NS = 'http://schemas.openxmlformats.org/officeDocument/2006/custom-properties'
 VT_NS = 'http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes'
 CONTENT_NS = 'http://schemas.openxmlformats.org/package/2006/content-types'
-HEADERS = ['Exercise', 'Unit', 'Exercise ID', 'Force', 'Level', 'Default difficulty (0–10)', 'Default weight factor (% per kg)', 'Primary muscles', 'Secondary muscles']
+with (Path(__file__).resolve().parent.parent / 'lib/workbook/layouts.json').open(encoding='utf-8') as file:
+    LIBRARY_LAYOUTS = {layout['sheet']: layout['headers'] for layout in json.load(file).values()}
 LIMITS = {'parts': 2000, 'uncompressed': 64 * 1024 * 1024, 'part': 16 * 1024 * 1024, 'rows': 100}
 CELL = re.compile(r'^([A-Z]+)([1-9][0-9]*)$')
 
@@ -179,9 +180,11 @@ def merge(args):
     if 'xl/workbook.xml' not in parts:
         fail('invalid_workbook', 'Supply an unencrypted XLSX workbook.')
     workbook = xml(parts['xl/workbook.xml'])
-    library = next((node for node in elements(workbook, SHEET_NS, 'sheet') if attribute(node, 'name') == 'Library'), None)
-    if library is None:
-        fail('missing_library', 'The workbook needs an English Library worksheet.')
+    libraries = [node for node in elements(workbook, SHEET_NS, 'sheet') if attribute(node, 'name') in LIBRARY_LAYOUTS]
+    if len(libraries) != 1:
+        fail('missing_library', 'The workbook needs exactly one Library or Übungsbibliothek worksheet.')
+    library = libraries[0]
+    library_name = attribute(library, 'name')
     book_rels = relationships(parts, 'xl/_rels/workbook.xml.rels')
     relation = book_rels.get(library.getAttributeNS(OFFICE_NS, 'id'))
     if not relation:
@@ -202,8 +205,8 @@ def merge(args):
         fail('missing_exercise_table', 'Library needs the ExerciseArsenal table.')
     table_path, table_document, table = selected
     headers = [attribute(node, 'name') for node in elements(table, SHEET_NS, 'tableColumn')]
-    if headers[:9] != HEADERS:
-        fail('unsupported_headers', 'ExerciseArsenal needs the supported nine English library columns in order.')
+    if headers[:9] != LIBRARY_LAYOUTS[library_name]:
+        fail('unsupported_headers', 'ExerciseArsenal needs the supported nine library columns in the worksheet language.')
     if attribute(table, 'totalsRowCount') not in ('', '0') or attribute(table, 'totalsRowShown') == '1':
         fail('unsupported_totals', 'ExerciseArsenal totals rows are not supported for population.')
     start_col, header_row, end_col, end_row = bounds(attribute(table, 'ref'))
@@ -233,7 +236,7 @@ def merge(args):
         matches = occupied.get(data[2], [])
         if matches:
             if len(matches) != 1 or any(not same_value(at(matches[0], start_col + col), item) for col, item in enumerate(data)):
-                fail('conflicting_id', 'An existing selected exercise ID has conflicting values. Nothing was overwritten.', f'Library!{col_name(start_col + 2)}{matches[0]}')
+                fail('conflicting_id', 'An existing selected exercise ID has conflicting values. Nothing was overwritten.', f'{library_name}!{col_name(start_col + 2)}{matches[0]}')
             unchanged += 1
         else:
             additions.append(data)
@@ -242,7 +245,7 @@ def merge(args):
         extension_box = (start_col, end_row + 1, end_col, end_row + extension)
         for reference, node in cells.items():
             if overlaps(bounds(reference), extension_box) and value(node, strings) not in (None, ''):
-                fail('table_growth_collision', 'The exercise table cannot grow without changing other Library content.', f'Library!{reference}')
+                fail('table_growth_collision', 'The exercise table cannot grow without changing other Library content.', f'{library_name}!{reference}')
         for node in elements(sheet, SHEET_NS, 'mergeCell'):
             if overlaps(bounds(attribute(node, 'ref')), extension_box):
                 fail('table_growth_collision', 'The exercise table cannot grow into merged cells.')

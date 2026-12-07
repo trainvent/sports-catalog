@@ -7,7 +7,7 @@ import { WORKBOOK_REQUEST_VERSION } from '../../../../lib/workbook/request.ts';
 
 export const getStaticPaths = localePaths;
 const locale = Astro.params.lang as Locale;
-const example = { version: WORKBOOK_REQUEST_VERSION, catalogRelease: DATA_RELEASE, language: 'en', exercises: [{ key: 'pull-up', variantId: 'pull-up', setupId: 'straight-bar' }] };
+const example = { version: WORKBOOK_REQUEST_VERSION, catalogRelease: DATA_RELEASE, language: locale, exercises: [{ key: 'pull-up', variantId: 'pull-up', setupId: 'straight-bar' }] };
 ---
 <Base locale={locale} title={WORKBOOK_UI.title} section="export">
   <article class="stack library-export-page" data-library-page lang="en">

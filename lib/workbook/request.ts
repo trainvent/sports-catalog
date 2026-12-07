@@ -6,7 +6,7 @@ export interface WorkbookIssue { location: string; code: string; severity: 'erro
 export type WorkbookExerciseReference = { key: string; variantId: string; setupId: string } | { key: string; exerciseId: string; selections: Selections };
 export interface WorkbookStation { exerciseKey: string; sets?: number; repetitions?: number; workSeconds?: number; restSeconds?: number; loadKg?: number; loadMode?: 'added' | 'assistance'; notes?: string }
 export type WorkbookWorkout = { key: string; name: string; rounds?: number; stations: WorkbookStation[] } | { key: string; compositeId: string; rounds?: number };
-export interface WorkbookRequest { version: typeof WORKBOOK_REQUEST_VERSION; catalogRelease: string; language: 'en'; exercises: WorkbookExerciseReference[]; workouts: WorkbookWorkout[] }
+export interface WorkbookRequest { version: typeof WORKBOOK_REQUEST_VERSION; catalogRelease: string; language: 'en' | 'de'; exercises: WorkbookExerciseReference[]; workouts: WorkbookWorkout[] }
 export interface WorkbookRequestValidation { request: WorkbookRequest | null; issues: WorkbookIssue[] }
 const VERSION_PATTERN = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
 const KEY_PATTERN = /^[a-zA-Z0-9][a-zA-Z0-9:_.|/-]*$/;
@@ -34,7 +34,7 @@ export function validateWorkbookRequest(input: unknown): WorkbookRequestValidati
   fields(input, ['version', 'catalogRelease', 'language', 'exercises', 'workouts'], '$');
   if (input.version !== WORKBOOK_REQUEST_VERSION) error('version', 'Use workbook request version 1.', 'unsupported_version');
   if (typeof input.catalogRelease !== 'string' || !VERSION_PATTERN.test(input.catalogRelease)) error('catalogRelease', 'Choose a published catalogue release such as 0.4.0.', 'invalid_release');
-  if (input.language !== 'en') error('language', 'English is the supported workbook language.', 'unsupported_language');
+  if (input.language !== 'en' && input.language !== 'de') error('language', 'Choose English (en) or German (de).', 'unsupported_language');
   const refs = input.exercises;
   if (!Array.isArray(refs) || refs.length > WORKBOOK_LIMITS.exercises) error('exercises', 'Supply up to 100 exercise references.', 'request_limit');
   const keys = new Set<string>();
@@ -82,5 +82,5 @@ export function validateWorkbookRequest(input: unknown): WorkbookRequestValidati
   if (stationCount > WORKBOOK_LIMITS.stations) error('workouts', 'Supply up to 500 stations in total.', 'request_limit');
   if (!(Array.isArray(refs) && refs.length) && !(Array.isArray(workouts) && workouts.length)) error('exercises', 'Select at least one exercise or composite workout.', 'empty_request');
   if (issues.length) return { request: null, issues };
-  return { request: { version: WORKBOOK_REQUEST_VERSION, catalogRelease: input.catalogRelease as string, language: 'en', exercises: refs as WorkbookExerciseReference[], workouts: workouts as WorkbookWorkout[] }, issues };
+  return { request: { version: WORKBOOK_REQUEST_VERSION, catalogRelease: input.catalogRelease as string, language: input.language as WorkbookRequest['language'], exercises: refs as WorkbookExerciseReference[], workouts: workouts as WorkbookWorkout[] }, issues };
 }

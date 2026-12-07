@@ -11,7 +11,7 @@ node scripts/export-library.ts \
 ```
 
 The original and any existing output file are never overwritten. The command
-merges the selected exercise definitions into the English `Library` sheet's
+merges the selected exercise definitions into the `Library` or German `Übungsbibliothek` sheet's
 `ExerciseArsenal` table. Unrelated exercise rows, Library sections, worksheets,
 formulas, validations and other package parts are preserved. Identical IDs and
 values are idempotent; a conflicting or duplicated ID blocks output. Empty
@@ -23,7 +23,7 @@ that condition instead of changing its layout.
 The supported first nine table columns are Exercise, Unit, Exercise ID, Force,
 Level, Default difficulty (0–10), Default weight factor (% per kg), Primary
 muscles and Secondary muscles. Unsupported headers/structures are reported,
-not silently migrated. German templates and ODS are outside this first version.
+not silently migrated. ODS remains outside this XLSX feature.
 Unknown facts remain `unknown`; an explicit zero coefficient remains numeric
 zero. Coefficients use fractional storage, such as `0.02` for 2% per kg.
 
@@ -65,6 +65,19 @@ The exported Exercise ID identifies an exact configuration, rather than a
 legacy Sports ID or display name. Consumers must read the row's retained
 catalogue identity/version provenance instead of guessing its parent exercise.
 This tool does not migrate legacy workbook IDs or certify existing score logic.
+
+
+For a German workbook, use `"language": "de"` in the same request. The command
+automatically recognizes the existing German sheet/column layout and preserves
+its names, formatting and formulas. Existing approved catalogue translations
+provide exercise/setup names, muscles and instructions; missing translations
+fall back to English and are reported. IDs and numeric coefficients never
+change with language. Standalone German exports use `Übungsbibliothek` too.
+
+The German workbook layout and defined choices match the read-only Sports
+plugin's `src/workbook/de-labels.json`, revision
+`2683eb7b1b6b37fce132cf4cfdf19a85d5002c4b`. No new catalogue translations or
+translation approvals are created by this feature.
 
 ## Shared code and website
 

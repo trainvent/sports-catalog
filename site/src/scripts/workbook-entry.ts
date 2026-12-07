@@ -10,7 +10,7 @@ export function initLibraryExports() {
       error.hidden = true;
       try {
         const reference = JSON.parse(root.dataset.reference!) as { exerciseId?: string; variantId?: string; setupId?: string; compositeId?: string };
-        const request: WorkbookRequest = { version: WORKBOOK_REQUEST_VERSION, catalogRelease: root.dataset.release!, language: 'en', exercises: [], workouts: [] };
+        const request: WorkbookRequest = { version: WORKBOOK_REQUEST_VERSION, catalogRelease: root.dataset.release!, language: root.dataset.language === 'de' ? 'de' : 'en', exercises: [], workouts: [] };
         if (reference.compositeId) request.workouts.push({ key: reference.compositeId, compositeId: reference.compositeId });
         else if (reference.variantId && reference.setupId) request.exercises.push({ key: reference.variantId, variantId: reference.variantId, setupId: reference.setupId });
         else {

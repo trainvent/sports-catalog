@@ -21,7 +21,7 @@ is implied by this implementation.
 ## Request and shared preparation
 
 `lib/workbook/request.ts` owns the strict version `1` request and bounds. It has
-`catalogRelease`, `language: "en"`, `exercises` and optional `workouts`. Read a
+`catalogRelease`, `language: "en" | "de"`, `exercises` and optional `workouts`. Read a
 pinned published catalogue snapshot, verify release/schema, then prepare it.
 An exercise reference has a unique request-local `key` and exactly one form:
 
@@ -53,8 +53,9 @@ matches are not silently selected.
 ## Standalone Library output
 
 `generateWorkbook(preparation)` returns a deterministic browser-compatible XLSX
-with exactly one sheet named Library. It is not a training-plan workbook. The
-first nine columns preserve the existing English ExerciseArsenal convention:
+with exactly one sheet named Library (English) or Übungsbibliothek (German). It is not a training-plan workbook. The
+first nine columns preserve the existing ExerciseArsenal convention, with the
+matching German headings when requested:
 
 1. Exercise
 2. Unit
@@ -87,8 +88,9 @@ request, notes or workout prescriptions are stored in those properties.
 
 `scripts/populate-workbook.py` accepts resolved row payloads from the shared
 Node command and requires Python 3 standard library only. It supports the known
-English Library sheet and ExerciseArsenal table whose first nine headers match
-the layout above. It does not import, migrate or translate arbitrary workbooks.
+English Library or German Übungsbibliothek sheet and ExerciseArsenal table
+whose first nine headers match the worksheet language. Shared layout definitions
+live in `lib/workbook/layouts.json`. It does not import, migrate or translate arbitrary workbooks.
 
 Fill wholly empty table rows first. A selected existing ID is unchanged only
 when all nine typed values match. Duplicate/conflicting selected IDs stop the
@@ -126,3 +128,8 @@ changed; all other original parts retained identical contents. No private
 workbook or plan data was copied into the public repository. LibreOffice's snap
 cannot start in this environment, so native Excel/LibreOffice behavior is not
 claimed verified. Existing formulas are preserved, not certified score-compatible.
+
+German support uses existing approved catalogue translations, with English
+fallback and missing-translation warnings. Technical values/IDs and unknown
+states remain traceable in their original form. The CLI recognizes either
+worksheet layout independently of the requested data language.

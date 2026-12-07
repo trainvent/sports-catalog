@@ -12,7 +12,7 @@ interface Props {
 }
 const { locale, ...reference } = Astro.props;
 ---
-<div class="library-export" data-library-export data-reference={JSON.stringify(reference)} data-release={DATA_RELEASE} data-href={path(locale, WORKBOOK_PAGE)} lang="en">
+<div class="library-export" data-library-export data-reference={JSON.stringify(reference)} data-release={DATA_RELEASE} data-language={locale} data-href={path(locale, WORKBOOK_PAGE)} lang="en">
   <button type="button" class="button secondary" data-library-select>{WORKBOOK_UI.action}</button>
   <p class="hint" data-library-error role="status" hidden></p>
 </div>

@@ -1,8 +1,9 @@
 import { resolveWorkbookConfiguration, resolveWorkbookPair, type ResolvedWorkbookExercise, type WorkbookCatalog } from '../audit/workbook-coverage.ts';
 import { resolveConfiguration, type Selections } from '../model/composition.ts';
 import { validateWorkbookRequest, WORKBOOK_LIMITS, type WorkbookExerciseReference, type WorkbookIssue, type WorkbookRequest, type WorkbookStation } from './request.ts';
+import { workbookChoice, workbookText } from './localization.ts';
 
-export const WORKBOOK_VERSIONS = { request: 1, template: 'catalog-library-1', generator: '1.0.0', calculations: 'none' } as const;
+export const WORKBOOK_VERSIONS = { request: 1, template: 'catalog-library-1', generator: '1.1.0', calculations: 'none' } as const;
 export interface PreparedExercise {
   key: string;
   exerciseId: string;
@@ -13,6 +14,7 @@ export interface PreparedExercise {
   name: string;
   setupName: string;
   source: ResolvedWorkbookExercise | null;
+  display: { unit: string; force: string; level: string; primaryMuscles: string; secondaryMuscles: string; instructions: string };
 }
 export interface PreparedStation { workoutKey: string; index: number; exerciseKey: string; prescription: WorkbookStation; rounds?: number }
 export interface WorkbookPreparation {
@@ -39,6 +41,23 @@ export function prepareWorkbook(catalog: WorkbookCatalog, input: unknown): Workb
   const issue = (location: string, code: string, message: string, severity: WorkbookIssue['severity'] = 'error') => issues.push({ location, code, message, severity });
   if (!validation.request) return result();
   const request = validation.request;
+  const language = request.language;
+  const labels = (source: ResolvedWorkbookExercise | null) => {
+    const muscles = (value: string[] | 'unknown' | undefined) => Array.isArray(value) ? value.length ? value.map((id) => {
+      if (language === 'en') return id;
+      const term = catalog.vocabulary?.muscles.find((entry) => entry.id === id);
+      return term ? workbookText(term.name, language) : id;
+    }).join(', ') : 'none' : 'unknown';
+    const force = source?.metadata.force;
+    const steps = source?.instructions?.[language] ?? source?.instructions?.en;
+    return {
+      unit: workbookChoice(source?.unit ?? 'unknown', language),
+      force: force ? [force.dynamic, force.static === true ? 'static' : null].filter((value) => value !== null).map((value) => workbookChoice(value, language)).join(', ') || 'unknown' : 'unknown',
+      level: workbookChoice(source?.metadata.level.value ?? 'unknown', language),
+      primaryMuscles: muscles(source?.metadata.primaryMuscles.value), secondaryMuscles: muscles(source?.metadata.secondaryMuscles.value),
+      instructions: steps ? steps.length ? steps.join('\n') : 'none' : 'unknown',
+    };
+  };
   if (request.catalogRelease !== catalog.release) { issue('catalogRelease', 'release_mismatch', 'The loaded catalogue does not match the requested release.'); return result(); }
   if (catalog.apiVersion !== 'v1' || !/^1\./.test(catalog.schemaVersion)) { issue('catalogRelease', 'unsupported_catalogue', 'This catalogue format is not supported.'); return result(); }
   const keys = new Map<string, PreparedExercise>();
@@ -46,22 +65,22 @@ export function prepareWorkbook(catalog: WorkbookCatalog, input: unknown): Workb
   const select = (reference: WorkbookExerciseReference, location: string): PreparedExercise | null => {
     let prepared: PreparedExercise;
     if ('variantId' in reference) {
-      const resolved = resolveWorkbookPair(catalog, reference, 'en');
+      const resolved = resolveWorkbookPair(catalog, reference, language);
       if (resolved.status === 'invalid') {
         for (const error of resolved.issues) issue(location, error.code, `${MESSAGES[error.code]}${error.replacements?.length ? ` Replacements: ${error.replacements.join(', ')}.` : ''}`);
         return null;
       }
       const source = resolved.row;
-      prepared = { key: `catalog:${source.key}`, exerciseId: source.exerciseId, variantId: source.variantId, setupId: source.setupId, configurationKey: null, selections: null, name: source.name.en, setupName: source.setupName.en, source };
+      prepared = { key: `catalog:${source.key}`, exerciseId: source.exerciseId, variantId: source.variantId, setupId: source.setupId, configurationKey: null, selections: null, name: workbookText(source.name, language), setupName: workbookText(source.setupName, language), source, display: labels(source) };
     } else {
       const exercise = catalog.exercises.find((entry) => entry.id === reference.exerciseId);
       if (!exercise || exercise.status !== 'active') { issue(location, exercise ? 'deprecated_exercise' : 'missing_exercise', exercise ? 'The exercise has been retired. Choose its replacement explicitly.' : 'The exercise was not found.'); return null; }
       const definition = catalog.compositions?.find((entry) => entry.id === reference.exerciseId);
       if (definition && Object.keys(reference.selections).some((key) => !definition.tuners.some((tuner) => tuner.id === key))) { issue(`${location}.selections`, 'unknown_selection', 'This configuration includes an unknown setting.'); return null; }
-      const resolved = resolveWorkbookConfiguration(catalog, reference.exerciseId, reference.selections, 'en');
+      const resolved = resolveWorkbookConfiguration(catalog, reference.exerciseId, reference.selections, language);
       if (resolved.status === 'invalid') { for (const error of resolved.issues) issue(`${location}.selections.${error.id}`, error.code, MESSAGES[error.code] ?? 'This configuration is not supported.'); return null; }
       const source = resolved.status === 'resolved' ? resolved.row : null;
-      let setupName = source?.setupName.en ?? 'unknown';
+      let setupName = source ? workbookText(source.setupName, language) : 'unknown';
       if (!source && definition) {
         const configuration = resolveConfiguration(definition, reference.selections);
         const apparatus = new Set<string>(); let known = false; let unknown = false;
@@ -72,7 +91,7 @@ export function prepareWorkbook(catalog: WorkbookCatalog, input: unknown): Workb
         }
         if (known && !unknown) setupName = apparatus.size ? [...apparatus].join(', ') : 'No equipment';
       }
-      prepared = { key: `catalog:${resolved.key}`, exerciseId: exercise.id, variantId: source?.variantId ?? null, setupId: source?.setupId ?? null, configurationKey: resolved.key, selections: resolved.selections, name: source?.name.en ?? exercise.name.en, setupName, source };
+      prepared = { key: `catalog:${resolved.key}`, exerciseId: exercise.id, variantId: source?.variantId ?? null, setupId: source?.setupId ?? null, configurationKey: resolved.key, selections: resolved.selections, name: workbookText(source?.name ?? exercise.name, language), setupName, source, display: labels(source) };
       if (!source) issue(location, 'unverified_configuration', 'This permitted configuration has no exact source preset. Its metadata remains unknown.', 'warning');
     }
     const prior = definitions.get(prepared.key);

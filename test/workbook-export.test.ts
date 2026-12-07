@@ -11,6 +11,30 @@ import { generateWorkbook } from '../lib/workbook/generate.ts';
 const native = await loadCatalog();
 const catalog = JSON.parse(buildExport(native, '0.4.0').catalog) as WorkbookCatalog;
 const pair = { key: 'pull', variantId: 'pull-up', setupId: 'straight-bar' };
+
+it('exports German headers and existing translations without changing configuration identity', () => {
+  const prepared = prepareWorkbook(catalog, { version: 1, catalogRelease: '0.4.0', language: 'de', exercises: [pair] });
+  expect(prepared.ok).toBe(true);
+  expect(prepared.request?.language).toBe('de');
+  const row = prepared.exercises[0]!;
+  expect(row.name).toBe(catalog.variants.find((variant) => variant.id === 'pull-up')!.name.de);
+  expect(row.display.unit).toBe('Wdh.');
+  expect(row.display.force).toBe('Ziehen');
+  expect(row.display.primaryMuscles).toContain('Latissimus');
+  const files = unzip(generateWorkbook(prepared));
+  expect(files.get('xl/workbook.xml')).toContain('name="Übungsbibliothek"');
+  expect(files.get('xl/tables/table1.xml')).toContain('Standardschwierigkeit (0–10)');
+  expect(files.get('xl/worksheets/sheet1.xml')).toContain('catalog:pull-up|straight-bar');
+});
+
+it('uses English fallback and reports missing German translations', () => {
+  const snapshot = structuredClone(catalog);
+  const variant = snapshot.variants.find((variant) => variant.id === 'pull-up')!;
+  delete variant.name.de;
+  const prepared = prepareWorkbook(snapshot, { version: 1, catalogRelease: '0.4.0', language: 'de', exercises: [pair] });
+  expect(prepared.exercises[0]!.name).toBe(variant.name.en);
+  expect(prepared.issues).toContainEqual(expect.objectContaining({ severity: 'warning', message: expect.stringContaining('name.de') }));
+});
 const request = (exercises: unknown[] = [pair], workouts: unknown[] = []) => ({ version: 1, catalogRelease: '0.4.0', language: 'en', exercises, workouts });
 
 function unzip(bytes: Uint8Array): Map<string, string> {
@@ -32,7 +56,7 @@ function unzip(bytes: Uint8Array): Map<string, string> {
 it('validates versioned requests without accepting ambiguous names, unknown fields or invalid prescriptions', () => {
   expect(validateWorkbookRequest(request()).request?.version).toBe(1);
   for (const invalid of [
-    { ...request(), version: 2 }, { ...request(), catalogRelease: '../main' }, { ...request(), language: 'de' },
+    { ...request(), version: 2 }, { ...request(), catalogRelease: '../main' }, { ...request(), language: 'fr' },
     request([{ ...pair, name: 'Pull-up' }]), request([pair, pair]), request([{ key: 'x', exerciseId: 'pull-up', selections: { execution: Infinity } }]),
     request([pair], [{ key: 'a', name: 'A', stations: [{ exerciseKey: 'missing' }] }]),
     request([pair], [{ key: 'a', name: 'A', stations: [{ exerciseKey: 'pull', sets: 0 }] }]),

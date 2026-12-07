@@ -155,3 +155,17 @@ verified configuration, exact variant/setup and composite selection, invalid-ID
 review, actual one-sheet XLSX download, English/German routes and mobile layout.
 The CLI also passed new-output, original-preservation, idempotent-merge and
 malformed-request privacy checks.
+
+German XLSX support (2026-12-07): requested by the user after the initial
+English milestone. Existing Übungsbibliothek/ExerciseArsenal layouts are
+recognized without renaming or rewriting other sheets. Requests accept `de`,
+use existing catalogue translations and report English fallbacks; standalone
+German exports use the same localized library headings. No new catalogue
+translations were approved or stored.
+
+German verification: all 161 tests, typechecks, release checks, build and routing
+passed. Focused exporter/CLI/population tests passed again after final localization
+changes. The actual read-only Training-Vorlage.xlsx was populated into a temporary
+new copy; original bytes, all sheet names and unrelated OOXML part contents were
+unchanged. Artifact Tool independently imported/rendered German output, and Chrome
+verified German request transfer, translated review and actual XLSX download.
