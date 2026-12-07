@@ -1,6 +1,6 @@
 # Ready-made XLSX export for exercises and workouts
 
-Status: proposed implementation plan; request contract, template and delivery mechanism need agreement before implementation.
+Status: approved Library-only export and existing-workbook terminal population implemented; broader planning/plugin work remains separate.
 Updated: 2026-12-07.
 
 ## Goal
@@ -9,7 +9,11 @@ A user selects exercises and workouts, or supplies a structured list, and downlo
 
 This extends [Exercise database and workbook: missing data and integration work](exercise-database-missing-data.md). That note owns the missing-field audit, scoring questions and workbook snapshot rules; this task owns generation and delivery.
 
-## Architecture
+## Original full-workbook proposal (superseded for this milestone)
+
+The sections through the original evidence describe the earlier complete-workbook
+proposal. The user-approved Library-only and terminal implementation is recorded
+in the final section and the current v1 contract.
 
 Keep the agreed foundation:
 
@@ -84,3 +88,70 @@ Keep workout prescriptions separate from catalogue exercise defaults. Reuse exis
 Inspected local catalogue sources on 2026-12-07: [README](../README.md), [API contract](../docs/dev/api.md), [spec: fields and inheritance](spec.md#fields-and-inheritance), `lib/export/`, and the [existing integration note](exercise-database-missing-data.md). These document JSON exports and composite workout definitions. This task does not establish a deployed XLSX service, inspected template compatibility or verified exercise coverage.
 
 Context: the user's continuation of [Exercise API Prüfung](chatgpt-conversation://6b15c901-de8c-83ea-9301-9a137c58b56a), requesting ready-made XLSX output from exercise/workout lists and asking whether it belongs in the plugin. Shared generation with catalogue-first delivery is the proposal to review, not an already implemented or separately approved public contract.
+
+
+## Implementation investigation (2026-12-07)
+
+The current read-only Sports plugin source includes English blank/example XLSX
+and generated German/ODS templates. The blank `Training-Template.xlsx` contains
+six visible sheets: Strategy, Recurring, Daily, Weekly, Scoring and Library.
+It has no `_Database` sheet, defined names or external workbook links. Scoring
+contains 840 formulas tied to the Library `ExerciseArsenal` table; Library also
+contains equipment, Cal-Intervals, exercise groups/resources and nine formulas.
+Therefore a copied Library sheet cannot be an independent ready-made workbook,
+and the current format does not yet satisfy custom-only Library ownership.
+
+The plugin's runtime bundles existing workbooks and adjusts their start date;
+its developer scripts use Artifact Tool to modify the templates. It is not a
+standalone catalogue-request XLSX generator. No private template or plan content
+has been copied into this repository.
+
+A concrete new-format proposal is in
+[workbook-request-v1.md](../docs/dev/workbook-request-v1.md), including exact references,
+request limits, workbook sheets, unknown/custom handling, basic offline load
+adjustment and three catalogue download options. The proposed browser-local
+generator consumes a pinned exported catalogue and does not upload submitted
+workouts. The coverage audit owns the shared exact-pair/configuration resolver.
+
+Artifact Tool is available in the workstation's bundled runtime for independent
+sample import, recalculation and rendering. The installed LibreOffice snap
+cannot start in this environment (`snap-confine` confinement/AppArmor failure),
+so native LibreOffice recalculation is not verified by this investigation.
+
+## Approved scope and implemented first milestone
+
+The user subsequently requested **just the Library tab, nothing else**, then
+asked to provide an existing workbook plus a request and populate its Library
+through an API or terminal. These explicit instructions supersede the earlier
+full-workbook and custom-only-Library requirements **for this export feature**.
+The terminal-first flow is implemented; no public generation endpoint is added.
+The user approved merging selected entries, preserving unrelated rows and never
+overwriting a conflicting exercise ID. Always write a new output file.
+
+The implemented contract is
+[workbook-request-v1.md](../docs/dev/workbook-request-v1.md), with operational examples in
+[Library export](../docs/dev/library-export.md). Shared pure request/preparation
+and standalone Library generation live in `lib/workbook/`. The command wrapper
+uses a standard-library Python companion for namespace-aware edits to an
+existing English ExerciseArsenal table. It preserves unrelated package content,
+formulas, validations and workbook sections, and safely refuses blocked table
+growth. No private template or plugin code was copied into the repository.
+
+Validation covers invalid references/numbers, duplicates, version pins, explicit
+zero versus unknown, literal formula-like text, novel configuration isolation,
+composite dependencies, repeated station order, conflict refusal, idempotent
+merges and safe table growth. Artifact Tool independently imported, inspected
+and rendered representative output. A read-only local blank-template fixture
+retained all unrelated OOXML part contents. Native LibreOffice could not start
+because the installed snap lacks its confinement support in this environment.
+
+The earlier complete-workbook scoring, hidden `_Database`, custom Library model,
+active-plan migration, API endpoint and plugin integration are **not implemented
+or claimed complete** by this narrower, user-requested Library export milestone.
+
+Final integrated verification: `npm run check` passed with 133 Node tests and 24
+Worker tests, typechecks, catalogue/release validation, build and routing. Chrome
+verified configuration, exact variant/setup and composite selection, invalid-ID
+review, actual one-sheet XLSX download, English/German routes and mobile layout.
+The CLI also passed new-output, original-preservation, idempotent-merge and
+malformed-request privacy checks.

@@ -6,6 +6,7 @@ import Sources from '../../../components/Sources.astro';
 import AltName from '../../../components/AltName.astro';
 import Name from '../../../components/Name.astro';
 import Text from '../../../components/Text.astro';
+import LibraryExport from '../../../components/LibraryExport.astro';
 import { LOCALES } from '../../../../../lib/config.ts';
 import { resolveInstructions, resolveMetadata } from '../../../../../lib/model/resolve.ts';
 import { siteData } from '../../../lib/catalog.ts';
@@ -78,6 +79,7 @@ const variantOf = t(locale, 'variant.of', { exercise: '\u0000' }).split('\u0000'
               <tr>
                 <td><a href={path(locale, 'setups', setup.id)}><Text locale={locale} value={setup.name} /></a>
                   {pair.reviewStatus === 'unreviewed' && <> <span class="badge unreviewed">{t(locale, 'review.unreviewed')}</span></>}
+                  {variant.status === 'active' && exercise.status === 'active' && <LibraryExport locale={locale} variantId={variant.id} setupId={setup.id} />}
                 </td>
                 {showResistance && <td>{resistanceLabel(locale, data, setup.resistance)}</td>}
                 {showDifficulty && <td>{a?.defaultDifficulty == null ? <span class="muted">{t(locale, 'variant.notRated')}</span> : <>{number.format(a.defaultDifficulty)}{!difficultyFromLevel && a.difficultyProvenance.kind === 'level-mapping' && <span class="muted"> ({t(locale, 'variant.fromLevel')})</span>}</>}</td>}

@@ -27,6 +27,7 @@ it has the hCaptcha test keys and leaves GitHub delivery off.
 | `npm run check:routing` | Starts wrangler dev and checks the assets-first routing matrix. |
 | `npm run check:launch` | Lists launch blockers; exits non-zero while any remain. |
 | `node scripts/german-sheet.ts export` | Writes pending German suggestions to `tasks/german-review.md` for the maintainer to edit. `import <date> "<approval>"` records the returned file. |
+| `node scripts/export-library.ts --help` | Export a standalone Library XLSX or merge selected catalogue definitions into a new copy of an existing workbook; see [Library export](library-export.md). |
 | `npm run release:cut` | Freezes `DATA_RELEASE` into `releases/<version>/`. |
 | `npm run check` | Everything above except the launch check and cutting a release. |
 

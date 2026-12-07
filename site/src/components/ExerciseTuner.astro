@@ -6,6 +6,7 @@ import { tunerData } from '../lib/tuner-data.ts';
 import { presetLabel } from '../lib/tuner-presets.ts';
 import { TEMPO_INPUT, TUNER_ICONS, TUNER_UI } from '../lib/tuner-ui.ts';
 import { availableTunerOptions } from '../lib/tuner-controls.ts';
+import LibraryExport from './LibraryExport.astro';
 
 interface Props { definition: CompositionDefinition; data: SiteData; locale: Locale }
 const { definition, data, locale } = Astro.props;
@@ -70,6 +71,7 @@ const serialized = JSON.stringify(payload).replaceAll('<', '\u003c');
     <ol data-tuner-instructions hidden></ol>
     <a data-tuner-source hidden lang="en">{TUNER_UI.source.en}</a>
   </section>
+  <LibraryExport locale={locale} exerciseId={definition.id} />
   <noscript><p class="notice" lang="en">{TUNER_UI.enable.en}</p></noscript>
 </section>
 <script>

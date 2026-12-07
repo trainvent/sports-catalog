@@ -1,11 +1,59 @@
 # Exercise database and workbook: missing data and integration work
 
-Status: architecture recorded; workbook validation and API coverage audit pending.
-Checked: 2026-12-06 against local catalogue commit `334d96ea8e6ff31e6d536057bf421dfffa1c7844`.
+Status: pinned core-inventory and deployed-API audit complete; Library export and terminal population implemented. Full workbook/scoring validation remains separate.
+Checked: 2026-12-07 against immutable catalogue release `0.4.0` and the public API.
 
-Follow-up: [Ready-made XLSX export](xlsx-workbook-export.md) proposes the shared
-generator, request contract, catalogue download and later plugin integration.
-The data and scoring gaps below remain prerequisites for that work.
+Follow-up: [Ready-made XLSX export](xlsx-workbook-export.md) records the shared
+generator, request contract, Library download and existing-workbook population.
+The broader scoring gaps remain prerequisites for later full-workbook integration.
+
+## Current delivery scope and audit result
+
+The user subsequently requested a standalone **Library tab only**, and then an
+existing workbook plus a structured request that populates Library while keeping
+unrelated sheets and formulas. Those requests supersede the hidden `_Database`
+requirement for this first Library export/population milestone. They do not
+approve migration of personal session records or establish score compatibility.
+The broader architecture below remains follow-up context for a complete workbook.
+
+The reproducible audit is implemented in `lib/audit/workbook-coverage.ts` and
+`scripts/audit-workbook.ts`; see [resolution rules](../docs/dev/workbook-coverage.md).
+Generated reports are saved under `~/Dokumente/Agents/sports-catalog/`:
+`workbook-exercise-coverage-0.4.0.md`, its provenance-rich JSON companion, and
+`workbook-api-freshness-2026-12-07.json`.
+
+- The already-approved native Sports inventory has **41 entries**: 38 single
+  exact identities, one composite (Cal-Intervals), one ambiguous bar-muscle-up
+  reference (straight bar versus band assistance), and one flagged partial wall
+  HSPU decision. There are no invalid retained references. The 40 current generic
+  template-reference IDs introduce no new IDs; the native inventory additionally
+  carries the composite separately. No personal plans were inspected or copied.
+- Across **38 distinct variant/setup pairs**, missing English metadata includes:
+  unit/count basis 4 each, balance 17, level 32, default difficulty 28, weight
+  factor 34, primary muscles 1, secondary muscles 2, and instructions 2. These
+  are per-field gaps, not missing-exercise counts. Execution/range/grip gaps
+  remain separately recorded in the full matrix.
+- Double kettlebell snatch resolves to `reps`, bilateral counting and combined
+  pair load; its default difficulty is **9** from level mapping version 1 and
+  its weight factor is **null**, not the screenshot's unverified 2% per kg.
+  Mike Tyson push-up retains unknown unit/counting, difficulty **4** and an
+  explicit known factor **0**. No catalogue values were changed.
+- The deployed manifest advertises **0.2.0 / schema 1.0.0**. Its advertised
+  immutable catalogue matches local 0.2.0 bytes exactly (SHA-256
+  `2ce3851eaaf32c87522227a50eabb0363919eff21bf2880ebbb731ed60bf4834`).
+  It is not local 0.4.0 (SHA-256
+  `9cbc74e7ff6db3c7f64bb52265c50a24491d87223e23ca600c502873fa51df6e`),
+  and the deployed 0.4.0 manifest route returns 404. Use a pinned release snapshot
+  for the generator; current public endpoints cannot certify latest coverage.
+- Agile Company Knowledge had no relevant Sports source. Source freshness was
+  attempted with `omnigraph-ingest --project trainvent-it`; the result is
+  **unverified** because this workstation lacks the reviewed project map. No
+  imported evidence was relied on as current project state.
+
+Missing optional facts may remain unavailable in a Library export. The unresolved
+session-score formula and broader workbook migration questions below do not
+block this first Library-only milestone; they still block a claim of equivalent
+workbook/session scoring.
 
 ## Agreed architecture
 
@@ -16,7 +64,7 @@ The data and scoring gaps below remain prerequisites for that work.
 - Keep catalogue metadata separate from session facts such as recorded repetitions, work time, load, date and protocol. A weight or timed prescription does not create a new exercise identity.
 - Embed catalogue/schema/assumption/calculation versions and provenance so workbook results can be traced. Define the snapshot columns and refresh procedure during consumer integration.
 
-These are integration requirements, not a claim that the existing workbook or generator already implements them. This task changes documentation only.
+These are integration requirements, not a claim that the existing workbook or generator already implements them. The original note changed documentation only; the Library export/population implementation is recorded in the current delivery scope above.
 
 ## Evidence and limits
 
@@ -30,7 +78,7 @@ Inspected local sources:
 - `lib/model/resolve.ts` and `data/sports-assumptions/assumptions.json`: resolution and load adjustment.
 - Native exercise/variant files for Mike Tyson push-up and double kettlebell snatch: limited spot checks below.
 
-No live API requests or complete workbook inspection were performed. Local records are evidence of local data only, not verified deployed API coverage. No coverage percentage or “all exercises found” conclusion is established here.
+The initial note did not inspect the live API or a complete workbook. The later scoped audit above now verifies deployed-version freshness and the retained core inventory; it does not claim coverage of every exercise in external plans or complete workbook score compatibility.
 
 ## Fields: already modeled versus missing work
 
@@ -83,11 +131,11 @@ Still to define or validate before claiming score compatibility:
 ## Pending validation and API coverage audit
 
 - [ ] Inspect the actual target workbook and generator, all Library columns, formulas, validations, named ranges, hidden sheets and exercise references. The screenshot cannot establish these.
-- [ ] Build a complete source inventory with original IDs/names and requested variant, setup, protocol and measurement semantics.
-- [ ] Pin the catalogue/API version; compare the deployed export with local data before reporting current API coverage.
-- [ ] Record one audit row per requested exercise/configuration: original reference, catalogue exercise ID, variant/setup or composition key, exact/ambiguous/missing match, review status, missing fields, provenance and action.
-- [ ] Verify case-sensitive legacy/source mappings and deprecated replacements. Separate “record exists”, “exact configuration supported” and “required metadata complete”.
-- [ ] Audit difficulty, factor, unit/count/load convention, muscles, instructions and required translations after resolution. Preserve unknowns; do not infer coverage from upstream record counts or a family name.
+- [x] Audit the retained core source inventory and exact variant/setup targets. A complete inventory of arbitrary external plans remains consumer input; session protocols are not inferred from aliases.
+- [x] Pin release 0.4.0 and compare the deployed advertised release bytes; document that the public service still serves 0.2.0.
+- [x] Record one audit row per retained core reference with exact/ambiguous/review status, resolved IDs, metadata gaps, provenance and action. New requests are checked by the same resolver.
+- [x] Verify case-sensitive references and deprecated replacement reporting without automatic successor selection; distinguish identity support from metadata completeness.
+- [x] Audit those fields against the pinned core inventory, preserving unknowns and explicit zeros. English is audited; missing requested translations are reported separately by the shared resolver.
 - [ ] Run the catalogue's required checks if data or implementation changes follow. Documentation inspection here does not certify catalogue validity.
 - [ ] Generate a workbook and verify it works offline using hidden `_Database`, with `Library` custom-only and both sources entering the same calculation path.
 - [ ] Validate percentage storage, zero versus blank, missing references, duplicate custom IDs, invalid numbers, unsupported setups and unknown metadata. Cover added load, assistance, per-side reps and timed stations.

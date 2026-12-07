@@ -1,0 +1,65 @@
+---
+import Base from '../../layouts/Base.astro';
+import { DATA_RELEASE } from '../../../../lib/config.ts';
+import { localePaths, type Locale } from '../../lib/i18n.ts';
+import { WORKBOOK_FILE_ACCEPT, WORKBOOK_INPUT_ROWS, WORKBOOK_UI } from '../../lib/workbook-ui.ts';
+import { WORKBOOK_REQUEST_VERSION } from '../../../../lib/workbook/request.ts';
+
+export const getStaticPaths = localePaths;
+const locale = Astro.params.lang as Locale;
+const example = { version: WORKBOOK_REQUEST_VERSION, catalogRelease: DATA_RELEASE, language: 'en', exercises: [{ key: 'pull-up', variantId: 'pull-up', setupId: 'straight-bar' }] };
+---
+<Base locale={locale} title={WORKBOOK_UI.title} section="export">
+  <article class="stack library-export-page" data-library-page lang="en">
+    <h1>{WORKBOOK_UI.title}</h1>
+    <p>{WORKBOOK_UI.intro}</p>
+    <p class="notice" data-export-status role="status" hidden></p>
+    <section data-export-review hidden>
+      <h2>{WORKBOOK_UI.selection}</h2>
+      <p data-export-summary></p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>{WORKBOOK_UI.exercise}</th><th>{WORKBOOK_UI.setup}</th></tr></thead>
+          <tbody data-export-rows></tbody>
+        </table>
+      </div>
+      <section data-export-errors hidden>
+        <h3>{WORKBOOK_UI.issues}</h3>
+        <ul data-export-error-list></ul>
+      </section>
+      <details data-export-warnings hidden>
+        <summary>{WORKBOOK_UI.warnings}</summary>
+        <ul data-export-warning-list></ul>
+      </details>
+      <div class="actions"><button class="button" type="button" data-export-download disabled>{WORKBOOK_UI.download}</button></div>
+      <p class="hint">{WORKBOOK_UI.offline}</p>
+    </section>
+    <details data-export-import open>
+      <summary>{WORKBOOK_UI.importTitle}</summary>
+      <div class="stack">
+        <label>{WORKBOOK_UI.file}<input type="file" accept={WORKBOOK_FILE_ACCEPT} data-export-file /></label>
+        <label for="library-request">{WORKBOOK_UI.paste}</label>
+        <textarea id="library-request" rows={WORKBOOK_INPUT_ROWS} spellcheck="false" aria-label={WORKBOOK_UI.request} data-export-input></textarea>
+        <div class="actions"><button class="button secondary" type="button" data-export-validate>{WORKBOOK_UI.review}</button></div>
+        <p class="hint">{WORKBOOK_UI.importHint}</p>
+        <details>
+          <summary>{WORKBOOK_UI.example}</summary>
+          <pre><code>{JSON.stringify(example, null, 2)}</code></pre>
+        </details>
+      </div>
+    </details>
+    <p class="hint">{WORKBOOK_UI.privacy}</p>
+  </article>
+</Base>
+<script>
+  import { initLibraryPage } from '../../scripts/workbook-page.ts';
+  initLibraryPage();
+</script>
+<style>
+  .library-export-page { max-width: var(--content); }
+  .library-export-page textarea { width: 100%; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--space); }
+  .library-export-page label { display: grid; gap: var(--tuner-control-gap); }
+  .library-export-page summary { cursor: pointer; }
+  .library-export-page .actions { margin-top: var(--space); }
+  .library-export-page .table-scroll { overflow-x: auto; }
+</style>

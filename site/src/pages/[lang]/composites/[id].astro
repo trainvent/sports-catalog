@@ -2,6 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import Name from '../../../components/Name.astro';
 import Text from '../../../components/Text.astro';
+import LibraryExport from '../../../components/LibraryExport.astro';
 import { LOCALES } from '../../../../../lib/config.ts';
 import { siteData } from '../../../lib/catalog.ts';
 import { localized, path, t, type Locale } from '../../../lib/i18n.ts';
@@ -33,5 +34,6 @@ const composite = data.composites.get(Astro.params.id!)!;
         </li>
       ))}
     </ol>
+    {composite.status === 'active' && <LibraryExport locale={locale} compositeId={composite.id} />}
   </article>
 </Base>
