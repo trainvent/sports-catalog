@@ -3,6 +3,10 @@
 Status: architecture recorded; workbook validation and API coverage audit pending.
 Checked: 2026-12-06 against local catalogue commit `334d96ea8e6ff31e6d536057bf421dfffa1c7844`.
 
+Follow-up: [Ready-made XLSX export](xlsx-workbook-export.md) proposes the shared
+generator, request contract, catalogue download and later plugin integration.
+The data and scoring gaps below remain prerequisites for that work.
+
 ## Agreed architecture
 
 - Maintain curated exercise definitions centrally in the Sports Catalog. Its existing JSON records in Git are the source of truth; “DB” does not require introducing a separate database service.
