@@ -18,7 +18,8 @@
     "check:releases": "node scripts/check-releases.ts",
     "check:launch": "node scripts/check-launch.ts",
     "release:cut": "node scripts/release-cut.ts",
-    "check": "npm run typecheck && npm run validate && npm test && npm run check:releases && npm run build && npm run check:routing"
+    "check": "npm run typecheck && npm run validate && npm test && npm run check:releases && npm run build && npm run check:routing",
+    "fill:scoring": "node scripts/fill-scoring.ts"
   },
   "devDependencies": {
     "@cloudflare/vitest-plugin": "^1.10.2",
