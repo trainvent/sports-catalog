@@ -2,15 +2,16 @@ import { expect, it } from 'vitest';
 import { buildScoringPlan } from '../lib/workbook/scoring/plan.ts';
 import { parsePrescription } from '../lib/workbook/scoring/prescription.ts';
 import { exerciseFormulas, sessionFormulas } from '../lib/workbook/scoring/formulas.ts';
+import { exerciseValues } from '../lib/workbook/scoring/values.ts';
 import { label } from '../lib/workbook/scoring/labels.ts';
 import type { Cell, SheetInput, PackageInfo } from '../lib/workbook/scoring/types.ts';
 
 const headers = ['Exercise','Unit','Exercise ID','Force','Default difficulty (0–10)','Default weight factor (% per kg)','Primary muscles','Secondary muscles'];
 function fixture() {
   const daily: SheetInput = { name: 'Daily', values: [
-    ['Session',null,null,null,null,null,null,'A',null,null,null,'B',null,null,null,'Intervals','Ratings'],
-    ['Date','Block','Plan','Title','Planned minutes','Actual minutes','Session done','1','2','Weight','Setup','1','Weight','Setup','Done','Rounds','Planned intensity'],
-    [46000,'P','A) Chosen pull: 2 x 5\nB) Hold: 1 x 30 sec\nIntervals: 3 rounds','Strength',20,null,false,null,null,0,null,null,null,null,null,null,null],
+    ['Session',null,null,null,null,null,null,'A',null,null,'B',null,null,'Intervals','Ratings'],
+    ['Date','Block','Plan','Title','Planned minutes','Actual minutes','Session done','1','2','Weight','1','Weight','Done','Rounds','Planned intensity'],
+    [46000,'P','A) Chosen pull: 2 x 5\nB) Hold: 1 x 30 sec\nIntervals: 3 rounds','Strength',20,null,false,null,null,0,null,null,null,null,null],
   ] };
   const library: SheetInput = { name: 'Library', values: [['Exercises'],headers,
     ['Pull','reps','catalog:pull|bar','pull',6,0.04,'back','arms'],
@@ -41,11 +42,14 @@ it('does not guess between same-name setups; exact labels and row/group bindings
   expect(()=>buildScoringPlan(f.sheets,f.info,{version:1,rows:[{dailyRow:5,group:'A',exerciseId:'catalog:pull|other'}]})).toThrow();
 });
 it('retains explicit zero and signed assistance, and rejects duplicate IDs and invalid metadata', () => {
-  const f=fixture();f.daily.values[2]![7]=0;f.daily.values[2]![6]=true;f.daily.values[2]![9]=-5;f.daily.values[2]![10]='blue band';
+  const f=fixture();f.daily.values[2]![7]=0;f.daily.values[2]![6]=true;f.daily.values[2]![9]=-5;
   expect(buildScoringPlan(f.sheets,f.info).rows[0]!.definition.factor).toBe(0.04);
   expect(f.daily.values[2]![7]).toBe(0);
-  f.daily.values[2]![10]=null;expect(()=>buildScoringPlan(f.sheets,f.info)).toThrow('assistance setup');
-  f.daily.values[2]![10]='band';f.library.values[3]![2]='catalog:pull|bar';expect(()=>buildScoringPlan(f.sheets,f.info)).toThrow('unique');
+  const plan=buildScoringPlan(f.sheets,f.info);
+  expect(exerciseValues(plan,plan.rows[0]!).K).toBe(-5);
+  expect(exerciseValues(plan,plan.rows[0]!).M).toBe(5);
+  expect(exerciseFormulas(plan,plan.rows[0]!).K).toBe("=IF(ISNUMBER('Daily'!J3),'Daily'!J3,0)");
+  f.library.values[3]![2]='catalog:pull|bar';expect(()=>buildScoringPlan(f.sheets,f.info)).toThrow('unique');
   f.library.values[3]![2]='local:hold';f.library.values[2]![5]='unknown';expect(()=>buildScoringPlan(f.sheets,f.info)).toThrow('explicit finite');
 });
 it('extracts quantities without inferring units or converting Daily suffixes', () => {
@@ -81,10 +85,10 @@ it('grows summaries from Daily and leaves unrelated incomplete Library records a
   expect(plan.rows).toHaveLength(2);expect(plan.sessions).toHaveLength(2);
   expect(plan.sessions[1]).toMatchObject({dailyRow:4,first:4,last:4,count:1});
 });
-it('reports unknown setup loads and gives declared aliases priority over ambiguous display names', () => {
+it('uses zero for blank load and gives declared aliases priority over ambiguous display names', () => {
   const f=fixture();f.library.values[3]![0]='Chosen pull';f.daily.values[2]![2]='A) Chosen pull: 2 x 5';
-  f.daily.values[2]![9]=null;f.daily.values[2]![10]='unspecified assistance';
+  f.daily.values[2]![9]=null;
   const plan=buildScoringPlan(f.sheets,f.info);
-  expect(plan.rows[0]!.definition.id).toBe('catalog:pull|bar');expect(plan.warnings[0]?.code).toBe('unknown_load');
+  expect(plan.rows[0]!.definition.id).toBe('catalog:pull|bar');expect(plan.warnings).toEqual([]);
   expect(exerciseFormulas(plan,plan.rows[0]!).Q).toContain("'Library'!$A$7:$A$7");
 });

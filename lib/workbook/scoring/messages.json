@@ -21,7 +21,6 @@
   "invalid_completion": "Completion must be a Boolean or blank.",
   "invalid_result": "Use a nonnegative numeric result in the prescribed unit, or leave it blank.",
   "invalid_load": "Use signed numeric kilograms or leave the load blank.",
-  "missing_setup": "Name the assistance setup for a negative load.",
   "empty_plan": "No supported prescribed sessions were found.",
   "unused_binding": "A row/group selection no longer matches Daily.",
   "plan_limit": "The prescription is too long.",

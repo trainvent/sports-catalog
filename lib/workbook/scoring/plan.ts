@@ -42,17 +42,16 @@ export function buildScoringPlan(sheets: SheetInput[], info: PackageInfo, bindin
   const required = (name: string) => { const index = headers.indexOf(name); if (index < 0 || headers.lastIndexOf(name) !== index) fail('Daily', 'missing_column', `Daily needs one ${name} column in header row 2.`); return index; };
   const date = required('Date'), planColumn = required('Plan'), title = headers.includes('Title') ? required('Title') : required('Block');
   const libraryDefinitions = definitions(sheets, info), byId = new Map(libraryDefinitions.map((definition) => [definition.id, definition]));
-  const layout = new Map<string, { results: number[]; slots: number[]; weight?: number; setup?: number; done: number[] }>();
+  const layout = new Map<string, { results: number[]; slots: number[]; weight?: number; done: number[] }>();
   let group = '';
   headers.forEach((header, col) => {
     const explicit = /^(.+) (\d+) result$/.exec(header), rounds = /^(.+) rounds result$/.exec(header);
     if (top[col]) group = top[col]!;
-    const tagged = /^(.+) (?:weight|load setup|done)$/.exec(header);
+    const tagged = /^(.+) (?:weight|done)$/.exec(header);
     const key = explicit?.[1] ?? rounds?.[1] ?? tagged?.[1] ?? group;
     const entry = layout.get(key) ?? { results: [], slots: [], done: [] };
     if (/^[1-9]\d*$/.test(header) || explicit || rounds || header === 'Rounds') { entry.results.push(col);entry.slots.push(Number(explicit?.[2]??(rounds||header==='Rounds'?1:header))); }
     if (header === 'Weight' || / weight$/.test(header)) entry.weight = col;
-    if (['Setup', 'Ausführung'].includes(header) || / load setup$/.test(header)) entry.setup = col;
     if (header === 'Done' || / done$/.test(header)) entry.done.push(col);
     layout.set(key, entry);
   });
@@ -95,9 +94,8 @@ export function buildScoringPlan(sheets: SheetInput[], info: PackageInfo, bindin
       if (!done.length) fail(at, "missing_completion");
       for (const col of done) if (![null, undefined, '', false, true].includes(values[col] as never)) fail(at, "invalid_completion");
       for (const col of results) if (values[col] !== null && values[col] !== undefined && values[col] !== '' && (typeof values[col] !== 'number' || !Number.isFinite(values[col]) || (values[col] as number) < 0)) fail(at, "invalid_result");
-      if (tracking.weight !== undefined) { const kg = values[tracking.weight]; if (kg !== null && kg !== undefined && kg !== '' && (typeof kg !== 'number' || !Number.isFinite(kg))) fail(at, "invalid_load"); if (typeof kg === 'number' && kg < 0 && !values[tracking.setup!]) fail(at, "missing_setup"); }
-      if (tracking.setup!==undefined&&values[tracking.setup]&&(tracking.weight===undefined||[null,undefined,''].includes(values[tracking.weight] as never)))output.warnings.push({location:`${at}/${prescription.group}`,code:'unknown_load',message:'A named setup has no numeric load; its intensity and session intensity remain unavailable.'});
-      output.rows.push({ ...prescription, row: output.rows.length + 3, dailyRow, definition, results, done, ...(tracking.weight === undefined ? {} : { weight: tracking.weight }), ...(tracking.setup === undefined ? {} : { setup: tracking.setup }) });
+      if (tracking.weight !== undefined) { const kg = values[tracking.weight]; if (kg !== null && kg !== undefined && kg !== '' && (typeof kg !== 'number' || !Number.isFinite(kg))) fail(at, "invalid_load"); }
+      output.rows.push({ ...prescription, row: output.rows.length + 3, dailyRow, definition, results, done, ...(tracking.weight === undefined ? {} : { weight: tracking.weight }) });
     }
     if (prescriptions.length) output.sessions.push({ row: output.sessions.length + 3, dailyRow, first, last: output.rows.length + 2, count: prescriptions.length });
     if (output.rows.length > LIMITS.calculations) fail(at, "workbook_limit");

@@ -14,20 +14,16 @@ export function exerciseValues(
     row.done.some((c) => values[c] === true) && results.length
       ? results.reduce((a, b) => a + b, 0)
       : null;
-  const load = row.weight === undefined ? undefined : values[row.weight],
-    setup = row.setup === undefined ? undefined : values[row.setup];
-  const kg = typeof load === "number" ? load : setup ? null : 0;
-  const intensity =
-    kg === null
-      ? null
-      : Math.min(
-          10,
-          kg < 0
-            ? Number(d.difficulty) / (1 + Math.abs(kg) * Number(d.factor))
-            : Number(d.difficulty) * (1 + kg * Number(d.factor)),
-        );
+  const load = row.weight === undefined ? undefined : values[row.weight];
+  const kg = typeof load === "number" ? load : 0;
+  const intensity = Math.min(
+    10,
+    kg < 0
+      ? Number(d.difficulty) / (1 + Math.abs(kg) * Number(d.factor))
+      : Number(d.difficulty) * (1 + kg * Number(d.factor)),
+  );
   const sets = d.workout ? row.targets[0]! : row.targets.length,
-    weight = kg === null ? null : sets * Number(d.multiplier ?? 1);
+    weight = sets * Number(d.multiplier ?? 1);
   const first = Number(/^[A-Z]+(\d+):/.exec(d.table.ref)![1]);
   return {
     A: values[plan.date] ?? null,
@@ -48,9 +44,9 @@ export function exerciseValues(
     L: d.factor ?? null,
     M: intensity,
     N: weight,
-    O: intensity === null || weight === null ? null : intensity * weight,
+    O: intensity * weight,
     P: d.row - first,
-    Q: kg === null ? "Missing scoring data" : "OK",
+    Q: "OK",
   };
 }
 export function sessionValues(

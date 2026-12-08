@@ -108,3 +108,8 @@ Synthetic tests cover round trips, confirmed zero, signed assistance, conflictin
 units, English/German layouts, exact mapping review, circuit import and ZIP/XML
 bounds. Native verification uses disposable copies of the private example; no
 private plans or recordings belong in this public repository.
+
+Daily scoring uses signed Weight values directly, without a separate free-text
+Setup column or a required assistance description. Blank weight contributes zero
+to workbook scoring. Catalogue variant/setup IDs still identify the exact exercise
+configuration; they are independent of the removed Daily field.

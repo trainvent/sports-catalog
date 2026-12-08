@@ -30,8 +30,7 @@ export function exerciseFormulas(plan: ScoringPlan, row: ScoringRow): Record<str
   const resultRefs=chunks.map(chunk=>chunk.length===1?daily(chunk[0]!):`${daily(chunk[0]!)}:${column(chunk.at(-1)!)}${row.dailyRow}`).join(',');
   const flags=row.done.map((col)=>`${daily(col)}=TRUE`);
   const done=flags.length===1?flags[0]:`OR(${flags.join(',')})`;
-  const setup = row.setup === undefined ? '""' : daily(row.setup);
-  const load = row.weight === undefined ? `=IF(${setup}="",0,"")` : `=IF(ISNUMBER(${daily(row.weight)}),IF(AND(${daily(row.weight)}<0,${setup}=""),"",${daily(row.weight)}),IF(${setup}="",0,""))`;
+  const load = row.weight === undefined ? '=0' : `=IF(ISNUMBER(${daily(row.weight)}),${daily(row.weight)},0)`;
   const formulas: Record<string, string> = {
     A: `=${daily(plan.date)}`, B: `=IF(${daily(plan.title)}="","",${daily(plan.title)})`,
     D: `=IF(P${r}="","",IF(COUNTBLANK(INDEX(${name}Units,P${r})),"",INDEX(${name}Units,P${r})))`,

@@ -1,7 +1,7 @@
 const DE: Record<string, string> = {
   'Date': 'Datum', 'Plan': 'Plan', 'Title': 'Titel', 'Session done': 'Einheit erledigt', 'All done': 'Alles erledigt',
   'Planned intensity': 'Geplante Intensität', 'Performance': 'Leistung', 'Actual performance': 'Tatsächliche Leistung',
-  'Weight': 'Gewicht', 'Setup': 'Band/Setup', 'Rounds': 'Runden', 'Done': 'Erledigt',
+  'Weight': 'Gewicht', 'Rounds': 'Runden', 'Done': 'Erledigt',
   'Exercise': 'Übung', 'Unit': 'Einheit', 'Exercise ID': 'Übungs-ID', 'Default difficulty (0–10)': 'Standardschwierigkeit (0–10)',
   'Default weight factor (% per kg)': 'Standardgewichtsfaktor (% je kg)', 'Count basis': 'Zählweise',
   'Workout ID': 'Workout-ID', 'Workout name': 'Workoutname', 'Base intensity': 'Grundintensität',

@@ -7,7 +7,7 @@ export interface PackageInfo { workouts?: Record<string, {compositeId:string}>; 
 export interface Bindings { version: 1; labels?: Record<string, string>; rows?: { dailyRow: number; group: string; exerciseId: string }[]; skipRows?: number[] }
 export interface Definition { id: string; name: string; aliases: string[]; unit: string; difficulty?: Cell; factor?: Cell; multiplier?: Cell; status?: string; countBasis?: string; table: TableInput; row: number; columns: Record<string, number>; workout: boolean }
 export interface Prescription { group: string; label: string; targets: number[]; unitHint?: string }
-export interface ScoringRow extends Prescription { row: number; dailyRow: number; definition: Definition; results: number[]; done: number[]; weight?: number; setup?: number }
+export interface ScoringRow extends Prescription { row: number; dailyRow: number; definition: Definition; results: number[]; done: number[]; weight?: number }
 export interface SessionRow { row: number; dailyRow: number; first: number; last: number; count: number }
 export interface ScoringPlan { version: 1; language: 'en' | 'de'; daily: SheetInput; library: SheetInput; definitions: Definition[]; scoringName: string; date: number; title: number; plannedIntensity?: number; performance?: number; rows: ScoringRow[]; sessions: SessionRow[]; warnings: ScoringIssue[] }
 export interface ScoringIssue { location: string; code: string; message: string }
