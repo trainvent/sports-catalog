@@ -28,6 +28,15 @@ npm run check    # typecheck, validate, tests, build, routing
 Developer docs: [setup](docs/dev/setup.md), [API contract](docs/dev/api.md),
 [operations](docs/dev/operations.md), [launch](docs/dev/launch.md).
 
+## Workbooks
+
+The Export page completes an existing XLSX in the browser: catalogue Library
+rows are refreshed and Scoring is rebuilt from Daily and Library. The file stays
+on the device. Ambiguous exercises require an exact selection before download.
+The same generator is available through the
+[completion CLI](docs/dev/workbook-completion.md); no private authoring runtime
+is needed. This is available in the next site build, not yet deployed.
+
 ## Help build the catalogue
 
 Know an exercise we're missing? Spotted an unclear instruction? We'd love your

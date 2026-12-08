@@ -1,0 +1,362 @@
+import { beforeAll, expect, it } from "vitest";
+import { zipSync, strToU8 } from "fflate";
+import { loadCatalog } from "../lib/model/load.ts";
+import { buildExport } from "../lib/export/build.ts";
+import type { WorkbookCatalog } from "../lib/audit/workbook-coverage.ts";
+import { prepareWorkbook } from "../lib/workbook/prepare.ts";
+import { generateWorkbook } from "../lib/workbook/generate.ts";
+import { completeWorkbook } from "../lib/workbook/complete.ts";
+import {
+  XlsxPackage,
+  NS,
+  add,
+  elements,
+  unpack,
+  xml,
+} from "../lib/workbook/xlsx/package.ts";
+import { writeScoring } from "../lib/workbook/xlsx/scoring.ts";
+import type { SportsMapping } from "../lib/model/types.ts";
+let catalog: WorkbookCatalog, mapping: SportsMapping;
+beforeAll(async () => {
+  const source = await loadCatalog();
+  catalog = JSON.parse(buildExport(source, "0.4.1").catalog);
+  mapping = source.sportsMapping;
+});
+export function fixture(catalog: WorkbookCatalog) {
+  const prepared = prepareWorkbook(catalog, {
+    version: 1,
+    catalogRelease: catalog.release,
+    language: "en",
+    exercises: [{ key: "pull", variantId: "pull-up", setupId: "straight-bar" }],
+  });
+  const book = new XlsxPackage(generateWorkbook(prepared));
+  const daily = xml(`<worksheet xmlns="${NS.sheet}"><sheetData/></worksheet>`),
+    sheet = {
+      name: "Daily",
+      path: "xl/worksheets/daily.xml",
+      doc: daily,
+      values: [],
+      formulas: [],
+    };
+  book.sheets.push(sheet);
+  const values = [
+    ["Session", null, null, null, null, null, null, "A"],
+    [
+      "Date",
+      "Block",
+      "Plan",
+      "Title",
+      "Planned minutes",
+      "Actual minutes",
+      "Session done",
+      "1",
+      "2",
+      "Weight",
+      "Setup",
+      "Planned intensity",
+    ],
+    [
+      46000,
+      "P",
+      "A) Pull-up: 2 x 5",
+      "Strength",
+      20,
+      null,
+      true,
+      5,
+      4,
+      10,
+      null,
+      null,
+    ],
+    [
+      46001,
+      "P",
+      "A) Pull-up: 2 x 5",
+      "Strength",
+      20,
+      null,
+      true,
+      0,
+      null,
+      -5,
+      "band",
+      null,
+    ],
+    [
+      46002,
+      "P",
+      "A) Pull-up: 2 x 5",
+      "Strength",
+      20,
+      null,
+      false,
+      null,
+      null,
+      null,
+      null,
+      null,
+    ],
+  ];
+  values.forEach((v, r) => v.forEach((v, c) => book.set(sheet, r + 1, c, v)));
+  const wb = book.read("xl/workbook.xml"),
+    s = add(elements(wb, "sheets")[0]!, "sheet", { name: "Daily", sheetId: 2 });
+  s.setAttributeNS(NS.office, "r:id", "daily");
+  book.write("xl/workbook.xml", wb);
+  const rel = book.read("xl/_rels/workbook.xml.rels");
+  add(
+    rel.documentElement!,
+    "Relationship",
+    {
+      Id: "daily",
+      Type: NS.office + "/worksheet",
+      Target: "worksheets/daily.xml",
+    },
+    NS.rel,
+  );
+  book.write("xl/_rels/workbook.xml.rels", rel);
+  const types = book.read("[Content_Types].xml");
+  add(
+    types.documentElement!,
+    "Override",
+    {
+      PartName: "/xl/worksheets/daily.xml",
+      ContentType:
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml",
+    },
+    NS.content,
+  );
+  book.write("[Content_Types].xml", types);
+  book.parts["custom/preserve.bin"] = new Uint8Array([0, 1, 2, 255]);
+  return book.save();
+}
+it("completes in portable code, keeps Daily input, caches zero results and signed assistance, and rebuilds idempotently", () => {
+  const input = fixture(catalog),
+    result = completeWorkbook({ bytes: input, catalog, mapping });
+  expect(result.ok).toBe(true);
+  if (!result.ok) throw new Error(result.message);
+  const before = new XlsxPackage(input),
+    after = new XlsxPackage(result.bytes),
+    score = after.sheets.find((s) => s.name === "Scoring")!,
+    daily = after.sheets.find((s) => s.name === "Daily")!;
+  expect(result.scoring).toMatchObject({
+    sessions: 3,
+    calculations: 3,
+    complete: true,
+  });
+  expect(score.values[2]![7]).toBe(9);
+  expect(score.values[2]![8]).toBe(90);
+  expect(score.values[3]![7]).toBe(0);
+  expect(score.values[3]![8]).toBe(0);
+  expect(score.values[4]![7]).toBeNull();
+  expect(score.values[2]![12]).toBeCloseTo(2.8);
+  expect(score.values[3]![12]).toBeCloseTo(2 / 1.2);
+  expect(score.values[2]![20]).toBe(2.8);
+  for (let r = 0; r < daily.values.length; r++)
+    expect(daily.values[r]!.slice(0, 11)).toEqual(
+      before.sheets.find((s) => s.name === "Daily")!.values[r]!.slice(0, 11),
+    );
+  expect(after.parts["custom/preserve.bin"]).toEqual(
+    before.parts["custom/preserve.bin"],
+  );
+  expect(after.tables.filter((t) => t.sheet === score)).toHaveLength(2);
+  expect(score.formulas![2]![7]).toContain("'Daily'!H3:I3");
+  expect(daily.formulas![2]![11]).toBe("='Scoring'!U3");
+  const again = completeWorkbook({ bytes: result.bytes, catalog, mapping });
+  expect(again.ok).toBe(true);
+  if (again.ok)
+    expect(
+      new XlsxPackage(again.bytes).sheets.find((s) => s.name === "Scoring")!
+        .values,
+    ).toEqual(score.values);
+});
+it("requires explicit selection for ambiguous Library entries and does not invent a match", () => {
+  const book = new XlsxPackage(fixture(catalog)),
+    lib = book.sheets[0]!;
+  book.set(lib, 3, 2, "legacy:ambiguous");
+  const map: SportsMapping = {
+    ...mapping,
+    entries: [
+      {
+        sportsId: "legacy:ambiguous",
+        name: "Pull-up",
+        aliases: [],
+        status: "mapped",
+        targets: [
+          { variantId: "pull-up", setupId: "straight-bar" },
+          { variantId: "pull-up", setupId: "gymnastic-rings" },
+        ],
+      },
+    ],
+  };
+  const first = completeWorkbook({ bytes: book.save(), catalog, mapping: map });
+  expect(first).toMatchObject({
+    ok: false,
+    choices: [{ key: "library:legacy:ambiguous" }],
+  });
+  const chosen = completeWorkbook({
+    bytes: book.save(),
+    catalog,
+    mapping: map,
+    choices: { "library:legacy:ambiguous": "catalog:pull-up|straight-bar" },
+  });
+  expect(chosen.ok).toBe(true);
+});
+it("stops on missing unit or wrong Daily unit rather than guessing", () => {
+  const book = new XlsxPackage(fixture(catalog));
+  book.set(book.sheets[0]!, 3, 1, null);
+  expect(() => writeScoring(book)).toThrow("unit");
+  const input = new XlsxPackage(fixture(catalog));
+  book.set(input.sheets[1]!, 3, 2, "A) Pull-up: 2 x 5 sec");
+  expect(
+    completeWorkbook({ bytes: input.save(), catalog, mapping }),
+  ).toMatchObject({ ok: false, issues: [{ code: "unit_mismatch" }] });
+});
+it("rejects encrypted entries, declared expansion bombs, XML entities and corrupt ZIP data", () => {
+  const original = fixture(catalog),
+    bytes = original.slice(),
+    v = new DataView(bytes.buffer);
+  let central = 0;
+  while (v.getUint32(central, true) !== 0x02014b50) central++;
+  v.setUint32(central + 24, 0xffffffff, true);
+  expect(() => unpack(bytes)).toThrow();
+  const bad = original.slice(),
+    view = new DataView(bad.buffer);
+  view.setUint16(6, view.getUint16(6, true) | 1, true);
+  expect(() => unpack(bad)).toThrow();
+  expect(() => xml('<!DOCTYPE foo [<!ENTITY x "a">]><foo>&x;</foo>')).toThrow();
+  const parts = unpack(original);
+  parts["xl/workbook.xml"] = strToU8("<!DOCTYPE workbook><workbook/>");
+  expect(() => new XlsxPackage(zipSync(parts))).toThrow();
+});
+it("imports an explicit catalogue circuit beside the eight-column Library and calculates it from its stations", () => {
+  const book = new XlsxPackage(fixture(catalog)),
+    lib = book.sheets[0]!,
+    t = book.tables[0]!;
+  for (let row = 1; row <= 3; row++)
+    for (let col = 8; col < 20; col++) book.set(lib, row, col, null);
+  t.headers = t.headers.slice(0, 8);
+  t.ref = "A2:H3";
+  t.doc.documentElement!.setAttribute("ref", t.ref);
+  const columns = elements(t.doc, "tableColumns")[0]!;
+  for (const c of elements(columns, "tableColumn").slice(8))
+    columns.removeChild(c);
+  columns.setAttribute("count", "8");
+  for (const filter of elements(t.doc, "autoFilter"))
+    filter.setAttribute("ref", t.ref);
+  const daily = book.sheets[1]!;
+  book.set(daily, 1, 12, "Cal-Intervals");
+  book.set(daily, 2, 12, "Rounds");
+  book.set(daily, 3, 12, 3);
+  book.set(daily, 3, 2, "A) Pull-up: 2 x 5\nCal-Intervals: 3");
+  const result = completeWorkbook({
+    bytes: book.save(),
+    catalog,
+    mapping,
+    request: {
+      version: 1,
+      catalogRelease: catalog.release,
+      language: "en",
+      exercises: [],
+      workouts: [{ key: "workout_fixed_1", compositeId: "cal-intervals" }],
+    },
+  });
+  expect(result.ok).toBe(true);
+  if (!result.ok) throw new Error(result.message);
+  const output = new XlsxPackage(result.bytes);
+  expect(output.tables.find((t) => t.name === "FixedWorkouts")!.ref).toBe(
+    "L2:S3",
+  );
+  expect(
+    output.tables.find((t) => t.name === "FixedWorkoutStations")!.ref,
+  ).toBe("L7:T11");
+  expect(output.info.workouts).toEqual({
+    workout_fixed_1: { compositeId: "cal-intervals" },
+  });
+  expect(output.sheets[0]!.values[2]![14]).toBe(5);
+  expect(result.scoring.calculations).toBe(4);
+  expect(
+    output.sheets.find((s) => s.name === "Scoring")!.values[3]!.slice(12, 15),
+  ).toEqual([5, 12, 60]);
+  expect(completeWorkbook({ bytes: result.bytes, catalog, mapping }).ok).toBe(
+    true,
+  );
+});
+it("supports the German template with stable IDs and localized output headers", () => {
+  const book = new XlsxPackage(fixture(catalog));
+  const wb = book.read("xl/workbook.xml");
+  elements(wb, "sheet")[0]!.setAttribute("name", "Übungsbibliothek");
+  elements(wb, "sheet")[1]!.setAttribute("name", "Trainingstagebuch");
+  book.write("xl/workbook.xml", wb);
+  const german = [
+    "Übung",
+    "Einheit",
+    "Übungs-ID",
+    "Kraftrichtung",
+    "Standardschwierigkeit (0–10)",
+    "Standardgewichtsfaktor (% je kg)",
+    "Hauptmuskeln",
+    "Weitere Muskeln",
+  ];
+  german.forEach((v, i) => {
+    book.set(book.sheets[0]!, 2, i, v);
+    elements(book.tables[0]!.doc, "tableColumn")[i]!.setAttribute("name", v);
+  });
+  const result = completeWorkbook({ bytes: book.save(), catalog, mapping });
+  expect(result.ok).toBe(true);
+  if (!result.ok) throw new Error(result.message);
+  const score = new XlsxPackage(result.bytes).sheets.find(
+    (s) => s.name === "Bewertung",
+  )!;
+  expect(score.values[1]![2]).toBe("Übungs-ID");
+  expect(score.values[2]![2]).toBe("catalog:pull-up|straight-bar");
+});
+it("does not trust an underreported compressed expansion size", () => {
+  const bytes = zipSync({ "payload.xml": strToU8("x".repeat(1024 * 1024)) }),
+    v = new DataView(bytes.buffer);
+  let offset = bytes.length - 22;
+  while (v.getUint32(offset, true) !== 0x06054b50) offset--;
+  const central = v.getUint32(offset + 16, true);
+  v.setUint32(central + 24, 1, true);
+  expect(() => unpack(bytes)).toThrow("declared size");
+});
+it("refuses duplicate existing catalogue IDs rather than dropping a row", () => {
+  const book = new XlsxPackage(fixture(catalog)),
+    lib = book.sheets[0]!,
+    t = book.tables[0]!;
+  for (let col = 0; col < 8; col++)
+    book.set(lib, 4, col, lib.values[2]![col] ?? null);
+  t.ref = "A2:L4";
+  t.doc.documentElement!.setAttribute("ref", t.ref);
+  expect(
+    completeWorkbook({ bytes: book.save(), catalog, mapping }),
+  ).toMatchObject({
+    ok: false,
+    message: "Library IDs must be unique before completion.",
+  });
+});
+it("does not grow Library into an empty merged area", () => {
+  const book = new XlsxPackage(fixture(catalog)),
+    lib = book.sheets[0]!;
+  const merges = add(lib.doc.documentElement!, "mergeCells", { count: 1 });
+  add(merges, "mergeCell", { ref: "A4:H4" });
+  const result = completeWorkbook({
+    bytes: book.save(),
+    catalog,
+    mapping,
+    request: {
+      version: 1,
+      catalogRelease: catalog.release,
+      language: "en",
+      exercises: [
+        {
+          key: "pike",
+          variantId: "mike-tyson-push-up",
+          setupId: "no-equipment",
+        },
+      ],
+    },
+  });
+  expect(result).toMatchObject({ ok: false });
+  if (!result.ok) expect(result.message).toContain("no free row");
+});

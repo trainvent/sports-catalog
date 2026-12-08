@@ -3,7 +3,7 @@ const messages:Record<string,string>=dictionary;
 export type Cell = string | number | boolean | null;
 export interface SheetInput { name: string; values: Cell[][]; formulas?: (string | null)[][] }
 export interface TableInput { name: string; sheet: string; ref: string; headers: string[] }
-export interface PackageInfo { tables: TableInput[]; aliases: Record<string, string[]>; conventions?:Record<string,{countBasis?:string;loadConvention?:string}> }
+export interface PackageInfo { workouts?: Record<string, {compositeId:string}>; tables: TableInput[]; aliases: Record<string, string[]>; conventions?:Record<string,{countBasis?:string;loadConvention?:string}> }
 export interface Bindings { version: 1; labels?: Record<string, string>; rows?: { dailyRow: number; group: string; exerciseId: string }[]; skipRows?: number[] }
 export interface Definition { id: string; name: string; aliases: string[]; unit: string; difficulty?: Cell; factor?: Cell; multiplier?: Cell; status?: string; countBasis?: string; table: TableInput; row: number; columns: Record<string, number>; workout: boolean }
 export interface Prescription { group: string; label: string; targets: number[]; unitHint?: string }

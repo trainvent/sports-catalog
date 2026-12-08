@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { DATA_RELEASE } from '../../../../lib/config.ts';
 import { localePaths, type Locale } from '../../lib/i18n.ts';
-import { WORKBOOK_FILE_ACCEPT, WORKBOOK_INPUT_ROWS, WORKBOOK_UI } from '../../lib/workbook-ui.ts';
+import { WORKBOOK_FILE_ACCEPT, WORKBOOK_INPUT_ROWS, WORKBOOK_UI, COMPLETION_UI, XLSX_FILE_ACCEPT } from '../../lib/workbook-ui.ts';
 import { WORKBOOK_REQUEST_VERSION } from '../../../../lib/workbook/request.ts';
 
 export const getStaticPaths = localePaths;
@@ -13,6 +13,19 @@ const example = { version: WORKBOOK_REQUEST_VERSION, catalogRelease: DATA_RELEAS
   <article class="stack library-export-page" data-library-page lang="en">
     <h1>{WORKBOOK_UI.title}</h1>
     <p>{WORKBOOK_UI.intro}</p>
+    <section class="stack" aria-labelledby="complete-title">
+      <h2 id="complete-title">{COMPLETION_UI.title}</h2>
+      <p>{COMPLETION_UI.intro}</p>
+      <label>{COMPLETION_UI.file}<input type="file" accept={XLSX_FILE_ACCEPT} data-complete-file /></label>
+      <p class="hint">{COMPLETION_UI.scope}</p>
+      <div class="actions"><button class="button" type="button" data-complete-run disabled>{COMPLETION_UI.action}</button></div>
+      <p class="notice" data-complete-status role="status" hidden></p>
+      <div class="stack" data-complete-choices hidden></div>
+      <div class="actions"><button class="button" type="button" data-complete-download hidden>{COMPLETION_UI.download}</button></div>
+      <p class="hint">{COMPLETION_UI.privacy}</p>
+    </section>
+    <h2>{COMPLETION_UI.libraryOnly}</h2>
+    <p class="hint">{COMPLETION_UI.selectionHint}</p>
     <p class="notice" data-export-status role="status" hidden></p>
     <section data-export-review hidden>
       <h2>{WORKBOOK_UI.selection}</h2>
@@ -34,7 +47,7 @@ const example = { version: WORKBOOK_REQUEST_VERSION, catalogRelease: DATA_RELEAS
       <div class="actions"><button class="button" type="button" data-export-download disabled>{WORKBOOK_UI.download}</button></div>
       <p class="hint">{WORKBOOK_UI.offline}</p>
     </section>
-    <details data-export-import open>
+    <details data-export-import>
       <summary>{WORKBOOK_UI.importTitle}</summary>
       <div class="stack">
         <label>{WORKBOOK_UI.file}<input type="file" accept={WORKBOOK_FILE_ACCEPT} data-export-file /></label>

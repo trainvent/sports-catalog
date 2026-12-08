@@ -185,6 +185,8 @@ export function buildExport(catalog: Catalog, release: string): Export {
   };
 
   const files = new Map<string, string>();
+  files.set('catalog.json', serialize(combined));
+  files.set('workbook-mappings.json', serialize({ ...head, mapping: catalog.sportsMapping }));
   files.set('positions.json', serialize({ ...head, positions: catalog.positions }));
   for (const position of catalog.positions) {
     files.set(`positions/${position.id}.json`, serialize({ ...head, position }));

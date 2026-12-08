@@ -1,0 +1,97 @@
+# Complete a training workbook
+
+On `/en/export/` or `/de/export/`, choose an XLSX workbook, select **Prepare
+workbook**, resolve any exact exercise/setup choices, then download the completed
+file. The current Export screen uses English copy on both routes, as before.
+An optional catalogue selection/request adds its exercises and one supported
+fixed workout. Daily is the source of the session plan; importing a workout does
+not append sessions to Daily.
+
+The file is processed in a dedicated browser Web Worker. It is never posted to
+the site, stored in browser storage, or sent to an external service. The browser
+fetches catalogue JSON and verifies it against the API manifest's byte counts and
+SHA-256 hashes. Current build data is available as `/api/v1/catalog.json`;
+retained release requests still use their immutable snapshots. Only current
+builds supply `/api/v1/workbook-mappings.json`, the approved Sports ID mapping.
+No new release snapshot is cut by building this feature.
+
+## Shared engine and CLI
+
+Node 24 or newer:
+
+```sh
+npm run complete:workbook -- \
+  --workbook input.xlsx --output completed.xlsx \
+  --catalog dist/api/v1/catalog.json \
+  --mappings dist/api/v1/workbook-mappings.json
+```
+
+Optional `--request`, `--choices` and `--bindings` accept JSON files. A review
+result exits with code 2 and contains choices with stable keys and exact candidate
+IDs. Pass those selections back as a flat `--choices` object, for example:
+
+```json
+{"daily:8:A":"catalog:pull-up|straight-bar"}
+```
+
+The original and existing outputs are never overwritten. A `.completion.json`
+sidecar records catalogue version, resolved rows, warnings and input hash. The
+Scoring-only `fill:scoring` CLI uses the same writer. Neither requires Python,
+WASM, a private spreadsheet runtime, or a generation server. `export-library.ts`
+retains its strict, conflict-checking Library-only merge interface.
+
+`lib/workbook/complete.ts` orchestrates the portable package reader, Library
+completion, fixed-workout adapter and Scoring generator. Website and CLI call
+this function; Scoring-only callers use `xlsx/scoring.ts`. The existing parser,
+formula builder and initial-value evaluator live in `workbook/scoring/`.
+Business rules are shared; a later MCP adapter only needs an I/O wrapper.
+
+## Supported workbook
+
+Use the current eight-column `ExerciseArsenal` table, compact two-header-row
+Daily and optional fixed-workout tables, in English or German. Catalogue rows
+with exact pair IDs or approved single-target legacy mappings are refreshed.
+Several legacy IDs mapping to the same exact definition become one Library row,
+with the old labels retained as aliases. Ambiguous legacy mappings require a
+choice. Custom rows remain unchanged. Configuration IDs need an explicit
+configuration request to refresh their source metadata.
+
+IDs, units, counting basis, difficulty and load factor for Scoring come from
+Library. Daily contributes prescription quantities and recorded results, flags
+and loads. Unit suffixes are checked for consistency, never used to guess a
+unit or convert quantities. No previous Scoring cell supplies generation input.
+Scoring has exercise and session tables side by side, without an extraction or
+reference table. Missing values block download or produce explicit incomplete
+intensity warnings, retaining zero as a valid result.
+
+The current fixed-workout template supports **one timed circuit**. Catalogue
+composites have exact station provenance; existing circuits are refreshed only
+when their ID or retained provenance identifies the composite. Custom timed
+requests support work/rest seconds without extra set/load/notes prescriptions.
+Unsupported requests fail explicitly. Adding exercises or stations grows tables
+only into empty space; occupied space requires editing the template first.
+Station scoring remains linked to Library through short lookup formulas.
+
+## Preservation and limits
+
+The package is patched rather than re-exported wholesale. Unrelated worksheets,
+input cells, relationships, custom properties and opaque package parts retain
+their content. Scoring and its managed Daily/aggregate links are replaced. Formula
+caches for generated cells are supplied immediately and Excel/Calc is asked to
+recalculate on open; other rewritten dependent formulas recalculate on open.
+Selections can be replayed with `--choices` or `--bindings`.
+
+Supported files are ordinary XLSX, up to 16 MiB compressed, 64 MiB expanded,
+24 MiB per part, 2,000 parts and 500,000 cells. ZIP directory bounds, overlaps,
+paths, duplicate entries and CRCs are checked; actual inflated output is bounded
+independently of declared sizes. XML entities/DOCTYPE, encrypted/ZIP64 packages,
+shared formulas, multi-cell array formulas and non-table objects attached to
+Scoring are rejected. The browser terminates processing after one minute and
+cancels work on input changes. XLSM, signatures, ODS and arbitrary spreadsheet
+layouts are outside this adapter. No deployed service behavior changes until an
+explicit deployment.
+
+Synthetic tests cover round trips, confirmed zero, signed assistance, conflicting
+units, English/German layouts, exact mapping review, circuit import and ZIP/XML
+bounds. Native verification uses disposable copies of the private example; no
+private plans or recordings belong in this public repository.

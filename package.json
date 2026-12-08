@@ -19,7 +19,8 @@
     "check:launch": "node scripts/check-launch.ts",
     "release:cut": "node scripts/release-cut.ts",
     "check": "npm run typecheck && npm run validate && npm test && npm run check:releases && npm run build && npm run check:routing",
-    "fill:scoring": "node scripts/fill-scoring.ts"
+    "fill:scoring": "node scripts/fill-scoring.ts",
+    "complete:workbook": "node scripts/complete-workbook.ts"
   },
   "devDependencies": {
     "@cloudflare/vitest-plugin": "^1.10.2",
@@ -41,6 +42,8 @@
     "esbuild@0.28.2": true
   },
   "dependencies": {
+    "@xmldom/xmldom": "^0.9.12",
+    "fflate": "^0.8.4",
     "three": "^0.187.0"
   }
 }

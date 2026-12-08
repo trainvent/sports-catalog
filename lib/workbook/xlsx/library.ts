@@ -1,0 +1,167 @@
+import type { WorkbookCatalog } from "../../audit/workbook-coverage.ts";
+import type { SportsMapping } from "../../model/types.ts";
+import { prepareWorkbook, type PreparedExercise } from "../prepare.ts";
+import { libraryCoreRowValues } from "../generate.ts";
+import { LIBRARY_LAYOUTS } from "../localization.ts";
+import { canonical } from "../scoring/labels.ts";
+import { XlsxPackage } from "./package.ts";
+import { range, resize, available, provenance } from "./library-tables.ts";
+import { planFixedWorkout, writeFixedWorkout } from "./workouts.ts";
+
+export interface Choice {
+  key: string;
+  label: string;
+  candidates: { id: string; name: string }[];
+}
+export class ReviewRequired extends Error {
+  choices: Choice[];
+  constructor(choices: Choice[]) {
+    super("Choose the exact exercise and setup before continuing.");
+    this.choices = choices;
+  }
+}
+export function completeLibrary(
+  book: XlsxPackage,
+  catalog: WorkbookCatalog,
+  mapping: SportsMapping | undefined,
+  request: unknown,
+  choices: Record<string, string> = {},
+) {
+  const table = book.tables.find((t) => t.name === "ExerciseArsenal");
+  if (!table)
+    throw new Error("The workbook needs an ExerciseArsenal Library table.");
+  const lang = table.sheet.name === "Übungsbibliothek" ? "de" : "en",
+    r = range(table),
+    headers = table.headers.map(canonical),
+    idCol = r.col + headers.indexOf("Exercise ID"),
+    nameCol = r.col + headers.indexOf("Exercise");
+  if (
+    headers.indexOf("Exercise ID") < 0 ||
+    headers.indexOf("Exercise") < 0 ||
+    !LIBRARY_LAYOUTS[lang].headers.every((h, i) => table.headers[i] === h)
+  )
+    throw new Error("Use the current eight-column Library template.");
+  const pending: Choice[] = [],
+    prepared = new Map<string, PreparedExercise>(),
+    aliases = new Map<string, Set<string>>(),
+    replacements = new Map<string, string>(),
+    refreshed: string[] = [];
+  const get = (variantId: string, setupId: string) => {
+    const result = prepareWorkbook(catalog, {
+      version: 1,
+      catalogRelease: catalog.release,
+      language: lang,
+      exercises: [{ key: "selected", variantId, setupId }],
+    });
+    if (!result.ok)
+      throw new Error(result.issues.map((i) => i.message).join(" "));
+    const exercise = result.exercises[0]!;
+    prepared.set(exercise.key, exercise);
+    return exercise;
+  };
+  const originalIds = new Set<string>();
+  for (let row = r.first + 1; row <= r.last; row++) {
+    const id = String(table.sheet.values[row - 1]?.[idCol] ?? "");
+    if (!id) continue;
+    if (originalIds.has(id))
+      throw new Error("Library IDs must be unique before completion.");
+    originalIds.add(id);
+    const pair = /^catalog:([^|]+)\|([^|]+)$/.exec(id);
+    const source = mapping?.entries.find((e) => e.sportsId === id);
+    let exercise: PreparedExercise | undefined;
+    if (pair) exercise = get(pair[1]!, pair[2]!);
+    else if (source?.status === "mapped" && !source.composite) {
+      const candidates = source.targets.map((t) => ({
+        id: `catalog:${t.variantId}|${t.setupId}`,
+        name: `${t.variantId} · ${t.setupId}`,
+      }));
+      const choice = choices[`library:${id}`];
+      const selected = choice
+        ? source.targets.find(
+            (t) => `catalog:${t.variantId}|${t.setupId}` === choice,
+          )
+        : source.targets.length === 1
+          ? source.targets[0]
+          : undefined;
+      if (!selected) {
+        pending.push({ key: `library:${id}`, label: source.name, candidates });
+        continue;
+      }
+      exercise = get(selected.variantId, selected.setupId);
+    } else if (id.startsWith("catalog:")) {
+      // Composed IDs require their explicit, versioned configuration request.
+      continue;
+    }
+    if (!exercise) continue;
+    replacements.set(id, exercise.key);
+    const names =
+      aliases.get(exercise.key) ?? new Set<string>(book.info.aliases[id] ?? []);
+    names.add(id);
+    if (
+      !pair ||
+      String(table.sheet.values[row - 1]?.[nameCol] ?? "") !== exercise.name
+    )
+      names.add(String(table.sheet.values[row - 1]?.[nameCol] ?? ""));
+    for (const a of source?.aliases ?? []) names.add(a);
+    aliases.set(exercise.key, names);
+  }
+  if (pending.length) throw new ReviewRequired(pending);
+  if (request !== undefined) {
+    const result = prepareWorkbook(catalog, request);
+    if (!result.ok)
+      throw new Error(result.issues.map((i) => i.message).join(" "));
+    for (const e of result.exercises) {
+      prepared.set(e.key, e);
+      aliases.set(e.key, new Set([...(aliases.get(e.key) ?? []), e.name]));
+    }
+  }
+  const workout = planFixedWorkout(book, catalog, request, lang, get);
+  const written = new Set<string>();
+  for (let row = r.first + 1; row <= r.last; row++) {
+    const id = String(table.sheet.values[row - 1]?.[idCol] ?? ""),
+      key = replacements.get(id) ?? id,
+      e = prepared.get(key);
+    if (!e) continue;
+    if (written.has(key)) {
+      for (let c = r.col; c <= r.end; c++) book.set(table.sheet, row, c, null);
+      continue;
+    }
+    libraryCoreRowValues(e).forEach((value, i) =>
+      book.set(table.sheet, row, r.col + i, value),
+    );
+    written.add(key);
+    refreshed.push(key);
+  }
+  for (const [key, e] of prepared)
+    if (!written.has(key)) {
+      let row = r.first + 1;
+      while (row <= range(table).last && !available(book, table, row)) row++;
+      if (!available(book, table, row))
+        throw new Error(
+          "There is no free row below the Library. Make space before importing more exercises.",
+        );
+      if (row > range(table).last) resize(book, table, row);
+      libraryCoreRowValues(e).forEach((v, i) =>
+        book.set(table.sheet, row, r.col + i, v),
+      );
+      written.add(key);
+      refreshed.push(key);
+    }
+  const records = [...prepared].map(([id, e]) => {
+    const workbookAliases = [
+      ...new Set([
+        ...(book.info.aliases[id] ?? []),
+        ...(aliases.get(id) ?? []),
+      ]),
+    ].filter(Boolean);
+    book.info.aliases[id] = workbookAliases;
+    book.info.conventions![id] = {
+      countBasis: e.source?.countBasis,
+      loadConvention: e.source?.loadConvention,
+    };
+    return { id, metadata: { workbookAliases, source: e.source } };
+  });
+  if (workout) writeFixedWorkout(book, table, workout, lang);
+  provenance(book, catalog.release, records);
+  return { refreshed: refreshed.length, release: catalog.release };
+}

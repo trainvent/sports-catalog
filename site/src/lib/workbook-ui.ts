@@ -5,8 +5,8 @@ export const WORKBOOK_INPUT_ROWS = 10;
 
 export const WORKBOOK_UI = {
   nav: 'Export',
-  title: 'Export Library',
-  intro: 'Download selected exercises as a single Library sheet.',
+  title: 'Export workbook',
+  intro: 'Complete a training workbook or download selected exercises as a Library sheet.',
   action: 'Export Library',
   importTitle: 'Import a request',
   file: 'Choose a JSON request',
@@ -36,3 +36,29 @@ export const WORKBOOK_UI = {
   privacy: 'Requests and selections stay in your browser.',
   importHint: 'Workout requests export their exercises, without workout prescriptions.',
 } as const;
+
+export const COMPLETION_UI = {
+  title:'Complete your training workbook',
+  intro:'Add catalogue data to Library and rebuild Scoring from your Daily plan.',
+  file:'Choose your XLSX workbook',
+  action:'Prepare workbook',
+  working:'Completing Library and Scoring…',
+  ready:'{exercises} catalogue exercises · {sessions} sessions · {calculations} calculations',
+  privacy:'Your workbook stays on this device. Processing runs in your browser.',
+  scope:'Catalogue rows are refreshed. Custom exercises and your Daily entries are kept. Scoring is rebuilt in a new download.',
+  choices:'Choose the exact entries',
+  placeholder:'Choose an entry…',
+  download:'Download completed workbook',
+  reset:'Choose another file to start again.',
+  tooLarge:'Choose an XLSX workbook smaller than 16 MB.',
+  failed:'The workbook could not be completed. Check the file and try again.',
+  timeout:'This workbook took too long to process. Try a smaller workbook.',
+  unsupported:'Use a browser that supports Web Workers to complete a workbook.',
+  warning:'Some sessions have an unspecified load. Their planned intensity remains empty.',
+  libraryOnly:'Export a Library sheet only',
+  selectionHint:'An imported selection below is also added when completing your workbook.',
+} as const;
+export const COMPLETION_TIMEOUT_MS=60000;
+export const XLSX_FILE_ACCEPT='.xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+
+export const XLSX_UPLOAD_LIMIT=16*1024*1024;

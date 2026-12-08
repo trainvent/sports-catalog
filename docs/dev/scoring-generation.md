@@ -1,16 +1,15 @@
 # Generate Scoring from Daily and Library
 
 ```sh
-SPORTS_WORKBOOK_RUNTIME=/path/to/bundled/node_modules \
-  npm run fill:scoring -- --workbook input.xlsx --output scored.xlsx \
+npm run fill:scoring -- --workbook input.xlsx --output scored.xlsx \
   --bindings selections.json --json
 ```
 
-Node 24+, Python 3 standard library, and the bundled `@oai/artifact-tool` runtime
-are required. The feature runs locally. It does not query an API, change catalogue
+Node 24+ is required. The feature uses the same portable XLSX writer as the
+[website completion flow](workbook-completion.md), without Python or a private
+authoring runtime. The feature runs locally. It does not query an API, change catalogue
 records, publish anything, or overwrite inputs/outputs. `--check` resolves and
-validates without saving a workbook. Exit codes: 0 success, 2 validation, 1 I/O or
-runtime failure. JSON output includes counts, completeness and warnings.
+validates without saving a workbook. Exit codes: 0 success, 1 validation, I/O or runtime failure. JSON output includes counts, completeness and warnings.
 
 The supported input is the compact two-header-row Daily layout and Library v2,
 in English or German. `ExerciseArsenal` supplies IDs, units, difficulty and load
@@ -101,8 +100,9 @@ intensities unavailable instead of reducing the denominator silently.
 
 `lib/workbook/scoring/plan.ts` exposes `buildScoringPlan` over bounded worksheet
 snapshots, table metadata and optional bindings; it has no filesystem or runtime
-dependency. `formulas.ts` builds the worksheet relationships. The CLI/artifact
-adapter owns I/O, formatting and verification. A later MCP adapter can call this
+dependency. `formulas.ts` builds the worksheet relationships and `values.ts`
+supplies initial formula caches. `lib/workbook/xlsx/scoring.ts` patches the
+package, formatting and managed links for both the browser and CLI. A later MCP adapter can call this
 same planning API; no workbook-specific logic needs to move into the plugin.
 
 Public tests use synthetic definitions and schedules only. They cover empty or

@@ -1,32 +1,18 @@
-import { API_BASE, MAX_STATIC_ASSET_BYTES } from '../../../lib/config.ts';
+import { loadWorkbookCatalog } from '../lib/workbook-catalog.ts';
+import { initWorkbookCompletion } from './workbook-completion-page.ts';
 import type { WorkbookCatalog } from '../../../lib/audit/workbook-coverage.ts';
 import { WORKBOOK_LIMITS, validateWorkbookRequest, type WorkbookIssue } from '../../../lib/workbook/request.ts';
 import { prepareWorkbook, type WorkbookPreparation } from '../../../lib/workbook/prepare.ts';
 import { generateWorkbook, WORKBOOK_MIME } from '../../../lib/workbook/generate.ts';
 import { WORKBOOK_TRANSFER_KEY, WORKBOOK_UI } from '../lib/workbook-ui.ts';
 
-class SnapshotError extends Error {}
-
-async function loadSnapshot(release: string): Promise<WorkbookCatalog> {
-  const base = `${API_BASE}/releases/${release}`;
-  const manifestResponse = await fetch(`${base}/manifest.json`, { credentials: 'omit' });
-  if (!manifestResponse.ok) throw new SnapshotError(WORKBOOK_UI.fetchFailed);
-  const manifest = await manifestResponse.json() as { release: string; schemaVersion: string; catalog: { path: string; bytes: number; sha256: string } };
-  if (manifest.release !== release || manifest.catalog?.path !== `${base}/catalog.json` || !(manifest.catalog.bytes > 0 && manifest.catalog.bytes <= MAX_STATIC_ASSET_BYTES)) throw new SnapshotError(WORKBOOK_UI.invalidSnapshot);
-  const response = await fetch(`${base}/catalog.json`, { credentials: 'omit' });
-  if (!response.ok) throw new SnapshotError(WORKBOOK_UI.fetchFailed);
-  const bytes = await response.arrayBuffer();
-  const digest = [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map((byte) => byte.toString(16).padStart(2, '0')).join('');
-  if (bytes.byteLength !== manifest.catalog.bytes || digest !== manifest.catalog.sha256) throw new SnapshotError(WORKBOOK_UI.invalidSnapshot);
-  const snapshot = JSON.parse(new TextDecoder().decode(bytes)) as WorkbookCatalog;
-  if (snapshot.release !== release || snapshot.schemaVersion !== manifest.schemaVersion || !Array.isArray(snapshot.exercises) || !Array.isArray(snapshot.variants) || !Array.isArray(snapshot.setups) || !snapshot.sportsAssumptions) throw new SnapshotError(WORKBOOK_UI.invalidSnapshot);
-  return snapshot;
-}
+async function loadSnapshot(release:string){return (await loadWorkbookCatalog(release)).catalog;}
 
 export function initLibraryPage() {
   const page = document.querySelector<HTMLElement>('[data-library-page]');
   if (!page) return;
   const root = page;
+  initWorkbookCompletion(root);
   const input = root.querySelector<HTMLTextAreaElement>('[data-export-input]')!;
   const file = root.querySelector<HTMLInputElement>('[data-export-file]')!;
   const validate = root.querySelector<HTMLButtonElement>('[data-export-validate]')!;
@@ -93,7 +79,7 @@ export function initLibraryPage() {
       message('');
       if (result.ok) importer.open = false;
     } catch (error) {
-      if (current === revision) message(error instanceof SnapshotError ? error.message : WORKBOOK_UI.fetchFailed);
+      if (current === revision) message(error instanceof Error ? error.message : WORKBOOK_UI.fetchFailed);
     } finally {
       validate.disabled = false;
     }
