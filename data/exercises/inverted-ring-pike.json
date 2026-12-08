@@ -12,7 +12,7 @@
     "en": "Hanging from rings with straight arms and the torso inverted, the hips fold from straight to 90° and return.",
     "de": "Mit gestreckten Armen an den Ringen hängend und kopfüber, beugen sich die Hüften von gestreckt auf 90° und zurück."
   },
-  "balance": null,
+  "balance": 0,
   "static": false,
   "tags": [
     "calisthenics",
@@ -32,6 +32,14 @@
       "sourceId": "Hanging_Pike",
       "relation": "related",
       "note": "Starts from an upright hang; not equivalent."
+    },
+    {
+      "source": "sports",
+      "sourceId": "inverted-ring-pike",
+      "relation": "local-definition",
+      "revision": "user-approved-2026-12-08",
+      "path": "data/sources/sports/force-review.json",
+      "note": "User-approved movement-pattern convention: Pull (balance 0). Not a measured force ratio."
     }
   ]
 }

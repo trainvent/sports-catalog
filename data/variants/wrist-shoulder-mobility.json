@@ -2,7 +2,7 @@
   "$schema": "../../schemas/variant.schema.json",
   "id": "wrist-shoulder-mobility",
   "exerciseId": "wrist-shoulder-mobility",
-  "status": "active",
+  "status": "deprecated",
   "reviewStatus": "reviewed",
   "name": {
     "en": "Wrist/shoulder mobility",
@@ -40,6 +40,15 @@
       "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
       "path": "templates/exercise-references.json",
       "note": "Curated on 2026-12-07 from this approved movement definition: Measurement conventions curated from the existing movement definition. Repeated movements count completed cycles; timed blocks use duration. Circuit work/rest seconds remain station prescriptions, independent of the exercise unit."
+    },
+    {
+      "source": "sports",
+      "sourceId": "local:wrist_shoulder_mobility",
+      "relation": "local-definition",
+      "revision": "user-approved-2026-12-08",
+      "path": "data/sources/sports/force-review.json",
+      "note": "Retired without a successor: an unspecified mobility block is free planning text, not a reproducible exercise."
     }
-  ]
+  ],
+  "replacedBy": []
 }

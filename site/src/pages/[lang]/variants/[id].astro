@@ -48,7 +48,7 @@ const variantOf = t(locale, 'variant.of', { exercise: '\u0000' }).split('\u0000'
       <Name locale={locale} value={variant.name} as="h1" flag />
       <AltName locale={locale} value={variant.name} />
       {variant.status === 'deprecated' && (
-        <p class="notice">{t(locale, 'status.deprecated')}. {t(locale, 'status.replacedBy')}:{' '}
+        <p class="notice">{t(locale, 'status.deprecated')}{(variant.replacedBy?.length ?? 0) > 0 && <>. {t(locale, 'status.replacedBy')}:{' '}</>}
           {variant.replacedBy?.map((id, i) => <>{i > 0 && ', '}<a href={path(locale, 'variants', id)}><Name locale={locale} value={data.variants.get(id)!.name} /></a></>)}
         </p>
       )}

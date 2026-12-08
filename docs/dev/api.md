@@ -13,7 +13,8 @@ The site's API page lists the files; this page records the rules behind them.
 - **Versions.** `schemaVersion` follows semver for the record shapes; `apiVersion`
   is the path version. A breaking change needs `/api/v2/`.
 - **IDs.** Never reused or removed. Retired records stay with
-  `status: "deprecated"` and `replacedBy`. Existing imported IDs retain their
+  `status: "deprecated"` and `replacedBy`. Schema 1.3.1 permits an empty
+  `replacedBy: []` for retirement without an equivalent successor. Existing imported IDs retain their
   `fedb-` prefix and any collision suffix; native editing does not rename them.
 - **Explicit states.** `"unknown"` means not known yet; `"inapplicable"` means it
   does not apply. An absent field inherits (pair → variant → exercise); `null` or

@@ -78,7 +78,7 @@
         ],
         "properties": {
           "replacedBy": {
-            "minItems": 1
+            "description": "An empty list explicitly retires a record without an equivalent successor."
           }
         }
       },

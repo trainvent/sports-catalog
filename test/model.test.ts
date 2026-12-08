@@ -102,6 +102,13 @@ describe('validation failures', () => {
     expect((await messages(c)).some((m) => m.startsWith('exercises/dip'))).toBe(true);
   });
 
+  it('retains explicit retirement without inventing a successor', async () => {
+    const c=fresh();const exercise=c.exercises.find(e=>e.id==='wrist-shoulder-mobility')!;
+    expect(exercise).toMatchObject({status:'deprecated',replacedBy:[]});
+    expect(await messages(c)).toEqual([]);
+    delete exercise.replacedBy;expect((await messages(c)).some(m=>m.startsWith('exercises/wrist-shoulder-mobility'))).toBe(true);
+  });
+
   it('allows several native variants to cite the same source record', async () => {
     const c = fresh();
     c.variants.find((v) => v.id === 'pull-up-chest-to-bar')!.sources.push({ source: 'free-exercise-db', sourceId: 'Pullups', relation: 'exact' });

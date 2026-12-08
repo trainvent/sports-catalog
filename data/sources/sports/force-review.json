@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-08",
+  "approval": "Explicit user approval in the Sports workbook review.",
+  "note": "Movement-pattern conventions for catalogue planning, not measured force or muscle-activation percentages.",
+  "classifications": [
+    {
+      "exerciseId": "inverted-ring-pike",
+      "balance": 0,
+      "classification": "pull",
+      "basis": "Hanging pattern with dynamic hip/trunk work; straight arms retain suspension."
+    },
+    {
+      "exerciseId": "handstand-walk",
+      "balance": 1,
+      "classification": "push",
+      "basis": "Hand-supported locomotion; both ordinary and straight-body variants load the supporting arm by pressing into the floor."
+    }
+  ],
+  "retirements": [
+    {
+      "exerciseId": "wrist-shoulder-mobility",
+      "variantId": "wrist-shoulder-mobility",
+      "reason": "An open-ended mobility block is free planning text, not one reproducible exercise; no equivalent replacement exists."
+    }
+  ]
+}

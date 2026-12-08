@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/exercise.schema.json",
   "id": "wrist-shoulder-mobility",
-  "status": "active",
+  "status": "deprecated",
   "reviewStatus": "reviewed",
   "familyStatus": "resolved",
   "name": {
@@ -27,6 +27,15 @@
       "sourceId": "Shoulder_Stretch",
       "relation": "related",
       "note": "A single stretch."
+    },
+    {
+      "source": "sports",
+      "sourceId": "local:wrist_shoulder_mobility",
+      "relation": "local-definition",
+      "revision": "user-approved-2026-12-08",
+      "path": "data/sources/sports/force-review.json",
+      "note": "Retired without a successor: an unspecified mobility block is free planning text, not a reproducible exercise."
     }
-  ]
+  ],
+  "replacedBy": []
 }

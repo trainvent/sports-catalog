@@ -49,7 +49,7 @@ const name = localized(locale, exercise.name)!.text;
       <Name locale={locale} value={exercise.name} as="h1" flag />
       <AltName locale={locale} value={exercise.name} />
       {exercise.status === 'deprecated' && (
-        <p class="notice">{t(locale, 'status.deprecated')}. {t(locale, 'status.replacedBy')}:{' '}
+        <p class="notice">{t(locale, 'status.deprecated')}{(exercise.replacedBy?.length ?? 0) > 0 && <>. {t(locale, 'status.replacedBy')}:{' '}</>}
           {exercise.replacedBy?.map((id, i) => <>{i > 0 && ', '}<a href={path(locale, 'exercises', id)}><Name locale={locale} value={data.exercises.get(id)!.name} /></a></>)}
         </p>
       )}

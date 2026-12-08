@@ -12,11 +12,20 @@
     "en": "Walking on the hands in a freestanding handstand.",
     "de": "Gehen auf den Händen im freien Handstand."
   },
-  "balance": null,
+  "balance": 1,
   "static": false,
   "tags": [
     "calisthenics",
     "inverted"
   ],
-  "sources": []
+  "sources": [
+    {
+      "source": "sports",
+      "sourceId": "handstand-walk",
+      "relation": "local-definition",
+      "revision": "user-approved-2026-12-08",
+      "path": "data/sources/sports/force-review.json",
+      "note": "User-approved movement-pattern convention: Push (balance 1). Not a measured force ratio."
+    }
+  ]
 }

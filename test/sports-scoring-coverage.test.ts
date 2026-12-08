@@ -17,7 +17,7 @@ const prepared = prepareWorkbook(catalog, {
 
 it('provides scoring data for every mapped Sports definition and every composite station', () => {
   expect(prepared.ok).toBe(true);
-  expect(prepared.exercises).toHaveLength(38);
+  expect(prepared.exercises).toHaveLength(37);
   expect(scoringRequirements(prepared)).toEqual([]);
   expect(prepared.stations).toHaveLength(4);
   for (const exercise of prepared.exercises) {
@@ -47,4 +47,15 @@ it('keeps canonical exercise units separate from circuit durations and approvals
   expect(pistol('support-assisted').defaultDifficulty).toBe(2);
   expect(pistol('counterweight').defaultDifficulty).toBe(4);
   expect(prepared.exercises.find((exercise) => exercise.variantId === 'handstand-walk-strict')!.source!.planning.defaultDifficulty).toBe(4);
+});
+
+it('exports the approved hanging/support force conventions and excludes the retired open-ended block', () => {
+  for(const [variantId,force,balance] of [['inverted-ring-pike','pull',0],['handstand-walk','push',1],['handstand-walk-strict','push',1]] as const){
+    const exercise=prepared.exercises.find(e=>e.variantId===variantId)!;
+    expect(exercise.display.force).toBe(force);expect(exercise.source!.metadata.balance.value).toBe(balance);
+    expect(exercise.source!.sources.exercise).toContainEqual(expect.objectContaining({revision:'user-approved-2026-12-08'}));
+  }
+  expect(prepared.exercises.some(e=>e.variantId==='wrist-shoulder-mobility')).toBe(false);
+  expect(prepared.exercises.every(e=>e.display.force!=='unknown')).toBe(true);
+  expect(native.exercises.find(e=>e.id==='wrist-shoulder-mobility')).toMatchObject({status:'deprecated',replacedBy:[]});
 });

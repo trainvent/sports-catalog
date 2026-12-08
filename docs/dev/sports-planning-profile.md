@@ -1,6 +1,6 @@
 # Sports planning defaults
 
-Profile `1.1.0`, development data `0.4.1`, completes the 38 exact definitions
+Profile `1.1.0`, development data `0.4.1`, completes the 37 active exact definitions
 selected by the Sports example inventory, including all four Cal-Intervals
 stations. This is coverage of that explicit inventory, not the whole catalogue.
 
@@ -21,8 +21,7 @@ Two decisions were explicitly approved by the user on 2026-12-07:
 All selected definitions now have a canonical unit, count basis, load convention,
 difficulty and factor. Mike Tyson push-up and inverted ring pike use repetitions;
 the circuit's 30-second work / 20-second rest prescription remains independent
-of those units. Bear crawl and the combined wrist/shoulder mobility block use
-duration. High-pull execution is explicitly explosive, following its existing
+of those units. Bear crawl uses duration. High-pull execution is explicitly explosive, following its existing
 instructions. Grip is inapplicable for the selected crawl, mobility and sliding
 curl definitions; no grip angle is inferred.
 
@@ -42,3 +41,18 @@ without exact evidence distinct.
 
 Retained release 0.4.0 and its consumer fixtures stay unchanged. Current CLI
 snapshots include the new defaults without a release cut or deployment.
+
+## Force review, 2026-12-08
+
+The user approved Inverted ring pike as a hanging/pull pattern (balance 0),
+and ordinary/strict Handstand walk as supporting/push patterns (balance 1).
+These are catalogue movement-pattern conventions, not measured force or muscle
+activation shares. Approval and rationale are retained in
+`data/sources/sports/force-review.json` and the exercise source references.
+Both handstand-walk variants inherit the same exercise-level convention.
+
+The former 38th definition, Wrist/shoulder mobility, is an open-ended block rather
+than one reproducible exercise. It is retired without a successor, excluded from
+active Sports mappings and scoring. Example plans retain the intention as an
+optional free note. Historic snapshots, IDs and historical planning assumptions
+remain available; specific wrist/shoulder drills can be selected independently.

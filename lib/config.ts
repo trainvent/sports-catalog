@@ -8,7 +8,7 @@ export const API_VERSION = 'v1';
 export const REQUESTS_PATH = '/api/requests';
 export const ADMIN_PATH = '/api/admin';
 
-export const SCHEMA_VERSION = '1.3.0';
+export const SCHEMA_VERSION = '1.3.1';
 export const DATA_RELEASE = '0.4.1';
 export const SPORTS_PROFILE_VERSION = '1.1.0';
 export const LEVEL_DIFFICULTY_MAPPING_VERSION = '1';
