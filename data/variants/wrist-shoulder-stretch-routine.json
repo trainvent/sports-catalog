@@ -1,0 +1,47 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "wrist-shoulder-stretch-routine",
+  "exerciseId": "wrist-shoulder-stretch-routine",
+  "status": "active",
+  "reviewStatus": "reviewed",
+  "name": {
+    "en": "Wrist/shoulder mobility"
+  },
+  "execution": "unknown",
+  "range": "unknown",
+  "grip": "inapplicable",
+  "unit": "seconds",
+  "countBasis": "inapplicable",
+  "loadConvention": "inapplicable",
+  "level": "unknown",
+  "primaryMuscles": [
+    "forearms",
+    "shoulders"
+  ],
+  "secondaryMuscles": [],
+  "instructions": {
+    "en": [
+      "Stand or sit upright. Keep the shoulders relaxed and use a gentle, comfortable stretch without bouncing; release if it causes pain.",
+      "Wrist flexor stretch: straighten one arm with the palm facing up. Use the other hand to ease the fingers back until the underside of the forearm stretches. Hold 20 seconds, then switch arms for 20 seconds.",
+      "Wrist extensor stretch: straighten one arm with the palm facing down. Gently bend the hand downward with the other hand until the top of the forearm stretches. Hold 20 seconds, then switch arms for 20 seconds.",
+      "Cross-body shoulder stretch: bring one arm across the chest and gently draw the upper arm closer with the opposite hand. Keep the shoulder down and torso still. Hold 20 seconds, then switch arms for 20 seconds.",
+      "One set is all six holds: 120 seconds of stretching in total. Record the total hold time; transitions do not count. Use no added weight."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "no-equipment",
+      "reviewStatus": "reviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "sports",
+      "sourceId": "wrist-shoulder-stretch-routine",
+      "relation": "local-definition",
+      "revision": "routine-defined-2026-12-08",
+      "path": "data/sources/sports/wrist-shoulder-routine.json",
+      "note": "Specific catalogue-authored stretch sequence requested by the user. Timings and scoring defaults are planning conventions, not measured force or exercise intensity."
+    }
+  ]
+}

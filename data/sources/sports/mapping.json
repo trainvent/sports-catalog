@@ -215,9 +215,14 @@
         "wrist_shoulder_mobility",
         "gentle_wrist_shoulder_mobility"
       ],
-      "status": "flagged",
-      "targets": [],
-      "note": "Retired by user decision on 2026-12-08: open-ended mobility belongs in plan notes, not an exercise mapping."
+      "status": "mapped",
+      "targets": [
+        {
+          "variantId": "wrist-shoulder-stretch-routine",
+          "setupId": "no-equipment"
+        }
+      ],
+      "note": "User requested a defined replacement on 2026-12-08: the explicit 120-second sequence in data/sources/sports/wrist-shoulder-routine.json. The retired unspecified catalogue block is not reactivated."
     },
     {
       "sportsId": "local:band_transition_drill",

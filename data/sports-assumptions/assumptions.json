@@ -520,6 +520,20 @@
         "relation": "local-definition",
         "note": "User approved on 2026-12-07: use shared base difficulty 8 for ordinary and cluster prescriptions, retaining the existing 0.03 planning factor. Clustering remains prescription context."
       }
+    },
+    {
+      "variantId": "wrist-shoulder-stretch-routine",
+      "setupId": "no-equipment",
+      "defaultDifficulty": 1,
+      "weightFactor": 0,
+      "provenance": {
+        "source": "sports",
+        "sourceId": "wrist-shoulder-stretch-routine",
+        "relation": "local-definition",
+        "revision": "routine-defined-2026-12-08",
+        "path": "data/sources/sports/wrist-shoulder-routine.json",
+        "note": "Specific catalogue-authored stretch sequence requested by the user. Timings and scoring defaults are planning conventions, not measured force or exercise intensity."
+      }
     }
   ]
 }

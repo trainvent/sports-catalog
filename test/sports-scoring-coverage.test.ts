@@ -17,7 +17,7 @@ const prepared = prepareWorkbook(catalog, {
 
 it('provides scoring data for every mapped Sports definition and every composite station', () => {
   expect(prepared.ok).toBe(true);
-  expect(prepared.exercises).toHaveLength(37);
+  expect(prepared.exercises).toHaveLength(38);
   expect(scoringRequirements(prepared)).toEqual([]);
   expect(prepared.stations).toHaveLength(4);
   for (const exercise of prepared.exercises) {
@@ -58,4 +58,16 @@ it('exports the approved hanging/support force conventions and excludes the reti
   expect(prepared.exercises.some(e=>e.variantId==='wrist-shoulder-mobility')).toBe(false);
   expect(prepared.exercises.every(e=>e.display.force!=='unknown')).toBe(true);
   expect(native.exercises.find(e=>e.id==='wrist-shoulder-mobility')).toMatchObject({status:'deprecated',replacedBy:[]});
+});
+
+
+it('provides a specific two-minute static stretch routine without reactivating the retired vague block', () => {
+  const exercise=prepared.exercises.find(e=>e.variantId==='wrist-shoulder-stretch-routine')!;
+  expect(exercise.display.force).toBe('static');
+  expect(exercise.display.unit).toBe('seconds');
+  expect(exercise.source!.metadata.balance.value).toBeNull();
+  expect(exercise.source!.planning).toMatchObject({defaultDifficulty:1,weightFactor:0});
+  expect(exercise.display.instructions).toContain('120 seconds');
+  for(const name of ['Wrist flexor stretch','Wrist extensor stretch','Cross-body shoulder stretch'])expect(exercise.display.instructions).toContain(name);
+  expect(native.exercises.find(e=>e.id==='wrist-shoulder-mobility')!.status).toBe('deprecated');
 });

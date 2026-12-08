@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-08",
+  "request": "Restore the optional mobility block as a specific reproducible wrist and shoulder stretching routine.",
+  "definition": "wrist-shoulder-stretch-routine",
+  "holds": [
+    {
+      "stretch": "wrist flexor stretch",
+      "secondsPerSide": 20
+    },
+    {
+      "stretch": "wrist extensor stretch",
+      "secondsPerSide": 20
+    },
+    {
+      "stretch": "cross-body shoulder stretch",
+      "secondsPerSide": 20
+    }
+  ],
+  "totalHoldSeconds": 120,
+  "basis": {
+    "title": "UCSF Sports Medicine: Upper Body Stretches",
+    "url": "https://sportsrehab.ucsf.edu/sites/g/files/tkssra10961/files/doc/Upper_Body_Stretches_Nov2025.pdf",
+    "note": "Supports the stretch techniques and 20-second holds. The combination, one-pass dosage and timing are our catalogue convention, not the full UCSF rehabilitation programme."
+  },
+  "planning": {
+    "difficulty": 1,
+    "weightFactor": 0,
+    "note": "Retains the earlier editable example assumptions. Static describes held stretches; no numerical push/pull balance or measured force is asserted."
+  }
+}
