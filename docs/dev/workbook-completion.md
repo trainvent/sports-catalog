@@ -91,6 +91,12 @@ cancels work on input changes. XLSM, signatures, ODS and arbitrary spreadsheet
 layouts are outside this adapter. No deployed service behavior changes until an
 explicit deployment.
 
+The worker announces readiness before receiving the file. A script-load failure
+offers **Reload page**, while an unexpected failure after startup reports an
+interrupted operation. A local rebuild removes old hashed assets; a tab left
+open across that rebuild must reload before starting a new worker. This is a
+page-loading problem, not an invalid workbook.
+
 Synthetic tests cover round trips, confirmed zero, signed assistance, conflicting
 units, English/German layouts, exact mapping review, circuit import and ZIP/XML
 bounds. Native verification uses disposable copies of the private example; no

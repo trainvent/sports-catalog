@@ -5,7 +5,7 @@ import {
   WORKBOOK_LIMITS,
   validateWorkbookRequest,
 } from "../../../lib/workbook/request.ts";
-import type { CompletionResult } from "../../../lib/workbook/complete.ts";
+import type { CompletionWorkerMessage } from "./workbook-completion-worker.ts";
 import { loadWorkbookCatalog } from "../lib/workbook-catalog.ts";
 import {
   COMPLETION_UI as UI,
@@ -19,6 +19,7 @@ export function initWorkbookCompletion(root: HTMLElement) {
       "[data-complete-download]",
     )!,
     status = root.querySelector<HTMLElement>("[data-complete-status]")!,
+    reload = root.querySelector<HTMLButtonElement>("[data-complete-reload]")!,
     review = root.querySelector<HTMLElement>("[data-complete-choices]")!,
     request = root.querySelector<HTMLTextAreaElement>("[data-export-input]")!;
   let revision = 0,
@@ -40,6 +41,7 @@ export function initWorkbookCompletion(root: HTMLElement) {
     stop();
     output = undefined;
     download.hidden = true;
+    reload.hidden = true;
     run.disabled = !file.files?.length;
     message("");
     if (clear) {
@@ -49,6 +51,7 @@ export function initWorkbookCompletion(root: HTMLElement) {
     }
   };
   file.addEventListener("change", () => invalidate(true));
+  reload.addEventListener("click", () => window.location.reload());
   request.addEventListener("input", () => invalidate(true));
   root
     .querySelector("[data-export-file]")!
@@ -92,6 +95,7 @@ export function initWorkbookCompletion(root: HTMLElement) {
         new URL("./workbook-completion-worker.ts", import.meta.url),
         { type: "module" },
       );
+      let ready = false;
       const finish = () => {
         stop();
         run.disabled = false;
@@ -99,10 +103,31 @@ export function initWorkbookCompletion(root: HTMLElement) {
       worker.onerror = () => {
         if (current !== revision) return;
         finish();
-        message(UI.failed);
+        reload.hidden = ready;
+        message(ready ? UI.interrupted : UI.startupFailed);
       };
-      worker.onmessage = (event: MessageEvent<CompletionResult>) => {
+      worker.onmessage = (event: MessageEvent<CompletionWorkerMessage>) => {
         if (current !== revision) return;
+        if ("ready" in event.data) {
+          if (ready) return;
+          ready = true;
+          try {
+            worker!.postMessage(
+              {
+                bytes: new Uint8Array(buffer),
+                catalog,
+                mapping,
+                request: selection,
+                choices,
+              },
+              [buffer],
+            );
+          } catch {
+            finish();
+            message(UI.interrupted);
+          }
+          return;
+        }
         finish();
         const result = event.data;
         if (result.ok) {
@@ -157,16 +182,6 @@ export function initWorkbookCompletion(root: HTMLElement) {
         finish();
         message(UI.timeout);
       }, COMPLETION_TIMEOUT_MS);
-      worker.postMessage(
-        {
-          bytes: new Uint8Array(buffer),
-          catalog,
-          mapping,
-          request: selection,
-          choices,
-        },
-        [buffer],
-      );
     } catch (error) {
       if (current !== revision) return;
       stop();
