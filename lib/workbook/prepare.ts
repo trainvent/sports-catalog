@@ -2,6 +2,7 @@ import { resolveWorkbookConfiguration, resolveWorkbookPair, type ResolvedWorkboo
 import { resolveConfiguration, type Selections } from '../model/composition.ts';
 import { validateWorkbookRequest, WORKBOOK_LIMITS, type WorkbookExerciseReference, type WorkbookIssue, type WorkbookRequest, type WorkbookStation } from './request.ts';
 import { workbookChoice, workbookText } from './localization.ts';
+import { workbookExerciseName } from './display-names.ts';
 import contract from '../../contracts/library-v2.json' with { type: 'json' };
 
 export const WORKBOOK_VERSIONS = { request: 1, libraryContract: contract.version, template: contract.template, generator: '2.0.0', calculations: 'none' } as const;
@@ -73,7 +74,7 @@ export function prepareWorkbook(catalog: WorkbookCatalog, input: unknown): Workb
         return null;
       }
       const source = resolved.row;
-      prepared = { key: `${contract.idPrefix}${source.key}`, exerciseId: source.exerciseId, variantId: source.variantId, setupId: source.setupId, configurationKey: null, selections: null, name: workbookText(source.name, language), setupName: workbookText(source.setupName, language), source, display: labels(source) };
+      prepared = { key: `${contract.idPrefix}${source.key}`, exerciseId: source.exerciseId, variantId: source.variantId, setupId: source.setupId, configurationKey: null, selections: null, name: workbookExerciseName(source, language), setupName: workbookText(source.setupName, language), source, display: labels(source) };
     } else {
       const exercise = catalog.exercises.find((entry) => entry.id === reference.exerciseId);
       if (!exercise || exercise.status !== 'active') { issue(location, exercise ? 'deprecated_exercise' : 'missing_exercise', exercise ? 'The exercise has been retired. Choose its replacement explicitly.' : 'The exercise was not found.'); return null; }
@@ -93,7 +94,7 @@ export function prepareWorkbook(catalog: WorkbookCatalog, input: unknown): Workb
         }
         if (known && !unknown) setupName = apparatus.size ? [...apparatus].join(', ') : 'No equipment';
       }
-      prepared = { key: `${contract.idPrefix}${resolved.key}`, exerciseId: exercise.id, variantId: source?.variantId ?? null, setupId: source?.setupId ?? null, configurationKey: resolved.key, selections: resolved.selections, name: workbookText(source?.name ?? exercise.name, language), setupName, source, display: labels(source) };
+      prepared = { key: `${contract.idPrefix}${resolved.key}`, exerciseId: exercise.id, variantId: source?.variantId ?? null, setupId: source?.setupId ?? null, configurationKey: resolved.key, selections: resolved.selections, name: source ? workbookExerciseName(source, language) : workbookText(exercise.name, language), setupName, source, display: labels(source) };
       if (!source) issue(location, 'unverified_configuration', 'This permitted configuration has no exact source preset. Its metadata remains unknown.', 'warning');
     }
     const prior = definitions.get(prepared.key);

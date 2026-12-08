@@ -1,3 +1,4 @@
+import { libraryCoreRowValues } from "../lib/workbook/generate.ts";
 import { beforeAll, expect, it } from "vitest";
 import { zipSync, strToU8 } from "fflate";
 import { loadCatalog } from "../lib/model/load.ts";
@@ -359,4 +360,84 @@ it("does not grow Library into an empty merged area", () => {
   });
   expect(result).toMatchObject({ ok: false });
   if (!result.ok) expect(result.message).toContain("no free row");
+});
+it("names assisted muscle-ups distinctly and resolves old shared aliases without a manual binding", () => {
+  const book = new XlsxPackage(fixture(catalog));
+  const prepared = prepareWorkbook(catalog, {
+    version: 1,
+    catalogRelease: catalog.release,
+    language: "en",
+    exercises: [
+      {
+        key: "free",
+        variantId: "muscle-up-strict-overhand",
+        setupId: "straight-bar",
+      },
+      {
+        key: "band",
+        variantId: "muscle-up-strict-overhand",
+        setupId: "straight-bar-band-assisted",
+      },
+    ],
+  });
+  expect(prepared.exercises.map((e) => e.name)).toEqual([
+    "Bar muscle-up",
+    "Bar muscle-up assisted",
+  ]);
+  const library = book.sheets[0]!,
+    table = book.tables[0]!;
+  prepared.exercises.forEach((e, i) =>
+    libraryCoreRowValues(e).forEach((value, c) =>
+      book.set(library, i + 3, c, value),
+    ),
+  );
+  table.ref = "A2:L4";
+  table.doc.documentElement!.setAttribute("ref", table.ref);
+  const custom = xml(
+    `<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/custom-properties" xmlns:vt="http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes"><property name="SportsCatalog.Export.Legacy" pid="99" fmtid="{D5CDD505-2E9C-101B-9397-08002B2CF9AE}"><vt:lpwstr/></property></Properties>`,
+  );
+  custom.getElementsByTagNameNS(
+    "http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes",
+    "lpwstr",
+  )[0]!.textContent = JSON.stringify({
+    rows: prepared.exercises.map((e) => ({
+      id: e.key,
+      metadata: { workbookAliases: ["Bar muscle-up"] },
+    })),
+  });
+  book.write("docProps/custom.xml", custom);
+  for (let row = 3; row <= 5; row++)
+    book.set(book.sheets[1]!, row, 2, "A) Bar muscle-up: 2 x 5");
+  const result = completeWorkbook({ bytes: book.save(), catalog, mapping });
+  expect(result.ok).toBe(true);
+  if (!result.ok) throw new Error(result.message);
+  expect(
+    result.scoring.rows.every(
+      (r) => r.exerciseId === "catalog:muscle-up-strict-overhand|straight-bar",
+    ),
+  ).toBe(true);
+  const regenerated = completeWorkbook({
+    bytes: result.bytes,
+    catalog,
+    mapping,
+  });
+  expect(regenerated.ok).toBe(true);
+  const assisted = new XlsxPackage(result.bytes);
+  for (let row = 3; row <= 5; row++)
+    assisted.set(
+      assisted.sheets[1]!,
+      row,
+      2,
+      "A) Bar muscle-up assisted: 2 x 5",
+    );
+  const band = completeWorkbook({ bytes: assisted.save(), catalog, mapping });
+  expect(band.ok).toBe(true);
+  if (band.ok)
+    expect(
+      band.scoring.rows.every(
+        (r) =>
+          r.exerciseId ===
+          "catalog:muscle-up-strict-overhand|straight-bar-band-assisted",
+      ),
+    ).toBe(true);
 });

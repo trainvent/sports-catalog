@@ -5,6 +5,7 @@ import { libraryCoreRowValues } from "../generate.ts";
 import { LIBRARY_LAYOUTS } from "../localization.ts";
 import { canonical } from "../scoring/labels.ts";
 import { XlsxPackage } from "./package.ts";
+import { workbookAliases } from "../display-names.ts";
 import { range, resize, available, provenance } from "./library-tables.ts";
 import { planFixedWorkout, writeFixedWorkout } from "./workouts.ts";
 
@@ -148,18 +149,24 @@ export function completeLibrary(
       refreshed.push(key);
     }
   const records = [...prepared].map(([id, e]) => {
-    const workbookAliases = [
-      ...new Set([
-        ...(book.info.aliases[id] ?? []),
-        ...(aliases.get(id) ?? []),
-      ]),
-    ].filter(Boolean);
-    book.info.aliases[id] = workbookAliases;
+    const retainedAliases = workbookAliases(
+      id,
+      [
+        ...new Set([
+          ...(book.info.aliases[id] ?? []),
+          ...(aliases.get(id) ?? []),
+        ]),
+      ].filter(Boolean),
+    );
+    book.info.aliases[id] = retainedAliases;
     book.info.conventions![id] = {
       countBasis: e.source?.countBasis,
       loadConvention: e.source?.loadConvention,
     };
-    return { id, metadata: { workbookAliases, source: e.source } };
+    return {
+      id,
+      metadata: { workbookAliases: retainedAliases, source: e.source },
+    };
   });
   if (workout) writeFixedWorkout(book, table, workout, lang);
   provenance(book, catalog.release, records);

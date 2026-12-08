@@ -56,6 +56,13 @@ with the old labels retained as aliases. Ambiguous legacy mappings require a
 choice. Custom rows remain unchanged. Configuration IDs need an explicit
 configuration request to refresh their source metadata.
 
+Workbook labels distinguish the strict bar muscle-up setups: **Bar muscle-up**
+means the unassisted straight-bar setup and **Bar muscle-up assisted** means the
+band-assisted setup. Both retain their exact catalogue IDs and strict variant
+metadata. Legacy copies of the unqualified label are removed from the assisted
+entry's aliases, so a Daily line using either explicit name resolves directly.
+This normalization also applies when reopening older generated workbooks.
+
 IDs, units, counting basis, difficulty and load factor for Scoring come from
 Library. Daily contributes prescription quantities and recorded results, flags
 and loads. Unit suffixes are checked for consistency, never used to guess a

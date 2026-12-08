@@ -8,6 +8,7 @@ import {
   type SheetInput,
 } from "../scoring/types.ts";
 import { NS, xml, elements, serialize, add, target, relPath } from "./xml.ts";
+import { workbookAliases } from "../display-names.ts";
 import { XLSX_LIMITS, unpack } from "./zip.ts";
 export {
   NS,
@@ -191,6 +192,8 @@ export class XlsxPackage {
           this.info.conventions![row.id] = row.metadata?.source ?? {};
         }
       }
+    for (const [id, names] of Object.entries(this.info.aliases))
+      this.info.aliases[id] = workbookAliases(id, names);
   }
   read(path: string): Document {
     const bytes = this.parts[path];
