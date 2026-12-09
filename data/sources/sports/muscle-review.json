@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-09",
+  "approval": "Explicit user request in the Sports workbook review.",
+  "classifications": [
+    {
+      "exerciseId": "inverted-ring-pike",
+      "primaryMuscles": ["abdominals"],
+      "secondaryMuscles": ["shoulders", "biceps"],
+      "request": "primär Abs, sekundär Schulter und bizeps"
+    }
+  ]
+}

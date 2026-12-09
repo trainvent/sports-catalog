@@ -14,6 +14,13 @@
   },
   "balance": 0,
   "static": false,
+  "primaryMuscles": [
+    "abdominals"
+  ],
+  "secondaryMuscles": [
+    "shoulders",
+    "biceps"
+  ],
   "tags": [
     "calisthenics",
     "inverted"
@@ -40,6 +47,14 @@
       "revision": "user-approved-2026-12-08",
       "path": "data/sources/sports/force-review.json",
       "note": "User-approved movement-pattern convention: Pull (balance 0). Not a measured force ratio."
+    },
+    {
+      "source": "sports",
+      "sourceId": "inverted-ring-pike",
+      "relation": "local-definition",
+      "revision": "user-approved-2026-12-09",
+      "path": "data/sources/sports/muscle-review.json",
+      "note": "User-approved muscle roles: primary abdominals; secondary shoulders and biceps."
     }
   ]
 }
