@@ -5,6 +5,7 @@ import {
   scoringNames,
 } from "../scoring/formulas.ts";
 import { exerciseValues, sessionValues } from "../scoring/values.ts";
+import { positionScoringPlan, SCORING_SPACER_ROWS } from "../scoring/block-layout.ts";
 import { buildScoringPlan } from "../scoring/plan.ts";
 import { label } from "../scoring/labels.ts";
 import { colIndex, type Bindings, type Cell } from "../scoring/types.ts";
@@ -24,7 +25,7 @@ export function writeScoring(
   book: XlsxPackage,
   bindings: Bindings = { version: 1 },
 ) {
-  const plan = buildScoringPlan(book.sheets, book.info, bindings),
+  const plan = positionScoringPlan(buildScoringPlan(book.sheets, book.info, bindings)),
     style = styles(book);
   const workbook = book.read("xl/workbook.xml"),
     rels = book.read("xl/_rels/workbook.xml.rels"),
@@ -95,7 +96,7 @@ export function writeScoring(
     )
   )
     throw new Error("Scoring table names are already used on another sheet.");
-  const last = plan.rows.length + 2,
+  const last = Math.max(...plan.sessions.map(session => session.last)) + SCORING_SPACER_ROWS,
     lastSession = plan.sessions.length + 2;
   scoring.doc = xml(
     `<worksheet xmlns="${NS.sheet}" xmlns:r="${NS.office}"><dimension ref="A1:X${Math.max(last, lastSession)}"/><sheetViews><sheetView workbookViewId="0" showGridLines="0"><pane ySplit="2" topLeftCell="A3" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="32" outlineLevelCol="1"/><cols>${WIDTHS.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"${i === 15 || i === 16 ? ' hidden="1" outlineLevel="1"' : i === 17 ? ' collapsed="1"' : ""}/>`).join("")}</cols><sheetData/><mergeCells count="2"><mergeCell ref="A1:Q1"/><mergeCell ref="S1:X1"/></mergeCells><tableParts count="2"><tablePart r:id="catalogTable1"/><tablePart r:id="catalogTable2"/></tableParts></worksheet>`,
@@ -131,6 +132,10 @@ export function writeScoring(
       style.header,
     ),
   );
+  for (const session of plan.sessions)
+    for (let r = session.first; r <= session.last + SCORING_SPACER_ROWS; r++)
+      for (let c = 0; c < HEADERS.length; c++)
+        book.set(scoring, r, c, null, undefined, c === 0 ? style.date : c === 11 ? style.factor : style.body);
   const cache = new Map<number, Record<string, Cell>>();
   for (const row of plan.rows) {
     const values = exerciseValues(plan, row),

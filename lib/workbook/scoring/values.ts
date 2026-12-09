@@ -54,9 +54,9 @@ export function sessionValues(
   session: SessionRow,
   rows: Map<number, Record<string, Cell>>,
 ): Record<string, Cell> {
-  const selected = Array.from({ length: session.count }, (_, i) =>
-    rows.get(session.first + i)!,
-  );
+  const selected = Array.from({ length: session.last - session.first + 1 }, (_, i) =>
+    rows.get(session.first + i),
+  ).filter((row): row is Record<string, Cell> => row !== undefined);
   const metrics = selected
       .map((r) => r.I)
       .filter((v): v is number => typeof v === "number")

@@ -147,12 +147,18 @@ it("completes in portable code, keeps Daily input, caches zero results and signe
   });
   expect(score.values[2]![7]).toBe(9);
   expect(score.values[2]![8]).toBe(90);
-  expect(score.values[3]![7]).toBe(0);
-  expect(score.values[3]![8]).toBe(0);
-  expect(score.values[4]![7]).toBeNull();
+  expect(score.values[9]![7]).toBe(0);
+  expect(score.values[9]![8]).toBe(0);
+  expect(score.values[16]![7]).toBeNull();
   expect(score.values[2]![12]).toBeCloseTo(2.8);
-  expect(score.values[3]![12]).toBeCloseTo(2 / 1.2);
+  expect(score.values[9]![12]).toBeCloseTo(2 / 1.2);
   expect(score.values[2]![20]).toBe(2.8);
+  expect(score.values[3]![20]).toBeCloseTo(2 / 1.2, 1);
+  expect(after.tables.find(t => t.name === 'TrainingScoring')!.ref).toBe('A2:Q23');
+  for (const index of [8, 15, 22]) {
+    expect(score.values[index]!.slice(0, 17)).toEqual(Array(17).fill(null));
+    expect(score.formulas![index]?.slice(0, 17).every(value => !value)).toBe(true);
+  }
   for (let r = 0; r < daily.values.length; r++)
     expect(daily.values[r]!.slice(0, 11)).toEqual(
       before.sheets.find((s) => s.name === "Daily")!.values[r]!.slice(0, 11),

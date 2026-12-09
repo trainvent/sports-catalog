@@ -92,3 +92,19 @@ it('uses zero for blank load and gives declared aliases priority over ambiguous 
   expect(plan.rows[0]!.definition.id).toBe('catalog:pull|bar');expect(plan.warnings).toEqual([]);
   expect(exerciseFormulas(plan,plan.rows[0]!).Q).toContain("'Library'!$A$7:$A$7");
 });
+
+
+it('reserves tracking slots and a spacer independently of prescription order and missing groups', async () => {
+ const {positionScoringPlan,scoringBlock}=await import('../lib/workbook/scoring/block-layout.ts');
+ const {sessionValues}=await import('../lib/workbook/scoring/values.ts');
+ const f=fixture();
+ f.daily.values.push([...f.daily.values[2]!]);
+ f.daily.values[3]![2]='B) Hold: 1 x 30 sec';
+ const original=buildScoringPlan(f.sheets,f.info),plan=positionScoringPlan(original);
+ expect(plan.rows.map(row=>row.row)).toEqual([3,4,5,11]);
+ expect(plan.sessions.map(session=>[session.row,session.first,session.last])).toEqual([[3,3,8],[4,10,15]]);
+ expect(scoringBlock(4)).toEqual({first:10,last:15,end:16});
+ const cache=new Map(plan.rows.map(row=>[row.row,exerciseValues(plan,row)]));
+ expect(sessionValues(plan,plan.sessions[1]!,cache)).toMatchObject({U:2,W:0,X:1});
+ expect(original.rows.map(row=>row.row)).toEqual([3,4,5,6]);
+});
