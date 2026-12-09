@@ -38,6 +38,10 @@ D) Variable repetitions: 8/6/4
 Intervals: 5 rounds
 ```
 
+The exact shorthand `Cal-Intervals` means five rounds. Explicit targets such as
+`Cal-Intervals: 3 rounds` retain their meaning for historical plans. Other bare
+exercise or workout names remain invalid; they do not receive guessed targets.
+
 Units and per-side counting conventions come exclusively from Library, including
 rounds from FixedWorkouts. Daily only supplies identities, sets and quantities.
 Unit suffixes are optional and used solely to reject contradictions: for a

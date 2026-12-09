@@ -108,3 +108,9 @@ it('reserves tracking slots and a spacer independently of prescription order and
  expect(sessionValues(plan,plan.sessions[1]!,cache)).toMatchObject({U:2,W:0,X:1});
  expect(original.rows.map(row=>row.row)).toEqual([3,4,5,6]);
 });
+
+it('defaults the named Cal-Intervals shorthand to five rounds and retains explicit historical targets', () => {
+ expect(parsePrescription('Cal-Intervals', 'row')).toEqual([{group:'Cal-Intervals',label:'Cal-Intervals',targets:[5],unitHint:'rounds'}]);
+ expect(parsePrescription('Cal-Intervals: 3 rounds', 'row')[0]!.targets).toEqual([3]);
+ expect(() => parsePrescription('Unknown circuit', 'row')).toThrow();
+});
