@@ -12,10 +12,10 @@ export function scoringNames(plan: ScoringPlan): Record<string, string> {
   const names: Record<string, string> = {};
   for (const { definition } of plan.rows) {
     const name = prefix(definition);
-    // Keep references: Calc cannot index a calculated single-cell string as an array.
+    // Keep references: Calc implicitly intersects calculated named arrays at later rows.
     names[`${name}Units`]=`=${sourceRange(definition,'Unit')}`;
-    names[`${name}Difficulty`] = `=IF(ISNUMBER(${sourceRange(definition, definition.workout ? 'Base intensity' : 'Default difficulty (0–10)')}),${sourceRange(definition, definition.workout ? 'Base intensity' : 'Default difficulty (0–10)')},"unknown")`;
-    names[`${name}Factor`] = `=IF(ISNUMBER(${sourceRange(definition, definition.workout ? 'Weight factor (% per kg)' : 'Default weight factor (% per kg)')}),${sourceRange(definition, definition.workout ? 'Weight factor (% per kg)' : 'Default weight factor (% per kg)')},"unknown")`;
+    names[`${name}Difficulty`] = `=${sourceRange(definition, definition.workout ? 'Base intensity' : 'Default difficulty (0–10)')}`;
+    names[`${name}Factor`] = `=${sourceRange(definition, definition.workout ? 'Weight factor (% per kg)' : 'Default weight factor (% per kg)')}`;
   }
   return names;
 }
@@ -36,8 +36,8 @@ export function exerciseFormulas(plan: ScoringPlan, row: ScoringRow): Record<str
     D: `=IF(P${r}="","",IF(COUNTBLANK(INDEX(${name}Units,P${r})),"",INDEX(${name}Units,P${r})))`,
     H: `=IF(AND(${done},COUNT(${resultRefs})>0),SUM(${resultRefs}),"")`,
     I: `=IF(H${r}="","",ROUND(H${r}/G${r}*100,1))`,
-    J: `=IF(P${r}="","",IFERROR(VALUE(INDEX(${name}Difficulty,P${r})),""))`, K: load,
-    L: `=IF(P${r}="","",IFERROR(VALUE(INDEX(${name}Factor,P${r})),""))`,
+    J: `=IF(P${r}="","",IF(COUNT(INDEX(${name}Difficulty,P${r}))=1,INDEX(${name}Difficulty,P${r}),""))`, K: load,
+    L: `=IF(P${r}="","",IF(COUNT(INDEX(${name}Factor,P${r}))=1,INDEX(${name}Factor,P${r}),""))`,
     M: `=IF(Q${r}<>"OK","",MIN(10,IF(K${r}<0,J${r}/(1+ABS(K${r})*L${r}),J${r}*(1+K${r}*L${r}))))`,
     N: `=IF(Q${r}="OK",E${r}${d.workout ? `*INDEX(${sourceRange(d, 'Set multiplier')},P${r})` : ''},"")`,
     O: `=IF(COUNT(M${r}:N${r})=2,M${r}*N${r},"")`,
