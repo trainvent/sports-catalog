@@ -20,7 +20,7 @@ import {
   type Sheet,
 } from "./package.ts";
 
-import { HEADERS, SUMMARY, WIDTHS, MIME, styles } from "./scoring-layout.ts";
+import { HEADERS, SUMMARY, WIDTHS, MIME, SCORING_TAB_COLOR, styles } from "./scoring-layout.ts";
 export function writeScoring(
   book: XlsxPackage,
   bindings: Bindings = { version: 1 },
@@ -98,9 +98,14 @@ export function writeScoring(
     throw new Error("Scoring table names are already used on another sheet.");
   const last = Math.max(...plan.sessions.map(session => session.last)) + SCORING_SPACER_ROWS,
     lastSession = plan.sessions.length + 2;
+  const existingTabColor = elements(scoring.doc, "tabColor")[0];
   scoring.doc = xml(
-    `<worksheet xmlns="${NS.sheet}" xmlns:r="${NS.office}"><dimension ref="A1:X${Math.max(last, lastSession)}"/><sheetViews><sheetView workbookViewId="0" showGridLines="0"><pane ySplit="2" topLeftCell="A3" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="32" outlineLevelCol="1"/><cols>${WIDTHS.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"${i === 15 || i === 16 ? ' hidden="1" outlineLevel="1"' : i === 17 ? ' collapsed="1"' : ""}/>`).join("")}</cols><sheetData/><mergeCells count="2"><mergeCell ref="A1:Q1"/><mergeCell ref="S1:X1"/></mergeCells><tableParts count="2"><tablePart r:id="catalogTable1"/><tablePart r:id="catalogTable2"/></tableParts></worksheet>`,
+    `<worksheet xmlns="${NS.sheet}" xmlns:r="${NS.office}"><sheetPr><tabColor rgb="${SCORING_TAB_COLOR}"/></sheetPr><dimension ref="A1:X${Math.max(last, lastSession)}"/><sheetViews><sheetView workbookViewId="0" showGridLines="0"><pane ySplit="2" topLeftCell="A3" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="32" outlineLevelCol="1"/><cols>${WIDTHS.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"${i === 15 || i === 16 ? ' hidden="1" outlineLevel="1"' : i === 17 ? ' collapsed="1"' : ""}/>`).join("")}</cols><sheetData/><mergeCells count="2"><mergeCell ref="A1:Q1"/><mergeCell ref="S1:X1"/></mergeCells><tableParts count="2"><tablePart r:id="catalogTable1"/><tablePart r:id="catalogTable2"/></tableParts></worksheet>`,
   );
+  if (existingTabColor) {
+    const tabColor = elements(scoring.doc, "tabColor")[0]!;
+    tabColor.parentNode!.replaceChild(scoring.doc.importNode(existingTabColor, true), tabColor);
+  }
   scoring.values = [];
   scoring.formulas = [];
   book.set(

@@ -447,3 +447,14 @@ it("names assisted muscle-ups distinctly and resolves old shared aliases without
       ),
     ).toBe(true);
 });
+
+it("gives Scoring a gray tab and preserves its color when rebuilding", () => {
+  const book = new XlsxPackage(fixture(catalog));
+  writeScoring(book);
+  const scoring = book.sheets.find(sheet => sheet.name === "Scoring")!;
+  const color = elements(scoring.doc, "tabColor")[0];
+  expect(color?.getAttribute("rgb")).toBe("FF64748B");
+  color!.setAttribute("rgb", "FF123456");
+  writeScoring(book);
+  expect(elements(scoring.doc, "tabColor")[0]?.getAttribute("rgb")).toBe("FF123456");
+});

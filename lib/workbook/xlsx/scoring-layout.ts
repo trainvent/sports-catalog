@@ -1,4 +1,5 @@
 import { XlsxPackage, NS, elements, xml, add } from "./package.ts";
+export const SCORING_TAB_COLOR = "FF64748B";
 export const HEADERS = [
   "Date",
   "Session",
