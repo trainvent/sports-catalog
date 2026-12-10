@@ -458,3 +458,19 @@ it("gives Scoring a gray tab and preserves its color when rebuilding", () => {
   writeScoring(book);
   expect(elements(scoring.doc, "tabColor")[0]?.getAttribute("rgb")).toBe("FF123456");
 });
+
+it("rebuilds scoring from three Daily heading rows without an empty first calculation block", () => {
+  const book = new XlsxPackage(fixture(catalog));
+  const daily = book.sheets.find(sheet => sheet.name === "Daily")!;
+  const rows = daily.values.map(row => [...row]);
+  const data = elements(daily.doc, "sheetData")[0]!;
+  while (data.firstChild) data.removeChild(data.firstChild);
+  daily.values = []; daily.formulas = [];
+  book.set(daily, 1, 0, "Training log");
+  rows.forEach((row, index) => row.forEach((value, col) => book.set(daily, index + 2, col, value)));
+  const report = writeScoring(book);
+  expect(report.rows[0]).toMatchObject({dailyRow:4,scoringRow:3});
+  expect(report.sessions).toBe(rows.length-2);
+  const scoring=book.sheets.find(sheet=>sheet.name==='Scoring')!;
+  expect(scoring.formulas?.[2]?.[7]).toContain('4');
+});

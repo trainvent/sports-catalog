@@ -1,5 +1,6 @@
 import { canonical, unit } from './labels.ts';
 import { parsePrescription } from './prescription.ts';
+import { dailyHeaderIndex } from './daily-layout.ts';
 import { fail, colIndex, LIMITS, normalize, type Bindings, type Cell, type Definition, type PackageInfo, type ScoringPlan, type SheetInput, type TableInput } from './types.ts';
 
 function finite(value: Cell | undefined, at: string, maximum = Infinity): number {
@@ -37,9 +38,10 @@ export function buildScoringPlan(sheets: SheetInput[], info: PackageInfo, bindin
   const daily = sheets.find((sheet) => ['Daily', 'Trainingstagebuch'].includes(sheet.name));
   const library = sheets.find((sheet) => ['Library', 'Übungsbibliothek'].includes(sheet.name));
   if (!daily || !library) fail('workbook', "missing_sheet");
-  if (daily.values.length > LIMITS.sessions + 2 || (daily.values[1]?.length ?? 0) > LIMITS.columns) fail('Daily', "workbook_limit");
-  const headers = (daily.values[1] ?? []).map(canonical), top = (daily.values[0] ?? []).map(canonical);
-  const required = (name: string) => { const index = headers.indexOf(name); if (index < 0 || headers.lastIndexOf(name) !== index) fail('Daily', 'missing_column', `Daily needs one ${name} column in header row 2.`); return index; };
+  const headerIndex=dailyHeaderIndex(daily);
+  if (daily.values.length > LIMITS.sessions + headerIndex + 1 || (daily.values[headerIndex]?.length ?? 0) > LIMITS.columns) fail('Daily', "workbook_limit");
+  const headers = (daily.values[headerIndex] ?? []).map(canonical), top = (daily.values[headerIndex-1] ?? []).map(canonical);
+  const required = (name: string) => { const index = headers.indexOf(name); if (index < 0 || headers.lastIndexOf(name) !== index) fail('Daily', 'missing_column', `Daily needs one ${name} column in header row ${headerIndex+1}.`); return index; };
   const date = required('Date'), planColumn = required('Plan'), title = headers.includes('Title') ? required('Title') : required('Block');
   const libraryDefinitions = definitions(sheets, info), byId = new Map(libraryDefinitions.map((definition) => [definition.id, definition]));
   const layout = new Map<string, { results: number[]; slots: number[]; weight?: number; done: number[] }>();
@@ -58,7 +60,7 @@ export function buildScoringPlan(sheets: SheetInput[], info: PackageInfo, bindin
   const commonDone = headers.flatMap((header, col) => ['Session done', 'All done'].includes(header) ? [col] : []);
   const output: ScoringPlan = { version: 1, language: daily.name === 'Daily' ? 'en' : 'de', daily, library, definitions:libraryDefinitions, scoringName: daily.name === 'Daily' ? 'Scoring' : 'Bewertung', date, title, rows: [], sessions: [], warnings:[], ...(headers.includes('Planned intensity') ? { plannedIntensity: required('Planned intensity') } : {}), ...(headers.includes('Actual performance') ? { performance: required('Actual performance') } : {}) };
   const usedBindings = new Set<number>();
-  for (let index = 2; index < daily.values.length; index++) {
+  for (let index = headerIndex+1; index < daily.values.length; index++) {
     const values = daily.values[index]!, dailyRow = index + 1;
     if (bindings.skipRows?.includes(dailyRow)) continue;
     const text = values[planColumn];

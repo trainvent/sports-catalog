@@ -2,6 +2,7 @@ import type { WorkbookCatalog } from "../audit/workbook-coverage.ts";
 import type { SportsMapping } from "../model/types.ts";
 import { canonical } from "./scoring/labels.ts";
 import { parsePrescription } from "./scoring/prescription.ts";
+import { dailyHeaderIndex } from "./scoring/daily-layout.ts";
 import {
   colIndex,
   normalize,
@@ -69,7 +70,7 @@ export function completeWorkbook(input: CompletionInput): CompletionResult {
       const daily = book.sheets.find((s) => s.name === match[1])!,
         row = Number(match[2]),
         group = match[3]!;
-      const planCol = daily.values[1]!.findIndex(
+      const planCol = daily.values[dailyHeaderIndex(daily)]!.findIndex(
           (v) => canonical(v) === "Plan",
         ),
         prescription = parsePrescription(
