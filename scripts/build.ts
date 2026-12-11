@@ -6,6 +6,7 @@ import { checkRetainedIds, validateCatalog } from '../lib/model/validate.ts';
 import { oversizedAssets, writeApi } from '../lib/export/assemble.ts';
 import { releasedIds } from '../lib/export/releases.ts';
 import { writeStaticRouting } from './build-static.ts';
+import { writeSitemap } from './build-sitemap.ts';
 
 const OUT = 'dist';
 const skipSite = process.argv.includes('--api-only');
@@ -17,7 +18,10 @@ if (issues.length) {
   process.exit(1);
 }
 await rm(OUT, { recursive: true, force: true });
-if (!skipSite) execFileSync('npx', ['astro', 'build', '--root', 'site'], { stdio: 'inherit' });
+if (!skipSite) {
+  execFileSync('npx', ['astro', 'build', '--root', 'site'], { stdio: 'inherit' });
+  await writeSitemap(OUT);
+}
 await writeApi(catalog, OUT);
 await writeStaticRouting(OUT);
 const oversized = await oversizedAssets(OUT);

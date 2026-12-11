@@ -85,6 +85,7 @@ async function cases(dist: string): Promise<Case[]> {
     { name: 'root redirect', method: 'GET', path: '/', headers: navigate, expect: { status: 308, worker: false, location: `/${DEFAULT_LOCALE}/` } },
     { name: 'HEAD root redirect', method: 'HEAD', path: '/', expect: { status: 308, worker: false, location: `/${DEFAULT_LOCALE}/` } },
     { name: 'localized home', method: 'GET', path: `/${DEFAULT_LOCALE}/`, headers: navigate, expect: { status: 200, worker: false, contentType: html } },
+    { name: 'sitemap', method: 'GET', path: '/sitemap.xml', expect: { status: 200, worker: false, contentType: /^(application|text)\/xml/ } },
     { name: 'GET requests endpoint', method: 'GET', path: '/api/requests', expect: { status: 405, worker: true, contentType: json, cache: CACHE_NONE } },
     { name: 'POST requests from another origin', method: 'POST', path: '/api/requests', headers: { Origin: 'https://evil.example', 'Content-Type': 'application/json' }, expect: { status: 403, worker: true, contentType: json, cache: CACHE_NONE } },
     // wrangler dev rewrites the host to the route's; host refusal is covered by worker/test/admin.test.ts.
