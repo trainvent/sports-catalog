@@ -18,6 +18,7 @@ export interface WorkbookCatalog {
   sources?: { id: string; name: string; revision?: string }[];
   sportsAssumptions: {
     profileVersion: string;
+    planningTime?: import('../model/types.ts').SportsAssumptions['planningTime'];
     levelMapping: { version: string; beginner: number; intermediate: number; expert: number };
     entries: ResolvedAssumption[];
   };
@@ -51,6 +52,7 @@ export interface ResolvedWorkbookExercise extends WorkbookPairReference {
   instructions: LocalizedList | null;
   instructionsOrigin: 'variant' | 'exercise' | 'none';
   planning: {
+    secondsPerUnit?: number | null;
     defaultDifficulty: number | null;
     difficultyProvenance: AssumptionProvenance;
     weightFactor: number | null;
@@ -77,6 +79,7 @@ export function resolveWorkbookPair(catalog: WorkbookCatalog, reference: Workboo
   if (!pair) return { status: 'invalid', issues: [{ code: 'unsupported_setup', id: reference.setupId }] };
   const assumption = catalog.sportsAssumptions.entries.find((entry) => entry.variantId === variant.id && entry.setupId === setup.id);
   const planning = assumption ? {
+    secondsPerUnit: assumption.planningSecondsPerUnit ?? null,
     defaultDifficulty: assumption.defaultDifficulty,
     difficultyProvenance: assumption.difficultyProvenance,
     weightFactor: assumption.weightFactor,

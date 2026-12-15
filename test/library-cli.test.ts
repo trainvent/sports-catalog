@@ -87,7 +87,7 @@ it('exports a validated current snapshot without modifying or cutting a release'
   expect(child.status, child.stdout + child.stderr).toBe(0);
   const catalog = JSON.parse(await readFile(output, 'utf8'));
   expect(catalog.release).toBe(DATA_RELEASE);
-  expect(catalog.sportsAssumptions.profileVersion).toBe('1.1.0');
+  expect(catalog.sportsAssumptions.profileVersion).toBe('1.2.0');
   const again = spawnSync(process.execPath, ['scripts/export-current-catalog.ts', '--output', output], { encoding: 'utf8' });
   expect(again.status).not.toBe(0);
 });

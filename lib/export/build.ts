@@ -164,6 +164,7 @@ export function buildExport(catalog: Catalog, release: string): Export {
   const sportsAssumptions = {
     profileVersion: catalog.assumptions.profileVersion,
     levelMapping: catalog.assumptions.levelMapping,
+    planningTime: catalog.assumptions.planningTime,
     note: 'Shared Sports planning coefficients. They are planning conventions, not measurements or upstream facts.',
     entries: resolveAssumptions(catalog),
   };

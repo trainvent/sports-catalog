@@ -66,6 +66,8 @@ say so—we can work it out together.
 
 ## License
 
+Catalogue planning-time defaults, their resolution, tests and documentation were created with AI assistance from OpenAI.
+
 Original project code, documentation and catalogue contributions are available
 under the [MIT License](LICENSE). Imported material keeps its original licence
 notices and source attribution. We do not import upstream exercise photographs.

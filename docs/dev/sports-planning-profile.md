@@ -1,11 +1,21 @@
 # Sports planning defaults
 
-Profile `1.1.0`, development data `0.4.1`, completes the 37 active exact definitions
+Profile `1.2.0`, development data `0.4.1`, completes the 37 active exact definitions
 selected by the Sports example inventory, including all four Cal-Intervals
 stations. This is coverage of that explicit inventory, not the whole catalogue.
 
 The coefficients are editable planning assumptions, not measured physiological
 intensity, RPE, training recommendations or an ordinal skill classification.
+
+Planning time defaults to 3 seconds per repetition and 2 seconds per metre,
+approved on 2026-12-15. An assumption entry can specify `planningSecondsPerUnit`;
+an exact setup overrides the variant-wide value, which overrides the shared
+`planningTime` defaults. Seconds retain their literal duration; unknown units stay
+unknown. These estimates do not prescribe movement tempo. Timed workouts retain
+their explicit station work and rest durations. Per-side targets must include both
+sides when calculating total work. Set rests and block transitions are workbook
+strategy settings, applied only between performed sets or blocks, with no trailing
+pause and no additional set rests inside fixed timed workouts.
 Existing exercise-only defaults were extracted from the private Sports Library
 at revision `061c5d942654606105e48ac8ebd89ad316293e36`. The public evidence copy
 is `data/sources/sports/planning-defaults.json`; no plans, dates, results or

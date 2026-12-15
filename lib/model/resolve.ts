@@ -1,3 +1,4 @@
+import { planningSecondsPerUnit } from './planning-time.ts';
 import type {
   AssumptionEntry,
   Balance,
@@ -77,6 +78,7 @@ export interface ResolvedAssumption {
   difficultyProvenance: AssumptionProvenance;
   weightFactor: number | null;
   weightFactorProvenance: AssumptionProvenance;
+  planningSecondsPerUnit?: number | null;
 }
 
 /**
@@ -122,6 +124,7 @@ export function resolveAssumptions(catalog: Catalog): ResolvedAssumption[] {
         difficultyProvenance: difficulty.provenance,
         weightFactor: factor.value,
         weightFactorProvenance: factor.provenance,
+        planningSecondsPerUnit: planningSecondsPerUnit(catalog.assumptions, variant.id, pair.setupId, variant.unit),
       });
     }
   }

@@ -9,6 +9,16 @@
   "properties": {
     "$schema": { "type": "string" },
     "profileVersion": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "planningTime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["secondsPerRep", "secondsPerMetre", "provenance"],
+      "properties": {
+        "secondsPerRep": { "type": "number", "exclusiveMinimum": 0 },
+        "secondsPerMetre": { "type": "number", "exclusiveMinimum": 0 },
+        "provenance": { "$ref": "common.schema.json#/$defs/sourceRef" }
+      }
+    },
     "levelMapping": {
       "type": "object",
       "additionalProperties": false,
@@ -34,6 +44,7 @@
           },
           "defaultDifficulty": { "oneOf": [{ "$ref": "#/$defs/difficulty" }, { "type": "null" }] },
           "weightFactor": { "oneOf": [{ "type": "number", "minimum": 0 }, { "type": "null" }] },
+          "planningSecondsPerUnit": { "oneOf": [{ "type": "number", "exclusiveMinimum": 0 }, { "type": "null" }] },
           "provenance": { "$ref": "common.schema.json#/$defs/sourceRef" }
         }
       }

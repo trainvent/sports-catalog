@@ -122,11 +122,13 @@ export interface AssumptionEntry {
   setupId: string | null;
   defaultDifficulty: number | null;
   weightFactor: number | null;
+  planningSecondsPerUnit?: number | null;
   provenance: SourceRef;
 }
 
 export interface SportsAssumptions {
   profileVersion: string;
+  planningTime?: { secondsPerRep: number; secondsPerMetre: number; provenance: SourceRef };
   levelMapping: { version: string; beginner: number; intermediate: number; expert: number };
   entries: AssumptionEntry[];
 }
