@@ -57,7 +57,7 @@ A native record continues using the same source-reference fields:
 
 The public citation links to that exact rulebook; section 4.3 is its belt and
 attachment equipment section. Pin the downloaded bytes by checksum when adding
-the registry entry. The [source review](/home/leonmarq/Dokumente/Agents/sports-catalog/streetlifting-source-review.md) records the federation/version caveats.
+the registry entry. The [source review](/home/leonmarq/Dokumente/Agenten/sports-catalog/streetlifting-source-review.md) records the federation/version caveats.
 
 Validate the source ID against our registry, render its public citation, and
 include the source metadata in the existing exported sources array. Existing

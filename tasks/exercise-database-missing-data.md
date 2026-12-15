@@ -18,7 +18,7 @@ The broader architecture below remains follow-up context for a complete workbook
 
 The reproducible audit is implemented in `lib/audit/workbook-coverage.ts` and
 `scripts/audit-workbook.ts`; see [resolution rules](../docs/dev/workbook-coverage.md).
-Generated reports are saved under `~/Dokumente/Agents/sports-catalog/`:
+Generated reports are saved under `~/Dokumente/Agenten/sports-catalog/`:
 `workbook-exercise-coverage-0.4.0.md`, its provenance-rich JSON companion, and
 `workbook-api-freshness-2026-12-07.json`.
 

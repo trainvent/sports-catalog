@@ -37,7 +37,7 @@ The approved native Sports mapping is the audit inventory, not personal plans:
 ```sh
 node scripts/audit-workbook.ts \
   --catalog releases/0.4.0/catalog.json \
-  --output /home/leonmarq/Dokumente/Agents/sports-catalog/workbook-exercise-coverage-0.4.0.md
+  --output /home/leonmarq/Dokumente/Agenten/sports-catalog/workbook-exercise-coverage-0.4.0.md
 ```
 
 This produces Markdown and a companion JSON report preserving each candidate’s

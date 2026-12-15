@@ -48,7 +48,7 @@ corrections, preserved partial evidence and verification.
 - Registered evidence cites USASL V7, updated 2026-02-10, with document checksum
   and section references. Federation rules are not universal movement rules.
 
-The [source review](/home/leonmarq/Dokumente/Agents/sports-catalog/streetlifting-source-review.md)
+The [source review](/home/leonmarq/Dokumente/Agenten/sports-catalog/streetlifting-source-review.md)
 records first-party evidence and version caveats. The German review sheet has
 been re-exported. Adding the new vocabulary ID invalidates the UI digest even
 though no existing German wording changed; user review remains pending.
