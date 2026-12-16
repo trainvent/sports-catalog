@@ -131,6 +131,25 @@ export function fixture(catalog: WorkbookCatalog) {
   book.parts["custom/preserve.bin"] = new Uint8Array([0, 1, 2, 255]);
   return book.save();
 }
+it('refreshes an optional Seconds per unit column alongside the existing core columns',()=>{
+ const book=new XlsxPackage(fixture(catalog));
+ const table=book.tables.find(table=>table.name==='ExerciseArsenal')!;
+ const index=table.headers.length;
+ table.headers.push('Seconds per unit');
+ table.ref='A2:M3';table.doc.documentElement!.setAttribute('ref',table.ref);
+ for(const filter of elements(table.doc,'autoFilter'))filter.setAttribute('ref',table.ref);
+ const columns=elements(table.doc,'tableColumns')[0]!;
+ add(columns,'tableColumn',{id:index+1,name:'Seconds per unit'});columns.setAttribute('count',String(index+1));
+ book.set(table.sheet,2,index,'Seconds per unit');book.set(table.sheet,3,index,999);
+ const result=completeWorkbook({bytes:book.save(),catalog,mapping});
+ expect(result.ok).toBe(true);
+ if(!result.ok)throw new Error(result.message);
+ const after=new XlsxPackage(result.bytes);
+ const library=after.tables.find(table=>table.name==='ExerciseArsenal')!;
+ expect(library.headers[index]).toBe('Seconds per unit');
+ expect(library.sheet.values[2]![index]).toBe(3);
+});
+
 it("completes in portable code, keeps Daily input, caches zero results and signed assistance, and rebuilds idempotently", () => {
   const input = fixture(catalog),
     result = completeWorkbook({ bytes: input, catalog, mapping });

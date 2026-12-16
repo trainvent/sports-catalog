@@ -47,6 +47,11 @@ export function completeLibrary(
     aliases = new Map<string, Set<string>>(),
     replacements = new Map<string, string>(),
     refreshed: string[] = [];
+  const secondsColumn = headers.indexOf('Seconds per unit');
+  const writeExercise = (exercise: PreparedExercise, row: number) => {
+    libraryCoreRowValues(exercise).forEach((value, index) => book.set(table.sheet, row, r.col + index, value));
+    if (secondsColumn >= 0) book.set(table.sheet, row, r.col + secondsColumn, exercise.source?.planning.secondsPerUnit ?? null);
+  };
   const get = (variantId: string, setupId: string) => {
     const result = prepareWorkbook(catalog, {
       version: 1,
@@ -127,9 +132,7 @@ export function completeLibrary(
       for (let c = r.col; c <= r.end; c++) book.set(table.sheet, row, c, null);
       continue;
     }
-    libraryCoreRowValues(e).forEach((value, i) =>
-      book.set(table.sheet, row, r.col + i, value),
-    );
+    writeExercise(e, row);
     written.add(key);
     refreshed.push(key);
   }
@@ -142,9 +145,7 @@ export function completeLibrary(
           "There is no free row below the Library. Make space before importing more exercises.",
         );
       if (row > range(table).last) resize(book, table, row);
-      libraryCoreRowValues(e).forEach((v, i) =>
-        book.set(table.sheet, row, r.col + i, v),
-      );
+      writeExercise(e, row);
       written.add(key);
       refreshed.push(key);
     }

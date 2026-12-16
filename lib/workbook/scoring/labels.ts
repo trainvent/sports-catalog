@@ -11,6 +11,7 @@ const DE: Record<string, string> = {
   'Set weight': 'Satzgewichtung', 'Contribution': 'Beitrag', 'Match count': 'Trefferzahl', 'Scored metrics': 'Erfasste Messwerte', 'Planned metrics': 'Geplante Messwerte',
   'Exercise calculations': 'Übungsberechnung', 'Session summary': 'Einheitenübersicht',
   'Library row': 'Bibliothekszeile',
+  'Seconds per unit': 'Sekunden je Einheit',
 };
 export const label = (text: string, language: 'en' | 'de'): string => language === 'de' ? DE[text] ?? text : text;
 const reverse = new Map(Object.entries(DE).map(([en, de]) => [de, en]));
