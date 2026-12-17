@@ -131,16 +131,18 @@ export function fixture(catalog: WorkbookCatalog) {
   book.parts["custom/preserve.bin"] = new Uint8Array([0, 1, 2, 255]);
   return book.save();
 }
-it('refreshes an optional Seconds per unit column alongside the existing core columns',()=>{
+it.each([6,12])('refreshes an optional Seconds per unit column at index %i alongside the core fields',(index)=>{
  const book=new XlsxPackage(fixture(catalog));
  const table=book.tables.find(table=>table.name==='ExerciseArsenal')!;
- const index=table.headers.length;
- table.headers.push('Seconds per unit');
+ const coreHeaders=[...table.headers];
+ const rows=[...table.sheet.values.slice(1,3)].map(row=>[...row]);
+ table.headers.splice(index,0,'Seconds per unit');
  table.ref='A2:M3';table.doc.documentElement!.setAttribute('ref',table.ref);
  for(const filter of elements(table.doc,'autoFilter'))filter.setAttribute('ref',table.ref);
  const columns=elements(table.doc,'tableColumns')[0]!;
- add(columns,'tableColumn',{id:index+1,name:'Seconds per unit'});columns.setAttribute('count',String(index+1));
- book.set(table.sheet,2,index,'Seconds per unit');book.set(table.sheet,3,index,999);
+ while(columns.firstChild)columns.removeChild(columns.firstChild);
+ table.headers.forEach((name,i)=>add(columns,'tableColumn',{id:i+1,name}));columns.setAttribute('count',String(table.headers.length));
+ rows.forEach((row,r)=>{row.splice(index,0,r===0?'Seconds per unit':999);row.forEach((value,c)=>book.set(table.sheet,r+2,c,value));});
  const result=completeWorkbook({bytes:book.save(),catalog,mapping});
  expect(result.ok).toBe(true);
  if(!result.ok)throw new Error(result.message);
@@ -148,6 +150,8 @@ it('refreshes an optional Seconds per unit column alongside the existing core co
  const library=after.tables.find(table=>table.name==='ExerciseArsenal')!;
  expect(library.headers[index]).toBe('Seconds per unit');
  expect(library.sheet.values[2]![index]).toBe(3);
+ expect(coreHeaders.every(header=>library.headers.includes(header))).toBe(true);
+ expect(library.sheet.values[2]![library.headers.indexOf('Primary muscles')]).not.toBe(3);
 });
 
 it("completes in portable code, keeps Daily input, caches zero results and signed assistance, and rebuilds idempotently", () => {

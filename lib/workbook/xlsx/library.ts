@@ -39,7 +39,7 @@ export function completeLibrary(
   if (
     headers.indexOf("Exercise ID") < 0 ||
     headers.indexOf("Exercise") < 0 ||
-    !LIBRARY_LAYOUTS[lang].headers.every((h, i) => table.headers[i] === h)
+    !LIBRARY_LAYOUTS[lang].headers.every((h, index) => index < 6 ? table.headers[index] === h : table.headers.includes(h))
   )
     throw new Error("Use the current eight-column Library template.");
   const pending: Choice[] = [],
@@ -49,7 +49,7 @@ export function completeLibrary(
     refreshed: string[] = [];
   const secondsColumn = headers.indexOf('Seconds per unit');
   const writeExercise = (exercise: PreparedExercise, row: number) => {
-    libraryCoreRowValues(exercise).forEach((value, index) => book.set(table.sheet, row, r.col + index, value));
+    libraryCoreRowValues(exercise).forEach((value, index) => book.set(table.sheet, row, r.col + table.headers.indexOf(LIBRARY_LAYOUTS[lang].headers[index]!), value));
     if (secondsColumn >= 0) book.set(table.sheet, row, r.col + secondsColumn, exercise.source?.planning.secondsPerUnit ?? null);
   };
   const get = (variantId: string, setupId: string) => {
