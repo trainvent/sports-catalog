@@ -3,7 +3,7 @@ import type { SportsMapping } from "../../model/types.ts";
 import { prepareWorkbook, type PreparedExercise } from "../prepare.ts";
 import { libraryCoreRowValues } from "../generate.ts";
 import { LIBRARY_LAYOUTS } from "../localization.ts";
-import { canonical } from "../scoring/labels.ts";
+import { canonical, unit } from "../scoring/labels.ts";
 import { XlsxPackage } from "./package.ts";
 import { workbookAliases } from "../display-names.ts";
 import { range, resize, available, provenance } from "./library-tables.ts";
@@ -49,7 +49,10 @@ export function completeLibrary(
     refreshed: string[] = [];
   const secondsColumn = headers.indexOf('Seconds per unit');
   const writeExercise = (exercise: PreparedExercise, row: number) => {
+    const unitColumn=r.col+headers.indexOf('Unit');
+    const originalUnit=table.sheet.values[row-1]?.[unitColumn];
     libraryCoreRowValues(exercise).forEach((value, index) => book.set(table.sheet, row, r.col + table.headers.indexOf(LIBRARY_LAYOUTS[lang].headers[index]!), value));
+    if(typeof originalUnit==='string'&&['Wdh.','s','m','Rd.'].includes(originalUnit)&&unit(originalUnit)===exercise.source?.unit)book.set(table.sheet,row,unitColumn,originalUnit);
     if (secondsColumn >= 0) book.set(table.sheet, row, r.col + secondsColumn, exercise.source?.planning.secondsPerUnit ?? null);
   };
   const get = (variantId: string, setupId: string) => {
@@ -169,7 +172,7 @@ export function completeLibrary(
       metadata: { workbookAliases: retainedAliases, source: e.source },
     };
   });
-  if (workout) writeFixedWorkout(book, table, workout, lang);
+  for (const entry of workout) writeFixedWorkout(book, table, entry, lang);
   provenance(book, catalog.release, records);
   return { refreshed: refreshed.length, release: catalog.release };
 }

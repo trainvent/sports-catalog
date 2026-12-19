@@ -21,10 +21,12 @@ import {
 } from "./package.ts";
 
 import { HEADERS, SUMMARY, WIDTHS, MIME, SCORING_TAB_COLOR, styles } from "./scoring-layout.ts";
+import {isStagedStrategy,writeStagedScoring} from './staged-scoring.ts';
 export function writeScoring(
   book: XlsxPackage,
   bindings: Bindings = { version: 1 },
 ) {
+  if(isStagedStrategy(book))return writeStagedScoring(book,bindings);
   const plan = positionScoringPlan(buildScoringPlan(book.sheets, book.info, bindings)),
     style = styles(book);
   const workbook = book.read("xl/workbook.xml"),

@@ -48,8 +48,8 @@ Business rules are shared; a later MCP adapter only needs an I/O wrapper.
 
 ## Supported workbook
 
-Use the current eight-column `ExerciseArsenal` table, compact two-header-row
-Daily and optional fixed-workout tables, in English or German. Catalogue rows
+Use an `ExerciseArsenal` table with the core Library columns, optional planning
+seconds, two or three Daily heading rows and optional fixed-workout tables, in English or German. Catalogue rows
 with exact pair IDs or approved single-target legacy mappings are refreshed.
 Several legacy IDs mapping to the same exact definition become one Library row,
 with the old labels retained as aliases. Ambiguous legacy mappings require a
@@ -71,7 +71,9 @@ Scoring has exercise and session tables side by side, without an extraction or
 reference table. Missing values block download or produce explicit incomplete
 intensity warnings, retaining zero as a valid result.
 
-The current fixed-workout template supports **one timed circuit**. Catalogue
+The legacy fixed-workout template supports one timed circuit. Tables with a
+Workout ID on each station support multiple independent workout definitions;
+refreshing one definition retains the others, descriptions and default rounds. Catalogue
 composites have exact station provenance; existing circuits are refreshed only
 when their ID or retained provenance identifies the composite. Custom timed
 requests support work/rest seconds without extra set/load/notes prescriptions.
@@ -110,6 +112,33 @@ bounds. Native verification uses disposable copies of the private example; no
 private plans or recordings belong in this public repository.
 
 Daily scoring uses signed Weight values directly, without a separate free-text
-Setup column or a required assistance description. Blank weight contributes zero
-to workbook scoring. Catalogue variant/setup IDs still identify the exact exercise
-configuration; they are independent of the removed Daily field.
+Setup column or a required assistance description. In staged workbooks a blank
+weight remains unknown; numeric zero is bodyweight. Older layouts retain their
+existing blank-weight convention. Catalogue variant/setup IDs still identify the
+exact exercise configuration.
+
+## Staged Compact workbooks
+
+The named ranges `TrainingVariants`, `TrainingTargets` and `TrainingWeekStages`
+identify the staged Strategy layout independently of its physical row numbers.
+CLI completion, scoring-only generation/checks and the browser worker use the
+same preparation. Each stage owns exercise, sets/rounds, starting quantity,
+ceiling, increment and unit. Occurrences of that stage advance from step zero;
+the prescribed amount is capped at its ceiling. Wdh., s, m and Rd. are recognized
+without converting recorded quantities.
+
+Preparation reads these source inputs and the weekly stage choices, regenerates
+the weekly prescriptions and Daily plan caches, then writes compact calculation
+inputs. Direct Library references retain the exact exercise/setup ID even when
+names are ambiguous. Explicit caller bindings can override a selection. No old
+Scoring result supplies a prescription. Changed stages or quantities require
+preparation again; this remains the Compact calculation mode.
+
+The existing Calculations/Berechnungen sheet is reused, preserving six tabs,
+formatting, row heights and the Strategy section order. Dynamic extraction
+columns are removed; performance, signed-load intensity and planned minutes
+remain formulas. Session identity, completion and raw training inputs are kept.
+One workout result cell records the completed rounds regardless of the number
+of prescribed rounds. Partial result sets contribute performance but are counted
+separately from fully recorded exercises. Native recalculation remains the final
+verification step for actual workbook files.

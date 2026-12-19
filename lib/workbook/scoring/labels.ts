@@ -12,6 +12,9 @@ const DE: Record<string, string> = {
   'Exercise calculations': 'Übungsberechnung', 'Session summary': 'Einheitenübersicht',
   'Library row': 'Bibliothekszeile',
   'Seconds per unit': 'Sekunden je Einheit',
+  'Work seconds': 'Arbeitszeit (Sekunden)', 'Rest seconds': 'Pause (Sekunden)',
+  'Work share': 'Arbeitsanteil', 'Station count': 'Stationszahl',
+  'Default rounds': 'Standardrunden', 'Seconds per round': 'Sekunden je Runde',
 };
 export const label = (text: string, language: 'en' | 'de'): string => language === 'de' ? DE[text] ?? text : text;
 const reverse = new Map(Object.entries(DE).map(([en, de]) => [de, en]));
@@ -22,7 +25,7 @@ export function unit(value: unknown): string {
   if (['m', 'metres', 'meters'].includes(text)) return 'metres';
   if (['s', 'sec', 'secs', 'seconds', 'sek.', 'sekunden'].includes(text)) return 'seconds';
   if (['min', 'mins', 'minutes', 'minuten'].includes(text)) return 'minutes';
-  if (['rounds', 'runden'].includes(text)) return 'rounds';
+  if (['rounds', 'runden', 'rd.'].includes(text)) return 'rounds';
   if (['/leg', '/bein', 'reps/leg', 'wdh./bein'].includes(text)) return 'per-side';
   return text;
 }

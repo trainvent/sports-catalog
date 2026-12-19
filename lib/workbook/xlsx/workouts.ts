@@ -5,7 +5,8 @@ import { canonical, label } from "../scoring/labels.ts";
 import { column, type Cell } from "../scoring/types.ts";
 import { XlsxPackage, type Table } from "./package.ts";
 import { range, resize, available, createTable } from "./library-tables.ts";
-interface FixedWorkout {
+import { writeOwnedWorkout } from './workout-stations.ts';
+export interface FixedWorkout {
   id: string;
   name: string;
   compositeId?: string;
@@ -17,7 +18,7 @@ export function planFixedWorkout(
   input: unknown,
   lang: "en" | "de",
   get: (v: string, s: string) => PreparedExercise,
-): FixedWorkout | undefined {
+): FixedWorkout[] {
   const table = book.tables.find((t) => t.name === "FixedWorkouts");
   const existing: FixedWorkout[] = [];
   if (table) {
@@ -102,36 +103,15 @@ export function planFixedWorkout(
       });
     }
   }
-  if (existing.length > 1)
-    throw new Error(
-      "This template supports one fixed workout. Use a request containing one workout.",
-    );
-  const workout = existing[0];
-  if (!workout) return;
-  if (
-    !workout.stations.length ||
-    workout.stations.some(
-      (s) =>
-        !Number.isFinite(s.work) ||
-        s.work <= 0 ||
-        typeof s.exercise.source?.planning.defaultDifficulty !== "number",
-    )
-  )
-    throw new Error(
-      "Fixed workouts need timed stations with complete scoring data.",
-    );
-  if (table) {
-    const r = range(table),
-      idCol = r.col + table.headers.map(canonical).indexOf("Workout ID");
-    for (let row = r.first + 1; row <= r.last; row++) {
-      const id = table.sheet.values[row - 1]?.[idCol];
-      if (id && id !== workout.id)
-        throw new Error(
-          "A different fixed workout already occupies this template.",
-        );
-    }
+  if(existing.length>1&&!book.tables.find(t=>t.name==='FixedWorkoutStations')?.headers.map(canonical).includes('Workout ID'))throw new Error('This template supports one fixed workout. Use a request containing one workout.');
+  if(existing.length===1&&table&&!book.tables.find(t=>t.name==='FixedWorkoutStations')?.headers.map(canonical).includes('Workout ID')){
+    const r=range(table),idColumn=r.col+table.headers.map(canonical).indexOf('Workout ID');
+    for(let row=r.first+1;row<=r.last;row++){const id=table.sheet.values[row-1]?.[idColumn];if(id&&id!==existing[0]!.id)throw new Error('A different fixed workout already occupies this template.');}
   }
-  return workout;
+  for (const workout of existing) {
+    if (!workout.stations.length || workout.stations.some(s => !Number.isFinite(s.work) || s.work <= 0 || !Number.isFinite(s.rest) || s.rest < 0 || typeof s.exercise.source?.planning.defaultDifficulty !== "number")) throw new Error("Fixed workouts need timed stations with complete scoring data.");
+  }
+  return existing;
 }
 export function writeFixedWorkout(
   book: XlsxPackage,
@@ -139,6 +119,8 @@ export function writeFixedWorkout(
   workout: FixedWorkout,
   lang: "en" | "de",
 ) {
+  const owned=book.tables.find(t=>t.name==='FixedWorkoutStations'&&t.headers.map(canonical).includes('Workout ID'));
+  if(owned)return writeOwnedWorkout(book,library,workout,lang,owned);
   const workoutHeaders = [
     "Workout ID",
     "Workout name",

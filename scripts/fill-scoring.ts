@@ -5,6 +5,7 @@ import { createHash } from "node:crypto";
 import { XlsxPackage, XLSX_LIMITS } from "../lib/workbook/xlsx/package.ts";
 import { writeScoring } from "../lib/workbook/xlsx/scoring.ts";
 import { buildScoringPlan } from "../lib/workbook/scoring/plan.ts";
+import { prepareScoringBindings } from '../lib/workbook/xlsx/staged-strategy.ts';
 
 const USAGE =
   "node scripts/fill-scoring.ts --workbook input.xlsx --output output.xlsx [--bindings bindings.json] [--check] [--json]";
@@ -53,7 +54,7 @@ async function main() {
     bindings = JSON.parse(bindingBytes.toString()),
     book = new XlsxPackage(source);
   if (values.check) {
-    const plan = buildScoringPlan(book.sheets, book.info, bindings);
+    const plan = buildScoringPlan(book.sheets, book.info, prepareScoringBindings(book,bindings));
     console.log(
       JSON.stringify({
         ok: true,

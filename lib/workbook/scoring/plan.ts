@@ -58,7 +58,10 @@ export function buildScoringPlan(sheets: SheetInput[], info: PackageInfo, bindin
     layout.set(key, entry);
   });
   const commonDone = headers.flatMap((header, col) => ['Session done', 'All done'].includes(header) ? [col] : []);
-  const output: ScoringPlan = { version: 1, language: daily.name === 'Daily' ? 'en' : 'de', daily, library, definitions:libraryDefinitions, scoringName: daily.name === 'Daily' ? 'Scoring' : 'Bewertung', date, title, rows: [], sessions: [], warnings:[], ...(headers.includes('Planned intensity') ? { plannedIntensity: required('Planned intensity') } : {}), ...(headers.includes('Actual performance') ? { performance: required('Actual performance') } : {}) };
+  const scoringNames=['Scoring','Bewertung','Calculations','Berechnungen'];
+  const scoringTable=info.tables.find(table=>table.name==='TrainingScoring');
+  const scoringName=scoringTable&&scoringNames.includes(scoringTable.sheet)?scoringTable.sheet:sheets.find(sheet=>scoringNames.includes(sheet.name))?.name??(daily.name === 'Daily' ? 'Scoring' : 'Bewertung');
+  const output: ScoringPlan = { version: 1, language: daily.name === 'Daily' ? 'en' : 'de', daily, library, definitions:libraryDefinitions, scoringName, date, title, rows: [], sessions: [], warnings:[], ...(headers.includes('Planned intensity') ? { plannedIntensity: required('Planned intensity') } : {}), ...(headers.includes('Actual performance') ? { performance: required('Actual performance') } : {}) };
   const usedBindings = new Set<number>();
   for (let index = headerIndex+1; index < daily.values.length; index++) {
     const values = daily.values[index]!, dailyRow = index + 1;
@@ -86,13 +89,14 @@ export function buildScoringPlan(sheets: SheetInput[], info: PackageInfo, bindin
       const hint=prescription.unitHint?unit(prescription.unitHint):undefined;
       if (hint && (hint==='per-side'?definition.unit!=='per-side'&&(definition.unit!=='reps'||definition.countBasis!=='per-side'):hint!==definition.unit))fail(at,'unit_mismatch');
       if (definition.workout && (prescription.targets.length!==1||!Number.isSafeInteger(prescription.targets[0])))fail(at,'invalid_rounds');
-      const trackingNames=[prescription.group,prescription.label,...(definition.workout?[definition.id,definition.name,...definition.aliases]:[])].map(normalize);
+      const trackingNames=[prescription.group,prescription.label,...(definition.workout?[definition.id,definition.name,...definition.aliases,'Workout']:[])].map(normalize);
       const trackingCandidates=[...layout].filter(([key,entry])=>entry.results.length&&trackingNames.includes(normalize(key)));
       if(trackingCandidates.length>1)fail(at, "ambiguous_results");
       const tracking=trackingCandidates[0]?.[1];
-      if (!tracking || tracking.results.length < prescription.targets.length) fail(`${at}/${prescription.group}`, "missing_results");
-      if (tracking.slots.slice(0,prescription.targets.length).some((slot,index)=>slot!==index+1))fail(at, "invalid_results");
-      const results = tracking.results.slice(0, prescription.targets.length), done = [...commonDone, ...tracking.done];
+      const resultCount=definition.workout?1:prescription.targets.length;
+      if (!tracking || tracking.results.length < resultCount) fail(`${at}/${prescription.group}`, "missing_results");
+      if (tracking.slots.slice(0,resultCount).some((slot,index)=>slot!==index+1))fail(at, "invalid_results");
+      const results = tracking.results.slice(0, resultCount), done = [...commonDone, ...tracking.done];
       if (!done.length) fail(at, "missing_completion");
       for (const col of done) if (![null, undefined, '', false, true].includes(values[col] as never)) fail(at, "invalid_completion");
       for (const col of results) if (values[col] !== null && values[col] !== undefined && values[col] !== '' && (typeof values[col] !== 'number' || !Number.isFinite(values[col]) || (values[col] as number) < 0)) fail(at, "invalid_result");

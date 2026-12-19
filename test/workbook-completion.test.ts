@@ -16,6 +16,8 @@ import {
   xml,
 } from "../lib/workbook/xlsx/package.ts";
 import { writeScoring } from "../lib/workbook/xlsx/scoring.ts";
+import { createTable } from '../lib/workbook/xlsx/library-tables.ts';
+import { writeOwnedWorkout } from '../lib/workbook/xlsx/workout-stations.ts';
 import type { SportsMapping } from "../lib/model/types.ts";
 let catalog: WorkbookCatalog, mapping: SportsMapping;
 beforeAll(async () => {
@@ -496,4 +498,89 @@ it("rebuilds scoring from three Daily heading rows without an empty first calcul
   expect(report.sessions).toBe(rows.length-2);
   const scoring=book.sheets.find(sheet=>sheet.name==='Scoring')!;
   expect(scoring.formulas?.[2]?.[7]).toContain('4');
+});
+
+function stagedFixture(){
+ const book=new XlsxPackage(fixture(catalog));
+ const library=book.tables.find(t=>t.name==='ExerciseArsenal')!;
+ const secondsColumn=library.headers.length;
+ library.headers.push('Seconds per unit');library.ref=`A2:M3`;library.doc.documentElement!.setAttribute('ref',library.ref);
+ const columns=elements(library.doc,'tableColumns')[0]!;add(columns,'tableColumn',{id:secondsColumn+1,name:'Seconds per unit'});columns.setAttribute('count',String(library.headers.length));
+ book.set(library.sheet,2,secondsColumn,'Seconds per unit');book.set(library.sheet,3,secondsColumn,3);book.set(library.sheet,3,1,'Wdh.');
+ writeScoring(book);
+ const score=book.sheets.find(s=>s.name==='Scoring')!;
+ const wb=book.read('xl/workbook.xml');elements(wb,'sheet').find(n=>n.getAttribute('name')==='Scoring')!.setAttribute('name','Calculations');
+ score.name='Calculations';for(const table of book.tables.filter(t=>t.sheet===score))book.info.tables.push({name:table.name,sheet:score.name,ref:table.ref,headers:table.headers});
+ const strategy={name:'Strategy',path:'xl/worksheets/strategy.xml',doc:xml(`<worksheet xmlns="${NS.sheet}"><sheetData/></worksheet>`),values:[],formulas:[]};
+ book.sheets.push(strategy);const node=add(elements(wb,'sheets')[0]!,'sheet',{name:strategy.name,sheetId:4});node.setAttributeNS(NS.office,'r:id','strategy');
+ const rels=book.read('xl/_rels/workbook.xml.rels');add(rels.documentElement!,'Relationship',{Id:'strategy',Type:NS.office+'/worksheet',Target:'worksheets/strategy.xml'},NS.rel);book.write('xl/_rels/workbook.xml.rels',rels);
+ const types=book.read('[Content_Types].xml');add(types.documentElement!,'Override',{PartName:'/'+strategy.path,ContentType:'application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml'},NS.content);book.write('[Content_Types].xml',types);
+ const names=elements(wb,'definedNames')[0]!;
+ for(const [name,ref]of [['TrainingVariants',"'Strategy'!$A$20:$A$36"],['TrainingTargets',"'Strategy'!$B$20:$F$36"],['TrainingWeekStages',"'Strategy'!$C$12:$C$14"]])add(names,'definedName',{name:name!}).textContent=ref!;
+ book.write('xl/workbook.xml',wb);
+ book.set(strategy,3,6,60);book.set(strategy,3,7,20);
+ ['Week','Start','Stage','Focus','Targets','Minutes','A'].forEach((value,col)=>book.set(strategy,11,col,value));
+ for(const [row,title,initial,cap,increment]of [[20,'First',5,7,1],[28,'Second',6,10,2]] as const){
+  book.set(strategy,row,0,title);
+  ['Block','Exercise','Sets','Start','Cap','Step','Unit'].forEach((value,col)=>book.set(strategy,row+1,col,value));
+  ['A','Pull-up',2,initial,cap,increment,'Wdh.'].forEach((value,col)=>book.set(strategy,row+2,col,value,col===1?"='Library'!A3":undefined));
+ }
+ const daily=book.sheets.find(s=>s.name==='Daily')!;
+ for(let index=0;index<3;index++){
+  book.set(strategy,index+12,0,index+1);book.set(strategy,index+12,2,index===2?'Second':'First');
+  book.set(daily,index+3,2,'stale plan cache',`='Strategy'!G${index+12}`);
+  book.set(daily,index+3,11,null);
+ }
+ return book;
+}
+
+it('prepares staged targets from their moved source ranges, preserves recording inputs and rebuilds compact calculations idempotently',()=>{
+ const book=stagedFixture();
+ const input=book.save(),result=completeWorkbook({bytes:input,catalog,mapping});
+ expect(result.ok).toBe(true);if(!result.ok)throw new Error(result.message);
+ const after=new XlsxPackage(result.bytes),daily=after.sheets.find(s=>s.name==='Daily')!,score=after.sheets.find(s=>s.name==='Calculations')!;
+ expect(after.sheets).toHaveLength(book.sheets.length);
+ expect(result.scoring.rows.map(r=>r.targets)).toEqual([[5,5],[6,6],[6,6]]);
+ expect(score.values[2]![6]).toBe(10);expect(score.values[9]![6]).toBe(12);
+ expect(score.values[2]![28]).toBe(2);
+ expect(score.values[2]![17]).toBe(30);
+ for(let row=2;row<=4;row++)expect(daily.values[row]!.slice(5,11)).toEqual(book.sheets.find(s=>s.name==='Daily')!.values[row]!.slice(5,11));
+ const again=completeWorkbook({bytes:result.bytes,catalog,mapping});expect(again.ok).toBe(true);
+ if(again.ok)expect(new XlsxPackage(again.bytes).sheets.find(s=>s.name==='Calculations')!.values).toEqual(score.values);
+ const stage=after.sheets.find(s=>s.name==='Strategy')!;after.set(stage,13,2,'Second');after.set(stage,30,3,7);
+ const changed=completeWorkbook({bytes:after.save(),catalog,mapping});expect(changed.ok).toBe(true);
+ if(changed.ok)expect(changed.scoring.rows.map(r=>r.targets)).toEqual([[5,5],[7,7],[9,9]]);
+ after.set(stage,13,2,'Unknown');expect(completeWorkbook({bytes:after.save(),catalog,mapping})).toMatchObject({ok:false,message:'Unknown training stage: Unknown.'});
+});
+
+it('keeps missing loads unknown and counts partially entered results separately from completely recorded exercises',()=>{
+ const book=stagedFixture(),daily=book.sheets.find(s=>s.name==='Daily')!;
+ book.set(daily,3,8,null);book.set(daily,4,9,null);
+ const result=completeWorkbook({bytes:book.save(),catalog,mapping});expect(result.ok).toBe(true);if(!result.ok)throw new Error(result.message);
+ const score=new XlsxPackage(result.bytes).sheets.find(s=>s.name==='Calculations')!;
+ expect(score.values[2]![22]).toBe(0);expect(score.values[2]![21]).toBe(50);
+ expect(score.values[9]![10]).toBeNull();expect(score.values[9]![12]).toBeNull();expect(score.values[3]![20]).toBeNull();
+});
+
+it('retains independently owned workout stations, accepts Rd. and uses one results cell for several prescribed rounds',()=>{
+ const book=new XlsxPackage(fixture(catalog)),library=book.tables.find(t=>t.name==='ExerciseArsenal')!;
+ const prepared=prepareWorkbook(catalog,{version:1,catalogRelease:catalog.release,language:'en',exercises:[{key:'pull',variantId:'pull-up',setupId:'straight-bar'}]});
+ const workoutHeaders=['Workout ID','Workout name','Description','Unit','Base intensity','Weight factor (% per kg)','Set multiplier','Station count','Data status','Default rounds','Seconds per round'];
+ const stationHeaders=['Workout ID','Station','Exercise','Work seconds','Rest seconds','Base intensity','Work share','Contribution','Exercise ID','Library row','Data status'];
+ for(let row=1;row<=8;row++)for(let col=14;col<=36;col++)book.set(library.sheet,row,col,null);
+ const workouts=createTable(book,library.sheet,'FixedWorkouts',14,2,workoutHeaders),stations=createTable(book,library.sheet,'FixedWorkoutStations',26,2,stationHeaders);
+ const exercise=prepared.exercises[0]!;
+ writeOwnedWorkout(book,library,{id:'alpha',name:'Morning',stations:[{exercise,work:20,rest:10}]},'de',stations);
+ book.set(workouts.sheet,3,16,'Keep my description');book.set(workouts.sheet,3,23,3);
+ writeOwnedWorkout(book,library,{id:'beta',name:'Evening',stations:[{exercise,work:40,rest:20}]},'de',stations);
+ expect(stations.sheet.values[2]![26]).toBe('alpha');expect(stations.sheet.values[3]![26]).toBe('beta');
+ expect(workouts.sheet.values[2]![24]).toBe(30);expect(workouts.sheet.values[3]![24]).toBe(60);
+ expect(workouts.sheet.values[2]![16]).toBe('Keep my description');expect(workouts.sheet.values[2]![23]).toBe(3);
+ const daily=book.sheets.find(s=>s.name==='Daily')!;
+ book.set(daily,1,12,'Workout');book.set(daily,2,12,'Rounds');book.set(daily,3,12,2);
+ book.set(daily,3,2,'A) Pull-up: 2 x 5\nEvening: 3 Rd.');
+ const result=completeWorkbook({bytes:book.save(),catalog,mapping});expect(result.ok).toBe(true);if(!result.ok)throw new Error(result.message);
+ expect(result.scoring.rows.find(row=>row.exerciseId==='beta')).toMatchObject({targets:[3],unit:'rounds'});
+ const scoring=new XlsxPackage(result.bytes).sheets.find(s=>s.name==='Scoring')!;
+ expect(scoring.values[3]![7]).toBe(2);expect(scoring.values[3]![8]).toBeCloseTo(66.7);
 });
