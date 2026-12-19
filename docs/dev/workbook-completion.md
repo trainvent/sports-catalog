@@ -117,28 +117,21 @@ weight remains unknown; numeric zero is bodyweight. Older layouts retain their
 existing blank-weight convention. Catalogue variant/setup IDs still identify the
 exact exercise configuration.
 
-## Staged Compact workbooks
+## Dynamic workbooks
 
-The named ranges `TrainingVariants`, `TrainingTargets` and `TrainingWeekStages`
-identify the staged Strategy layout independently of its physical row numbers.
-CLI completion, scoring-only generation/checks and the browser worker use the
-same preparation. Each stage owns exercise, sets/rounds, starting quantity,
-ceiling, increment and unit. Occurrences of that stage advance from step zero;
-the prescribed amount is capped at its ceiling. Wdh., s, m and Rd. are recognized
-without converting recorded quantities.
+CLI and browser completion use the same `writeScoring` entry point. Workbooks
+with structured numeric helpers or legacy live plan extraction retain their
+calculation sheet, helper formulas, named ranges, native tables, weekly formulas,
+formatting and recorded inputs. The summary keeps its existing position.
 
-Preparation reads these source inputs and the weekly stage choices, regenerates
-the weekly prescriptions and Daily plan caches, then writes compact calculation
-inputs. Direct Library references retain the exact exercise/setup ID even when
-names are ambiguous. Explicit caller bindings can override a selection. No old
-Scoring result supplies a prescription. Changed stages or quantities require
-preparation again; this remains the Compact calculation mode.
+A disposable copy runs the established scoring planner to validate targets and
+refresh core/summary caches. Its compact output is never delivered for dynamic
+inputs. Helper caches are invalidated and automatic full recalculation is
+requested, so Excel/Calc recalculates the retained formula graph on opening.
+Recalculate and save before importing into Sports. Existing compact inputs remain
+supported; they are no longer offered as new downloads.
 
-The existing Calculations/Berechnungen sheet is reused, preserving six tabs,
-formatting, row heights and the Strategy section order. Dynamic extraction
-columns are removed; performance, signed-load intensity and planned minutes
-remain formulas. Session identity, completion and raw training inputs are kept.
-One workout result cell records the completed rounds regardless of the number
-of prescribed rounds. Partial result sets contribute performance but are counted
-separately from fully recorded exercises. Native recalculation remains the final
-verification step for actual workbook files.
+The staged source ranges `TrainingVariants`, `TrainingTargets` and
+`TrainingWeekStages` remain authoritative. Each stage's repeated occurrences
+advance from step zero; numeric amounts stop at their ceiling. Website and CLI
+completion retain the same exact identities and unknown/signed-load rules.

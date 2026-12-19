@@ -584,3 +584,28 @@ it('retains independently owned workout stations, accepts Rd. and uses one resul
  const scoring=new XlsxPackage(result.bytes).sheets.find(s=>s.name==='Scoring')!;
  expect(scoring.values[3]![7]).toBe(2);expect(scoring.values[3]![8]).toBeCloseTo(66.7);
 });
+
+it('keeps the live calculation graph in staged workbooks through browser and scoring-only preparation',()=>{
+ const book=stagedFixture();
+ writeScoring(book);
+ const scoring=book.sheets.find(sheet=>sheet.name==='Calculations')!;
+ const strategy=book.sheets.find(sheet=>sheet.name==='Strategy')!;
+ book.set(scoring,2,30,'Exercise row');
+ book.set(scoring,3,30,22,'=MATCH("First",TrainingVariants,0)+2');
+ book.set(strategy,12,6,strategy.values[11]![6]!,`="A) Pull-up: 2 x "&'Calculations'!F3`);
+ const formulaMap=(input:XlsxPackage)=>input.sheets.flatMap(sheet=>(sheet.formulas??[]).flatMap((row,r)=>row.flatMap((formula,c)=>formula?[`${sheet.name}/${r}/${c}/${formula}`]:[])));
+ const formulas=formulaMap(book);
+ const tableRanges=book.tables.map(table=>[table.name,table.ref]);
+ const daily=book.sheets.find(sheet=>sheet.name==='Daily')!;
+ const recordings=daily.values.slice(2).map(row=>row.slice(5,11));
+ for(const browser of [false,true]){
+  const copy=new XlsxPackage(book.save());
+  const result=browser?completeWorkbook({bytes:copy.save(),catalog,mapping}):{ok:true,bytes:(writeScoring(copy),copy.save())};
+  expect(result.ok).toBe(true);if(!result.ok)throw new Error('Preparation failed');
+  const after=new XlsxPackage(result.bytes);
+  expect(formulaMap(after)).toEqual(formulas);
+  expect(after.tables.map(table=>[table.name,table.ref])).toEqual(tableRanges);
+  expect(after.sheets.find(sheet=>sheet.name==='Daily')!.values.slice(2).map(row=>row.slice(5,11))).toEqual(recordings);
+  expect(elements(after.read('xl/workbook.xml'),'calcPr')[0]!.getAttribute('fullCalcOnLoad')).toBe('1');
+ }
+});

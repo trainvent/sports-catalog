@@ -27,7 +27,7 @@ export function writeStagedScoring(book:XlsxPackage,bindings:Bindings){
  })).join('');
  for(const sheet of book.sheets.filter(s=>s!==scoring))for(const cell of elements(sheet.doc,'c')){
   const f=elements(cell,'f')[0];if(!f)continue;
-  const nameColumn=oldValues[1]?.indexOf('Übung aus Strategie')??-1;
+  const nameColumn=oldValues[1]?.findIndex(value=>['Übung aus Strategie','Exercise from Strategy'].includes(String(value)))??-1;
   const nameLetter=column(nameColumn);
   const escaped=scoring.name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
   const names=new RegExp(`(?:'${escaped}'|${escaped})!\\$?${nameLetter}\\$?(\\d+)`,'g');

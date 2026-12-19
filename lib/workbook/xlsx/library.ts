@@ -1,3 +1,4 @@
+import { isDynamicScoring } from './dynamic-scoring.ts';
 import type { WorkbookCatalog } from "../../audit/workbook-coverage.ts";
 import type { SportsMapping } from "../../model/types.ts";
 import { prepareWorkbook, type PreparedExercise } from "../prepare.ts";
@@ -48,10 +49,13 @@ export function completeLibrary(
     replacements = new Map<string, string>(),
     refreshed: string[] = [];
   const secondsColumn = headers.indexOf('Seconds per unit');
+  const keepDisplayNames=isDynamicScoring(book);
   const writeExercise = (exercise: PreparedExercise, row: number) => {
+    const displayName=table.sheet.values[row-1]?.[nameCol];
     const unitColumn=r.col+headers.indexOf('Unit');
     const originalUnit=table.sheet.values[row-1]?.[unitColumn];
     libraryCoreRowValues(exercise).forEach((value, index) => book.set(table.sheet, row, r.col + table.headers.indexOf(LIBRARY_LAYOUTS[lang].headers[index]!), value));
+    if(keepDisplayNames&&typeof displayName==='string'&&displayName.trim())book.set(table.sheet,row,nameCol,displayName);
     if(typeof originalUnit==='string'&&['Wdh.','s','m','Rd.'].includes(originalUnit)&&unit(originalUnit)===exercise.source?.unit)book.set(table.sheet,row,unitColumn,originalUnit);
     if (secondsColumn >= 0) book.set(table.sheet, row, r.col + secondsColumn, exercise.source?.planning.secondsPerUnit ?? null);
   };

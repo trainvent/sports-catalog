@@ -21,8 +21,13 @@ import {
 } from "./package.ts";
 
 import { HEADERS, SUMMARY, WIDTHS, MIME, SCORING_TAB_COLOR, styles } from "./scoring-layout.ts";
+import {isDynamicScoring,writeDynamicScoring} from './dynamic-scoring.ts';
 import {isStagedStrategy,writeStagedScoring} from './staged-scoring.ts';
-export function writeScoring(
+export function writeScoring(book: XlsxPackage, bindings: Bindings = { version: 1 }) {
+  return isDynamicScoring(book) ? writeDynamicScoring(book, bindings, writeStaticScoring) : writeStaticScoring(book, bindings);
+}
+
+function writeStaticScoring(
   book: XlsxPackage,
   bindings: Bindings = { version: 1 },
 ) {
