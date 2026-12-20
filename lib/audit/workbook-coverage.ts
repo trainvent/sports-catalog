@@ -65,10 +65,10 @@ export interface ResolvedWorkbookExercise extends WorkbookPairReference {
 
 export type WorkbookPairResolution = { status: 'resolved'; row: ResolvedWorkbookExercise } | { status: 'invalid'; issues: CoverageIssue[] };
 
-export function resolveWorkbookPair(catalog: WorkbookCatalog, reference: WorkbookPairReference, locale: Locale = 'en'): WorkbookPairResolution {
+export function resolveWorkbookPair(catalog: WorkbookCatalog, reference: WorkbookPairReference, locale: Locale = 'en', existingVariantIds: ReadonlySet<string> = new Set()): WorkbookPairResolution {
   const variant = catalog.variants.find((entry) => entry.id === reference.variantId);
   if (!variant) return { status: 'invalid', issues: [{ code: 'missing_variant', id: reference.variantId }] };
-  if (variant.status === 'deprecated') return { status: 'invalid', issues: [{ code: 'deprecated_variant', id: variant.id, replacements: variant.replacedBy ?? [] }] };
+  if (variant.status === 'deprecated' && !existingVariantIds.has(variant.id)) return { status: 'invalid', issues: [{ code: 'deprecated_variant', id: variant.id, replacements: variant.replacedBy ?? [] }] };
   const exercise = catalog.exercises.find((entry) => entry.id === variant.exerciseId);
   if (!exercise) return { status: 'invalid', issues: [{ code: 'missing_exercise', id: variant.exerciseId }] };
   if (exercise.status === 'deprecated') return { status: 'invalid', issues: [{ code: 'deprecated_exercise', id: exercise.id, replacements: exercise.replacedBy ?? [] }] };

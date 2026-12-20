@@ -2,7 +2,7 @@
   "$schema": "../../schemas/variant.schema.json",
   "id": "pistol-squat-full-depth",
   "exerciseId": "pistol-squat",
-  "status": "active",
+  "status": "deprecated",
   "reviewStatus": "reviewed",
   "name": {
     "en": "Full-depth pistol squat",
@@ -45,5 +45,8 @@
       "path": "templates/exercise-references.json",
       "note": "Grouped per user decision 2026-12-03."
     }
+  ],
+  "replacedBy": [
+    "pistol-squat"
   ]
 }

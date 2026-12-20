@@ -93,7 +93,8 @@ export function resolveAssumptions(catalog: Catalog): ResolvedAssumption[] {
   const exercises = new Map(catalog.exercises.map((e) => [e.id, e]));
   const result: ResolvedAssumption[] = [];
   for (const variant of catalog.variants) {
-    if (variant.status !== 'active') continue;
+    // Recorded workbooks keep exact retired IDs and their reviewed coefficients.
+    if (variant.status !== 'active' && !entries.some(entry => entry.variantId === variant.id)) continue;
     const exercise = exercises.get(variant.exerciseId)!;
     for (const pair of variant.setups) {
       const specific = exact.get(`${variant.id}|${pair.setupId}`);

@@ -7,6 +7,7 @@ import { regionStates } from './format.ts';
 import { path, t, type Locale } from './i18n.ts';
 import { TUNER_UI } from './tuner-ui.ts';
 import { presetChoices, type PresetChoice } from './tuner-presets.ts';
+import { pairDisplayName } from '../../../lib/model/display-names.ts';
 
 export interface TunerFacts {
   name: LocalizedText;
@@ -40,7 +41,7 @@ export function tunerData(data: SiteData, definition: CompositionDefinition, loc
     const setup = data.setups.get(preset.setupId)!;
     const meta = resolveMetadata(exercise, variant, pair);
     facts[`${preset.variantId}|${preset.setupId}`] = {
-      name: variant.name,
+      name: pairDisplayName(`${preset.variantId}|${preset.setupId}`, variant.name),
       setup: setup.name,
       reviewStatus: definition.reviewStatus === 'reviewed' && variant.reviewStatus === 'reviewed' && pair.reviewStatus === 'reviewed' ? 'reviewed' : 'unreviewed',
       primary: meta.primaryMuscles.value,

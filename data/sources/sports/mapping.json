@@ -443,10 +443,11 @@
       "status": "mapped",
       "targets": [
         {
-          "variantId": "pistol-squat-full-depth",
+          "variantId": "pistol-squat",
           "setupId": "support-assisted"
         }
-      ]
+      ],
+      "note": "User-approved consolidation 2026-12-20: use the pistol squat with the same setup; control and target depth are execution details. Previous variant: pistol-squat-full-depth. Existing catalogue IDs in recorded workbooks remain unchanged."
     },
     {
       "sportsId": "local:assisted_pistol",
@@ -471,10 +472,11 @@
       "status": "mapped",
       "targets": [
         {
-          "variantId": "pistol-squat-controlled",
+          "variantId": "pistol-squat",
           "setupId": "support-assisted"
         }
-      ]
+      ],
+      "note": "User-approved consolidation 2026-12-20: use the pistol squat with the same setup; control and target depth are execution details. Previous variant: pistol-squat-controlled. Existing catalogue IDs in recorded workbooks remain unchanged."
     },
     {
       "sportsId": "local:box_pistol",
@@ -588,10 +590,11 @@
       "status": "mapped",
       "targets": [
         {
-          "variantId": "pistol-squat-to-target",
+          "variantId": "pistol-squat",
           "setupId": "no-equipment"
         }
-      ]
+      ],
+      "note": "User-approved consolidation 2026-12-20: use the pistol squat with the same setup; control and target depth are execution details. Previous variant: pistol-squat-to-target. Existing catalogue IDs in recorded workbooks remain unchanged."
     },
     {
       "sportsId": "local:cal_intervals",

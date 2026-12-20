@@ -66,7 +66,7 @@ say so—we can work it out together.
 
 ## License
 
-Catalogue planning-time defaults, their resolution and workbook integration, formula-preserving dynamic workbook preparation shared by the CLI and website, tests and documentation were created or revised with AI assistance from OpenAI.
+Catalogue planning-time defaults, exercise naming and consolidation, workbook integration shared by the CLI and website, tests and documentation were created or revised with AI assistance from OpenAI.
 
 Original project code, documentation and catalogue contributions are available
 under the [MIT License](LICENSE). Imported material keeps its original licence

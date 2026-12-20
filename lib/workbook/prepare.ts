@@ -33,7 +33,7 @@ const MESSAGES: Record<string, string> = {
   invalid_configuration: 'Choose a complete compatible configuration.', ambiguous_evidence: 'Several source presets match this configuration. Choose an exact variant and setup.',
 };
 
-export function prepareWorkbook(catalog: WorkbookCatalog, input: unknown): WorkbookPreparation {
+export function prepareWorkbook(catalog: WorkbookCatalog, input: unknown, existingVariantIds: ReadonlySet<string> = new Set()): WorkbookPreparation {
   const validation = validateWorkbookRequest(input);
   const issues = [...validation.issues];
   const exercises: PreparedExercise[] = [];
@@ -68,7 +68,7 @@ export function prepareWorkbook(catalog: WorkbookCatalog, input: unknown): Workb
   const select = (reference: WorkbookExerciseReference, location: string): PreparedExercise | null => {
     let prepared: PreparedExercise;
     if ('variantId' in reference) {
-      const resolved = resolveWorkbookPair(catalog, reference, language);
+      const resolved = resolveWorkbookPair(catalog, reference, language, existingVariantIds);
       if (resolved.status === 'invalid') {
         for (const error of resolved.issues) issue(location, error.code, `${MESSAGES[error.code]}${error.replacements?.length ? ` Replacements: ${error.replacements.join(', ')}.` : ''}`);
         return null;

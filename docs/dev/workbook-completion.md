@@ -135,3 +135,13 @@ The staged source ranges `TrainingVariants`, `TrainingTargets` and
 `TrainingWeekStages` remain authoritative. Each stage's repeated occurrences
 advance from step zero; numeric amounts stop at their ceiling. Website and CLI
 completion retain the same exact identities and unknown/signed-load rules.
+
+### Retired variants already in Library
+
+Completion retains exact retired variant/setup IDs already present in Library
+and resolves their own reviewed planning assumptions. It does not follow
+`replacedBy` or merge their recorded definitions. This supports the December
+2026 pistol squat naming consolidation without applying the current variant's
+coefficients to older training. Deprecated exercises or setups remain rejected,
+as do retired variants in new requests. New exports use the current canonical
+Sports mapping and explicit setup names.

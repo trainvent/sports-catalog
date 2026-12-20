@@ -59,13 +59,13 @@ export function completeLibrary(
     if(typeof originalUnit==='string'&&['Wdh.','s','m','Rd.'].includes(originalUnit)&&unit(originalUnit)===exercise.source?.unit)book.set(table.sheet,row,unitColumn,originalUnit);
     if (secondsColumn >= 0) book.set(table.sheet, row, r.col + secondsColumn, exercise.source?.planning.secondsPerUnit ?? null);
   };
-  const get = (variantId: string, setupId: string) => {
+  const get = (variantId: string, setupId: string, existing = false) => {
     const result = prepareWorkbook(catalog, {
       version: 1,
       catalogRelease: catalog.release,
       language: lang,
       exercises: [{ key: "selected", variantId, setupId }],
-    });
+    }, existing ? new Set([variantId]) : undefined);
     if (!result.ok)
       throw new Error(result.issues.map((i) => i.message).join(" "));
     const exercise = result.exercises[0]!;
@@ -82,7 +82,7 @@ export function completeLibrary(
     const pair = /^catalog:([^|]+)\|([^|]+)$/.exec(id);
     const source = mapping?.entries.find((e) => e.sportsId === id);
     let exercise: PreparedExercise | undefined;
-    if (pair) exercise = get(pair[1]!, pair[2]!);
+    if (pair) exercise = get(pair[1]!, pair[2]!, true);
     else if (source?.status === "mapped" && !source.composite) {
       const candidates = source.targets.map((t) => ({
         id: `catalog:${t.variantId}|${t.setupId}`,

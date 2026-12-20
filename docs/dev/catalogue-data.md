@@ -62,3 +62,25 @@ Tests load, validate and export a copy without the original snapshot or old
 override files, and verify that an edit to a native imported record is retained.
 Released snapshots, IDs, unknown values, licences and German approvals remain
 intact. Retire obsolete IDs with replacements rather than deleting them.
+
+## Pistol squat naming
+
+User-approved consolidation on 20 December 2026: the primary choices are
+Pistol squat, Pistol squat with support, Pistol squat to a box and Pistol squat
+with counterweight (German: Pistol Squat, Pistol Squat mit Halt, Pistol Squat
+auf eine Box and Pistol Squat mit Gegengewicht). Exact setup labels are shared
+by the website tuner and workbook exports in `lib/model/display-names.ts`.
+Box plus counterweight remains a supported combination; Smith-machine apparatus
+retains its existing unreviewed configuration.
+
+The controlled, full-depth and target-depth variant IDs are deprecated with
+`pistol-squat` as successor and are absent from current presets. Control, depth,
+tempo and box height describe execution rather than separate exercise names.
+Depth and tempo remain configuration settings; combinations without an exact
+active source preset retain unknown metadata instead of borrowing coefficients.
+Current Sports source mappings use the canonical variant with the same setup.
+
+Released snapshots and existing recorded workbook IDs are unchanged. During
+completion, an exact pair already present in Library may retain a deprecated
+variant and its original reviewed coefficients. New selections and requests
+still reject deprecated variants; no recorded definitions are silently merged.

@@ -17,7 +17,7 @@ const prepared = prepareWorkbook(catalog, {
 
 it('provides scoring data for every mapped Sports definition and every composite station', () => {
   expect(prepared.ok).toBe(true);
-  expect(prepared.exercises).toHaveLength(38);
+  expect(prepared.exercises).toHaveLength(35);
   expect(scoringRequirements(prepared)).toEqual([]);
   expect(prepared.stations).toHaveLength(4);
   for (const exercise of prepared.exercises) {

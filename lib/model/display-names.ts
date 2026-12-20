@@ -1,0 +1,13 @@
+import type { LocalizedText } from './types.ts';
+
+const PAIR_NAMES: Record<string, LocalizedText> = {
+  'pistol-squat|no-equipment': { en: 'Pistol squat', de: 'Pistol Squat' },
+  'pistol-squat|support-assisted': { en: 'Pistol squat with support', de: 'Pistol Squat mit Halt' },
+  'pistol-squat|counterweight': { en: 'Pistol squat with counterweight', de: 'Pistol Squat mit Gegengewicht' },
+  'pistol-squat|smith-machine': { en: 'Pistol squat (Smith machine)', de: 'Pistol Squat (Smith-Maschine)' },
+  'pistol-squat-to-box|box': { en: 'Pistol squat to a box', de: 'Pistol Squat auf eine Box' },
+  'pistol-squat-to-box|box-counterweight': { en: 'Pistol squat to a box with counterweight', de: 'Pistol Squat auf eine Box mit Gegengewicht' },
+};
+
+/** Use the performed setup in the title when the apparatus itself is unspecified. */
+export const pairDisplayName = (key: string, fallback: LocalizedText): LocalizedText => PAIR_NAMES[key] ?? fallback;

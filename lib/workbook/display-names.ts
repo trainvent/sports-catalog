@@ -1,6 +1,7 @@
 import type { Locale } from "../config.ts";
 import type { ResolvedWorkbookExercise } from "../audit/workbook-coverage.ts";
 import { workbookText } from "./localization.ts";
+import { pairDisplayName } from '../model/display-names.ts';
 
 const BAR_MUSCLE_UP = "catalog:muscle-up-strict-overhand|straight-bar";
 const ASSISTED_BAR_MUSCLE_UP =
@@ -20,7 +21,7 @@ export function workbookExerciseName(
   source: ResolvedWorkbookExercise,
   language: Locale,
 ): string {
-  return workbookText(NAMES[`catalog:${source.key}`] ?? source.name, language);
+  return workbookText(NAMES[`catalog:${source.key}`] ?? pairDisplayName(source.key, source.name), language);
 }
 
 /** Old example exports shared the unqualified label across both setups. */

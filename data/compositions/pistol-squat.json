@@ -414,28 +414,6 @@
       }
     },
     {
-      "variantId": "pistol-squat-controlled",
-      "setupId": "support-assisted",
-      "selections": {
-        "laterality": "unilateral",
-        "support": "hand",
-        "resistance": "none",
-        "depth-target": "none",
-        "execution": "controlled"
-      }
-    },
-    {
-      "variantId": "pistol-squat-full-depth",
-      "setupId": "support-assisted",
-      "selections": {
-        "laterality": "unilateral",
-        "support": "hand",
-        "resistance": "none",
-        "depth-target": "none",
-        "range": "full-depth"
-      }
-    },
-    {
       "variantId": "pistol-squat-to-box",
       "setupId": "box",
       "selections": {
@@ -455,17 +433,6 @@
         "resistance": "counterweight",
         "depth-target": "box",
         "range": "box"
-      }
-    },
-    {
-      "variantId": "pistol-squat-to-target",
-      "setupId": "no-equipment",
-      "selections": {
-        "laterality": "unilateral",
-        "support": "none",
-        "resistance": "none",
-        "depth-target": "none",
-        "range": "target"
       }
     }
   ]
