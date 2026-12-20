@@ -1,28 +1,48 @@
-import { readSelections } from '../../../lib/model/composition.ts';
-import type { CompositionDefinition } from '../../../lib/model/composition.ts';
-import { WORKBOOK_REQUEST_VERSION, type WorkbookRequest } from '../../../lib/workbook/request.ts';
-import { WORKBOOK_TRANSFER_KEY, WORKBOOK_ENTRY_UI } from '../lib/workbook-ui.ts';
+import { readSelections, resolveConfiguration, type CompositionDefinition } from '../../../lib/model/composition.ts';
+import { addExportEntry, EXPORT_LIST_EVENT, EXPORT_LIST_KEY, EXPORT_LIST_UI, readExportList, type ExportListEntry } from '../lib/export-list.ts';
 
 export function initLibraryExports() {
   for (const root of document.querySelectorAll<HTMLElement>('[data-library-export]')) {
     root.querySelector<HTMLButtonElement>('[data-library-select]')!.addEventListener('click', () => {
-      const error = root.querySelector<HTMLElement>('[data-library-error]')!;
-      error.hidden = true;
+      const status = root.querySelector<HTMLElement>('[data-library-error]')!;
+      const locale = root.dataset.language === 'de' ? 'de' : 'en';
+      const text = (value: {en: string; de?: string}) => value[locale] ?? value.en;
+      status.hidden = true;
       try {
         const reference = JSON.parse(root.dataset.reference!) as { exerciseId?: string; variantId?: string; setupId?: string; compositeId?: string };
-        const request: WorkbookRequest = { version: WORKBOOK_REQUEST_VERSION, catalogRelease: root.dataset.release!, language: root.dataset.language === 'de' ? 'de' : 'en', exercises: [], workouts: [] };
-        if (reference.compositeId) request.workouts.push({ key: reference.compositeId, compositeId: reference.compositeId });
-        else if (reference.variantId && reference.setupId) request.exercises.push({ key: reference.variantId, variantId: reference.variantId, setupId: reference.setupId });
-        else {
+        const entry: ExportListEntry = { id: '', name: document.querySelector<HTMLElement>('h1')!.innerText.trim(), detail: '', href: location.pathname + location.search };
+        if (reference.compositeId) { entry.id = `workout:${reference.compositeId}`; entry.workout = { key: reference.compositeId, compositeId: reference.compositeId }; }
+        else if (reference.variantId && reference.setupId) {
+          entry.id = `pair:${reference.variantId}|${reference.setupId}`;
+          entry.exercise = { key: reference.variantId, variantId: reference.variantId, setupId: reference.setupId };
+          entry.detail = root.dataset.setupName ?? reference.setupId;
+        } else {
           const definition = (JSON.parse(document.querySelector('[data-tuner-data]')!.textContent!) as { definition: CompositionDefinition }).definition;
-          request.exercises.push({ key: definition.id, exerciseId: definition.id, selections: readSelections(definition, new URLSearchParams(location.search)) });
+          const selected = readSelections(definition, new URLSearchParams(location.search));
+          const configuration = resolveConfiguration(definition, selected);
+          if (!configuration.permitted) throw new Error('invalid');
+          entry.id = configuration.key;
+          entry.exercise = { key: definition.id, exerciseId: definition.id, selections: configuration.selections };
+          entry.detail = configuration.activeTuners.flatMap(tuner => {
+            const value = configuration.selections[tuner.id];
+            if (value === null) return [];
+            if (tuner.type !== 'choice') return [`${tuner.type === 'seconds' ? text(tuner.name) + ': ' : ''}${value} ${tuner.type === 'kilograms' ? 'kg' : 's'}`];
+            if (value === tuner.emptyOption || !['equipment', 'resistance', 'range'].includes(tuner.category)) return [];
+            const option = tuner.options.find(option => option.id === value);
+            return option ? [text(option.name)] : [];
+          }).join(' · ');
         }
-        sessionStorage.setItem(WORKBOOK_TRANSFER_KEY, JSON.stringify(request));
-        location.assign(root.dataset.href!);
-      } catch {
-        error.textContent = WORKBOOK_ENTRY_UI.storageFailed[root.dataset.language === 'de' ? 'de' : 'en'];
-        error.hidden = false;
+        const list = readExportList(sessionStorage, root.dataset.release!);
+        const updated = list.entries.some(previous => previous.id === entry.id);
+        const next = addExportEntry(list, root.dataset.release!, entry);
+        sessionStorage.setItem(EXPORT_LIST_KEY, JSON.stringify(next));
+        document.dispatchEvent(new Event(EXPORT_LIST_EVENT));
+        status.textContent = text(EXPORT_LIST_UI[updated ? 'updated' : 'added']);
+      } catch (error) {
+        const key = error instanceof Error && ['invalid', 'limit', 'release'].includes(error.message) ? error.message as 'invalid' | 'limit' | 'release' : 'storage';
+        status.textContent = text(EXPORT_LIST_UI[key]);
       }
+      status.hidden = false;
     });
   }
 }

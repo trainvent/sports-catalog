@@ -1,19 +1,20 @@
 ---
 import { DATA_RELEASE } from '../../../lib/config.ts';
-import { localized, path, type Locale } from '../lib/i18n.ts';
-import { WORKBOOK_PAGE, WORKBOOK_ENTRY_UI } from '../lib/workbook-ui.ts';
+import { localized, type Locale } from '../lib/i18n.ts';
+import { EXPORT_LIST_UI } from '../lib/export-list.ts';
 
 interface Props {
   locale: Locale;
   exerciseId?: string;
   variantId?: string;
   setupId?: string;
+  setupName?: string;
   compositeId?: string;
 }
-const { locale, ...reference } = Astro.props;
+const { locale, setupName, ...reference } = Astro.props;
 ---
-<div class="library-export" data-library-export data-reference={JSON.stringify(reference)} data-release={DATA_RELEASE} data-language={locale} data-href={path(locale, WORKBOOK_PAGE)} lang={locale}>
-  <button type="button" class="button secondary" data-library-select>{localized(locale, WORKBOOK_ENTRY_UI.action)!.text}</button>
+<div class="library-export" data-library-export data-reference={JSON.stringify(reference)} data-setup-name={setupName} data-release={DATA_RELEASE} data-language={locale} lang={locale}>
+  <button type="button" class="button secondary" data-library-select>{localized(locale, EXPORT_LIST_UI.add)!.text}</button>
   <p class="hint" data-library-error role="status" hidden></p>
 </div>
 <script>

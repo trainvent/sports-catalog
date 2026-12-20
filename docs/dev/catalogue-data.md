@@ -142,3 +142,16 @@ from the canonical configuration key and ignored when matching source presets.
 It does not change planning coefficients or recorded workout loads. A Library
 request with conflicting amounts for the same configuration is rejected rather
 than silently keeping the first. Inactive weight values are excluded from the URL and configuration.
+
+
+The website's export list is scoped to the current browser session and stored in
+`sessionStorage`. Adding an exercise keeps the user on its page. A configuration's
+canonical key identifies its list entry, so different variants coexist while
+re-adding the same movement updates its weight and display details. Invalid
+configurations cannot be added. Variant/setup pairs and composite workouts also
+have distinct identities. Each entry can be removed from the list page.
+
+The navigation shows the number of selected entries. Exporting the list creates
+one existing-format workbook request with unique per-entry keys and hands it to
+the established export page for review and download. The list survives that
+handoff and page reloads. Entries from different catalogue releases are not mixed.

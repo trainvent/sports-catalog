@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import { localePaths, path, type Locale } from '../../lib/i18n.ts';
+import { EXPORT_LIST_UI } from '../../lib/export-list.ts';
+export const getStaticPaths = localePaths;
+const locale = Astro.params.lang as Locale;
+const ui = (key: keyof typeof EXPORT_LIST_UI) => EXPORT_LIST_UI[key][locale];
+---
+<Base locale={locale} title={ui('title')} section="export">
+  <article class="stack" data-export-list-page data-export-href={path(locale, 'export')}>
+    <h1>{ui('title')}</h1>
+    <p data-list-empty>{ui('empty')}</p>
+    <ul class="export-list" data-list-entries></ul>
+    <p class="notice" data-list-status role="status" hidden></p>
+    <div class="actions">
+      <button type="button" class="button" data-list-export disabled>{ui('export')}</button>
+      <a href={path(locale)}>{ui('browse')}</a>
+    </div>
+    <p><a href={path(locale, 'export')}>{ui('other')}</a></p>
+  </article>
+</Base>
+<style>
+  .export-list { list-style: none; padding: 0; }
+  .export-list :global(li) { display: flex; align-items: center; justify-content: space-between; gap: var(--space); border-bottom: 1px solid var(--line); padding-block: var(--space); }
+  .export-list :global(p) { margin-bottom: 0; }
+  .actions { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space); }
+</style>

@@ -3,7 +3,7 @@ import '../styles/global.css';
 import { BODY_SEX_PREFERENCE_KEY, LOCALES, NAME_PREFERENCE_KEY, PUBLIC_REPOSITORY_URL, SPORTS_SITE_URL } from '../../../lib/config.ts';
 import { DEFAULT_BODY_SEX } from '../lib/body-map.ts';
 import { absolute, otherLocalePath, path, t, type Locale } from '../lib/i18n.ts';
-import { WORKBOOK_PAGE, WORKBOOK_UI } from '../lib/workbook-ui.ts';
+import { EXPORT_LIST_UI } from '../lib/export-list.ts';
 
 interface Props {
   locale: Locale;
@@ -20,7 +20,7 @@ const nav = [
   { key: 'catalogue', href: path(locale), label: t(locale, 'nav.catalogue') },
   { key: 'workouts', href: path(locale, 'composites'), label: t(locale, 'browse.workouts') },
   { key: 'equipment', href: path(locale, 'equipment'), label: t(locale, 'nav.equipment') },
-  { key: 'export', href: path(locale, WORKBOOK_PAGE), label: WORKBOOK_UI.nav },
+  { key: 'export', href: path(locale, 'export-list'), label: EXPORT_LIST_UI.title[locale] },
   { key: 'api', href: path(locale, 'api'), label: t(locale, 'nav.api') },
   { key: 'contribute', href: path(locale, 'contribute'), label: t(locale, 'nav.contribute') },
 ] as const;
@@ -63,7 +63,7 @@ const switchable = locale !== 'en' && titleEn !== undefined && titleEn !== title
       <div class="inner">
         <a class="brand" href={path(locale)}>{siteName}</a>
         <nav aria-label={siteName}>
-          {nav.map((item) => <a href={item.href} lang={item.key === 'export' ? 'en' : undefined} aria-current={section === item.key ? 'page' : undefined}>{item.label}</a>)}
+          {nav.map((item) => <a href={item.href} data-export-list-link={item.key === 'export' ? '' : undefined} aria-current={section === item.key ? 'page' : undefined}>{item.label}</a>)}
         </nav>
         <div class="lang" role="group" aria-label={t(locale, 'nav.language')}>
           {LOCALES.map((l) => (
@@ -72,6 +72,10 @@ const switchable = locale !== 'en' && titleEn !== undefined && titleEn !== title
         </div>
       </div>
     </header>
+    <script>
+      import { initExportList } from '../scripts/export-list.ts';
+      initExportList();
+    </script>
     <main id="content"><slot /></main>
     <footer class="site-footer">
       <div class="inner">
