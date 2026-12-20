@@ -10,7 +10,7 @@ import { tunerData } from '../site/src/lib/tuner-data.ts';
 
 const catalog = await loadCatalog();
 const definition = (id: string) => catalog.compositions.find((entry) => entry.id === id)!;
-const configured = (id: string, values: Record<string, string>) => resolveConfiguration(definition(id), { ...defaultSelections(definition(id)), ...values });
+const configured = (id: string, values: Record<string, string | number>) => resolveConfiguration(definition(id), { ...defaultSelections(definition(id)), ...values });
 
 it('covers every active Calisthenics and Streetlifting exercise and every active preset pair', () => {
   const exercises = catalog.exercises.filter((exercise) => exercise.status === 'active' && exercise.tags?.some((tag) => tag === 'calisthenics' || tag === 'streetlifting'));
@@ -27,7 +27,7 @@ it('covers every active Calisthenics and Streetlifting exercise and every active
 
 it('keeps new combinations selectable without borrowing neighbouring instructions or metadata', () => {
   expect(configured('dip', { torso: 'leaning', range: 'elbows-right-angle', resistance: 'dip-belt' })).toMatchObject({ permitted: true, evidence: [] });
-  expect(configured('pistol-squat', { support: 'none', resistance: 'counterweight', range: 'full-depth' })).toMatchObject({ permitted: true, evidence: [] });
+  expect(configured('pistol-squat', { support: 'none', resistance: 'counterweight', range: 'full-depth', 'tempo-eccentric': 3 })).toMatchObject({ permitted: true, evidence: [] });
   expect(configured('pike-push-up', { 'hand-support': 'blocks', 'foot-support': 'box', range: 'below-hands' })).toMatchObject({ permitted: true, evidence: [] });
 });
 

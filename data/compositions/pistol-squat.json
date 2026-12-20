@@ -260,19 +260,8 @@
         "en": "Depth"
       },
       "type": "choice",
-      "default": "controlled-depth",
+      "default": "full-depth",
       "options": [
-        {
-          "id": "controlled-depth",
-          "name": {
-            "en": "As far as controlled"
-          },
-          "facets": {
-            "range": [
-              "composition:pistol-squat/range/controlled-depth"
-            ]
-          }
-        },
         {
           "id": "full-depth",
           "name": {
@@ -308,25 +297,6 @@
           "facets": {
             "range": [
               "pistol-to-box"
-            ]
-          }
-        },
-        {
-          "id": "target",
-          "name": {
-            "en": "To a set target"
-          },
-          "requires": [
-            {
-              "tunerId": "depth-target",
-              "values": [
-                "none"
-              ]
-            }
-          ],
-          "facets": {
-            "range": [
-              "pistol-to-target"
             ]
           }
         }
@@ -377,7 +347,7 @@
         "support": "none",
         "resistance": "none",
         "depth-target": "none",
-        "range": "controlled-depth"
+        "range": "full-depth"
       }
     },
     {
@@ -388,7 +358,7 @@
         "support": "hand",
         "resistance": "none",
         "depth-target": "none",
-        "range": "controlled-depth"
+        "range": "full-depth"
       }
     },
     {
@@ -399,7 +369,7 @@
         "support": "none",
         "resistance": "counterweight",
         "depth-target": "none",
-        "range": "controlled-depth"
+        "range": "full-depth"
       }
     },
     {
@@ -410,7 +380,7 @@
         "support": "smith",
         "resistance": "smith-bar",
         "depth-target": "none",
-        "range": "controlled-depth"
+        "range": "full-depth"
       }
     },
     {

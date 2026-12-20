@@ -84,3 +84,15 @@ Released snapshots and existing recorded workbook IDs are unchanged. During
 completion, an exact pair already present in Library may retain a deprecated
 variant and its original reviewed coefficients. New selections and requests
 still reject deprecated variants; no recorded definitions are silently merged.
+
+A further user decision on 20 December 2026 makes full depth the standard pistol
+range. Current depth choices are only `full-depth` and `box`; box depth requires
+an explicit box selection. The ambiguous `controlled-depth` and `target` options
+are removed, and current non-box presets select full depth. The canonical
+variant also declares full depth and its instructions agree. Box height (such
+as 20 cm) is execution/setup context; a future height selector must identify the
+actual target rather than reintroducing an unspecified target option.
+
+Old composition queries containing the removed values are invalid and require
+a fresh depth selection; they are not silently reinterpreted as full depth.
+Immutable released snapshots and recorded workbook values remain unchanged.

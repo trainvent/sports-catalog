@@ -24,7 +24,12 @@ it('retires redundant pistol names without removing their identities or planning
  }
  const composition=catalog.compositions!.find(c=>c.id==='pistol-squat')!;
  expect(composition.presets.some(p=>retired.includes(p.variantId))).toBe(false);
- for(const range of ['full-depth','target'])expect(resolveConfiguration(composition,{...defaultSelections(composition),range}).permitted).toBe(true);
+ expect(resolveConfiguration(composition,defaultSelections(composition))).toMatchObject({permitted:true,selections:{range:'full-depth'}});
+ for(const range of ['controlled-depth','target'])expect(resolveConfiguration(composition,{...defaultSelections(composition),range})).toMatchObject({permitted:false,problems:expect.arrayContaining([{tunerId:'range',kind:'invalid'}])});
+ expect(resolveConfiguration(composition,{...defaultSelections(composition),range:'box','depth-target':'none'}).permitted).toBe(false);
+ expect(resolveConfiguration(composition,{...defaultSelections(composition),range:'box','depth-target':'box'})).toMatchObject({permitted:true});
+ expect(composition.tuners.find(t=>t.id==='range')).toMatchObject({default:'full-depth',options:[expect.objectContaining({id:'full-depth'}),expect.objectContaining({id:'box'})]});
+ expect(catalog.variants.find(v=>v.id==='pistol-squat')?.range).toBe('pistol-full-depth');
 });
 
 it('uses the same clear setup titles on the site and in new German workbook exports', async () => {

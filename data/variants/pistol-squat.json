@@ -9,7 +9,7 @@
     "de": "Pistol Squat"
   },
   "execution": "unknown",
-  "range": "unknown",
+  "range": "pistol-full-depth",
   "grip": "inapplicable",
   "unit": "reps",
   "countBasis": "per-side",
@@ -27,7 +27,7 @@
     "en": [
       "Stand on one leg with the other leg held straight in front of you.",
       "Sit back and down on the standing leg, keeping the heel on the floor.",
-      "Lower as far as you can control, then stand back up without putting the free foot down.",
+      "Lower to full squat depth, then stand back up without putting the free foot down.",
       "Hold a support or a counterweight in front of you if you need help with balance."
     ]
   },
@@ -56,7 +56,7 @@
       "relation": "local-definition",
       "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
       "path": "templates/exercise-references.json",
-      "note": "Grouped per user decision 2026-12-03."
+      "note": "Grouped per user decision 2026-12-03. User decision 2026-12-20: full depth is the standard; reduced depth uses an explicit box target."
     },
     {
       "source": "sports",
