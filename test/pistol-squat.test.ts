@@ -26,8 +26,9 @@ it('retires redundant pistol names without removing their identities or planning
  expect(composition.presets.some(p=>retired.includes(p.variantId))).toBe(false);
  expect(resolveConfiguration(composition,defaultSelections(composition))).toMatchObject({permitted:true,selections:{range:'full-depth'}});
  for(const range of ['controlled-depth','target'])expect(resolveConfiguration(composition,{...defaultSelections(composition),range})).toMatchObject({permitted:false,problems:expect.arrayContaining([{tunerId:'range',kind:'invalid'}])});
- expect(resolveConfiguration(composition,{...defaultSelections(composition),range:'box','depth-target':'none'}).permitted).toBe(false);
- expect(resolveConfiguration(composition,{...defaultSelections(composition),range:'box','depth-target':'box'})).toMatchObject({permitted:true});
+ expect(composition.tuners.some(t=>t.id==='depth-target')).toBe(false);
+ expect(resolveConfiguration(composition,{...defaultSelections(composition),range:'box',support:'smith'}).permitted).toBe(false);
+ expect(resolveConfiguration(composition,{...defaultSelections(composition),range:'box'})).toMatchObject({permitted:true});
  expect(composition.tuners.find(t=>t.id==='range')).toMatchObject({default:'full-depth',options:[expect.objectContaining({id:'full-depth'}),expect.objectContaining({id:'box'})]});
  expect(catalog.variants.find(v=>v.id==='pistol-squat')?.range).toBe('pistol-full-depth');
 });

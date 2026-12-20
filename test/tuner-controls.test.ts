@@ -32,3 +32,24 @@ it('offers alternate grips on a bar', () => {
   const tuner = choice('hand-direction');
   expect(availableTunerOptions(tuner, { ...selected, equipment: 'bar' }).map((option) => option.id)).toEqual(['forward', 'underhand']);
 });
+
+it('lets an optional range target toggle back to full depth without changing ordinary choices', async () => {
+  const { selectedTunerOption } = await import('../site/src/lib/tuner-controls.ts');
+  const { defaultSelections, resolveConfiguration } = await import('../lib/model/composition.ts');
+  const definition = data.catalog.compositions.find(entry => entry.id === 'pistol-squat')!;
+  const range = definition.tuners.find(tuner => tuner.id === 'range')!;
+  if (range.type !== 'choice') throw new Error('Expected choice');
+  let selected = defaultSelections(definition);
+  selected.range = selectedTunerOption(range, selected.range!, 'box');
+  expect(selected.range).toBe('box');
+  expect(resolveConfiguration(definition, selected).permitted).toBe(true);
+  const model=tunerData(data,definition,'en').discovery;
+  const {configurationMatchesDiscovery}=await import('../lib/model/discovery.ts');
+  const filter=emptyDiscovery();filter.facets.equipment=['box'];
+  expect(configurationMatchesDiscovery(model,filter,selected)).toBe(true);
+  selected.range = selectedTunerOption(range, selected.range, 'box');
+  expect(selected.range).toBe('full-depth');
+  expect(configurationMatchesDiscovery(model,filter,selected)).toBe(false);
+  expect(resolveConfiguration(definition, selected).permitted).toBe(true);
+  expect(selectedTunerOption({...range,toggleDefault:false},'box','box')).toBe('box');
+});

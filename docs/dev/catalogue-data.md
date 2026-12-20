@@ -86,8 +86,10 @@ variant and its original reviewed coefficients. New selections and requests
 still reject deprecated variants; no recorded definitions are silently merged.
 
 A further user decision on 20 December 2026 makes full depth the standard pistol
-range. Current depth choices are only `full-depth` and `box`; box depth requires
-an explicit box selection. The ambiguous `controlled-depth` and `target` options
+range. Current depth choices are only `full-depth` and `box`. The Box option
+under Range identifies both the depth target and its equipment; the separate
+`depth-target` tuner and its No box/Box pair are removed. Selecting Box again
+restores Full depth, via the optional `toggleDefault` choice-tuner UI setting. The ambiguous `controlled-depth` and `target` options
 are removed, and current non-box presets select full depth. The canonical
 variant also declares full depth and its instructions agree. Box height (such
 as 20 cm) is execution/setup context; a future height selector must identify the

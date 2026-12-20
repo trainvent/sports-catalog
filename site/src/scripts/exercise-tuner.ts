@@ -7,7 +7,7 @@ import { TUNER_UI } from '../lib/tuner-ui.ts';
 import { nameMode } from './names.ts';
 import { presetLabel } from '../lib/tuner-presets.ts';
 import { matchesSearch, prepareSearch, searchTokens } from '../../../lib/search.ts';
-import { availableTunerOptions } from '../lib/tuner-controls.ts';
+import { availableTunerOptions, selectedTunerOption } from '../lib/tuner-controls.ts';
 
 export function initExerciseTuners() {
   for (const root of document.querySelectorAll<HTMLElement>('[data-exercise-tuner]')) init(root);
@@ -189,7 +189,9 @@ function init(root: HTMLElement) {
     }
     else if (button.dataset.option !== undefined) {
       const id = button.closest<HTMLFieldSetElement>('[data-tuner]')!.dataset.tuner!;
-      selected = { ...selected, [id]: button.dataset.option };
+      const tuner = definition.tuners.find(tuner => tuner.id === id)!;
+      if (tuner.type !== 'choice') return;
+      selected = { ...selected, [id]: selectedTunerOption(tuner, selected[id]!, button.dataset.option) };
     } else return;
     render();
   });

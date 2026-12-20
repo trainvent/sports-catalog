@@ -137,41 +137,6 @@
       ]
     },
     {
-      "id": "depth-target",
-      "category": "equipment",
-      "name": {
-        "en": "Depth target"
-      },
-      "type": "choice",
-      "default": "none",
-      "options": [
-        {
-          "id": "none",
-          "name": {
-            "en": "No box"
-          },
-          "equipmentIds": []
-        },
-        {
-          "id": "box",
-          "name": {
-            "en": "Box"
-          },
-          "equipmentIds": [
-            "box"
-          ],
-          "requires": [
-            {
-              "tunerId": "support",
-              "values": [
-                "none"
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
       "id": "resistance",
       "category": "resistance",
       "name": {
@@ -267,9 +232,21 @@
           "name": {
             "en": "Full depth"
           },
+          "facets": {
+            "range": [
+              "pistol-full-depth"
+            ]
+          },
+          "equipmentIds": []
+        },
+        {
+          "id": "box",
+          "name": {
+            "en": "Box"
+          },
           "requires": [
             {
-              "tunerId": "depth-target",
+              "tunerId": "support",
               "values": [
                 "none"
               ]
@@ -277,30 +254,15 @@
           ],
           "facets": {
             "range": [
-              "pistol-full-depth"
-            ]
-          }
-        },
-        {
-          "id": "box",
-          "name": {
-            "en": "To the box"
-          },
-          "requires": [
-            {
-              "tunerId": "depth-target",
-              "values": [
-                "box"
-              ]
-            }
-          ],
-          "facets": {
-            "range": [
               "pistol-to-box"
             ]
-          }
+          },
+          "equipmentIds": [
+            "box"
+          ]
         }
-      ]
+      ],
+      "toggleDefault": true
     },
     {
       "id": "laterality",
@@ -346,7 +308,6 @@
         "laterality": "unilateral",
         "support": "none",
         "resistance": "none",
-        "depth-target": "none",
         "range": "full-depth"
       }
     },
@@ -357,7 +318,6 @@
         "laterality": "unilateral",
         "support": "hand",
         "resistance": "none",
-        "depth-target": "none",
         "range": "full-depth"
       }
     },
@@ -368,7 +328,6 @@
         "laterality": "unilateral",
         "support": "none",
         "resistance": "counterweight",
-        "depth-target": "none",
         "range": "full-depth"
       }
     },
@@ -379,7 +338,6 @@
         "laterality": "unilateral",
         "support": "smith",
         "resistance": "smith-bar",
-        "depth-target": "none",
         "range": "full-depth"
       }
     },
@@ -390,7 +348,6 @@
         "laterality": "unilateral",
         "support": "none",
         "resistance": "none",
-        "depth-target": "box",
         "range": "box"
       }
     },
@@ -401,7 +358,6 @@
         "laterality": "unilateral",
         "support": "none",
         "resistance": "counterweight",
-        "depth-target": "box",
         "range": "box"
       }
     }

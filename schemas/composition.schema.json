@@ -199,6 +199,10 @@
           "items": {
             "$ref": "#/$defs/option"
           }
+        },
+        "toggleDefault": {
+          "type": "boolean",
+          "description": "Selecting the current option again restores this tuner’s default."
         }
       }
     },
