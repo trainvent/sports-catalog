@@ -15,10 +15,6 @@ export function canDeselectTunerOption(tuner: ChoiceTuner, selections: Selection
 
 export const visibleTunerOptions = (tuner: ChoiceTuner) => tuner.options.filter(option => option.id !== tuner.emptyOption);
 
-export function tunerOptionDisabled(tuner: ChoiceTuner, selections: Selections, option: string, active: boolean, available: ReturnType<typeof availableTunerOptions>): boolean {
-  return !canDeselectTunerOption(tuner, selections, option) && (!active || !available.some(candidate => candidate.id === option));
-}
-
 export function resetInactiveWeights(definition: CompositionDefinition, selections: Selections): Selections {
   const active = new Set(resolveConfiguration(definition, selections).activeTuners.map(tuner => tuner.id));
   return Object.fromEntries(definition.tuners.map(tuner => [tuner.id,

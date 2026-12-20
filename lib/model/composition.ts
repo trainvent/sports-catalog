@@ -164,11 +164,21 @@ export function optionAvailable(option: CompositionOption, selections: Selection
   return matches(option.requires, selections);
 }
 
+function pendingAccessorySelections(definition: CompositionDefinition, input: Selections, activeTuners: Tuner[]): Selections {
+  const active = new Set(activeTuners.map(tuner => tuner.id));
+  return Object.fromEntries(definition.tuners.filter(tuner => tuner.type === 'choice'
+    && (tuner.emptyOption !== undefined || tuner.toggleDefault)
+    && !active.has(tuner.id) && input[tuner.id] != null
+    && input[tuner.id] !== tuner.emptyOption && input[tuner.id] !== tuner.default
+  ).map(tuner => [tuner.id, input[tuner.id]!]));
+}
+
 export function configurationQuery(definition: CompositionDefinition, selections: Selections): string {
   const query = new URLSearchParams();
   const resolved = resolveActiveSelections(definition, selections);
-  for (const id of Object.keys(resolved.selections).sort()) {
-    const value = resolved.selections[id];
+  const shared = { ...resolved.selections, ...pendingAccessorySelections(definition, selections, resolved.activeTuners) };
+  for (const id of Object.keys(shared).sort()) {
+    const value = shared[id];
     if (value !== null && value !== undefined) query.set(id, String(value));
   }
   return query.toString();
@@ -210,7 +220,8 @@ function resolveActiveSelections(definition: CompositionDefinition, input: Selec
 /** Configuration permission and exact evidence are separate; unknown facts are never borrowed. */
 export function resolveConfiguration(definition: CompositionDefinition, input: Selections): Configuration {
   const { selections, activeTuners } = resolveActiveSelections(definition, input);
-  const problems: ConfigurationProblem[] = [];
+  const problems: ConfigurationProblem[] = Object.keys(pendingAccessorySelections(definition, input, activeTuners))
+    .map(tunerId => ({ tunerId, kind: 'incompatible' }));
   for (const tuner of activeTuners) {
     const value = selections[tuner.id];
     if (tuner.type !== 'choice') {

@@ -116,17 +116,17 @@ absence value, even when no button is selected. Warnings clear after correction;
 the result panel stays hidden until the configuration is valid. Selections are
 preserved for the user to correct rather than automatically rewritten.
 
-A selected option that can be cleared remains clickable even if compatibility
-rules or discovery filters now exclude it. Clicking it only restores the empty
-value or the existing toggle default; the incompatible option cannot be newly
-selected. Other selections remain intact, allowing a conflict to be corrected
-in one step.
+Choice options remain selectable regardless of compatibility, conditional
+activation or discovery filters. The user can choose equipment and resistance
+in either order; incompatible combinations show inline warnings instead of
+blocking the next choice. Optional selections can always be cleared.
+A selected conditional accessory whose prerequisite is absent is invalid and
+remains in the share URL so the unfinished selection survives a reload.
 
 Counterweight configurations can select the existing weight-plate equipment
-record. The apparatus selector and a separate Weight row remain visible. They are
-disabled while Counterweight is inactive, except that a retained apparatus
-selection can still be cleared. Inactive weight displays 0 kg and discards the
-previous amount; reactivating Counterweight starts with an unknown amount.
+record. The apparatus selector and a separate Weight row remain visible.
+Inactive weight displays 0 kg and discards the previous amount; reactivating
+Counterweight starts with an unknown amount.
 When it is active, a concrete
 apparatus is required; the empty selection is invalid and has an inline
 warning. The user can clear the apparatus selection to reconsider it. Weight uses the optional `kilograms` tuner type in the
@@ -138,4 +138,4 @@ It is included in share URLs and exported Configuration selections, but omitted
 from the canonical configuration key and ignored when matching source presets.
 It does not change planning coefficients or recorded workout loads. A Library
 request with conflicting amounts for the same configuration is rejected rather
-than silently keeping the first. Inactive weight/apparatus values are excluded from the URL and configuration.
+than silently keeping the first. Inactive weight values are excluded from the URL and configuration.

@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { defaultSelections } from '../lib/model/composition.ts';
+import { defaultSelections, type Selections } from '../lib/model/composition.ts';
 import { emptyDiscovery, projectDiscoveryChoices } from '../lib/model/discovery.ts';
 import { siteData } from '../site/src/lib/catalog.ts';
 import { tunerData } from '../site/src/lib/tuner-data.ts';
@@ -109,7 +109,7 @@ it('allows only deselection of an incompatible selected option while preserving 
   expect(canDeselectTunerOption(resistance,current,'counterweight')).toBe(true);
 });
 
-it('shares a numeric counterweight amount and removes inactive weight and apparatus from the URL', async () => {
+it('shares numeric counterweight and pending apparatus choices but removes inactive weight from the URL', async () => {
  const {configurationQuery,readSelections}=await import('../lib/model/composition.ts');
  const {configurationMatchesDiscovery}=await import('../lib/model/discovery.ts');
  const pistol=data.catalog.compositions.find(entry=>entry.id==='pistol-squat')!;
@@ -121,20 +121,34 @@ it('shares a numeric counterweight amount and removes inactive weight and appara
  expect(configurationMatchesDiscovery(model,filter,values)).toBe(true);
  expect(configurationMatchesDiscovery(model,filter,{...values,'counterweight-equipment':'none'})).toBe(false);
  const cleared=new URLSearchParams(configurationQuery(pistol,{...values,resistance:'none'}));
- expect(cleared.has('counterweight-kg')).toBe(false);expect(cleared.has('counterweight-equipment')).toBe(false);
+ expect(cleared.has('counterweight-kg')).toBe(false);expect(cleared.get('counterweight-equipment')).toBe('weight-plate');
 });
 
-it('lets an inactive apparatus be cleared but prevents selecting it until resistance is active', async () => {
-  const {tunerOptionDisabled,selectedTunerOption}=await import('../site/src/lib/tuner-controls.ts');
+it('preserves equipment-first selection as a visible conflict until resistance is chosen', async () => {
+  const {selectedTunerOption}=await import('../site/src/lib/tuner-controls.ts');
+  const {resolveConfiguration,configurationQuery,readSelections}=await import('../lib/model/composition.ts');
   const pistol=data.catalog.compositions.find(entry=>entry.id==='pistol-squat')!;
   const apparatus=pistol.tuners.find(tuner=>tuner.id==='counterweight-equipment')!;
   if(apparatus.type!=='choice')throw new Error('Expected choice');
-  const current={...defaultSelections(pistol),resistance:'none','counterweight-equipment':'weight-plate'};
-  expect(tunerOptionDisabled(apparatus,current,'weight-plate',false,[])).toBe(false);
-  const cleared={...current,'counterweight-equipment':selectedTunerOption(apparatus,current['counterweight-equipment'],'weight-plate')};
-  expect(cleared['counterweight-equipment']).toBeNull();
-  expect(tunerOptionDisabled(apparatus,cleared,'weight-plate',false,apparatus.options)).toBe(true);
-  expect(tunerOptionDisabled(apparatus,cleared,'weight-plate',true,apparatus.options)).toBe(false);
+  const baseline=defaultSelections(pistol);
+  const current: Selections={...baseline,'counterweight-equipment':selectedTunerOption(apparatus,baseline[apparatus.id]!,'weight-plate')};
+  expect(current.resistance).toBe('none');
+  expect(resolveConfiguration(pistol,current)).toMatchObject({permitted:false,problems:[{tunerId:apparatus.id,kind:'incompatible'}]});
+  expect(readSelections(pistol,new URLSearchParams(configurationQuery(pistol,current)))[apparatus.id]).toBe('weight-plate');
+  expect(resolveConfiguration(pistol,{...current,resistance:'counterweight'}).permitted).toBe(true);
+  const cleared={...current,[apparatus.id]:selectedTunerOption(apparatus,current[apparatus.id]!, 'weight-plate')};
+  expect(resolveConfiguration(pistol,cleared).permitted).toBe(true);
+});
+
+it('accepts either selection order for Smith equipment and resistance without changing another field', async () => {
+  const {resolveConfiguration}=await import('../lib/model/composition.ts');
+  const pistol=data.catalog.compositions.find(entry=>entry.id==='pistol-squat')!;
+  const baseline=defaultSelections(pistol);
+  for(const first of [{support:'smith'},{resistance:'smith-bar'}] as Selections[]) {
+    const intermediate={...baseline,...first};
+    expect(resolveConfiguration(pistol,intermediate).permitted).toBe(false);
+    expect(resolveConfiguration(pistol,{...intermediate,support:'smith',resistance:'smith-bar'}).permitted).toBe(true);
+  }
 });
 
 it('discards the previous counterweight amount when resistance is removed without restoring it on reactivation', async () => {

@@ -1,5 +1,5 @@
 import { configurationQuery, optionAvailable, presetSelections, readSelections, resolveConfiguration, type Selections } from '../../../lib/model/composition.ts';
-import { configurationMatchesDiscovery, emptyDiscovery, exerciseFiltersEnabled, presetMatchesDiscovery, projectDiscoveryChoices, projectDiscoveryScope, readDiscovery, scopedDiscovery, writeDiscovery, writeExerciseFilters } from '../../../lib/model/discovery.ts';
+import { configurationMatchesDiscovery, emptyDiscovery, exerciseFiltersEnabled, presetMatchesDiscovery, projectDiscoveryScope, readDiscovery, scopedDiscovery, writeDiscovery, writeExerciseFilters } from '../../../lib/model/discovery.ts';
 import { bindFilterSidebar, updateDiscoveryLinks } from './filter-sidebar.ts';
 import type { LocalizedText } from '../../../lib/model/types.ts';
 import type { TunerPayload } from '../lib/tuner-data.ts';
@@ -7,7 +7,7 @@ import { TUNER_UI } from '../lib/tuner-ui.ts';
 import { nameMode } from './names.ts';
 import { presetLabel } from '../lib/tuner-presets.ts';
 import { matchesSearch, prepareSearch, searchTokens } from '../../../lib/search.ts';
-import { availableTunerOptions, selectedTunerOption, tunerOptionDisabled, resetInactiveWeights } from '../lib/tuner-controls.ts';
+import { selectedTunerOption, resetInactiveWeights } from '../lib/tuner-controls.ts';
 
 export function initExerciseTuners() {
   for (const root of document.querySelectorAll<HTMLElement>('[data-exercise-tuner]')) init(root);
@@ -28,7 +28,6 @@ function init(root: HTMLElement) {
   const presetSearch = root.querySelector<HTMLInputElement>('[data-preset-search]')!;
   presetSearch.addEventListener('input', () => renderPresets());
   let projectionKey = '';
-  let projection = new Map<string, Set<string>>();
   control.set(discovery);
   const fieldsets = new Map([...root.querySelectorAll<HTMLFieldSetElement>('[data-tuner]')].map((fieldset) => [fieldset.dataset.tuner!, fieldset]));
   const preview = document.querySelector<HTMLElement>('[data-tuner-preview]')!;
@@ -42,7 +41,6 @@ function init(root: HTMLElement) {
     const effective = applyFilters ? scopedDiscovery(discovery, control.scope!) : emptyDiscovery();
     const nextKey = JSON.stringify(effective);
     if (projectionKey !== nextKey) {
-      projection = projectDiscoveryChoices(payload.discovery, effective);
       control.setAvailable(projectDiscoveryScope(payload.discovery, effective));
       projectionKey = nextKey;
     }
@@ -67,11 +65,9 @@ function init(root: HTMLElement) {
         if (document.activeElement !== input) input.value = tuner.type === 'kilograms' && !active.has(tuner.id) ? '0' : selected[tuner.id] === null ? '' : String(selected[tuner.id]);
         input.setAttribute('aria-invalid', String(configuration.problems.some((problem) => problem.tunerId === tuner.id)));
       } else {
-        const options = availableTunerOptions(tuner, configuration.selections, projection);
         for (const button of fieldset.querySelectorAll<HTMLButtonElement>('[data-option]')) {
           const option = tuner.options.find((option) => option.id === button.dataset.option)!;
           const available = optionAvailable(option, configuration.selections);
-          button.disabled = tunerOptionDisabled(tuner, selected, option.id, active.has(tuner.id), options);
           button.setAttribute('aria-pressed', String(selected[tuner.id] === option.id));
           button.title = !available && option.explanation ? local(option.explanation).text : '';
         }
