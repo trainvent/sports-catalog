@@ -98,7 +98,11 @@ export function prepareWorkbook(catalog: WorkbookCatalog, input: unknown, existi
       if (!source) issue(location, 'unverified_configuration', 'This permitted configuration has no exact source preset. Its metadata remains unknown.', 'warning');
     }
     const prior = definitions.get(prepared.key);
-    if (prior) return prior;
+    if (prior) {
+      const masses = catalog.compositions?.find(definition => definition.id === prepared.exerciseId)?.tuners.filter(tuner => tuner.type === 'kilograms') ?? [];
+      if (masses.some(tuner => (prior.selections?.[tuner.id] ?? null) !== (prepared.selections?.[tuner.id] ?? null))) issue(location, 'conflicting_weight', 'Select one weight for each exercise configuration in a Library export.');
+      return prior;
+    }
     definitions.set(prepared.key, prepared); exercises.push(prepared);
     if (prepared.source?.gaps.length) issue(location, 'missing_metadata', `Unavailable metadata: ${prepared.source.gaps.map((gap) => gap.field).join(', ')}.`, 'warning');
     if (prepared.source && Object.values(prepared.source.review).some((status) => status !== 'reviewed')) issue(location, 'unreviewed_metadata', 'Some source facts have not been reviewed.', 'warning');

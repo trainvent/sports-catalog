@@ -1,6 +1,6 @@
 import type { LocalizedText, ReviewStatus, SourceRef } from './types.ts';
 
-export const COMPOSITION_CATEGORIES = ['equipment', 'execution', 'range', 'grip', 'resistance', 'laterality', 'tempo'] as const;
+export const COMPOSITION_CATEGORIES = ['equipment', 'execution', 'range', 'grip', 'resistance', 'load', 'laterality', 'tempo'] as const;
 export type CompositionCategory = (typeof COMPOSITION_CATEGORIES)[number];
 export type Selection = string | number | null;
 export type Selections = Record<string, Selection>;
@@ -39,7 +39,12 @@ export interface DurationTuner extends TunerBase {
   default: null;
 }
 
-export type Tuner = ChoiceTuner | DurationTuner;
+export interface MassTuner extends TunerBase {
+  type: 'kilograms';
+  default: null;
+}
+
+export type Tuner = ChoiceTuner | DurationTuner | MassTuner;
 
 export interface CompositionFilter {
   id: string;
@@ -175,7 +180,7 @@ export function readSelections(definition: CompositionDefinition, query: URLSear
   return Object.fromEntries(definition.tuners.map((tuner) => {
     const raw = query.get(tuner.id);
     if (raw === null || raw.trim() === '') return [tuner.id, null];
-    return [tuner.id, tuner.type === 'seconds' ? Number(raw) : raw];
+    return [tuner.id, tuner.type !== 'choice' ? Number(raw) : raw];
   }));
 }
 
@@ -208,7 +213,7 @@ export function resolveConfiguration(definition: CompositionDefinition, input: S
   const problems: ConfigurationProblem[] = [];
   for (const tuner of activeTuners) {
     const value = selections[tuner.id];
-    if (tuner.type === 'seconds') {
+    if (tuner.type !== 'choice') {
       if (value !== null && (typeof value !== 'number' || !Number.isFinite(value) || value <= 0)) problems.push({ tunerId: tuner.id, kind: 'invalid' });
       continue;
     }
@@ -227,9 +232,10 @@ export function resolveConfiguration(definition: CompositionDefinition, input: S
   const permitted = problems.length === 0;
   const hasTempo = activeTuners.some((tuner) => tuner.type === 'seconds' && selections[tuner.id] !== null);
   const evidence = !permitted || hasTempo ? [] : definition.presets.filter((preset) => activeTuners.every((tuner) =>
-    tuner.type === 'seconds' || preset.selections[tuner.id] === selections[tuner.id],
+    tuner.type !== 'choice' || preset.selections[tuner.id] === selections[tuner.id],
   ));
   const query = new URLSearchParams();
-  for (const id of Object.keys(selections).sort()) if (selections[id] !== null) query.set(id, String(selections[id]));
+  const masses = new Set(activeTuners.filter(tuner => tuner.type === 'kilograms').map(tuner => tuner.id));
+  for (const id of Object.keys(selections).sort()) if (selections[id] !== null && !masses.has(id)) query.set(id, String(selections[id]));
   return { selections, activeTuners, problems, complete, permitted, evidence, key: `${definition.id}?${query}` };
 }

@@ -13,6 +13,8 @@ export const TUNER_UI = {
   invalid: { en: 'Check {name}.' },
   incompatible: { en: 'Choose a compatible option for {name}.' },
   seconds: { en: 's' },
+  kilograms: { en: 'kg' },
+  weight: { en: 'Weight', de: 'Gewicht' },
   source: { en: 'View source variant' },
   equipment: { en: 'Equipment' },
   laterality: { en: 'Laterality' },
@@ -27,6 +29,7 @@ export const TUNER_UI = {
 } satisfies Record<string, LocalizedText>;
 
 export const TUNER_ICONS: Record<CompositionCategory, string> = {
+  load: '<path d="M5 8h14l2 13H3L5 8Z"/><circle cx="12" cy="5" r="3"/>',
   equipment: '<path d="M7 12h10M4 8v8M7 6v12M17 6v12M20 8v8"/>',
   execution: '<circle cx="13" cy="4" r="2"/><path d="m7 9 4-2 4 4 4 1M11 7l-1 7-5 5M10 14l5 2 2 5M3 9h2M2 13h3"/>',
   range: '<path d="M6 3H3v18h3M18 3h3v18h-3M12 5v14m-3-3 3 3 3-3M9 8l3-3 3 3"/>',

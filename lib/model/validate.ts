@@ -80,6 +80,7 @@ function checkCompositions(catalog: Catalog): ValidationIssue[] {
     for (const tuner of tuners.values()) {
       condition(`${where}/${tuner.id}`, tuner.when);
       if (tuner.type === 'seconds' && tuner.category !== 'tempo') issues.push({ where, message: 'duration tuner must belong to Tempo' });
+      if (tuner.type === 'kilograms' && tuner.category !== 'load') issues.push({ where, message: 'mass tuner must belong to Load' });
       if (tuner.type === 'choice') {
         const options = index(tuner.options, `${where}/${tuner.id}`, issues);
         if (tuner.default !== null && !options.has(tuner.default)) issues.push({ where, message: `unknown default for "${tuner.id}"` });

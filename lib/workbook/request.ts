@@ -50,7 +50,7 @@ export function validateWorkbookRequest(input: unknown): WorkbookRequestValidati
       text(raw.exerciseId, `${at}.exerciseId`, true);
       if (!record(raw.selections)) error(`${at}.selections`, 'Supply the exact configuration selections.');
       else for (const [key, value] of Object.entries(raw.selections)) {
-        if (!KEY_PATTERN.test(key) || !(value === null || typeof value === 'string' || (typeof value === 'number' && Number.isFinite(value)))) error(`${at}.selections.${key}`, 'Use a text choice, numeric duration or null.');
+        if (!KEY_PATTERN.test(key) || !(value === null || typeof value === 'string' || (typeof value === 'number' && Number.isFinite(value)))) error(`${at}.selections.${key}`, 'Use a text choice, numeric value or null.');
         if (typeof value === 'string' && (value.length > WORKBOOK_LIMITS.text || INVALID_XML.test(value))) error(`${at}.selections.${key}`, 'Selection text exceeds the supported limit.');
       }
     }

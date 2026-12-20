@@ -121,3 +121,17 @@ rules or discovery filters now exclude it. Clicking it only restores the empty
 value or the existing toggle default; the incompatible option cannot be newly
 selected. Other selections remain intact, allowing a conflict to be corrected
 in one step.
+
+Counterweight configurations can select the existing weight-plate equipment
+record. The apparatus selector and a separate Weight row appear only while
+Counterweight is active. Weight uses the optional `kilograms` tuner type in the
+Load category: blank is unknown; entered amounts must be finite and positive.
+There is no assumed 5 kg default on the public page.
+
+Mass is load context, not a new exercise identity or a movement classification.
+It is included in share URLs and exported Configuration selections, but omitted
+from the canonical configuration key and ignored when matching source presets.
+It does not change planning coefficients or recorded workout loads. A Library
+request with conflicting amounts for the same configuration is rejected rather
+than silently keeping the first. Inactive weight/apparatus fields are hidden
+and excluded from the URL and configuration.

@@ -132,3 +132,13 @@ German support uses existing approved catalogue translations, with English
 fallback and missing-translation warnings. Technical values/IDs and unknown
 states remain traceable in their original form. The CLI recognizes either
 worksheet layout independently of the requested data language.
+
+### Counterweight amounts
+
+Composition selections may include a `kilograms` tuner such as
+`counterweight-kg`. The browser request and the Library's existing
+Configuration selections JSON retain the entered amount. It is optional load
+context, not part of the exercise ID, and is not copied into recorded Daily
+results or used to change catalogue coefficients. Conflicting amounts for the
+same configuration in one Library request fail with `conflicting_weight`.
+The existing first eight Library columns and request version remain unchanged.

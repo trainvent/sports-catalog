@@ -59,3 +59,20 @@ it('refreshes existing retired pairs with their original IDs and coefficients in
  }
  expect(prepareWorkbook(catalog,request(pairs)).ok).toBe(false);
 });
+
+it('keeps counterweight kg as optional load context, preserves it in URLs and exports, and exposes weight plates as equipment', () => {
+ const composition=catalog.compositions!.find(c=>c.id==='pistol-squat')!;
+ const values={...defaultSelections(composition),resistance:'counterweight','counterweight-equipment':'weight-plate','counterweight-kg':5};
+ const config=resolveConfiguration(composition,values);
+ expect(config.permitted).toBe(true);
+ expect(config.key).toBe(resolveConfiguration(composition,{...values,'counterweight-kg':10}).key);
+ for(const value of [-1,0,Infinity,NaN])expect(resolveConfiguration(composition,{...values,'counterweight-kg':value}).permitted).toBe(false);
+ expect(resolveConfiguration(composition,{...values,'counterweight-kg':null}).permitted).toBe(true);
+ const prepared=prepareWorkbook(catalog,{version:1,catalogRelease:catalog.release,language:'en',exercises:[{key:'pistol',exerciseId:'pistol-squat',selections:values}]});
+ expect(prepared.ok).toBe(true);
+ const book=new XlsxPackage(generateWorkbook(prepared));
+ const headers=book.sheets[0]!.values[1]!;
+ expect(JSON.parse(String(book.sheets[0]!.values[2]![headers.indexOf('Configuration selections')]))['counterweight-kg']).toBe(5);
+ const duplicate=prepareWorkbook(catalog,{version:1,catalogRelease:catalog.release,language:'en',exercises:[{key:'a',exerciseId:'pistol-squat',selections:values},{key:'b',exerciseId:'pistol-squat',selections:{...values,'counterweight-kg':10}}]});
+ expect(duplicate.ok).toBe(false);expect(duplicate.issues.some(i=>i.code==='conflicting_weight')).toBe(true);
+});

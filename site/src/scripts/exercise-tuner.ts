@@ -49,6 +49,7 @@ function init(root: HTMLElement) {
     for (const tuner of definition.tuners) {
       const fieldset = fieldsets.get(tuner.id)!;
       fieldset.disabled = !active.has(tuner.id);
+      fieldset.hidden = Boolean(tuner.when?.length) && !active.has(tuner.id);
       const problem = configuration.problems.find(problem => problem.tunerId === tuner.id);
       const error = fieldset.querySelector<HTMLElement>('[data-tuner-error]')!;
       error.hidden = !problem;
@@ -61,7 +62,7 @@ function init(root: HTMLElement) {
         description.textContent = localized.text.replace('{name}', local(tuner.name).text);
         description.lang = localized.lang;
       } else fieldset.removeAttribute('aria-describedby');
-      if (tuner.type === 'seconds') {
+      if (tuner.type !== 'choice') {
         const input = fieldset.querySelector('input')!;
         if (document.activeElement !== input) input.value = selected[tuner.id] === null ? '' : String(selected[tuner.id]);
         input.setAttribute('aria-invalid', String(configuration.problems.some((problem) => problem.tunerId === tuner.id)));
@@ -76,6 +77,7 @@ function init(root: HTMLElement) {
         }
       }
     }
+    for (const row of root.querySelectorAll<HTMLElement>('[data-tuner-category]')) row.hidden = ![...row.querySelectorAll<HTMLFieldSetElement>('[data-tuner]')].some(fieldset => !fieldset.hidden && !fieldset.disabled);
     renderPresets();
     const filterNotice = root.querySelector<HTMLElement>('[data-filter-notice]')!;
     filterNotice.hidden = !configuration.permitted || configurationMatchesDiscovery(payload.discovery, effective, selected);

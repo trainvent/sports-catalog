@@ -300,6 +300,61 @@
       },
       "type": "seconds",
       "default": null
+    },
+    {
+      "id": "counterweight-equipment",
+      "category": "equipment",
+      "name": {
+        "en": "Counterweight equipment"
+      },
+      "type": "choice",
+      "default": "none",
+      "emptyOption": "none",
+      "when": [
+        {
+          "tunerId": "resistance",
+          "values": [
+            "counterweight"
+          ]
+        }
+      ],
+      "options": [
+        {
+          "id": "none",
+          "name": {
+            "en": "None"
+          },
+          "equipmentIds": []
+        },
+        {
+          "id": "weight-plate",
+          "name": {
+            "en": "Weight plate",
+            "de": "Hantelscheibe"
+          },
+          "equipmentIds": [
+            "weight-plate"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "counterweight-kg",
+      "category": "load",
+      "name": {
+        "en": "Weight",
+        "de": "Gewicht"
+      },
+      "type": "kilograms",
+      "default": null,
+      "when": [
+        {
+          "tunerId": "resistance",
+          "values": [
+            "counterweight"
+          ]
+        }
+      ]
     }
   ],
   "presets": [
@@ -330,7 +385,8 @@
         "laterality": "unilateral",
         "support": "none",
         "resistance": "counterweight",
-        "range": "full-depth"
+        "range": "full-depth",
+        "counterweight-equipment": "none"
       }
     },
     {
@@ -360,7 +416,8 @@
         "laterality": "unilateral",
         "support": "none",
         "resistance": "counterweight",
-        "range": "box"
+        "range": "box",
+        "counterweight-equipment": "none"
       }
     }
   ]

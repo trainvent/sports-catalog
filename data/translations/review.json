@@ -1886,6 +1886,28 @@
           "de": ""
         }
       ]
+    },
+    {
+      "id": "counterweight-controls-2026-12-20",
+      "kind": "entries",
+      "status": "approved",
+      "requestedOn": "2026-12-20",
+      "approvedOn": "2026-12-20",
+      "approval": "User requested Hantelscheibe as equipment in the Codex chat on 2026-12-20 and selected the option Eigene Zeile Gewicht unter Resistance device. Reuses the existing approved equipment wording.",
+      "entries": [
+        {
+          "target": "composition:pistol-squat/counterweight-equipment/weight-plate",
+          "field": "name",
+          "en": "Weight plate",
+          "de": "Hantelscheibe"
+        },
+        {
+          "target": "composition:pistol-squat/counterweight-kg",
+          "field": "name",
+          "en": "Weight",
+          "de": "Gewicht"
+        }
+      ]
     }
   ]
 }

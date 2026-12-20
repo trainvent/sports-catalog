@@ -108,3 +108,18 @@ it('allows only deselection of an incompatible selected option while preserving 
   expect(availableTunerOptions(resistance,current,projection)).toEqual([]);
   expect(canDeselectTunerOption(resistance,current,'counterweight')).toBe(true);
 });
+
+it('shares a numeric counterweight amount and removes inactive weight and apparatus from the URL', async () => {
+ const {configurationQuery,readSelections}=await import('../lib/model/composition.ts');
+ const {configurationMatchesDiscovery}=await import('../lib/model/discovery.ts');
+ const pistol=data.catalog.compositions.find(entry=>entry.id==='pistol-squat')!;
+ const values={...defaultSelections(pistol),resistance:'counterweight','counterweight-equipment':'weight-plate','counterweight-kg':5};
+ const query=new URLSearchParams(configurationQuery(pistol,values));
+ expect(readSelections(pistol,query)['counterweight-kg']).toBe(5);
+ const filter=emptyDiscovery();filter.facets.equipment=['weight-plate'];
+ const model=tunerData(data,pistol,'en').discovery;
+ expect(configurationMatchesDiscovery(model,filter,values)).toBe(true);
+ expect(configurationMatchesDiscovery(model,filter,{...values,'counterweight-equipment':'none'})).toBe(false);
+ const cleared=new URLSearchParams(configurationQuery(pistol,{...values,resistance:'none'}));
+ expect(cleared.has('counterweight-kg')).toBe(false);expect(cleared.has('counterweight-equipment')).toBe(false);
+});

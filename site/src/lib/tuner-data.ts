@@ -71,7 +71,7 @@ export function tunerData(data: SiteData, definition: CompositionDefinition, loc
     definition, locale, exerciseName: exercise.name, facts, discovery, presets: presetChoices(definition, facts),
     categories: {
       equipment: translated('filter.equipment'), execution: translated('filter.execution'), range: translated('filter.range'),
-      grip: translated('filter.grip'), resistance: translated('filter.resistance'), laterality: TUNER_UI.laterality, tempo: TUNER_UI.tempo,
+      grip: translated('filter.grip'), resistance: translated('filter.resistance'), load: TUNER_UI.weight, laterality: TUNER_UI.laterality, tempo: TUNER_UI.tempo,
     },
     muscles: Object.fromEntries(data.catalog.vocabulary.muscles.map((muscle) => [muscle.id, muscle.name])),
     labels: { unknownMuscles: t(locale, 'muscles.unknown'), primary: t(locale, 'muscles.primary'), secondary: t(locale, 'muscles.secondary'), unreviewed: t(locale, 'review.draftNote') },

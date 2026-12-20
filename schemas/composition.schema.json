@@ -34,6 +34,9 @@
           },
           {
             "$ref": "#/$defs/seconds"
+          },
+          {
+            "$ref": "#/$defs/kilograms"
           }
         ]
       }
@@ -334,6 +337,41 @@
               }
             }
           }
+        }
+      }
+    },
+    "kilograms": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "category",
+        "name",
+        "type",
+        "default"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "category": {
+          "const": "load"
+        },
+        "name": {
+          "$ref": "common.schema.json#/$defs/localizedText"
+        },
+        "when": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/condition"
+          }
+        },
+        "type": {
+          "const": "kilograms"
+        },
+        "default": {
+          "type": "null"
         }
       }
     }
