@@ -27,7 +27,7 @@ it('covers every active Calisthenics and Streetlifting exercise and every active
 
 it('keeps new combinations selectable without borrowing neighbouring instructions or metadata', () => {
   expect(configured('dip', { torso: 'leaning', range: 'elbows-right-angle', resistance: 'dip-belt' })).toMatchObject({ permitted: true, evidence: [] });
-  expect(configured('pistol-squat', { support: 'none', resistance: 'counterweight', range: 'full-depth', 'tempo-eccentric': 3 })).toMatchObject({ permitted: true, evidence: [] });
+  expect(configured('pistol-squat', { support: 'none', resistance: 'counterweight', range: 'full-depth', 'counterweight-equipment': 'weight-plate', 'tempo-eccentric': 3 })).toMatchObject({ permitted: true, evidence: [] });
   expect(configured('pike-push-up', { 'hand-support': 'blocks', 'foot-support': 'box', range: 'below-hands' })).toMatchObject({ permitted: true, evidence: [] });
 });
 

@@ -308,8 +308,7 @@
         "en": "Counterweight equipment"
       },
       "type": "choice",
-      "default": "none",
-      "emptyOption": "none",
+      "default": null,
       "when": [
         {
           "tunerId": "resistance",
@@ -320,13 +319,6 @@
       ],
       "options": [
         {
-          "id": "none",
-          "name": {
-            "en": "None"
-          },
-          "equipmentIds": []
-        },
-        {
           "id": "weight-plate",
           "name": {
             "en": "Weight plate",
@@ -336,7 +328,8 @@
             "weight-plate"
           ]
         }
-      ]
+      ],
+      "toggleDefault": true
     },
     {
       "id": "counterweight-kg",
@@ -385,8 +378,7 @@
         "laterality": "unilateral",
         "support": "none",
         "resistance": "counterweight",
-        "range": "full-depth",
-        "counterweight-equipment": "none"
+        "range": "full-depth"
       }
     },
     {
@@ -416,8 +408,7 @@
         "laterality": "unilateral",
         "support": "none",
         "resistance": "counterweight",
-        "range": "box",
-        "counterweight-equipment": "none"
+        "range": "box"
       }
     }
   ]

@@ -65,7 +65,7 @@ it('shows optional support and resistance without None buttons and restores know
     expect(visibleTunerOptions(tuner).some(o=>o.id==='none')).toBe(false);
     expect(visibleTunerOptions(tuner).some(o=>o.id===current[id!])).toBe(false);
     current[id!]=selectedTunerOption(tuner,current[id!]!,value!);
-    expect(resolveConfiguration(pistol,current).permitted).toBe(true);
+    expect(resolveConfiguration(pistol,current).problems.every(p=>p.tunerId==='counterweight-equipment')).toBe(true);
     current[id!]=selectedTunerOption(tuner,current[id!]!,value!);
     expect(current).toEqual(baseline);
     const restored=readSelections(pistol,new URLSearchParams(configurationQuery(pistol,current)));

@@ -49,7 +49,6 @@ function init(root: HTMLElement) {
     for (const tuner of definition.tuners) {
       const fieldset = fieldsets.get(tuner.id)!;
       fieldset.disabled = !active.has(tuner.id);
-      fieldset.hidden = Boolean(tuner.when?.length) && !active.has(tuner.id);
       const problem = configuration.problems.find(problem => problem.tunerId === tuner.id);
       const error = fieldset.querySelector<HTMLElement>('[data-tuner-error]')!;
       error.hidden = !problem;
@@ -77,7 +76,6 @@ function init(root: HTMLElement) {
         }
       }
     }
-    for (const row of root.querySelectorAll<HTMLElement>('[data-tuner-category]')) row.hidden = ![...row.querySelectorAll<HTMLFieldSetElement>('[data-tuner]')].some(fieldset => !fieldset.hidden && !fieldset.disabled);
     renderPresets();
     const filterNotice = root.querySelector<HTMLElement>('[data-filter-notice]')!;
     filterNotice.hidden = !configuration.permitted || configurationMatchesDiscovery(payload.discovery, effective, selected);

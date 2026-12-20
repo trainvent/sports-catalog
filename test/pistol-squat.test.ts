@@ -76,3 +76,14 @@ it('keeps counterweight kg as optional load context, preserves it in URLs and ex
  const duplicate=prepareWorkbook(catalog,{version:1,catalogRelease:catalog.release,language:'en',exercises:[{key:'a',exerciseId:'pistol-squat',selections:values},{key:'b',exerciseId:'pistol-squat',selections:{...values,'counterweight-kg':10}}]});
  expect(duplicate.ok).toBe(false);expect(duplicate.issues.some(i=>i.code==='conflicting_weight')).toBe(true);
 });
+
+it('requires a concrete counterweight apparatus only while counterweight is active', () => {
+ const composition=catalog.compositions!.find(c=>c.id==='pistol-squat')!;
+ const base=defaultSelections(composition);
+ expect(resolveConfiguration(composition,base).permitted).toBe(true);
+ const active={...base,resistance:'counterweight','counterweight-kg':5};
+ expect(resolveConfiguration(composition,active)).toMatchObject({permitted:false,problems:expect.arrayContaining([{tunerId:'counterweight-equipment',kind:'missing'}])});
+ expect(resolveConfiguration(composition,{...active,'counterweight-equipment':'none'}).permitted).toBe(false);
+ expect(resolveConfiguration(composition,{...active,'counterweight-equipment':'weight-plate'}).permitted).toBe(true);
+ expect(resolveConfiguration(composition,{...active,resistance:'none'}).permitted).toBe(true);
+});

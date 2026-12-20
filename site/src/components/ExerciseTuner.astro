@@ -26,7 +26,7 @@ const serialized = JSON.stringify(payload).replaceAll('<', '\u003c');
       const tuners = definition.tuners.filter((tuner) => tuner.category === category);
       if (!tuners.length) return null;
       const label = text(payload.categories[category]);
-      return <section class="tuner-row" data-tuner-category={category} hidden={!tuners.some(tuner => activeTuners.has(tuner.id))}>
+      return <section class="tuner-row" data-tuner-category={category}>
         <h2 class="tuner-label">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" set:html={TUNER_ICONS[category]} />
           <span lang={label.lang}>{label.text}</span>
@@ -35,7 +35,7 @@ const serialized = JSON.stringify(payload).replaceAll('<', '\u003c');
           {tuners.map((tuner) => {
             const name = text(tuner.name);
             const unit = tuner.type === 'kilograms' ? TUNER_UI.kilograms.en : TUNER_UI.seconds.en;
-            return <fieldset class:list={['tuner-field', { 'tuner-single': tuners.length === 1 || tuner.type !== 'choice' }]} data-tuner={tuner.id} disabled={!activeTuners.has(tuner.id)} hidden={Boolean(tuner.when?.length) && !activeTuners.has(tuner.id)}>
+            return <fieldset class:list={['tuner-field', { 'tuner-single': tuners.length === 1 || tuner.type !== 'choice' }]} data-tuner={tuner.id} disabled={!activeTuners.has(tuner.id)}>
               <legend lang={name.lang}>{name.text}</legend>
               {tuner.type !== 'choice'
                 ? <label class="tuner-duration">{tuner.type === 'seconds' && <span lang={name.lang}>{name.text}</span>}<input type="number" name={tuner.id} min={TEMPO_INPUT.min} step={TEMPO_INPUT.step} placeholder={TEMPO_INPUT.placeholder} aria-label={`${name.text} (${unit})`} /><span>{unit}</span></label>
