@@ -9,4 +9,8 @@ export function selectedTunerOption(tuner: ChoiceTuner, current: Selections[stri
   return tuner.toggleDefault && current === option ? tuner.default : option;
 }
 
+export function canDeselectTunerOption(tuner: ChoiceTuner, selections: Selections, option: string): boolean {
+  return selections[tuner.id] === option && selectedTunerOption(tuner, selections[tuner.id]!, option) !== option;
+}
+
 export const visibleTunerOptions = (tuner: ChoiceTuner) => tuner.options.filter(option => option.id !== tuner.emptyOption);

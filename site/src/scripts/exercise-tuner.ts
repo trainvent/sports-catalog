@@ -7,7 +7,7 @@ import { TUNER_UI } from '../lib/tuner-ui.ts';
 import { nameMode } from './names.ts';
 import { presetLabel } from '../lib/tuner-presets.ts';
 import { matchesSearch, prepareSearch, searchTokens } from '../../../lib/search.ts';
-import { availableTunerOptions, selectedTunerOption } from '../lib/tuner-controls.ts';
+import { availableTunerOptions, selectedTunerOption, canDeselectTunerOption } from '../lib/tuner-controls.ts';
 
 export function initExerciseTuners() {
   for (const root of document.querySelectorAll<HTMLElement>('[data-exercise-tuner]')) init(root);
@@ -70,7 +70,7 @@ function init(root: HTMLElement) {
         for (const button of fieldset.querySelectorAll<HTMLButtonElement>('[data-option]')) {
           const option = tuner.options.find((option) => option.id === button.dataset.option)!;
           const available = optionAvailable(option, configuration.selections);
-          button.disabled = fieldset.disabled || !options.some((available) => available.id === option.id);
+          button.disabled = fieldset.disabled || (!canDeselectTunerOption(tuner, configuration.selections, option.id) && !options.some((available) => available.id === option.id));
           button.setAttribute('aria-pressed', String(selected[tuner.id] === option.id));
           button.title = !available && option.explanation ? local(option.explanation).text : '';
         }

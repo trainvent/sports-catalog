@@ -88,3 +88,23 @@ it('can deselect a default wall support without turning required movement choice
   expect(visibleTunerOptions(range).map(o=>o.id)).toEqual(['full-depth','box']);
   expect(selectedTunerOption(range,'full-depth','full-depth')).toBe('full-depth');
 });
+
+it('allows only deselection of an incompatible selected option while preserving the choice that caused the conflict', async () => {
+  const {canDeselectTunerOption,selectedTunerOption}=await import('../site/src/lib/tuner-controls.ts');
+  const {resolveConfiguration}=await import('../lib/model/composition.ts');
+  const pistol=data.catalog.compositions.find(entry=>entry.id==='pistol-squat')!;
+  const resistance=pistol.tuners.find(t=>t.id==='resistance')!;
+  if(resistance.type!=='choice')throw new Error('Expected choice');
+  const current={...defaultSelections(pistol),support:'hand',resistance:'counterweight'};
+  expect(resolveConfiguration(pistol,current).permitted).toBe(false);
+  expect(availableTunerOptions(resistance,current).map(o=>o.id)).not.toContain('counterweight');
+  expect(canDeselectTunerOption(resistance,current,'counterweight')).toBe(true);
+  expect(canDeselectTunerOption(resistance,current,'smith-bar')).toBe(false);
+  const corrected={...current,resistance:selectedTunerOption(resistance,current.resistance,'counterweight')};
+  expect(corrected.support).toBe('hand');expect(corrected.resistance).toBe('none');
+  expect(resolveConfiguration(pistol,corrected).permitted).toBe(true);
+  expect(canDeselectTunerOption(resistance,corrected,'counterweight')).toBe(false);
+  const projection=new Map([['resistance',new Set(['plate'])]]);
+  expect(availableTunerOptions(resistance,current,projection)).toEqual([]);
+  expect(canDeselectTunerOption(resistance,current,'counterweight')).toBe(true);
+});

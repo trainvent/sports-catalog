@@ -115,3 +115,9 @@ short text linked by `aria-describedby`. This also marks an invalid hidden
 absence value, even when no button is selected. Warnings clear after correction;
 the result panel stays hidden until the configuration is valid. Selections are
 preserved for the user to correct rather than automatically rewritten.
+
+A selected option that can be cleared remains clickable even if compatibility
+rules or discovery filters now exclude it. Clicking it only restores the empty
+value or the existing toggle default; the incompatible option cannot be newly
+selected. Other selections remain intact, allowing a conflict to be corrected
+in one step.
