@@ -124,7 +124,10 @@ in one step.
 
 Counterweight configurations can select the existing weight-plate equipment
 record. The apparatus selector and a separate Weight row remain visible. They are
-disabled while Counterweight is inactive. When it is active, a concrete
+disabled while Counterweight is inactive, except that a retained apparatus
+selection can still be cleared. Inactive weight displays 0 kg and discards the
+previous amount; reactivating Counterweight starts with an unknown amount.
+When it is active, a concrete
 apparatus is required; the empty selection is invalid and has an inline
 warning. The user can clear the apparatus selection to reconsider it. Weight uses the optional `kilograms` tuner type in the
 Load category: blank is unknown; entered amounts must be finite and positive.
@@ -135,5 +138,4 @@ It is included in share URLs and exported Configuration selections, but omitted
 from the canonical configuration key and ignored when matching source presets.
 It does not change planning coefficients or recorded workout loads. A Library
 request with conflicting amounts for the same configuration is rejected rather
-than silently keeping the first. Inactive weight/apparatus fields remain visible but disabled, and are excluded
-from the URL and configuration.
+than silently keeping the first. Inactive weight/apparatus values are excluded from the URL and configuration.

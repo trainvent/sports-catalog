@@ -123,3 +123,32 @@ it('shares a numeric counterweight amount and removes inactive weight and appara
  const cleared=new URLSearchParams(configurationQuery(pistol,{...values,resistance:'none'}));
  expect(cleared.has('counterweight-kg')).toBe(false);expect(cleared.has('counterweight-equipment')).toBe(false);
 });
+
+it('lets an inactive apparatus be cleared but prevents selecting it until resistance is active', async () => {
+  const {tunerOptionDisabled,selectedTunerOption}=await import('../site/src/lib/tuner-controls.ts');
+  const pistol=data.catalog.compositions.find(entry=>entry.id==='pistol-squat')!;
+  const apparatus=pistol.tuners.find(tuner=>tuner.id==='counterweight-equipment')!;
+  if(apparatus.type!=='choice')throw new Error('Expected choice');
+  const current={...defaultSelections(pistol),resistance:'none','counterweight-equipment':'weight-plate'};
+  expect(tunerOptionDisabled(apparatus,current,'weight-plate',false,[])).toBe(false);
+  const cleared={...current,'counterweight-equipment':selectedTunerOption(apparatus,current['counterweight-equipment'],'weight-plate')};
+  expect(cleared['counterweight-equipment']).toBeNull();
+  expect(tunerOptionDisabled(apparatus,cleared,'weight-plate',false,apparatus.options)).toBe(true);
+  expect(tunerOptionDisabled(apparatus,cleared,'weight-plate',true,apparatus.options)).toBe(false);
+});
+
+it('discards the previous counterweight amount when resistance is removed without restoring it on reactivation', async () => {
+  const {resetInactiveWeights}=await import('../site/src/lib/tuner-controls.ts');
+  const {configurationQuery,resolveConfiguration}=await import('../lib/model/composition.ts');
+  const pistol=data.catalog.compositions.find(entry=>entry.id==='pistol-squat')!;
+  const loaded={...defaultSelections(pistol),resistance:'counterweight','counterweight-equipment':'weight-plate','counterweight-kg':5,'tempo-concentric':2};
+  expect(resetInactiveWeights(pistol,loaded)['counterweight-kg']).toBe(5);
+  const unloaded=resetInactiveWeights(pistol,{...loaded,resistance:'none'});
+  expect(unloaded['counterweight-kg']).toBeNull();
+  expect(unloaded['counterweight-equipment']).toBe('weight-plate');
+  expect(unloaded['tempo-concentric']).toBe(loaded['tempo-concentric']);
+  expect(new URLSearchParams(configurationQuery(pistol,unloaded)).has('counterweight-kg')).toBe(false);
+  const reactivated=resetInactiveWeights(pistol,{...unloaded,resistance:'counterweight'});
+  expect(reactivated['counterweight-kg']).toBeNull();
+  expect(resolveConfiguration(pistol,reactivated).permitted).toBe(true);
+});

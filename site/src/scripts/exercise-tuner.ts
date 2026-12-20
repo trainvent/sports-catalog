@@ -7,7 +7,7 @@ import { TUNER_UI } from '../lib/tuner-ui.ts';
 import { nameMode } from './names.ts';
 import { presetLabel } from '../lib/tuner-presets.ts';
 import { matchesSearch, prepareSearch, searchTokens } from '../../../lib/search.ts';
-import { availableTunerOptions, selectedTunerOption, canDeselectTunerOption } from '../lib/tuner-controls.ts';
+import { availableTunerOptions, selectedTunerOption, tunerOptionDisabled, resetInactiveWeights } from '../lib/tuner-controls.ts';
 
 export function initExerciseTuners() {
   for (const root of document.querySelectorAll<HTMLElement>('[data-exercise-tuner]')) init(root);
@@ -37,6 +37,7 @@ function init(root: HTMLElement) {
   const text = (element: HTMLElement, value: LocalizedText) => { const result = local(value); element.textContent = result.text; element.lang = result.lang; };
 
   function render(writeUrl = true) {
+    selected = resetInactiveWeights(definition, selected);
     const configuration = resolveConfiguration(definition, selected);
     const effective = applyFilters ? scopedDiscovery(discovery, control.scope!) : emptyDiscovery();
     const nextKey = JSON.stringify(effective);
@@ -48,7 +49,7 @@ function init(root: HTMLElement) {
     const active = new Set(configuration.activeTuners.map((tuner) => tuner.id));
     for (const tuner of definition.tuners) {
       const fieldset = fieldsets.get(tuner.id)!;
-      fieldset.disabled = !active.has(tuner.id);
+      fieldset.disabled = tuner.type !== 'choice' && !active.has(tuner.id);
       const problem = configuration.problems.find(problem => problem.tunerId === tuner.id);
       const error = fieldset.querySelector<HTMLElement>('[data-tuner-error]')!;
       error.hidden = !problem;
@@ -63,14 +64,14 @@ function init(root: HTMLElement) {
       } else fieldset.removeAttribute('aria-describedby');
       if (tuner.type !== 'choice') {
         const input = fieldset.querySelector('input')!;
-        if (document.activeElement !== input) input.value = selected[tuner.id] === null ? '' : String(selected[tuner.id]);
+        if (document.activeElement !== input) input.value = tuner.type === 'kilograms' && !active.has(tuner.id) ? '0' : selected[tuner.id] === null ? '' : String(selected[tuner.id]);
         input.setAttribute('aria-invalid', String(configuration.problems.some((problem) => problem.tunerId === tuner.id)));
       } else {
         const options = availableTunerOptions(tuner, configuration.selections, projection);
         for (const button of fieldset.querySelectorAll<HTMLButtonElement>('[data-option]')) {
           const option = tuner.options.find((option) => option.id === button.dataset.option)!;
           const available = optionAvailable(option, configuration.selections);
-          button.disabled = fieldset.disabled || (!canDeselectTunerOption(tuner, configuration.selections, option.id) && !options.some((available) => available.id === option.id));
+          button.disabled = tunerOptionDisabled(tuner, selected, option.id, active.has(tuner.id), options);
           button.setAttribute('aria-pressed', String(selected[tuner.id] === option.id));
           button.title = !available && option.explanation ? local(option.explanation).text : '';
         }

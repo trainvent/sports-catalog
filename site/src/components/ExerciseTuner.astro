@@ -5,7 +5,7 @@ import { localized, type Locale } from '../lib/i18n.ts';
 import { tunerData } from '../lib/tuner-data.ts';
 import { presetLabel } from '../lib/tuner-presets.ts';
 import { TEMPO_INPUT, TUNER_ICONS, TUNER_UI } from '../lib/tuner-ui.ts';
-import { availableTunerOptions, visibleTunerOptions, canDeselectTunerOption } from '../lib/tuner-controls.ts';
+import { availableTunerOptions, visibleTunerOptions, tunerOptionDisabled } from '../lib/tuner-controls.ts';
 import LibraryExport from './LibraryExport.astro';
 
 interface Props { definition: CompositionDefinition; data: SiteData; locale: Locale }
@@ -35,14 +35,14 @@ const serialized = JSON.stringify(payload).replaceAll('<', '\u003c');
           {tuners.map((tuner) => {
             const name = text(tuner.name);
             const unit = tuner.type === 'kilograms' ? TUNER_UI.kilograms.en : TUNER_UI.seconds.en;
-            return <fieldset class:list={['tuner-field', { 'tuner-single': tuners.length === 1 || tuner.type !== 'choice' }]} data-tuner={tuner.id} disabled={!activeTuners.has(tuner.id)}>
+            return <fieldset class:list={['tuner-field', { 'tuner-single': tuners.length === 1 || tuner.type !== 'choice' }]} data-tuner={tuner.id} disabled={tuner.type !== 'choice' && !activeTuners.has(tuner.id)}>
               <legend lang={name.lang}>{name.text}</legend>
               {tuner.type !== 'choice'
-                ? <label class="tuner-duration">{tuner.type === 'seconds' && <span lang={name.lang}>{name.text}</span>}<input type="number" name={tuner.id} min={TEMPO_INPUT.min} step={TEMPO_INPUT.step} placeholder={TEMPO_INPUT.placeholder} aria-label={`${name.text} (${unit})`} /><span>{unit}</span></label>
+                ? <label class="tuner-duration">{tuner.type === 'seconds' && <span lang={name.lang}>{name.text}</span>}<input type="number" name={tuner.id} min={TEMPO_INPUT.min} step={TEMPO_INPUT.step} value={tuner.type === 'kilograms' && !activeTuners.has(tuner.id) ? 0 : undefined} placeholder={TEMPO_INPUT.placeholder} aria-label={`${name.text} (${unit})`} /><span>{unit}</span></label>
                 : <div class="tuner-options">
                     {visibleTunerOptions(tuner).map((option) => {
                       const optionName = text(option.name);
-                      const disabled = !activeTuners.has(tuner.id) || (!canDeselectTunerOption(tuner, initial.selections, option.id) && !availableTunerOptions(tuner, initial.selections).some((available) => available.id === option.id));
+                      const disabled = tunerOptionDisabled(tuner, defaults, option.id, activeTuners.has(tuner.id), availableTunerOptions(tuner, initial.selections));
                       return <button type="button" class="tuner-option" data-option={option.id} disabled={disabled} aria-pressed={String(defaults[tuner.id] === option.id)} lang={optionName.lang}>{optionName.text}</button>;
                     })}
                   </div>}
