@@ -1908,6 +1908,132 @@
           "de": "Gewicht"
         }
       ]
+    },
+    {
+      "id": "pistol-tuner-german-2026-12-20-1",
+      "kind": "entries",
+      "status": "approved",
+      "requestedOn": "2026-12-20",
+      "entries": [
+        {
+          "target": "composition:pistol-squat/support",
+          "field": "name",
+          "en": "Support",
+          "de": "Unterstützung"
+        },
+        {
+          "target": "composition:pistol-squat/support/hand",
+          "field": "name",
+          "en": "Hand support",
+          "de": "Mit Halt"
+        },
+        {
+          "target": "composition:pistol-squat/support/smith",
+          "field": "name",
+          "en": "Smith machine",
+          "de": "Smith-Maschine"
+        },
+        {
+          "target": "composition:pistol-squat/resistance",
+          "field": "name",
+          "en": "Load",
+          "de": "Widerstand"
+        },
+        {
+          "target": "composition:pistol-squat/resistance/smith-bar",
+          "field": "name",
+          "en": "Smith bar",
+          "de": "Smith-Stange"
+        },
+        {
+          "target": "composition:pistol-squat/execution",
+          "field": "name",
+          "en": "Technique",
+          "de": "Technik"
+        },
+        {
+          "target": "composition:pistol-squat/execution/controlled",
+          "field": "name",
+          "en": "Controlled",
+          "de": "Kontrolliert"
+        },
+        {
+          "target": "composition:pistol-squat/range",
+          "field": "name",
+          "en": "Depth",
+          "de": "Tiefe"
+        },
+        {
+          "target": "composition:pistol-squat/range/box",
+          "field": "name",
+          "en": "Box",
+          "de": "Box"
+        },
+        {
+          "target": "composition:pistol-squat/laterality",
+          "field": "name",
+          "en": "Leg use",
+          "de": "Beineinsatz"
+        }
+      ],
+      "approvedOn": "2026-12-20",
+      "approval": "User approved both groups in Codex chat on 2026-12-20 with Support changed to Unterstützung; all other suggestions accepted."
+    },
+    {
+      "id": "pistol-tuner-german-2026-12-20-2",
+      "kind": "entries",
+      "status": "approved",
+      "requestedOn": "2026-12-20",
+      "entries": [
+        {
+          "target": "composition:pistol-squat/laterality/unilateral",
+          "field": "name",
+          "en": "One leg",
+          "de": "Einbeinig"
+        },
+        {
+          "target": "composition:pistol-squat/tempo-concentric",
+          "field": "name",
+          "en": "Concentric",
+          "de": "Konzentrisch"
+        },
+        {
+          "target": "composition:pistol-squat/tempo-eccentric",
+          "field": "name",
+          "en": "Eccentric",
+          "de": "Exzentrisch"
+        },
+        {
+          "target": "composition:pistol-squat/counterweight-equipment",
+          "field": "name",
+          "en": "Counterweight equipment",
+          "de": "Ausrüstung für Gegengewicht"
+        }
+      ],
+      "approvedOn": "2026-12-20",
+      "approval": "User approved both groups in Codex chat on 2026-12-20 with Support changed to Unterstützung; all other suggestions accepted."
+    },
+    {
+      "id": "pistol-user-wording-2026-12-20",
+      "kind": "entries",
+      "status": "approved",
+      "requestedOn": "2026-12-20",
+      "approvedOn": "2026-12-20",
+      "approval": "User explicitly supplied Gegengewicht for Counterweight and volle Tiefe for Full depth in the Codex chat on 2026-12-20.",
+      "entries": [
+        {
+          "target": "composition:pistol-squat/resistance/counterweight",
+          "field": "name",
+          "en": "Counterweight",
+          "de": "Gegengewicht"
+        },
+        {
+          "target": "composition:pistol-squat/range/full-depth",
+          "field": "name",
+          "en": "Full depth",
+          "de": "Volle Tiefe"
+        }
+      ]
     }
   ]
 }

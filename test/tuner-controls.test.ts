@@ -151,18 +151,33 @@ it('accepts either selection order for Smith equipment and resistance without ch
   }
 });
 
-it('discards the previous counterweight amount when resistance is removed without restoring it on reactivation', async () => {
-  const {resetInactiveWeights}=await import('../site/src/lib/tuner-controls.ts');
+it('clears inactive weight and starts counterweight at 5 kg on activation', async () => {
+  const {applyTunerWeightDefaults}=await import('../site/src/lib/tuner-controls.ts');
   const {configurationQuery,resolveConfiguration}=await import('../lib/model/composition.ts');
   const pistol=data.catalog.compositions.find(entry=>entry.id==='pistol-squat')!;
   const loaded={...defaultSelections(pistol),resistance:'counterweight','counterweight-equipment':'weight-plate','counterweight-kg':5,'tempo-concentric':2};
-  expect(resetInactiveWeights(pistol,loaded)['counterweight-kg']).toBe(5);
-  const unloaded=resetInactiveWeights(pistol,{...loaded,resistance:'none'});
+  expect(applyTunerWeightDefaults(pistol,loaded)['counterweight-kg']).toBe(5);
+  const unloaded=applyTunerWeightDefaults(pistol,{...loaded,resistance:'none'});
   expect(unloaded['counterweight-kg']).toBeNull();
   expect(unloaded['counterweight-equipment']).toBe('weight-plate');
   expect(unloaded['tempo-concentric']).toBe(loaded['tempo-concentric']);
   expect(new URLSearchParams(configurationQuery(pistol,unloaded)).has('counterweight-kg')).toBe(false);
-  const reactivated=resetInactiveWeights(pistol,{...unloaded,resistance:'counterweight'});
-  expect(reactivated['counterweight-kg']).toBeNull();
+  const reactivated=applyTunerWeightDefaults(pistol,{...unloaded,resistance:'counterweight'});
+  expect(reactivated['counterweight-kg']).toBe(5);
   expect(resolveConfiguration(pistol,reactivated).permitted).toBe(true);
+});
+
+it('defaults weight once on activation without overwriting manual weight or an intentionally cleared value', async () => {
+  const {applyTunerWeightDefaults,tunerProblemText}=await import('../site/src/lib/tuner-controls.ts');
+  const {resolveConfiguration}=await import('../lib/model/composition.ts');
+  const pistol=data.catalog.compositions.find(entry=>entry.id==='pistol-squat')!;
+  const baseline=defaultSelections(pistol);
+  const active=applyTunerWeightDefaults(pistol,{...baseline,resistance:'counterweight','counterweight-equipment':'weight-plate'},baseline);
+  expect(active['counterweight-kg']).toBe(5);
+  expect(applyTunerWeightDefaults(pistol,{...active,'counterweight-kg':3},active)['counterweight-kg']).toBe(3);
+  expect(applyTunerWeightDefaults(pistol,{...active,'counterweight-kg':null},active)['counterweight-kg']).toBeNull();
+  const conflict={...active,support:'smith'};
+  const result=resolveConfiguration(pistol,conflict);
+  expect(result.problems).not.toContainEqual(expect.objectContaining({tunerId:'counterweight-kg'}));
+  expect(tunerProblemText(pistol,conflict,result.problems.find(problem=>problem.tunerId==='resistance')!).de).toBe('Gegengewicht ist nicht mit Smith-Maschine kombinierbar.');
 });

@@ -64,7 +64,7 @@ const name = localized(locale, exercise.name)!.text;
         </dl>
       )}
 
-      <ExerciseFilterToggle />
+      <ExerciseFilterToggle locale={locale} />
       {composition ? <ExerciseTuner definition={composition} data={data} locale={locale} /> : <>
       <script type="application/json" data-legacy-discovery set:html={JSON.stringify(exerciseDiscovery(data, exercise.id)).replaceAll('<', '\u003c')} />
       <h2>{t(locale, 'exercise.variants')}</h2>

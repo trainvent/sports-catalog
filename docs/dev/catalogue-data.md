@@ -111,7 +111,8 @@ keys, conditions, search facets and workbook exports retain their meanings.
 A missing source fact (`null`) remains unknown and is never inferred as absent.
 
 Configuration warnings appear at each affected tuner, with a warning icon and
-short text linked by `aria-describedby`. This also marks an invalid hidden
+short text linked by `aria-describedby`. When two selected choices conflict,
+the warning names both choices rather than only naming the field. This also marks an invalid hidden
 absence value, even when no button is selected. Warnings clear after correction;
 the result panel stays hidden until the configuration is valid. Selections are
 preserved for the user to correct rather than automatically rewritten.
@@ -126,12 +127,14 @@ remains in the share URL so the unfinished selection survives a reload.
 Counterweight configurations can select the existing weight-plate equipment
 record. The apparatus selector and a separate Weight row remain visible.
 Inactive weight displays 0 kg and discards the previous amount; reactivating
-Counterweight starts with an unknown amount.
+Counterweight starts at 5 kg in the website tuner, as requested by the user.
+Existing non-empty amounts are preserved, and manually clearing an active amount
+leaves it unknown. Source presets and catalogue coefficients are unchanged.
 When it is active, a concrete
 apparatus is required; the empty selection is invalid and has an inline
 warning. The user can clear the apparatus selection to reconsider it. Weight uses the optional `kilograms` tuner type in the
 Load category: blank is unknown; entered amounts must be finite and positive.
-There is no assumed 5 kg default on the public page.
+The 5 kg value is a UI starting value, not a recommended training load.
 
 Mass is load context, not a new exercise identity or a movement classification.
 It is included in share URLs and exported Configuration selections, but omitted

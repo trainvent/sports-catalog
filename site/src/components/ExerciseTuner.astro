@@ -16,11 +16,12 @@ const initial = resolveConfiguration(definition, defaults);
 const activeTuners = new Set(initial.activeTuners.map((tuner) => tuner.id));
 const currentPreset = payload.presets.find((choice) => choice.key === initial.key);
 const text = (value: Parameters<typeof localized>[1]) => localized(locale, value)!;
+const ui = (value: Parameters<typeof localized>[1]) => text(value).text;
 const serialized = JSON.stringify(payload).replaceAll('<', '\u003c');
 ---
 <section class="exercise-tuner" data-exercise-tuner>
   <script type="application/json" data-tuner-data set:html={serialized} />
-  <p class="muted tuner-filter-notice" data-filter-notice hidden lang="en">{TUNER_UI.outsideFilter.en}</p>
+  <p class="muted tuner-filter-notice" data-filter-notice hidden lang={locale}>{ui(TUNER_UI.outsideFilter)}</p>
   <div class="tuner-controls">
     {COMPOSITION_CATEGORIES.map((category) => {
       const tuners = definition.tuners.filter((tuner) => tuner.category === category);
@@ -56,15 +57,15 @@ const serialized = JSON.stringify(payload).replaceAll('<', '\u003c');
     })}
   </div>
   <section class="tuner-row tuner-presets">
-    <h2 class="tuner-label" lang="en">{TUNER_UI.presets.en}</h2>
+    <h2 class="tuner-label" lang={locale}>{ui(TUNER_UI.presets)}</h2>
     <details class="preset-picker" data-preset-picker>
-      <summary><span data-preset-current>{currentPreset ? presetLabel(currentPreset, locale) : TUNER_UI.customPreset.en}</span></summary>
+      <summary><span data-preset-current>{currentPreset ? presetLabel(currentPreset, locale) : ui(TUNER_UI.customPreset)}</span></summary>
       <div class="preset-menu">
-        <input type="search" data-preset-search placeholder={TUNER_UI.searchPresets.en} aria-label={TUNER_UI.searchPresets.en} lang="en" autocomplete="off" />
+        <input type="search" data-preset-search placeholder={ui(TUNER_UI.searchPresets)} aria-label={ui(TUNER_UI.searchPresets)} lang={locale} autocomplete="off" />
         <div class="preset-list">
           {payload.presets.map((choice) => <button type="button" class="tuner-option" data-preset={choice.index} aria-pressed="false">{presetLabel(choice, locale)}</button>)}
         </div>
-        <p class="hint" data-presets-empty lang="en" hidden>{TUNER_UI.noPresets.en}</p>
+        <p class="hint" data-presets-empty lang={locale} hidden>{ui(TUNER_UI.noPresets)}</p>
       </div>
     </details>
   </section>
@@ -72,10 +73,10 @@ const serialized = JSON.stringify(payload).replaceAll('<', '\u003c');
     <h2 data-tuner-result-title>{text(payload.exerciseName).text}</h2>
     <p class="muted" data-tuner-status></p>
     <ol data-tuner-instructions hidden></ol>
-    <a data-tuner-source hidden lang="en">{TUNER_UI.source.en}</a>
+    <a data-tuner-source hidden lang={locale}>{ui(TUNER_UI.source)}</a>
   </section>
   <LibraryExport locale={locale} exerciseId={definition.id} />
-  <noscript><p class="notice" lang="en">{TUNER_UI.enable.en}</p></noscript>
+  <noscript><p class="notice" lang={locale}>{ui(TUNER_UI.enable)}</p></noscript>
 </section>
 <script>
   import { initExerciseTuners } from '../scripts/exercise-tuner.ts';

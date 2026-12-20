@@ -65,3 +65,8 @@ export const COMPLETION_TIMEOUT_MS=60000;
 export const XLSX_FILE_ACCEPT='.xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 
 export const XLSX_UPLOAD_LIMIT=16*1024*1024;
+
+export const WORKBOOK_ENTRY_UI = {
+  action: { en: WORKBOOK_UI.action, de: 'Übungskatalog exportieren' },
+  storageFailed: { en: WORKBOOK_UI.storageFailed, de: 'Dein Browser konnte die Auswahl nicht öffnen. Importiere die Auswahl auf der Exportseite.' },
+};

@@ -107,7 +107,8 @@
       "id": "support",
       "category": "equipment",
       "name": {
-        "en": "Support"
+        "en": "Support",
+        "de": "Unterstützung"
       },
       "type": "choice",
       "default": "none",
@@ -122,13 +123,15 @@
         {
           "id": "hand",
           "name": {
-            "en": "Hand support"
+            "en": "Hand support",
+            "de": "Mit Halt"
           }
         },
         {
           "id": "smith",
           "name": {
-            "en": "Smith machine"
+            "en": "Smith machine",
+            "de": "Smith-Maschine"
           },
           "equipmentIds": [
             "smith-machine"
@@ -141,7 +144,8 @@
       "id": "resistance",
       "category": "resistance",
       "name": {
-        "en": "Load"
+        "en": "Load",
+        "de": "Widerstand"
       },
       "type": "choice",
       "default": "none",
@@ -164,7 +168,8 @@
         {
           "id": "counterweight",
           "name": {
-            "en": "Counterweight"
+            "en": "Counterweight",
+            "de": "Gegengewicht"
           },
           "equipmentIds": [
             "counterweight"
@@ -181,7 +186,8 @@
         {
           "id": "smith-bar",
           "name": {
-            "en": "Smith bar"
+            "en": "Smith bar",
+            "de": "Smith-Stange"
           },
           "equipmentIds": [
             "smith-machine"
@@ -202,7 +208,8 @@
       "id": "execution",
       "category": "execution",
       "name": {
-        "en": "Technique"
+        "en": "Technique",
+        "de": "Technik"
       },
       "type": "choice",
       "default": "controlled",
@@ -210,7 +217,8 @@
         {
           "id": "controlled",
           "name": {
-            "en": "Controlled"
+            "en": "Controlled",
+            "de": "Kontrolliert"
           },
           "facets": {
             "execution": [
@@ -224,7 +232,8 @@
       "id": "range",
       "category": "range",
       "name": {
-        "en": "Depth"
+        "en": "Depth",
+        "de": "Tiefe"
       },
       "type": "choice",
       "default": "full-depth",
@@ -232,7 +241,8 @@
         {
           "id": "full-depth",
           "name": {
-            "en": "Full depth"
+            "en": "Full depth",
+            "de": "Volle Tiefe"
           },
           "facets": {
             "range": [
@@ -244,7 +254,8 @@
         {
           "id": "box",
           "name": {
-            "en": "Box"
+            "en": "Box",
+            "de": "Box"
           },
           "requires": [
             {
@@ -270,7 +281,8 @@
       "id": "laterality",
       "category": "laterality",
       "name": {
-        "en": "Leg use"
+        "en": "Leg use",
+        "de": "Beineinsatz"
       },
       "type": "choice",
       "default": "unilateral",
@@ -278,7 +290,8 @@
         {
           "id": "unilateral",
           "name": {
-            "en": "One leg"
+            "en": "One leg",
+            "de": "Einbeinig"
           }
         }
       ]
@@ -287,7 +300,8 @@
       "id": "tempo-concentric",
       "category": "tempo",
       "name": {
-        "en": "Concentric"
+        "en": "Concentric",
+        "de": "Konzentrisch"
       },
       "type": "seconds",
       "default": null
@@ -296,7 +310,8 @@
       "id": "tempo-eccentric",
       "category": "tempo",
       "name": {
-        "en": "Eccentric"
+        "en": "Eccentric",
+        "de": "Exzentrisch"
       },
       "type": "seconds",
       "default": null
@@ -305,7 +320,8 @@
       "id": "counterweight-equipment",
       "category": "equipment",
       "name": {
-        "en": "Counterweight equipment"
+        "en": "Counterweight equipment",
+        "de": "Ausrüstung für Gegengewicht"
       },
       "type": "choice",
       "default": null,

@@ -1,7 +1,7 @@
 import { readSelections } from '../../../lib/model/composition.ts';
 import type { CompositionDefinition } from '../../../lib/model/composition.ts';
 import { WORKBOOK_REQUEST_VERSION, type WorkbookRequest } from '../../../lib/workbook/request.ts';
-import { WORKBOOK_TRANSFER_KEY, WORKBOOK_UI } from '../lib/workbook-ui.ts';
+import { WORKBOOK_TRANSFER_KEY, WORKBOOK_ENTRY_UI } from '../lib/workbook-ui.ts';
 
 export function initLibraryExports() {
   for (const root of document.querySelectorAll<HTMLElement>('[data-library-export]')) {
@@ -20,7 +20,7 @@ export function initLibraryExports() {
         sessionStorage.setItem(WORKBOOK_TRANSFER_KEY, JSON.stringify(request));
         location.assign(root.dataset.href!);
       } catch {
-        error.textContent = WORKBOOK_UI.storageFailed;
+        error.textContent = WORKBOOK_ENTRY_UI.storageFailed[root.dataset.language === 'de' ? 'de' : 'en'];
         error.hidden = false;
       }
     });

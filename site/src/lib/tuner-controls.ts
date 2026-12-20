@@ -1,4 +1,6 @@
-import { optionAvailable, resolveConfiguration, type CompositionDefinition, type ChoiceTuner, type Selections } from '../../../lib/model/composition.ts';
+import { optionAvailable, resolveConfiguration, type CompositionDefinition, type ChoiceTuner, type Selections, type ConfigurationProblem } from '../../../lib/model/composition.ts';
+import type { LocalizedText } from '../../../lib/model/types.ts';
+import { TUNER_UI } from './tuner-ui.ts';
 
 export function availableTunerOptions(tuner: ChoiceTuner, selections: Selections, projection?: Map<string, Set<string>>) {
   return tuner.options.filter((option) => optionAvailable(option, selections) && (!projection || projection.get(tuner.id)?.has(option.id)));
@@ -15,9 +17,40 @@ export function canDeselectTunerOption(tuner: ChoiceTuner, selections: Selection
 
 export const visibleTunerOptions = (tuner: ChoiceTuner) => tuner.options.filter(option => option.id !== tuner.emptyOption);
 
-export function resetInactiveWeights(definition: CompositionDefinition, selections: Selections): Selections {
+const COUNTERWEIGHT_DEFAULT_KG = 5;
+
+export function applyTunerWeightDefaults(definition: CompositionDefinition, selections: Selections, previous?: Selections): Selections {
   const active = new Set(resolveConfiguration(definition, selections).activeTuners.map(tuner => tuner.id));
-  return Object.fromEntries(definition.tuners.map(tuner => [tuner.id,
-    tuner.type === 'kilograms' && !active.has(tuner.id) ? null : selections[tuner.id] ?? null,
-  ]));
+  const previouslyActive = new Set(previous ? resolveConfiguration(definition, previous).activeTuners.map(tuner => tuner.id) : []);
+  return Object.fromEntries(definition.tuners.map(tuner => {
+    let value = selections[tuner.id] ?? null;
+    if (tuner.type === 'kilograms' && !active.has(tuner.id)) value = null;
+    else if (definition.id === 'pistol-squat' && tuner.id === 'counterweight-kg' && value === null && !previouslyActive.has(tuner.id)) value = COUNTERWEIGHT_DEFAULT_KG;
+    return [tuner.id, value];
+  }));
+}
+
+function warningText(template: LocalizedText, values: Record<string, LocalizedText>): LocalizedText {
+  const render = (locale: 'en' | 'de') => Object.entries(values).reduce((text, [key, value]) =>
+    text.replace(`{${key}}`, value[locale] ?? value.en), template[locale] ?? template.en);
+  return { en: render('en'), de: render('de') };
+}
+
+export function tunerProblemText(definition: CompositionDefinition, selections: Selections, problem: ConfigurationProblem): LocalizedText {
+  const tuner = definition.tuners.find(tuner => tuner.id === problem.tunerId)!;
+  const option = tuner.type === 'choice' ? tuner.options.find(option => option.id === selections[tuner.id]) : undefined;
+  const failed = (conditions: typeof tuner.when) => conditions?.find(condition => !condition.values.includes(String(selections[condition.tunerId])));
+  const condition = failed(option?.requires);
+  const dependency = condition && definition.tuners.find(tuner => tuner.id === condition.tunerId);
+  const other = dependency?.type === 'choice' ? dependency.options.find(option => option.id === selections[dependency.id]) : undefined;
+  if (problem.kind === 'incompatible' && option && other) return warningText(TUNER_UI.conflict, { choice: option.name, other: other.name });
+  const prerequisite = failed(tuner.when);
+  const requiredTuner = prerequisite && definition.tuners.find(tuner => tuner.id === prerequisite.tunerId);
+  if (option && prerequisite && requiredTuner?.type === 'choice') {
+    const choices = requiredTuner.options.filter(option => prerequisite.values.includes(option.id));
+    const required = { en: choices.map(option => option.name.en).join(' / '), de: choices.map(option => option.name.de ?? option.name.en).join(' / ') };
+    return warningText(TUNER_UI.requires, { choice: option.name, required });
+  }
+  const template = problem.explanation ?? (problem.kind === 'missing' ? TUNER_UI.choose : problem.kind === 'invalid' ? TUNER_UI.invalid : TUNER_UI.incompatible);
+  return warningText(template, { name: tuner.name });
 }

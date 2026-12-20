@@ -7,7 +7,7 @@ import { TUNER_UI } from '../lib/tuner-ui.ts';
 import { nameMode } from './names.ts';
 import { presetLabel } from '../lib/tuner-presets.ts';
 import { matchesSearch, prepareSearch, searchTokens } from '../../../lib/search.ts';
-import { selectedTunerOption, resetInactiveWeights } from '../lib/tuner-controls.ts';
+import { selectedTunerOption, applyTunerWeightDefaults, tunerProblemText } from '../lib/tuner-controls.ts';
 
 export function initExerciseTuners() {
   for (const root of document.querySelectorAll<HTMLElement>('[data-exercise-tuner]')) init(root);
@@ -35,8 +35,10 @@ function init(root: HTMLElement) {
   const name = (value: LocalizedText) => nameMode() === 'en' ? { text: value.en, lang: 'en' } : local(value);
   const text = (element: HTMLElement, value: LocalizedText) => { const result = local(value); element.textContent = result.text; element.lang = result.lang; };
 
+  let previousWeights: Selections | undefined;
   function render(writeUrl = true) {
-    selected = resetInactiveWeights(definition, selected);
+    selected = applyTunerWeightDefaults(definition, selected, previousWeights);
+    previousWeights = selected;
     const configuration = resolveConfiguration(definition, selected);
     const effective = applyFilters ? scopedDiscovery(discovery, control.scope!) : emptyDiscovery();
     const nextKey = JSON.stringify(effective);
@@ -54,10 +56,10 @@ function init(root: HTMLElement) {
       fieldset.setAttribute('aria-invalid', String(Boolean(problem)));
       if (problem) {
         fieldset.setAttribute('aria-describedby', error.id);
-        const message = problem.explanation ?? (problem.kind === 'missing' ? TUNER_UI.choose : problem.kind === 'invalid' ? TUNER_UI.invalid : TUNER_UI.incompatible);
+        const message = tunerProblemText(definition, selected, problem);
         const localized = local(message);
         const description = error.querySelector<HTMLElement>('[data-tuner-error-text]')!;
-        description.textContent = localized.text.replace('{name}', local(tuner.name).text);
+        description.textContent = localized.text;
         description.lang = localized.lang;
       } else fieldset.removeAttribute('aria-describedby');
       if (tuner.type !== 'choice') {
@@ -144,8 +146,8 @@ function init(root: HTMLElement) {
     root.querySelector<HTMLElement>('[data-presets-empty]')!.hidden = visible > 0;
     const current = payload.presets.find((choice) => choice.key === configuration.key);
     const summary = root.querySelector<HTMLElement>('[data-preset-current]')!;
-    summary.textContent = current ? presetLabel(current, locale, nameMode() === 'en') : TUNER_UI.customPreset.en;
-    summary.lang = current && locale === 'de' && nameMode() !== 'en' ? locale : 'en';
+    summary.textContent = current ? presetLabel(current, locale, nameMode() === 'en') : local(TUNER_UI.customPreset).text;
+    summary.lang = !current || nameMode() !== 'en' ? locale : 'en';
   }
   const placePresetMenu = () => {
     const summary = picker.querySelector('summary')!.getBoundingClientRect();
