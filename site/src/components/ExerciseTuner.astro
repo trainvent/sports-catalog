@@ -5,7 +5,7 @@ import { localized, type Locale } from '../lib/i18n.ts';
 import { tunerData } from '../lib/tuner-data.ts';
 import { presetLabel } from '../lib/tuner-presets.ts';
 import { TEMPO_INPUT, TUNER_ICONS, TUNER_UI } from '../lib/tuner-ui.ts';
-import { availableTunerOptions } from '../lib/tuner-controls.ts';
+import { availableTunerOptions, visibleTunerOptions } from '../lib/tuner-controls.ts';
 import LibraryExport from './LibraryExport.astro';
 
 interface Props { definition: CompositionDefinition; data: SiteData; locale: Locale }
@@ -39,7 +39,7 @@ const serialized = JSON.stringify(payload).replaceAll('<', '\u003c');
               {tuner.type === 'seconds'
                 ? <label class="tuner-duration"><span lang={name.lang}>{name.text}</span><input type="number" name={tuner.id} min={TEMPO_INPUT.min} step={TEMPO_INPUT.step} placeholder={TEMPO_INPUT.placeholder} aria-label={`${name.text} (${TUNER_UI.seconds.en})`} /><span>{TUNER_UI.seconds.en}</span></label>
                 : <div class="tuner-options">
-                    {tuner.options.map((option) => {
+                    {visibleTunerOptions(tuner).map((option) => {
                       const optionName = text(option.name);
                       const disabled = !activeTuners.has(tuner.id) || !availableTunerOptions(tuner, initial.selections).some((available) => available.id === option.id);
                       return <button type="button" class="tuner-option" data-option={option.id} disabled={disabled} aria-pressed={String(defaults[tuner.id] === option.id)} lang={optionName.lang}>{optionName.text}</button>;

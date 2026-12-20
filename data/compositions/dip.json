@@ -239,7 +239,8 @@
             ]
           }
         }
-      ]
+      ],
+      "emptyOption": "none"
     },
     {
       "id": "laterality",

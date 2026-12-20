@@ -312,7 +312,8 @@
             "resistance-band"
           ]
         }
-      ]
+      ],
+      "emptyOption": "none"
     },
     {
       "id": "load-position",
@@ -462,7 +463,8 @@
           ],
           "equipmentIds": []
         }
-      ]
+      ],
+      "emptyOption": "none"
     },
     {
       "id": "rack",
@@ -497,7 +499,8 @@
             "barbell"
           ]
         }
-      ]
+      ],
+      "emptyOption": "none"
     },
     {
       "id": "target",
@@ -533,7 +536,8 @@
             "weight-bench"
           ]
         }
-      ]
+      ],
+      "emptyOption": "none"
     },
     {
       "id": "stance",

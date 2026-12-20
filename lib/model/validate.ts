@@ -83,6 +83,7 @@ function checkCompositions(catalog: Catalog): ValidationIssue[] {
       if (tuner.type === 'choice') {
         const options = index(tuner.options, `${where}/${tuner.id}`, issues);
         if (tuner.default !== null && !options.has(tuner.default)) issues.push({ where, message: `unknown default for "${tuner.id}"` });
+        if (tuner.emptyOption !== undefined && !options.has(tuner.emptyOption)) issues.push({ where, message: `unknown empty option for "${tuner.id}"` });
         for (const option of options.values()) {
           condition(`${where}/${tuner.id}/${option.id}`, option.requires);
           for (const id of option.equipmentIds ?? []) if (!equipment.has(id)) issues.push({ where, message: `unknown equipment "${id}"` });

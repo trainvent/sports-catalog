@@ -134,7 +134,8 @@
             "smith-machine"
           ]
         }
-      ]
+      ],
+      "emptyOption": "none"
     },
     {
       "id": "resistance",
@@ -194,7 +195,8 @@
             }
           ]
         }
-      ]
+      ],
+      "emptyOption": "none"
     },
     {
       "id": "execution",

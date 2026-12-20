@@ -53,3 +53,38 @@ it('lets an optional range target toggle back to full depth without changing ord
   expect(resolveConfiguration(definition, selected).permitted).toBe(true);
   expect(selectedTunerOption({...range,toggleDefault:false},'box','box')).toBe('box');
 });
+
+it('shows optional support and resistance without None buttons and restores known absence on deselection', async () => {
+  const {selectedTunerOption,visibleTunerOptions}=await import('../site/src/lib/tuner-controls.ts');
+  const {configurationQuery,readSelections,resolveConfiguration}=await import('../lib/model/composition.ts');
+  const pistol=data.catalog.compositions.find(entry=>entry.id==='pistol-squat')!;
+  const baseline=defaultSelections(pistol);let current={...baseline};
+  for(const [id,value] of [['support','hand'],['resistance','counterweight']]) {
+    const tuner=pistol.tuners.find(t=>t.id===id)!;
+    if(tuner.type!=='choice')throw new Error('Expected choice');
+    expect(visibleTunerOptions(tuner).some(o=>o.id==='none')).toBe(false);
+    expect(visibleTunerOptions(tuner).some(o=>o.id===current[id!])).toBe(false);
+    current[id!]=selectedTunerOption(tuner,current[id!]!,value!);
+    expect(resolveConfiguration(pistol,current).permitted).toBe(true);
+    current[id!]=selectedTunerOption(tuner,current[id!]!,value!);
+    expect(current).toEqual(baseline);
+    const restored=readSelections(pistol,new URLSearchParams(configurationQuery(pistol,current)));
+    expect(restored[id!]).toBe('none');
+    expect(resolveConfiguration(pistol,restored).key).toBe(resolveConfiguration(pistol,baseline).key);
+  }
+});
+
+it('can deselect a default wall support without turning required movement choices into optional fields', async () => {
+  const {selectedTunerOption,visibleTunerOptions}=await import('../site/src/lib/tuner-controls.ts');
+  const hspu=data.catalog.compositions.find(entry=>entry.id==='handstand-push-up')!;
+  const support=hspu.tuners.find(t=>t.id==='foot-support')!;
+  if(support.type!=='choice')throw new Error('Expected choice');
+  expect(support.default).toBe('wall');
+  expect(selectedTunerOption(support,'wall','wall')).toBe('none');
+  expect(visibleTunerOptions(support).map(o=>o.id)).toEqual(['wall']);
+  const pistol=data.catalog.compositions.find(entry=>entry.id==='pistol-squat')!;
+  const range=pistol.tuners.find(t=>t.id==='range')!;
+  if(range.type!=='choice')throw new Error('Expected choice');
+  expect(visibleTunerOptions(range).map(o=>o.id)).toEqual(['full-depth','box']);
+  expect(selectedTunerOption(range,'full-depth','full-depth')).toBe('full-depth');
+});

@@ -681,7 +681,8 @@
             ]
           }
         }
-      ]
+      ],
+      "emptyOption": "none"
     },
     {
       "id": "tempo-concentric",

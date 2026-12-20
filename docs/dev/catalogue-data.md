@@ -98,3 +98,14 @@ actual target rather than reintroducing an unspecified target option.
 Old composition queries containing the removed values are invalid and require
 a fresh depth selection; they are not silently reinterpreted as full depth.
 Immutable released snapshots and recorded workbook values remain unchanged.
+
+Optional equipment and resistance controls use `emptyOption` to identify their
+known absence value. The website hides that option and selecting an active
+button again returns to it, leaving no button selected. This covers support,
+resistance, racks and targets throughout the catalogue. It also permits turning
+off an initially selected wall support. Preset labels omit absence qualifiers.
+Required movement settings such as Full depth keep a visible default.
+
+This is presentation metadata: existing explicit `none` values, configuration
+keys, conditions, search facets and workbook exports retain their meanings.
+A missing source fact (`null`) remains unknown and is never inferred as absent.

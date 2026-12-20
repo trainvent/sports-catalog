@@ -203,6 +203,10 @@
         "toggleDefault": {
           "type": "boolean",
           "description": "Selecting the current option again restores this tuner’s default."
+        },
+        "emptyOption": {
+          "$ref": "common.schema.json#/$defs/id",
+          "description": "The known absence value, shown as no selected button instead of an explicit None option."
         }
       }
     },

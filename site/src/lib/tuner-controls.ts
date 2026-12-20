@@ -5,5 +5,8 @@ export function availableTunerOptions(tuner: ChoiceTuner, selections: Selections
 }
 
 export function selectedTunerOption(tuner: ChoiceTuner, current: Selections[string], option: string): string | null {
+  if (tuner.emptyOption !== undefined && current === option) return tuner.emptyOption;
   return tuner.toggleDefault && current === option ? tuner.default : option;
 }
+
+export const visibleTunerOptions = (tuner: ChoiceTuner) => tuner.options.filter(option => option.id !== tuner.emptyOption);

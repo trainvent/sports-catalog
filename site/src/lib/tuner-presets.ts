@@ -31,6 +31,7 @@ export function presetChoices(definition: CompositionDefinition, facts: Record<s
       if (tuner.type !== 'choice') continue;
       if (new Set(siblings.map((sibling) => definition.presets[sibling.index]!.selections[tuner.id] ?? null)).size < 2) continue;
       const option = tuner.options.find((option) => option.id === preset.selections[tuner.id]);
+      if (tuner.emptyOption !== undefined && option?.id === tuner.emptyOption) continue;
       choice.qualifiers.push(option?.name ?? { en: TUNER_UI.unspecifiedPreset.en.replace('{name}', tuner.name.en) });
     }
     for (const filter of definition.filters ?? []) {

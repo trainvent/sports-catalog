@@ -30,6 +30,7 @@ export interface ChoiceTuner extends TunerBase {
   type: 'choice';
   default: string | null;
   toggleDefault?: boolean;
+  emptyOption?: string;
   options: CompositionOption[];
 }
 
