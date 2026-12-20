@@ -109,3 +109,9 @@ Required movement settings such as Full depth keep a visible default.
 This is presentation metadata: existing explicit `none` values, configuration
 keys, conditions, search facets and workbook exports retain their meanings.
 A missing source fact (`null`) remains unknown and is never inferred as absent.
+
+Configuration warnings appear at each affected tuner, with a warning icon and
+short text linked by `aria-describedby`. This also marks an invalid hidden
+absence value, even when no button is selected. Warnings clear after correction;
+the result panel stays hidden until the configuration is valid. Selections are
+preserved for the user to correct rather than automatically rewritten.

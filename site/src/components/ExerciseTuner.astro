@@ -45,6 +45,10 @@ const serialized = JSON.stringify(payload).replaceAll('<', '\u003c');
                       return <button type="button" class="tuner-option" data-option={option.id} disabled={disabled} aria-pressed={String(defaults[tuner.id] === option.id)} lang={optionName.lang}>{optionName.text}</button>;
                     })}
                   </div>}
+              <p class="tuner-field-error" id={`${definition.id}-${tuner.id}-error`} data-tuner-error role="status" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3 2 21h20L12 3Z"/><path d="M12 9v5m0 3v1"/></svg>
+                <span data-tuner-error-text></span>
+              </p>
             </fieldset>;
           })}
         </div>
@@ -66,7 +70,6 @@ const serialized = JSON.stringify(payload).replaceAll('<', '\u003c');
   </section>
   <section class="tuner-result" aria-live="polite" aria-atomic="true">
     <h2 data-tuner-result-title>{text(payload.exerciseName).text}</h2>
-    <p data-tuner-problem hidden></p>
     <p class="muted" data-tuner-status></p>
     <ol data-tuner-instructions hidden></ol>
     <a data-tuner-source hidden lang="en">{TUNER_UI.source.en}</a>

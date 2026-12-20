@@ -197,7 +197,8 @@ html[data-body-sex='female'] .muscle-map[data-body-sex='female'] { display: grid
 .tuner-result h2 { font-size:1rem; margin:0 0 0.35rem; }
 .tuner-result p { margin:0.35rem 0; }
 .tuner-result ol { padding-left:1.25rem; }
-[data-tuner-problem] { color:var(--warn); }
+.tuner-field-error { display:flex; align-items:center; gap:var(--tuner-control-gap); margin:var(--tuner-control-gap) 0 0; color:var(--warn); font-size:0.8rem; }
+.tuner-field-error svg { width:var(--tuner-icon-size); height:var(--tuner-icon-size); flex:none; }
 .tuner-preview { position:sticky; top:1rem; }
 .catalogue-workspace { --sidebar:14rem; display:grid; grid-template-columns:var(--sidebar) minmax(0,1fr); gap:1.5rem; align-items:start; }
 .catalogue-workspace > * { min-width:0; }

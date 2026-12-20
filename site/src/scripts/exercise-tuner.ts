@@ -49,6 +49,18 @@ function init(root: HTMLElement) {
     for (const tuner of definition.tuners) {
       const fieldset = fieldsets.get(tuner.id)!;
       fieldset.disabled = !active.has(tuner.id);
+      const problem = configuration.problems.find(problem => problem.tunerId === tuner.id);
+      const error = fieldset.querySelector<HTMLElement>('[data-tuner-error]')!;
+      error.hidden = !problem;
+      fieldset.setAttribute('aria-invalid', String(Boolean(problem)));
+      if (problem) {
+        fieldset.setAttribute('aria-describedby', error.id);
+        const message = problem.explanation ?? (problem.kind === 'missing' ? TUNER_UI.choose : problem.kind === 'invalid' ? TUNER_UI.invalid : TUNER_UI.incompatible);
+        const localized = local(message);
+        const description = error.querySelector<HTMLElement>('[data-tuner-error-text]')!;
+        description.textContent = localized.text.replace('{name}', local(tuner.name).text);
+        description.lang = localized.lang;
+      } else fieldset.removeAttribute('aria-describedby');
       if (tuner.type === 'seconds') {
         const input = fieldset.querySelector('input')!;
         if (document.activeElement !== input) input.value = selected[tuner.id] === null ? '' : String(selected[tuner.id]);
@@ -68,16 +80,7 @@ function init(root: HTMLElement) {
     const filterNotice = root.querySelector<HTMLElement>('[data-filter-notice]')!;
     filterNotice.hidden = !configuration.permitted || configurationMatchesDiscovery(payload.discovery, effective, selected);
 
-    const problem = root.querySelector<HTMLElement>('[data-tuner-problem]')!;
-    const first = configuration.problems[0];
-    problem.hidden = !first;
-    if (first) {
-      const tunerName = local(definition.tuners.find((tuner) => tuner.id === first.tunerId)!.name).text;
-      const message = first.explanation ?? (first.kind === 'missing' ? TUNER_UI.choose : first.kind === 'invalid' ? TUNER_UI.invalid : TUNER_UI.incompatible);
-      const messageText = local(message);
-      problem.textContent = messageText.text.replace('{name}', tunerName);
-      problem.lang = messageText.lang;
-    }
+    root.querySelector<HTMLElement>('.tuner-result')!.hidden = !configuration.permitted;
     const evidence = configuration.evidence[0];
     const facts = evidence ? payload.facts[`${evidence.variantId}|${evidence.setupId}`] : undefined;
     const heading = root.querySelector<HTMLElement>('[data-tuner-result-title]')!;
