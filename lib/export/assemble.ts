@@ -7,10 +7,8 @@ import { listReleases, RELEASE_FILES, RELEASES_DIR } from './releases.ts';
 
 export class ReleaseMismatchError extends Error {}
 
-/** API files relative to dist, in a stable order. */
-export async function writeApi(catalog: Catalog, outDir: string, releasesDir = RELEASES_DIR, release = DATA_RELEASE): Promise<void> {
+export async function prepareApi(catalog: Catalog, releasesDir = RELEASES_DIR, release = DATA_RELEASE) {
   const exported = buildExport(catalog, release);
-  const apiDir = join(outDir, API_BASE.slice(1));
   const releases = await listReleases(releasesDir);
   const released = releases.includes(release);
   if (released) {
@@ -22,16 +20,10 @@ export async function writeApi(catalog: Catalog, outDir: string, releasesDir = R
     }
   }
   const entries = [...exported.files.entries()].sort(([a], [b]) => (a < b ? -1 : 1));
-  for (const [path, body] of entries) {
-    await mkdir(dirname(join(apiDir, path)), { recursive: true });
-    await writeFile(join(apiDir, path), body);
-  }
-  // Retained snapshots are copied byte for byte, never parsed and re-serialised.
+  const snapshots = new Map<string, string>();
   const retained = [];
   for (const version of releases) {
-    const target = join(apiDir, 'releases', version);
-    await mkdir(target, { recursive: true });
-    for (const file of RELEASE_FILES) await copyFile(join(releasesDir, version, file), join(target, file));
+    for (const file of RELEASE_FILES) snapshots.set(`releases/${version}/${file}`, join(releasesDir, version, file));
     const catalogBytes = await readFile(join(releasesDir, version, 'catalog.json'));
     retained.push({
       release: version,
@@ -49,7 +41,18 @@ export async function writeApi(catalog: Catalog, outDir: string, releasesDir = R
     releases: retained,
     files: entries.map(([path, body]) => fileEntry(`${API_BASE}/${path}`, body)),
   };
-  await writeFile(join(apiDir, 'manifest.json'), serialize(manifest));
+  const files = new Map(entries);
+  files.set('manifest.json', serialize(manifest));
+  return { files, snapshots };
+}
+
+export async function writeApi(catalog: Catalog, outDir: string, releasesDir = RELEASES_DIR, release = DATA_RELEASE): Promise<void> {
+  const { files, snapshots } = await prepareApi(catalog, releasesDir, release);
+  const apiDir = join(outDir, API_BASE.slice(1));
+  const directories = new Set([...files.keys(), ...snapshots.keys()].map(dirname));
+  for (const directory of directories) await mkdir(join(apiDir, directory), { recursive: true });
+  for (const [path, body] of files) await writeFile(join(apiDir, path), body);
+  for (const [path, source] of snapshots) await copyFile(source, join(apiDir, path));
 }
 
 export async function oversizedAssets(dir: string, limit = MAX_STATIC_ASSET_BYTES): Promise<string[]> {

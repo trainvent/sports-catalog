@@ -19,8 +19,7 @@ main navigation section. Switching views preserves the catalogue filter query
 for returning to the list. Map labels use English pending German review.
 
 For the normal site, run `npm run dev`. The separate `npm run prototype:map`
-preview remains available at http://127.0.0.1:8790/en/map/ and builds into ignored
-`.astro/map-preview/`, separately from `dist/`.
+preview opens at http://127.0.0.1:8790/en/map/ and renders on demand.
 
 The selected constellation has hover labels and a floating exercise panel. It
 supports selection, exercise links, search, category filters, zoom, pan and

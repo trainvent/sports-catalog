@@ -20,10 +20,13 @@ the current state. The catalogue, website, API and request intake are live at
 
 ```sh
 npm install
-npm run dev-vars # .dev.vars from Bitwarden, see docs/dev/setup.md
-npm run dev      # http://localhost:8787
+npm run dev      # on-demand preview at http://localhost:4321
 npm run check    # typecheck, validate, tests, build, routing
 ```
+
+The preview loads local catalogue data and serves the JSON downloads without
+building the whole site. For contribution forms and Cloudflare routing, set up
+[`.dev.vars`](docs/dev/setup.md) and run `npm run dev:worker` on port 8787.
 
 Developer docs: [setup](docs/dev/setup.md), [API contract](docs/dev/api.md),
 [operations](docs/dev/operations.md), [launch](docs/dev/launch.md).
@@ -66,7 +69,7 @@ say so—we can work it out together.
 
 ## License
 
-Catalogue planning-time defaults, exercise naming, configuration controls and consolidation, session export lists, workbook integration shared by the CLI and website, tests and documentation were created or revised with AI assistance from OpenAI.
+Catalogue planning-time defaults, exercise naming, configuration controls and consolidation, session export lists, workbook integration shared by the CLI and website, the local preview, parallel builds, tests and documentation were created or revised with AI assistance from OpenAI.
 
 Original project code, documentation and catalogue contributions are available
 under the [MIT License](LICENSE). Imported material keeps its original licence

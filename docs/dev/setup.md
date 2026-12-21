@@ -4,8 +4,20 @@ Requires Node 24 or newer, which runs the TypeScript scripts directly.
 
 ```sh
 npm install
+npm run dev                      # http://localhost:4321
+```
+
+Astro renders pages as you open them. Changes to site code and catalogue JSON
+refresh the preview. The first JSON request prepares the same API files as the
+static build in memory. The preview leaves `dist/` alone and needs no secrets.
+Run `npm run validate` to check the data.
+
+For contribution submissions, admin endpoints and Cloudflare routing, start the
+full Worker separately.
+
+```sh
 npm run dev-vars                 # .dev.vars from Bitwarden; or: cp .dev.vars.example .dev.vars
-npm run dev                      # build, then wrangler dev on http://localhost:8787
+npm run dev:worker               # build, then wrangler dev on http://localhost:8787
 ```
 
 Local secrets live in the Bitwarden item `sports-catalog .dev.vars`, one hidden
@@ -47,6 +59,8 @@ it has the hCaptcha test keys and leaves GitHub delivery off.
 
 - `npm run build` replaces `dist/`. A running `wrangler dev` then serves 404s
   until it is restarted.
+- The static build uses Astro's experimental parallel prerendering on multicore
+  machines. The four-worker cap limits the number of copies of the catalogue in memory.
 - `wrangler dev` rewrites the `Host` header and an `Origin` matching its own
   address to the route host, keeping the local scheme. The contribute form
   therefore arrives as `http://trnvnt.com`, which `.dev.vars.example` allows, and
