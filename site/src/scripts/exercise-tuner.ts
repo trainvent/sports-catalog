@@ -103,22 +103,21 @@ function init(root: HTMLElement) {
     if (sourceFacts) source.href = sourceFacts.href;
     else source.removeAttribute('href');
 
+    const { primary, secondary, regions } = facts ?? payload.baseMuscles;
     for (const region of preview.querySelectorAll<SVGGElement>('.region')) {
-      const state = facts?.regions[region.dataset.region!];
+      const state = regions[region.dataset.region!];
       if (state) region.dataset.state = state;
       else delete region.dataset.state;
     }
-    const known = facts !== undefined && facts.primary !== 'unknown';
+    const known = primary !== 'unknown';
     preview.querySelector<HTMLElement>('[data-tuner-muscles-unknown]')!.hidden = known;
     preview.querySelector<HTMLElement>('[data-tuner-muscles]')!.hidden = !known;
     const muscleNames = (ids: string[]) => ids.map((id) => local(payload.muscles[id] ?? { en: id }).text).join(', ');
-    const primary = facts?.primary;
     preview.querySelector<HTMLElement>('[data-tuner-primary]')!.textContent = Array.isArray(primary) ? muscleNames(primary) : '';
-    const secondary = Array.isArray(facts?.secondary) ? facts.secondary.filter((id) => !Array.isArray(primary) || !primary.includes(id)) : [];
     const secondaryText = preview.querySelector<HTMLElement>('[data-tuner-secondary]')!;
-    secondaryText.textContent = muscleNames(secondary);
-    secondaryText.hidden = secondary.length === 0;
-    preview.querySelector<HTMLElement>('[data-tuner-secondary-label]')!.hidden = secondary.length === 0;
+    secondaryText.textContent = Array.isArray(secondary) ? muscleNames(secondary) : '';
+    secondaryText.hidden = !secondaryText.textContent;
+    preview.querySelector<HTMLElement>('[data-tuner-secondary-label]')!.hidden = secondaryText.hidden;
     if (writeUrl) {
       const params = writeExerciseFilters(writeDiscovery(new URLSearchParams(configurationQuery(definition, selected)), discovery), applyFilters);
       const query = params.toString();

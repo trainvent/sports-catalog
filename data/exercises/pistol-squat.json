@@ -14,8 +14,25 @@
   },
   "balance": 1,
   "static": false,
+  "primaryMuscles": [
+    "quadriceps"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "hamstrings",
+    "calves"
+  ],
   "tags": [
     "calisthenics"
   ],
-  "sources": []
+  "sources": [
+    {
+      "source": "sports",
+      "sourceId": "pistol-squat",
+      "relation": "local-definition",
+      "revision": "2410e1dad52b48f01cbb4a0854f93857471a6147",
+      "path": "data/variants/pistol-squat.json",
+      "note": "Exercise muscle defaults taken from the standard variant."
+    }
+  ]
 }

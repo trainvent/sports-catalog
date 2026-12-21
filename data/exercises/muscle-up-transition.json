@@ -14,6 +14,14 @@
   },
   "balance": null,
   "static": false,
+  "primaryMuscles": [
+    "lats"
+  ],
+  "secondaryMuscles": [
+    "biceps",
+    "chest",
+    "triceps"
+  ],
   "tags": [
     "calisthenics"
   ],
@@ -25,6 +33,14 @@
       "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
       "path": "templates/exercise-references.json",
       "note": "Approved qualitative force label retained separately from unknown numerical balance."
+    },
+    {
+      "source": "sports",
+      "sourceId": "muscle-up-transition",
+      "relation": "local-definition",
+      "revision": "2410e1dad52b48f01cbb4a0854f93857471a6147",
+      "path": "data/variants/muscle-up-transition.json",
+      "note": "Exercise muscle defaults taken from the standard variant."
     }
   ],
   "sourceForce": "pull"

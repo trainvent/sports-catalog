@@ -9,13 +9,21 @@ import { TUNER_UI } from './tuner-ui.ts';
 import { presetChoices, type PresetChoice } from './tuner-presets.ts';
 import { pairDisplayName } from '../../../lib/model/display-names.ts';
 
-export interface TunerFacts {
-  name: LocalizedText;
-  setup: LocalizedText;
-  reviewStatus: ReviewStatus;
+interface MuscleProfile {
   primary: Muscles;
   secondary: Muscles;
   regions: Record<string, 'primary' | 'secondary'>;
+}
+
+function muscleProfile(data: SiteData, primary: Muscles, secondary: Muscles): MuscleProfile {
+  if (Array.isArray(primary) && Array.isArray(secondary)) secondary = secondary.filter(id => !primary.includes(id));
+  return { primary, secondary, regions: Object.fromEntries(regionStates(data, primary, secondary)) };
+}
+
+export interface TunerFacts extends MuscleProfile {
+  name: LocalizedText;
+  setup: LocalizedText;
+  reviewStatus: ReviewStatus;
   instructions: LocalizedList | null;
   href: string;
 }
@@ -24,6 +32,7 @@ export interface TunerPayload {
   definition: CompositionDefinition;
   locale: Locale;
   exerciseName: LocalizedText;
+  baseMuscles: MuscleProfile;
   categories: Record<CompositionCategory, LocalizedText>;
   facts: Record<string, TunerFacts>;
   muscles: Record<string, LocalizedText>;
@@ -35,6 +44,7 @@ export interface TunerPayload {
 export function tunerData(data: SiteData, definition: CompositionDefinition, locale: Locale): TunerPayload {
   const facts: Record<string, TunerFacts> = {};
   const exercise = data.exercises.get(definition.id)!;
+  const baseMuscles = muscleProfile(data, exercise.primaryMuscles ?? 'unknown', exercise.secondaryMuscles ?? 'unknown');
   for (const preset of definition.presets) {
     const variant = data.variants.get(preset.variantId)!;
     const pair = variant.setups.find((pair) => pair.setupId === preset.setupId)!;
@@ -44,9 +54,9 @@ export function tunerData(data: SiteData, definition: CompositionDefinition, loc
       name: pairDisplayName(`${preset.variantId}|${preset.setupId}`, variant.name),
       setup: setup.name,
       reviewStatus: definition.reviewStatus === 'reviewed' && variant.reviewStatus === 'reviewed' && pair.reviewStatus === 'reviewed' ? 'reviewed' : 'unreviewed',
-      primary: meta.primaryMuscles.value,
-      secondary: meta.secondaryMuscles.value,
-      regions: Object.fromEntries(regionStates(data, meta.primaryMuscles.value, meta.secondaryMuscles.value)),
+      ...muscleProfile(data,
+        meta.primaryMuscles.value === 'unknown' ? baseMuscles.primary : meta.primaryMuscles.value,
+        meta.secondaryMuscles.value === 'unknown' ? baseMuscles.secondary : meta.secondaryMuscles.value),
       instructions: resolveInstructions(exercise, variant).value,
       href: path(locale, 'variants', variant.id),
     };
@@ -56,7 +66,7 @@ export function tunerData(data: SiteData, definition: CompositionDefinition, loc
   const retiredNames = data.catalog.exercises.filter((entry) => entry.status === 'deprecated' && entry.replacedBy?.includes(exercise.id)).flatMap((entry) => Object.values(entry.name));
   const discovery: ConfigurationDiscovery = {
     definition,
-    base: { force: force.filters.length ? force.filters : ['unknown'], level: ['unknown'], review: [definition.reviewStatus], muscle: [...regionStates(data, exercise.primaryMuscles ?? 'unknown', exercise.secondaryMuscles ?? 'unknown').keys()] },
+    base: { force: force.filters.length ? force.filters : ['unknown'], level: ['unknown'], review: [definition.reviewStatus], muscle: Object.keys(baseMuscles.regions) },
     text: [...Object.values(exercise.name), ...Object.values(exercise.aliases ?? {}).flat(), ...retiredNames].join(' '),
     evidence: Object.fromEntries(definition.presets.map((preset) => {
       const key = `${preset.variantId}|${preset.setupId}`;
@@ -68,7 +78,7 @@ export function tunerData(data: SiteData, definition: CompositionDefinition, loc
     })),
   };
   return {
-    definition, locale, exerciseName: exercise.name, facts, discovery, presets: presetChoices(definition, facts),
+    definition, locale, exerciseName: exercise.name, baseMuscles, facts, discovery, presets: presetChoices(definition, facts),
     categories: {
       equipment: translated('filter.equipment'), execution: translated('filter.execution'), range: translated('filter.range'),
       grip: translated('filter.grip'), resistance: translated('filter.resistance'), load: TUNER_UI.weight, laterality: TUNER_UI.laterality, tempo: TUNER_UI.tempo,

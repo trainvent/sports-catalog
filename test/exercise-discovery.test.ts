@@ -15,7 +15,7 @@ it('hides sidebar facts unavailable under other filters while retaining alternat
   state.facets.equipment = ['weight-plate'];
   const scope = projectDiscoveryScope(payload.discovery, state);
   expect(scope.facets.level).toEqual(['unknown']);
-  expect(scope.facets.muscle).toEqual([]);
+  expect(scope.facets.muscle).toContain('chest');
   expect(scope.facets.resistance).toEqual(['weight-plate:resisting']);
   expect(scope.facets.equipment).toContain('weighted-vest');
   expect(state.facets.equipment).toEqual(['weight-plate']);

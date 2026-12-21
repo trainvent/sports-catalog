@@ -14,8 +14,24 @@
   },
   "balance": 0,
   "static": false,
+  "primaryMuscles": [
+    "traps"
+  ],
+  "secondaryMuscles": [
+    "lats",
+    "middle-back"
+  ],
   "tags": [
     "calisthenics"
   ],
-  "sources": []
+  "sources": [
+    {
+      "source": "sports",
+      "sourceId": "scapular-pull-up",
+      "relation": "local-definition",
+      "revision": "2410e1dad52b48f01cbb4a0854f93857471a6147",
+      "path": "data/variants/scapular-pull-up.json",
+      "note": "Exercise muscle defaults taken from the standard variant."
+    }
+  ]
 }

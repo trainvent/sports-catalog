@@ -14,8 +14,23 @@
   },
   "balance": 0,
   "static": false,
+  "primaryMuscles": [
+    "middle-back"
+  ],
+  "secondaryMuscles": [
+    "lats"
+  ],
   "tags": [
     "calisthenics"
   ],
-  "sources": []
+  "sources": [
+    {
+      "source": "sports",
+      "sourceId": "inverted-row",
+      "relation": "local-definition",
+      "revision": "2410e1dad52b48f01cbb4a0854f93857471a6147",
+      "path": "data/variants/inverted-row.json",
+      "note": "Exercise muscle defaults taken from the standard variant."
+    }
+  ]
 }

@@ -45,8 +45,38 @@ describe('configuration discovery', () => {
     expect(configurationMatchesDiscovery(discovery, state, selected)).toBe(true);
   });
 
-  it('does not claim unknown muscles or difficulty for new combinations', () => {
+  it('provides a base muscle map for every configurable exercise', () => {
+    for (const definition of data.catalog.compositions) {
+      const { baseMuscles, discovery } = tunerData(data, definition, 'de');
+      expect(baseMuscles.primary, definition.id).not.toBe('unknown');
+      expect(baseMuscles.secondary, definition.id).not.toBe('unknown');
+      expect(Object.values(baseMuscles.regions), definition.id).toContain('primary');
+      expect(discovery.base.muscle).toEqual(Object.keys(baseMuscles.regions));
+    }
+  });
+
+  it('replaces the Muscle-up base only when specific muscle groups are known', () => {
+    const { baseMuscles, discovery, facts } = tunerData(data, muscleUp, 'de');
+    const custom = { ...defaultSelections(muscleUp), equipment: 'rings', 'hand-direction': 'neutral', resistance: 'band-assisted' };
+    expect(resolveConfiguration(muscleUp, custom).evidence).toEqual([]);
+    expect(baseMuscles.regions).toMatchObject({ lats: 'primary', chest: 'secondary' });
+    const state = emptyDiscovery();
+    state.facets.muscle = ['chest'];
+    expect(configurationMatchesDiscovery(discovery, state, custom)).toBe(true);
+
+    const rings = { ...custom, grip: 'false-grip', resistance: 'none' };
+    expect(configurationMatchesDiscovery(discovery, state, rings)).toBe(false);
+    state.facets.muscle = ['forearms'];
+    expect(configurationMatchesDiscovery(discovery, state, rings)).toBe(true);
+    expect(configurationMatchesDiscovery(discovery, state, custom)).toBe(false);
+    expect(facts['muscle-up-strict-false-grip|gymnastic-rings']!.regions.forearms).toBe('secondary');
+    expect(facts['muscle-up-strict-overhand|straight-bar-dip-belt']).toMatchObject(baseMuscles);
+  });
+
+  it('uses exercise muscles for new combinations while leaving difficulty unknown', () => {
     const state = emptyDiscovery();state.facets.equipment = ['push-up-handles'];state.facets.muscle = ['chest'];
+    expect(projectDiscoveryChoices(discovery, state).get('equipment')).toContain('handles');
+    state.facets.muscle = ['quads'];
     expect(projectDiscoveryChoices(discovery, state).size).toBe(0);
     state.facets.muscle = [];state.facets.level = ['beginner'];
     expect(projectDiscoveryChoices(discovery, state).size).toBe(0);

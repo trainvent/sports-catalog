@@ -14,9 +14,24 @@
   },
   "balance": 1,
   "static": false,
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "triceps"
+  ],
   "tags": [
     "calisthenics",
     "inverted"
   ],
-  "sources": []
+  "sources": [
+    {
+      "source": "sports",
+      "sourceId": "handstand-push-up-wall",
+      "relation": "local-definition",
+      "revision": "2410e1dad52b48f01cbb4a0854f93857471a6147",
+      "path": "data/variants/handstand-push-up-wall.json",
+      "note": "Exercise muscle defaults taken from the standard variant."
+    }
+  ]
 }

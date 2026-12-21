@@ -14,6 +14,13 @@
   },
   "balance": 1,
   "static": false,
+  "primaryMuscles": [
+    "triceps"
+  ],
+  "secondaryMuscles": [
+    "chest",
+    "shoulders"
+  ],
   "tags": [
     "calisthenics",
     "streetlifting"
@@ -26,6 +33,14 @@
       "revision": "V7-2026-02-10",
       "path": "2.3",
       "note": "Streetlifting category membership. Event grouping does not merge exercise identities or certify every configuration as competition legal."
+    },
+    {
+      "source": "sports",
+      "sourceId": "dip-upright",
+      "relation": "local-definition",
+      "revision": "2410e1dad52b48f01cbb4a0854f93857471a6147",
+      "path": "data/variants/dip-upright.json",
+      "note": "Exercise muscle defaults taken from the standard variant."
     }
   ]
 }

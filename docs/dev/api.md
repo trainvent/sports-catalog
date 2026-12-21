@@ -113,6 +113,13 @@ unreviewed tempo prescription; it is resolved through the referenced legacy
 variant/setup pair. A new combination returns no matching evidence, rather
 than borrowing muscles, instructions or planning coefficients from a neighbour.
 
+Each configurable exercise defines its own primary and secondary muscles.
+The website shows these groups in the preview and muscle filters whenever
+the selection has no exact preset or a muscle group is unknown. A known
+variant or setup list replaces the corresponding exercise list, including
+an explicitly empty list. This display fallback leaves explicit unknowns in
+the source metadata and workbook exports intact.
+
 Definitions now cover all 17 active exercises currently tagged Calisthenics or
 Streetlifting, including underhand, neutral and mixed grips within Pull-up.
 All 97 active variant/setup pairs remain presets; incomplete classifications
