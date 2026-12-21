@@ -6,6 +6,8 @@ body:has(.catalogue-workspace) { --content: 100%; }
   --action-padding: 0.75rem;
   --card-inset: 1.25rem;
   --subheading-size: 1.125rem;
+  --sources-text-size: 0.875rem;
+  --sources-target: 2rem;
 }
 
 .catalogue-workspace .search { margin-bottom: var(--item-gap); }
@@ -74,6 +76,59 @@ body:has(.catalogue-workspace) { --content: 100%; }
 .related-exercises a > :first-child { font-weight: 600; }
 .related-exercises a:hover > :first-child { text-decoration: underline; }
 .related-exercises svg { grid-area: 1 / 2 / 3; }
+
+.sources-toggle, .sources-close {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--tuner-control-gap);
+  min-height: var(--sources-target);
+  padding: var(--item-gap);
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: var(--sources-text-size);
+  cursor: pointer;
+}
+.sources-toggle svg, .sources-close svg { width: var(--space); height: var(--space); }
+.sources-toggle:hover, .sources-close:hover, .sources-toggle:has(+ :popover-open) {
+  background: var(--region);
+  color: var(--text);
+}
+.sources-toggle { align-self: center; }
+.sources-close { float: inline-end; }
+@supports selector(:popover-open) {
+  .sources-toggle, .sources-close { display: inline-flex; }
+  .sources-panel {
+    --sources-width: 22rem;
+    width: min(var(--sources-width), 100% - var(--section-gap));
+    max-height: calc(100dvh - var(--section-gap));
+    padding: var(--space);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--preset-menu-shadow);
+    overflow-wrap: anywhere;
+  }
+  .sources-panel h2 { margin: 0; font-size: inherit; line-height: var(--sources-target); }
+  .sources-panel ul { margin: 0; padding: 0; list-style: none; font-size: var(--sources-text-size); }
+  .sources-panel .muted { display: block; }
+  .sources-panel li { margin-top: var(--item-gap); }
+  .sources-panel li + li { border-top: 1px solid var(--line); padding-top: var(--item-gap); }
+}
+@media (min-height: 32rem) {
+  @supports (position-area: top) {
+    .sources-panel {
+      inset: auto;
+      margin: var(--item-gap) var(--space);
+      position-area: top;
+      position-try-fallbacks: flip-block;
+    }
+  }
+}
 
 @container (max-width: 34rem) {
   .exercise-overview > dl.facts, .tuner-row { grid-template-columns: minmax(0, 1fr); }

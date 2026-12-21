@@ -6,8 +6,12 @@ import { siteData } from '../lib/catalog.ts';
 interface Props {
   locale: Locale;
   sources: SourceRef[];
+  popoverId?: string;
 }
-const { locale, sources } = Astro.props;
+const { locale, sources, popoverId } = Astro.props;
+const Panel = popoverId ? 'section' : Fragment;
+const label = t(locale, 'variant.sources');
+const closeLabel = { en: 'Close', de: 'Schließen' };
 const data = await siteData();
 const sourceMetadata = data.catalog.provenance.freeExerciseDb;
 const relation = { exact: 'source.exact', related: 'source.related', 'local-definition': 'source.local' } as const;
@@ -21,15 +25,33 @@ const sports = sources.filter((s) => s.source === 'sports').length;
 ---
 {(visible.length > 0 || sports > 0) && (
   <>
-    <h2>{t(locale, 'variant.sources')}</h2>
-    <ul>
-      {visible.map((s) => (
-        <li>
-          <a href={s.href}>{s.label}</a>
-          <span class="muted"> · {t(locale, relation[s.relation])}</span>
-        </li>
-      ))}
-      {sports > 0 && <li>{t(locale, 'source.sports')}</li>}
-    </ul>
+    {popoverId && (
+      <button type="button" class="sources-toggle" popovertarget={popoverId}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 11v5m0-9v.25" />
+        </svg>
+        {label}
+      </button>
+    )}
+    <Panel id={popoverId} class={popoverId && 'sources-panel'} popover={popoverId && 'auto'} aria-label={popoverId && label}>
+      {popoverId && (
+        <button type="button" class="sources-close" popovertarget={popoverId} popovertargetaction="hide" aria-label={closeLabel[locale]}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M6 18 18 6" />
+          </svg>
+        </button>
+      )}
+      <h2>{label}</h2>
+      <ul>
+        {visible.map((s) => (
+          <li>
+            <a href={s.href}>{s.label}</a>
+            <span class="muted">{!popoverId && ' · '}{t(locale, relation[s.relation])}</span>
+          </li>
+        ))}
+        {sports > 0 && <li>{t(locale, 'source.sports')}</li>}
+      </ul>
+    </Panel>
   </>
 )}
