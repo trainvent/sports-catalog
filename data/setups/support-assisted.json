@@ -3,9 +3,11 @@
   "id": "support-assisted",
   "status": "active",
   "reviewStatus": "reviewed",
-  "equipment": "unknown",
+  "equipment": [
+    "pole"
+  ],
   "resistance": {
-    "device": "unknown",
+    "device": "pole",
     "effect": "assisting"
   },
   "sources": []

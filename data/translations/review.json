@@ -2114,6 +2114,22 @@
           "de": "Untergriff"
         }
       ]
+    },
+    {
+      "id": "pole-name-2026-12-21",
+      "kind": "entries",
+      "status": "approved",
+      "requestedOn": "2026-12-21",
+      "approvedOn": "2026-12-21",
+      "approval": "Da braucht man halt irgendeine Stange beziehungsweise Pole",
+      "entries": [
+        {
+          "target": "equipment:pole",
+          "field": "name",
+          "en": "Pole",
+          "de": "Stange"
+        }
+      ]
     }
   ]
 }

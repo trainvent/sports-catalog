@@ -1,0 +1,14 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "pole",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Pole",
+    "de": "Stange"
+  },
+  "description": {
+    "en": "A fixed upright pole for hand support."
+  },
+  "sources": []
+}

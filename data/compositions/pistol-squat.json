@@ -125,7 +125,10 @@
           "name": {
             "en": "Hand support",
             "de": "Mit Halt"
-          }
+          },
+          "equipmentIds": [
+            "pole"
+          ]
         },
         {
           "id": "smith",

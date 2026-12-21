@@ -176,7 +176,7 @@ describe('setup names', () => {
     expect(setup('barbell-squat-rack').name.en).toBe('Barbell, squat rack');
     expect(setup('two-kettlebells').name.en).toBe('2 × Kettlebell');
     expect(setup('no-equipment').name.en).toBe('No equipment');
-    expect(setup('support-assisted').name.en).toBe('Equipment not specified');
+    expect(setup('support-assisted').name.en).toBe('Pole');
   });
 
   it('are German only when every part has a German name', () => {

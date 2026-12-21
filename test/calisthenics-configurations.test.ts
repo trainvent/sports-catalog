@@ -134,7 +134,7 @@ it('keeps Rocky as an alternating-target Pull-up variation with its own source f
   expect(configured('pull-up', { 'pull-target': 'alternating-front-back', grip: 'underhand', 'hand-spacing': 'wide' }).permitted).toBe(false);
 });
 
-it('does not advertise unspecified hand support as no equipment', async () => {
+it('filters hand-supported pistol squats by pole', async () => {
   const data = await siteData();
   const state = emptyDiscovery();
   state.facets.equipment = ['none'];
@@ -142,6 +142,8 @@ it('does not advertise unspecified hand support as no equipment', async () => {
   const model = tunerData(data, definition('pistol-squat'), 'en').discovery;
   expect(configurationMatchesDiscovery(model, state, selected)).toBe(false);
   state.facets.equipment = ['unknown'];
+  expect(configurationMatchesDiscovery(model, state, selected)).toBe(false);
+  state.facets.equipment = ['pole'];
   expect(configurationMatchesDiscovery(model, state, selected)).toBe(true);
 });
 

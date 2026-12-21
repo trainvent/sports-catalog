@@ -41,7 +41,7 @@ describe('browse', () => {
   });
 
   it('labels unspecified assistance without inventing a device', () => {
-    expect(resistanceLabel('en', data, data.setups.get('support-assisted')!.resistance)).toBe('Unspecified device, assisting');
+    expect(resistanceLabel('en', data, data.setups.get('support-assisted')!.resistance)).toBe('Pole, assisting');
   });
 });
 
