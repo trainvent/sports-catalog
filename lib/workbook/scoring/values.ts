@@ -15,7 +15,7 @@ export function exerciseValues(
       ? results.reduce((a, b) => a + b, 0)
       : null;
   const load = row.weight === undefined ? undefined : values[row.weight];
-  const kg = typeof load === "number" ? load : 0;
+  const kg = typeof load === "number" ? load * (plan.kgPerUnit ?? 1) : 0;
   const intensity = Math.min(
     10,
     kg < 0

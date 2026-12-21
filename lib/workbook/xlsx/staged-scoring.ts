@@ -2,7 +2,7 @@ import { XlsxPackage, elements, add } from './package.ts';
 import { isStagedStrategy, prepareScoringBindings } from './staged-strategy.ts';
 import { buildScoringPlan } from '../scoring/plan.ts';
 import { positionScoringPlan } from '../scoring/block-layout.ts';
-import { exerciseFormulas, sessionFormulas, scoringNames, sourceRange } from '../scoring/formulas.ts';
+import { loadFormula, exerciseFormulas, sessionFormulas, scoringNames, sourceRange } from '../scoring/formulas.ts';
 import { exerciseValues, sessionValues } from '../scoring/values.ts';
 import { column, colIndex, type Bindings, type Cell } from '../scoring/types.ts';
 import { canonical } from '../scoring/labels.ts';
@@ -50,7 +50,7 @@ export function writeStagedScoring(book:XlsxPackage,bindings:Bindings){
  }
  for(const row of plan.rows){
   const values=exerciseValues(plan,row),formulas=exerciseFormulas(plan,row),r=row.row,d=row.definition;
-  if(row.weight!==undefined){const ref=`'${plan.daily.name}'!${column(row.weight)}${row.dailyRow}`;formulas.K=`=IF(ISNUMBER(${ref}),${ref},"")`;if(typeof plan.daily.values[row.dailyRow-1]?.[row.weight]!=='number'){values.K=null;values.M=null;values.O=null;values.Q='Missing scoring data';}}
+  if(row.weight!==undefined){const ref=`'${plan.daily.name}'!${column(row.weight)}${row.dailyRow}`;formulas.K=loadFormula(plan,ref,'""');if(typeof plan.daily.values[row.dailyRow-1]?.[row.weight]!=='number'){values.K=null;values.M=null;values.O=null;values.Q='Missing scoring data';}}
   const secondsHeader=d.workout?'Seconds per round':'Seconds per unit';
   const secondsColumn=d.table.headers.map(canonical).indexOf(secondsHeader);
   if(secondsColumn<0)throw new Error(`Library needs ${secondsHeader}.`);

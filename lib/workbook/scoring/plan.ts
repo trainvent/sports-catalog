@@ -3,6 +3,8 @@ import { parsePrescription } from './prescription.ts';
 import { dailyHeaderIndex } from './daily-layout.ts';
 import { fail, colIndex, LIMITS, normalize, type Bindings, type Cell, type Definition, type PackageInfo, type ScoringPlan, type SheetInput, type TableInput } from './types.ts';
 
+const KG_PER_POUND = 0.45359237;
+
 function finite(value: Cell | undefined, at: string, maximum = Infinity): number {
   if (typeof value !== 'number' || !Number.isFinite(value) || value < 0 || value > maximum) fail(at, "missing_scoring_data");
   return value;
@@ -41,6 +43,12 @@ export function buildScoringPlan(sheets: SheetInput[], info: PackageInfo, bindin
   const headerIndex=dailyHeaderIndex(daily);
   if (daily.values.length > LIMITS.sessions + headerIndex + 1 || (daily.values[headerIndex]?.length ?? 0) > LIMITS.columns) fail('Daily', "workbook_limit");
   const headers = (daily.values[headerIndex] ?? []).map(canonical), top = (daily.values[headerIndex-1] ?? []).map(canonical);
+  const loads = headers.filter(header => /^(?:Weight|Gewicht)(?: *\(|$)/.test(header) || / weight$/.test(header));
+  const pounds = loads.some(header => header.endsWith('(lb)'));
+  if (loads.some(header => header.includes('('))) {
+    const expected = pounds ? /^(?:Weight|Gewicht) \(lb\)$/ : /^(?:Weight|Gewicht) \(kg\)$/;
+    if (!loads.every(header => expected.test(header))) fail('Daily', 'invalid_load');
+  }
   const required = (name: string) => { const index = headers.indexOf(name); if (index < 0 || headers.lastIndexOf(name) !== index) fail('Daily', 'missing_column', `Daily needs one ${name} column in header row ${headerIndex+1}.`); return index; };
   const date = required('Date'), planColumn = required('Plan'), title = headers.includes('Title') ? required('Title') : required('Block');
   const libraryDefinitions = definitions(sheets, info), byId = new Map(libraryDefinitions.map((definition) => [definition.id, definition]));
@@ -53,7 +61,7 @@ export function buildScoringPlan(sheets: SheetInput[], info: PackageInfo, bindin
     const key = explicit?.[1] ?? rounds?.[1] ?? tagged?.[1] ?? group;
     const entry = layout.get(key) ?? { results: [], slots: [], done: [] };
     if (/^[1-9]\d*$/.test(header) || explicit || rounds || header === 'Rounds') { entry.results.push(col);entry.slots.push(Number(explicit?.[2]??(rounds||header==='Rounds'?1:header))); }
-    if (header === 'Weight' || / weight$/.test(header)) entry.weight = col;
+    if (loads.includes(header)) entry.weight = col;
     if (header === 'Done' || / done$/.test(header)) entry.done.push(col);
     layout.set(key, entry);
   });
@@ -61,7 +69,7 @@ export function buildScoringPlan(sheets: SheetInput[], info: PackageInfo, bindin
   const scoringNames=['Scoring','Bewertung','Calculations','Berechnungen'];
   const scoringTable=info.tables.find(table=>table.name==='TrainingScoring');
   const scoringName=scoringTable&&scoringNames.includes(scoringTable.sheet)?scoringTable.sheet:sheets.find(sheet=>scoringNames.includes(sheet.name))?.name??(daily.name === 'Daily' ? 'Scoring' : 'Bewertung');
-  const output: ScoringPlan = { version: 1, language: daily.name === 'Daily' ? 'en' : 'de', daily, library, definitions:libraryDefinitions, scoringName, date, title, rows: [], sessions: [], warnings:[], ...(headers.includes('Planned intensity') ? { plannedIntensity: required('Planned intensity') } : {}), ...(headers.includes('Actual performance') ? { performance: required('Actual performance') } : {}) };
+  const output: ScoringPlan = { version: 1, ...(pounds ? { kgPerUnit: KG_PER_POUND } : {}), language: daily.name === 'Daily' ? 'en' : 'de', daily, library, definitions:libraryDefinitions, scoringName, date, title, rows: [], sessions: [], warnings:[], ...(headers.includes('Planned intensity') ? { plannedIntensity: required('Planned intensity') } : {}), ...(headers.includes('Actual performance') ? { performance: required('Actual performance') } : {}) };
   const usedBindings = new Set<number>();
   for (let index = headerIndex+1; index < daily.values.length; index++) {
     const values = daily.values[index]!, dailyRow = index + 1;

@@ -19,6 +19,11 @@ export function scoringNames(plan: ScoringPlan): Record<string, string> {
   }
   return names;
 }
+export function loadFormula(plan: ScoringPlan, ref: string, missing: '0' | '""'): string {
+  const conversion = plan.kgPerUnit ? `*${plan.kgPerUnit}` : '';
+  return `=IF(ISNUMBER(${ref}),${ref}${conversion},${missing})`;
+}
+
 export function exerciseFormulas(plan: ScoringPlan, row: ScoringRow): Record<string, string> {
   const r = row.row, d = row.definition, name = prefix(d);
   const ids = sourceRange(d, d.workout ? 'Workout ID' : 'Exercise ID');
@@ -30,7 +35,7 @@ export function exerciseFormulas(plan: ScoringPlan, row: ScoringRow): Record<str
   const resultRefs=chunks.map(chunk=>chunk.length===1?daily(chunk[0]!):`${daily(chunk[0]!)}:${column(chunk.at(-1)!)}${row.dailyRow}`).join(',');
   const flags=row.done.map((col)=>`${daily(col)}=TRUE`);
   const done=flags.length===1?flags[0]:`OR(${flags.join(',')})`;
-  const load = row.weight === undefined ? '=0' : `=IF(ISNUMBER(${daily(row.weight)}),${daily(row.weight)},0)`;
+  const load = row.weight === undefined ? '=0' : loadFormula(plan, daily(row.weight), '0');
   const formulas: Record<string, string> = {
     A: `=${daily(plan.date)}`, B: `=IF(${daily(plan.title)}="","",${daily(plan.title)})`,
     D: `=IF(P${r}="","",IF(COUNTBLANK(INDEX(${name}Units,P${r})),"",INDEX(${name}Units,P${r})))`,

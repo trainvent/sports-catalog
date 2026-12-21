@@ -114,3 +114,16 @@ it('defaults the named Cal-Intervals shorthand to five rounds and retains explic
  expect(parsePrescription('Cal-Intervals: 3 rounds', 'row')[0]!.targets).toEqual([3]);
  expect(() => parsePrescription('Unknown circuit', 'row')).toThrow();
 });
+
+it('uses kilograms in both cached scores and formulas for explicit German and English load columns', () => {
+  for (const header of ['Weight', 'Gewicht']) for (const unit of ['lb', 'kg']) {
+    const { daily, sheets, info } = fixture();
+    daily.values[1]![9] = daily.values[1]![11] = `${header} (${unit})`;
+    daily.values[2]![9] = -10;
+    const plan = buildScoringPlan(sheets, info), exercise = plan.rows[0]!;
+    expect(exerciseValues(plan, exercise).K).toBeCloseTo(unit === 'lb' ? -4.5359237 : -10, 7);
+    expect(exerciseFormulas(plan, exercise).K).toBe(`=IF(ISNUMBER('Daily'!J3),'Daily'!J3${unit === 'lb' ? '*0.45359237' : ''},0)`);
+    daily.values[1]![11] = 'Weight';
+    expect(() => buildScoringPlan(sheets, info)).toThrow();
+  }
+});

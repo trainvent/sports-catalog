@@ -9,7 +9,7 @@ export interface Definition { id: string; name: string; aliases: string[]; unit:
 export interface Prescription { group: string; label: string; targets: number[]; unitHint?: string }
 export interface ScoringRow extends Prescription { row: number; dailyRow: number; definition: Definition; results: number[]; done: number[]; weight?: number }
 export interface SessionRow { row: number; dailyRow: number; first: number; last: number; count: number }
-export interface ScoringPlan { version: 1; language: 'en' | 'de'; daily: SheetInput; library: SheetInput; definitions: Definition[]; scoringName: string; date: number; title: number; plannedIntensity?: number; performance?: number; rows: ScoringRow[]; sessions: SessionRow[]; warnings: ScoringIssue[] }
+export interface ScoringPlan { version: 1; kgPerUnit?: number; language: 'en' | 'de'; daily: SheetInput; library: SheetInput; definitions: Definition[]; scoringName: string; date: number; title: number; plannedIntensity?: number; performance?: number; rows: ScoringRow[]; sessions: SessionRow[]; warnings: ScoringIssue[] }
 export interface ScoringIssue { location: string; code: string; message: string }
 export class ScoringError extends Error {
   issues: ScoringIssue[];
