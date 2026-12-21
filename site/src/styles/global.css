@@ -17,7 +17,7 @@
   --content: 72rem;
   --model-switch-icon-size: 1.25rem;
   --model-switch-target-size: 2rem;
-  --tuner-label-width: 9.5rem;
+  --tuner-label-width: 12.75rem;
   --tuner-icon-size: 1.125rem;
   --tuner-control-gap: 0.35rem;
   --tuner-row-padding: 0.65rem;
@@ -167,7 +167,7 @@ html[data-body-sex='female'] .muscle-map[data-body-sex='female'] { display: grid
 .exercise-tuner { margin-top:1rem; }
 .tuner-filter-notice { margin:0.35rem 0 0; font-size:0.85rem; }
 .tuner-controls { border-top:1px solid var(--line); }
-.tuner-row { display:grid; grid-template-columns:var(--tuner-label-width) minmax(0,1fr); align-items:baseline; gap:0.5rem 0.75rem; padding:var(--tuner-row-padding) 0; border-bottom:1px solid var(--line); }
+.tuner-row { display:grid; grid-template-columns:var(--tuner-label-width) minmax(0,1fr); align-items:center; gap:0.5rem var(--space); padding:var(--tuner-row-padding) 0; border-bottom:1px solid var(--line); }
 .tuner-row .tuner-label { display:flex; align-items:center; gap:var(--tuner-control-gap); font-size:0.9rem; margin:0; }
 .tuner-label svg { width:var(--tuner-icon-size); height:var(--tuner-icon-size); flex:none; color:var(--accent); }
 .tuner-fields, .tuner-options { display:flex; flex-wrap:wrap; gap:var(--tuner-control-gap); }
@@ -193,10 +193,8 @@ html[data-body-sex='female'] .muscle-map[data-body-sex='female'] { display: grid
 .tuner-duration { display:flex; gap:var(--tuner-control-gap); align-items:center; font-size:0.88rem; }
 .tuner-duration input { width:var(--tuner-duration-width); padding:0.2rem 0.35rem; border:1px solid var(--line); border-radius:6px; background:var(--surface); color:var(--text); font:inherit; }
 .tuner-duration input[aria-invalid='true'] { border-color:var(--warn); }
-.tuner-result { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:0.75rem; margin-top:0.75rem; }
-.tuner-result h2 { font-size:1rem; margin:0 0 0.35rem; }
-.tuner-result p { margin:0.35rem 0; }
-.tuner-result ol { padding-left:1.25rem; }
+.library-export { display:grid; justify-items:start; gap:var(--tuner-control-gap); }
+td > .library-export { margin-top:var(--animation-gap); }
 .tuner-field-error { display:flex; align-items:center; gap:var(--tuner-control-gap); margin:var(--tuner-control-gap) 0 0; color:var(--warn); font-size:0.8rem; }
 .tuner-field-error svg { width:var(--tuner-icon-size); height:var(--tuner-icon-size); flex:none; }
 .tuner-preview { position:sticky; top:1rem; }
@@ -213,9 +211,6 @@ html[data-body-sex='female'] .muscle-map[data-body-sex='female'] { display: grid
   .catalogue-workspace .sidebar[data-collapsed='true'] .collapsible { display:none; }
 }
 @media (max-width: 32rem) {
-  .tuner-row { grid-template-columns:7rem minmax(0,1fr); }
-  .tuner-fields { flex-direction:column; }
-  .tuner-fields.tuner-tempo { flex-direction:row; }
   dl.facts { grid-template-columns: 1fr; gap: 0; }
   dl.facts dd + dt { margin-top: 0.5rem; }
 }

@@ -69,13 +69,17 @@ const serialized = JSON.stringify(payload).replaceAll('<', '\u003c');
       </div>
     </details>
   </section>
-  <section class="tuner-result" aria-live="polite" aria-atomic="true">
-    <h2 data-tuner-result-title>{text(payload.exerciseName).text}</h2>
-    <p class="muted" data-tuner-status></p>
-    <ol data-tuner-instructions hidden></ol>
-    <a data-tuner-source hidden lang={locale}>{ui(TUNER_UI.source)}</a>
+  <section class="card tuner-result">
+    <div aria-live="polite" aria-atomic="true">
+      <h2 data-tuner-result-title>{text(payload.exerciseName).text}</h2>
+      <p class="hint" data-tuner-status></p>
+      <ol data-tuner-instructions hidden></ol>
+    </div>
+    <footer class="tuner-actions">
+      <a data-tuner-source hidden lang={locale}>{ui(TUNER_UI.source)}</a>
+      <LibraryExport locale={locale} exerciseId={definition.id} primary />
+    </footer>
   </section>
-  <LibraryExport locale={locale} exerciseId={definition.id} />
   <noscript><p class="notice" lang={locale}>{ui(TUNER_UI.enable)}</p></noscript>
 </section>
 <script>

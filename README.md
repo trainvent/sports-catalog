@@ -69,7 +69,7 @@ say so—we can work it out together.
 
 ## License
 
-Catalogue planning-time defaults, exercise naming, configuration controls and consolidation, session export lists, workbook integration shared by the CLI and website, the local preview, parallel builds, tests and documentation were created or revised with AI assistance from OpenAI.
+Catalogue planning-time defaults, exercise naming, configuration controls and consolidation, exercise detail layouts, session export lists, workbook integration shared by the CLI and website, the local preview, parallel builds, tests and documentation were created or revised with AI assistance from OpenAI.
 
 Original project code, documentation and catalogue contributions are available
 under the [MIT License](LICENSE). Imported material keeps its original licence

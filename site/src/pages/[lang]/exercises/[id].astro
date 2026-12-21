@@ -19,6 +19,7 @@ import { siteData } from '../../../lib/catalog.ts';
 import { equipmentLabel, forceLabel, gripFacetLabel, levelLabel, muscleNames, termLabel } from '../../../lib/format.ts';
 import { localized, localizedList, path, t, type Locale } from '../../../lib/i18n.ts';
 import { exerciseDiscovery } from '../../../lib/exercise-discovery.ts';
+import '../../../styles/exercise.css';
 
 export async function getStaticPaths() {
   const data = await siteData();
@@ -45,7 +46,7 @@ const name = localized(locale, exercise.name)!.text;
   <div class="catalogue-workspace" data-exercise-workspace>
     <FilterSidebar locale={locale} data={data} showMap={false} exerciseId={exercise.id} />
     <div class="detail">
-    <article class="stack">
+    <article class="stack exercise-overview">
       <Name locale={locale} value={exercise.name} as="h1" flag />
       <AltName locale={locale} value={exercise.name} />
       {exercise.status === 'deprecated' && (
@@ -99,14 +100,17 @@ const name = localized(locale, exercise.name)!.text;
       {related.length > 0 && (
         <>
           <h2>{t(locale, 'exercise.related')}</h2>
-          <ul>
+          <ul class="related-exercises">
             {related.map((r) => (
               <li>
-                <a data-discovery-link href={path(locale, 'exercises', r.exercise.id)}><Name locale={locale} value={r.exercise.name} /></a>
-                <span class="muted"> · {[
-                  r.tags.length ? t(locale, 'exercise.relatedSameTag', { tags: r.tags.map((tag) => termLabel(locale, data, tag)).join(', ') }) : null,
-                  r.muscles.length ? t(locale, 'exercise.relatedSameMuscles', { muscles: muscleNames(locale, data, r.muscles) }) : null,
-                ].filter(Boolean).join(' · ')}</span>
+                <a data-discovery-link href={path(locale, 'exercises', r.exercise.id)}>
+                  <Name locale={locale} value={r.exercise.name} />
+                  <span class="hint">{[
+                    r.tags.length ? t(locale, 'exercise.relatedSameTag', { tags: r.tags.map((tag) => termLabel(locale, data, tag)).join(', ') }) : null,
+                    r.muscles.length ? t(locale, 'exercise.relatedSameMuscles', { muscles: muscleNames(locale, data, r.muscles) }) : null,
+                  ].filter(Boolean).join(' · ')}</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+                </a>
               </li>
             ))}
           </ul>

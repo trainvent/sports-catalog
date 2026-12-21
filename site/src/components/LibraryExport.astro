@@ -5,16 +5,20 @@ import { EXPORT_LIST_UI } from '../lib/export-list.ts';
 
 interface Props {
   locale: Locale;
+  primary?: boolean;
   exerciseId?: string;
   variantId?: string;
   setupId?: string;
   setupName?: string;
   compositeId?: string;
 }
-const { locale, setupName, ...reference } = Astro.props;
+const { locale, setupName, primary = false, ...reference } = Astro.props;
 ---
 <div class="library-export" data-library-export data-reference={JSON.stringify(reference)} data-setup-name={setupName} data-release={DATA_RELEASE} data-language={locale} lang={locale}>
-  <button type="button" class="button secondary" data-library-select>{localized(locale, EXPORT_LIST_UI.add)!.text}</button>
+  <button type="button" class:list={['button', { secondary: !primary }]} data-library-select>
+    {primary && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14" /></svg>}
+    {localized(locale, EXPORT_LIST_UI.add)!.text}
+  </button>
   <p class="hint" data-library-error role="status" hidden></p>
 </div>
 <script>
