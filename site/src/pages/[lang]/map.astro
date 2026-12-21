@@ -15,8 +15,8 @@ const graph = mapPrototype(await siteData(), locale);
     <script type="application/json" data-map-data set:html={JSON.stringify(graph).replaceAll('<', '\u003c')} />
     <header class="map-heading">
       <div><p class="map-eyebrow">{ui.sketch}</p><h1>{ui.title}</h1></div>
-      <ExerciseViews locale={locale} current="map" />
       <label class="map-search"><span class="visually-hidden">{ui.search}</span><input type="search" data-map-search placeholder={ui.search} autocomplete="off" /></label>
+      <ExerciseViews locale={locale} current="map" />
     </header>
     <div class="map-workspace">
       <div class="map-canvas" data-map-canvas>
