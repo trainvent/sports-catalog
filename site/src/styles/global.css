@@ -101,7 +101,13 @@ dl.facts dd { margin: 0; }
 
 /* Browse (layout B: sidebar filters) */
 .browse { display: grid; grid-template-columns: var(--sidebar) 1fr; gap: 1.5rem; align-items: start; }
-.sidebar { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow: auto; padding-right: 0.25rem; }
+.sidebar, .catalogue-workspace .detail > aside {
+  position: sticky;
+  top: var(--space);
+  max-height: calc(100dvh - 2 * var(--space));
+  overflow: auto;
+}
+.sidebar { padding-right: 0.25rem; }
 .sidebar details { border-top: 1px solid var(--line); padding: 0.5rem 0; }
 .sidebar summary { cursor: pointer; font-weight: 600; }
 .sidebar fieldset { border: 0; margin: 0.4rem 0 0; padding: 0; }
@@ -138,7 +144,7 @@ fieldset.field { border: 0; padding: 0; margin: 0 0 1rem; }
 .filters-toggle { display: none; }
 @media (max-width: 52rem) {
   .browse { grid-template-columns: 1fr; }
-  .sidebar { position: static; max-height: none; }
+  .sidebar, .catalogue-workspace .detail > aside { position: static; max-height: none; overflow: visible; }
   .filters-toggle { display: inline-block; margin-bottom: 0.75rem; }
   .sidebar[data-collapsed='true'] .collapsible { display: none; }
 }
@@ -197,13 +203,11 @@ html[data-body-sex='female'] .muscle-map[data-body-sex='female'] { display: grid
 td > .library-export { margin-top:var(--animation-gap); }
 .tuner-field-error { display:flex; align-items:center; gap:var(--tuner-control-gap); margin:var(--tuner-control-gap) 0 0; color:var(--warn); font-size:0.8rem; }
 .tuner-field-error svg { width:var(--tuner-icon-size); height:var(--tuner-icon-size); flex:none; }
-.tuner-preview { position:sticky; top:1rem; }
 .catalogue-workspace { --sidebar:14rem; display:grid; grid-template-columns:var(--sidebar) minmax(0,1fr); gap:1.5rem; align-items:start; }
 .catalogue-workspace > * { min-width:0; }
 .detail { display: grid; grid-template-columns: 1fr 16rem; gap: 2rem; align-items: start; }
 .detail > * { min-width: 0; }
 @media (max-width: 52rem) { .detail { grid-template-columns: 1fr; } }
-@media (max-width: 52rem) { .tuner-preview { position:static; } }
 @media (max-width: 64rem) {
   .catalogue-workspace { grid-template-columns:1fr; }
   .catalogue-workspace > .sidebar { position:static; max-height:none; }

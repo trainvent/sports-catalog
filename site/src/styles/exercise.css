@@ -1,3 +1,5 @@
+body:has(.catalogue-workspace) { --content: 100%; }
+
 .catalogue-workspace {
   --section-gap: calc(2 * var(--space));
   --item-gap: calc(var(--space) / 2);
