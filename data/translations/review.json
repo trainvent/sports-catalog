@@ -2130,6 +2130,40 @@
           "de": "Stange"
         }
       ]
+    },
+    {
+      "id": "wall-orientation-2026-12-21",
+      "kind": "entries",
+      "status": "approved",
+      "requestedOn": "2026-12-21",
+      "approvedOn": "2026-12-21",
+      "approval": "Ja, wir können das so machen, ja (vier Varianten mit Brust oder Rücken zur Wand)",
+      "entries": [
+        {
+          "target": "variant:wall-handstand",
+          "field": "name",
+          "en": "Handstand (back to wall)",
+          "de": "Handstand (Rücken zur Wand)"
+        },
+        {
+          "target": "variant:wall-handstand-chest-to-wall",
+          "field": "name",
+          "en": "Handstand (chest to wall)",
+          "de": "Handstand (Brust zur Wand)"
+        },
+        {
+          "target": "variant:handstand-push-up-wall",
+          "field": "name",
+          "en": "Handstand push-up (back to wall)",
+          "de": "Handstand-Liegestütz (Rücken zur Wand)"
+        },
+        {
+          "target": "variant:handstand-push-up-wall-chest-to-wall",
+          "field": "name",
+          "en": "Handstand push-up (chest to wall)",
+          "de": "Handstand-Liegestütz (Brust zur Wand)"
+        }
+      ]
     }
   ]
 }

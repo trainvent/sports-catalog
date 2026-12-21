@@ -1,0 +1,38 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "handstand-push-up-wall-chest-to-wall",
+  "exerciseId": "handstand-push-up",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Handstand push-up (chest to wall)",
+    "de": "Handstand-Liegestütz (Brust zur Wand)"
+  },
+  "execution": "unknown",
+  "range": "handstand-push-up-head-to-floor",
+  "grip": "unknown",
+  "unit": "reps",
+  "countBasis": "bilateral",
+  "loadConvention": "added",
+  "level": "expert",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "triceps"
+  ],
+  "setups": [
+    {
+      "setupId": "wall",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "sports",
+      "sourceId": "handstand-push-up-wall-chest-to-wall",
+      "relation": "local-definition",
+      "note": "Chest facing the wall, floor support and head-to-floor range. Separate example variant requested on 2026-12-21."
+    }
+  ]
+}

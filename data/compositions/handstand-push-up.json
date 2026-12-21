@@ -98,6 +98,15 @@
           "equipmentIds": [
             "wall"
           ]
+        },
+        {
+          "id": "chest-to-wall",
+          "name": {
+            "en": "Chest to wall"
+          },
+          "equipmentIds": [
+            "wall"
+          ]
         }
       ],
       "when": [
@@ -213,6 +222,17 @@
         "hand-support": "blocks",
         "wall-orientation": "back-to-wall",
         "range": "below-hands",
+        "laterality": "bilateral",
+        "foot-support": "wall"
+      }
+    },
+    {
+      "variantId": "handstand-push-up-wall-chest-to-wall",
+      "setupId": "wall",
+      "selections": {
+        "hand-support": "floor",
+        "wall-orientation": "chest-to-wall",
+        "range": "head-to-floor",
         "laterality": "bilateral",
         "foot-support": "wall"
       }

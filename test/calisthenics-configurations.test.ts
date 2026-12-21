@@ -49,6 +49,7 @@ it('allows freestanding handstand push-ups without wall equipment or wall-preset
   }
   const wall = defaultSelections(composition);
   expect(resolveConfiguration(composition, wall).evidence[0]?.variantId).toBe('handstand-push-up-wall');
+  expect(resolveConfiguration(composition, { ...wall, 'wall-orientation': 'chest-to-wall' }).evidence[0]?.variantId).toBe('handstand-push-up-wall-chest-to-wall');
   expect(configurationMatchesDiscovery(discovery, wallFilter, wall)).toBe(true);
 });
 
