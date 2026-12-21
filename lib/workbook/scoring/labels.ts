@@ -1,4 +1,6 @@
 const DE: Record<string, string> = {
+  'Required equipment': 'Benötigte Ausrüstung', 'Equipment ID': 'Ausrüstungs-ID',
+  'Equipment': 'Ausrüstung', 'Notes': 'Notizen',
   'Date': 'Datum', 'Plan': 'Plan', 'Title': 'Titel', 'Session done': 'Einheit erledigt', 'All done': 'Alles erledigt',
   'Planned intensity': 'Geplante Intensität', 'Performance': 'Leistung', 'Actual performance': 'Tatsächliche Leistung',
   'Weight': 'Gewicht', 'Rounds': 'Runden', 'Done': 'Erledigt',

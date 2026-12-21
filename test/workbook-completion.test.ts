@@ -1,3 +1,4 @@
+import { completeLibrary } from '../lib/workbook/xlsx/library.ts';
 import { libraryCoreRowValues } from "../lib/workbook/generate.ts";
 import { beforeAll, expect, it } from "vitest";
 import { zipSync, strToU8 } from "fflate";
@@ -608,4 +609,28 @@ it('keeps the live calculation graph in staged workbooks through browser and sco
   expect(after.sheets.find(sheet=>sheet.name==='Daily')!.values.slice(2).map(row=>row.slice(5,11))).toEqual(recordings);
   expect(elements(after.read('xl/workbook.xml'),'calcPr')[0]!.getAttribute('fullCalcOnLoad')).toBe('1');
  }
+});
+
+it('resolves equipment from the setup, counts duplicate devices and preserves custom loads on refresh', () => {
+  const request = {version: 1, catalogRelease: catalog.release, language: 'en', exercises: [
+    {key:'pull', variantId:'pull-up',setupId:'straight-bar-band-assisted'},
+    {key:'snatch',variantId:'double-kettlebell-snatch',setupId:'two-kettlebells'},
+  ]};
+  const prepared = prepareWorkbook(catalog, request);
+  expect(prepared.ok).toBe(true);
+  const book = new XlsxPackage(generateWorkbook(prepared));
+  const table = book.tables[0]!;
+  table.headers.push('Required equipment');
+  const sheet = table.sheet;
+  ['Equipment','Min kg','Max kg','Equipment ID','Notes'].forEach((value,i)=>book.set(sheet, 10, i, value));
+  ['Weight vest', 6, 10, null, 'My note'].forEach((value,i)=>book.set(sheet,11,i,value));
+  book.set(sheet,12,0,'My own gear');
+  for (let pass=0;pass<2;pass++) {
+    completeLibrary(book,catalog,undefined,undefined);
+    expect(sheet.values[2]![12]).toBe('straight-bar, resistance-band');
+    expect(sheet.values[3]![12]).toBe('kettlebell (2×)');
+    expect(sheet.values[10]!.slice(0,5)).toEqual(['Weight vest',6,10,'weighted-vest','My note']);
+    expect(sheet.values[11]![0]).toBe('My own gear');
+    expect(sheet.values.slice(12).map(row=>row[3])).toEqual(['straight-bar','resistance-band','kettlebell']);
+  }
 });

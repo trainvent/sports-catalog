@@ -1,3 +1,4 @@
+import { equipmentWriter } from './equipment.ts';
 import { isDynamicScoring } from './dynamic-scoring.ts';
 import type { WorkbookCatalog } from "../../audit/workbook-coverage.ts";
 import type { SportsMapping } from "../../model/types.ts";
@@ -48,6 +49,8 @@ export function completeLibrary(
     aliases = new Map<string, Set<string>>(),
     replacements = new Map<string, string>(),
     refreshed: string[] = [];
+  const requiredColumn = headers.indexOf('Required equipment');
+  const equipment = equipmentWriter(book, table.sheet, catalog, lang);
   const secondsColumn = headers.indexOf('Seconds per unit');
   const keepDisplayNames=isDynamicScoring(book);
   const writeExercise = (exercise: PreparedExercise, row: number) => {
@@ -57,6 +60,7 @@ export function completeLibrary(
     libraryCoreRowValues(exercise).forEach((value, index) => book.set(table.sheet, row, r.col + table.headers.indexOf(LIBRARY_LAYOUTS[lang].headers[index]!), value));
     if(keepDisplayNames&&typeof displayName==='string'&&displayName.trim())book.set(table.sheet,row,nameCol,displayName);
     if(typeof originalUnit==='string'&&['Wdh.','s','m','Rd.'].includes(originalUnit)&&unit(originalUnit)===exercise.source?.unit)book.set(table.sheet,row,unitColumn,originalUnit);
+    if (requiredColumn >= 0) book.set(table.sheet, row, r.col + requiredColumn, equipment.describe(exercise.equipmentIds));
     if (secondsColumn >= 0) book.set(table.sheet, row, r.col + secondsColumn, exercise.source?.planning.secondsPerUnit ?? null);
   };
   const get = (variantId: string, setupId: string, existing = false) => {
@@ -177,6 +181,7 @@ export function completeLibrary(
     };
   });
   for (const entry of workout) writeFixedWorkout(book, table, entry, lang);
+  equipment.finish();
   provenance(book, catalog.release, records);
   return { refreshed: refreshed.length, release: catalog.release };
 }

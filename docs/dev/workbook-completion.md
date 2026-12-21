@@ -15,6 +15,20 @@ retained release requests still use their immutable snapshots. Only current
 builds supply `/api/v1/workbook-mappings.json`, the approved Sports ID mapping.
 No new release snapshot is cut by building this feature.
 
+## Equipment
+
+When the Library has a **Required equipment** column, completion writes the
+equipment IDs of each resolved setup in catalogue order. It combines repeated
+IDs into a quantity such as `kettlebell (2×)`. A known empty setup gives
+`none`. Missing information gives `unknown`. Configured exercises without an
+exact preset use the equipment options of the active configuration.
+
+In the **Equipment** section, add an **Equipment ID** heading to enable ID
+matching and automatic additions. Completion retains existing names, weights
+and notes, fills missing IDs for unambiguous names, and adds each missing
+device once. English and German workbooks share IDs. Device names use the
+catalogue translation where available and otherwise fall back to English.
+
 ## Shared engine and CLI
 
 Node 24 or newer:
