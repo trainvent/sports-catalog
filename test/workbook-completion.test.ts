@@ -634,3 +634,20 @@ it('resolves equipment from the setup, counts duplicate devices and preserves cu
     expect(sheet.values.slice(12).map(row=>row[3])).toEqual(['straight-bar','resistance-band','kettlebell']);
   }
 });
+
+it('refreshes the legacy jumping muscle-up key to a straight bar and retains its alias', () => {
+  const prepared = prepareWorkbook(catalog, {version: 1, catalogRelease: catalog.release, language: 'de',
+    exercises: [{key:'jump', variantId:'muscle-up-jumping', setupId:'straight-bar'}]});
+  const book = new XlsxPackage(generateWorkbook(prepared));
+  const table = book.tables[0]!;
+  table.headers.push('Required equipment');
+  const old = 'catalog:muscle-up-jumping|apparatus-unspecified';
+  const key = 'catalog:muscle-up-jumping|straight-bar';
+  book.set(table.sheet, 3, 2, old);
+  for (let pass = 0; pass < 2; pass++) {
+    completeLibrary(book, catalog, undefined, undefined);
+    expect(table.sheet.values[2]![2]).toBe(key);
+    expect(table.sheet.values[2]![12]).toBe('straight-bar');
+    expect(book.info.aliases[key]).toContain(old);
+  }
+});

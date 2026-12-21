@@ -94,7 +94,7 @@ describe('exercise composition', () => {
   it('keeps unspecified preset fields missing rather than treating them as wildcards', () => {
     const preset = muscleUp.presets.find((preset) => preset.variantId === 'muscle-up-jumping')!;
     const values = presetSelections(muscleUp, preset);
-    expect(values.equipment).toBeNull();
+    expect(values.equipment).toBe('bar');
     expect(values.grip).toBeNull();
     expect(resolveConfiguration(muscleUp, values)).toMatchObject({ complete: false, permitted: false, evidence: [] });
   });

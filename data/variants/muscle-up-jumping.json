@@ -25,7 +25,7 @@
   ],
   "instructions": {
     "en": [
-      "Stand below the bar or rings and take hold of them.",
+      "Stand below the straight bar and grasp it.",
       "Jump to gain momentum and pull towards the apparatus.",
       "Turn the wrists over the apparatus and bring the chest above it.",
       "Press to straight-arm support, then lower back to the floor."
@@ -33,7 +33,7 @@
   },
   "setups": [
     {
-      "setupId": "apparatus-unspecified",
+      "setupId": "straight-bar",
       "reviewStatus": "reviewed"
     }
   ],
@@ -44,7 +44,7 @@
       "relation": "local-definition",
       "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
       "path": "templates/exercise-references.json",
-      "note": "Not equated with a complete strict muscle-up; apparatus not confirmed."
+      "note": "Not equated with a complete strict muscle-up. Straight bar confirmed by the maintainer on 2026-12-21."
     }
   ]
 }

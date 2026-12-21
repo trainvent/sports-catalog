@@ -310,8 +310,9 @@
     },
     {
       "variantId": "muscle-up-jumping",
-      "setupId": "apparatus-unspecified",
+      "setupId": "straight-bar",
       "selections": {
+        "equipment": "bar",
         "execution": "jumping",
         "range": "full",
         "resistance": "none",

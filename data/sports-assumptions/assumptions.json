@@ -213,7 +213,7 @@
     },
     {
       "variantId": "muscle-up-jumping",
-      "setupId": "apparatus-unspecified",
+      "setupId": "straight-bar",
       "defaultDifficulty": 4.0,
       "weightFactor": 0.04,
       "provenance": {

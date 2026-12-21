@@ -86,7 +86,12 @@ export function completeLibrary(
     const pair = /^catalog:([^|]+)\|([^|]+)$/.exec(id);
     const source = mapping?.entries.find((e) => e.sportsId === id);
     let exercise: PreparedExercise | undefined;
-    if (pair) exercise = get(pair[1]!, pair[2]!, true);
+    if (pair) {
+      const [, variant, setup] = pair;
+      const corrected = id === "catalog:muscle-up-jumping|apparatus-unspecified" &&
+        catalog.variants.find(v => v.id === variant)?.setups.some(s => s.setupId === "straight-bar");
+      exercise = get(variant!, corrected ? "straight-bar" : setup!, true);
+    }
     else if (source?.status === "mapped" && !source.composite) {
       const candidates = source.targets.map((t) => ({
         id: `catalog:${t.variantId}|${t.setupId}`,
