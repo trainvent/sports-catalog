@@ -1875,12 +1875,6 @@
         },
         {
           "target": "equipment:hand-support-blocks",
-          "field": "name",
-          "en": "Hand-support blocks",
-          "de": ""
-        },
-        {
-          "target": "equipment:hand-support-blocks",
           "field": "description",
           "en": "Stable raised supports allowing the head to lower below hand level.",
           "de": ""
@@ -2032,6 +2026,22 @@
           "field": "name",
           "en": "Full depth",
           "de": "Volle Tiefe"
+        }
+      ]
+    },
+    {
+      "id": "hand-support-blocks-name-2026-12-21",
+      "kind": "entries",
+      "status": "approved",
+      "requestedOn": "2026-12-06",
+      "approvedOn": "2026-12-21",
+      "approval": "Ich würde dann einfach Handstützblöcke da auch verwenden",
+      "entries": [
+        {
+          "target": "equipment:hand-support-blocks",
+          "field": "name",
+          "en": "Hand-support blocks",
+          "de": "Handstützblöcke"
         }
       ]
     }

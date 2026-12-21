@@ -4,7 +4,8 @@
   "status": "active",
   "reviewStatus": "unreviewed",
   "name": {
-    "en": "Hand-support blocks"
+    "en": "Hand-support blocks",
+    "de": "Handstützblöcke"
   },
   "description": {
     "en": "Stable raised supports allowing the head to lower below hand level."

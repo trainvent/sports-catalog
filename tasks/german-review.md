@@ -7,7 +7,6 @@ English for that entry. Keep `{placeholders}` in interface text as they are.
 
 | ID | English | Deutsch |
 |---|---|---|
-| hand-support-blocks | Hand-support blocks |  |
 | neutral-grip-handles | Neutral-grip handles |  |
 
 ## Positions
