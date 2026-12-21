@@ -2044,6 +2044,76 @@
           "de": "Handstützblöcke"
         }
       ]
+    },
+    {
+      "id": "muscle-up-grip-2026-12-21",
+      "kind": "entries",
+      "status": "approved",
+      "requestedOn": "2026-12-21",
+      "approvedOn": "2026-12-21",
+      "approval": "User agreed to the proposed Muscle-up settings in Codex chat and specified “Dann können wir doch einfach Neutralgriff verwenden” in place of “Nicht festgelegt” during wording review.",
+      "entries": [
+        {
+          "target": "composition:muscle-up/equipment",
+          "field": "name",
+          "en": "Apparatus",
+          "de": "Ausrüstung"
+        },
+        {
+          "target": "composition:muscle-up/equipment/bar",
+          "field": "name",
+          "en": "Straight bar",
+          "de": "Stange"
+        },
+        {
+          "target": "composition:muscle-up/equipment/rings",
+          "field": "name",
+          "en": "Rings",
+          "de": "Ringe"
+        },
+        {
+          "target": "composition:muscle-up/grip",
+          "field": "name",
+          "en": "Grip method",
+          "de": "Griffart"
+        },
+        {
+          "target": "composition:muscle-up/grip/regular",
+          "field": "name",
+          "en": "Regular grip",
+          "de": "Normalgriff"
+        },
+        {
+          "target": "composition:muscle-up/grip/false-grip",
+          "field": "name",
+          "en": "False grip",
+          "de": "False Grip"
+        },
+        {
+          "target": "composition:muscle-up/hand-direction",
+          "field": "name",
+          "en": "Hand orientation",
+          "de": "Handorientierung"
+        },
+        {
+          "target": "composition:muscle-up/hand-direction/overhand",
+          "field": "name",
+          "en": "Overhand",
+          "de": "Obergriff"
+        },
+        {
+          "target": "composition:muscle-up/hand-direction/neutral",
+          "field": "name",
+          "en": "Neutral",
+          "de": "Neutralgriff"
+        },
+        {
+          "target": "composition:muscle-up/hand-direction/underhand",
+          "field": "name",
+          "en": "Underhand",
+          "de": "Untergriff"
+        }
+      ]
     }
   ]
 }

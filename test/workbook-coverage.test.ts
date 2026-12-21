@@ -5,6 +5,15 @@ import { defaultSelections } from '../lib/model/composition.ts';
 
 const catalog = JSON.parse(await readFile('releases/0.4.0/catalog.json', 'utf8')) as WorkbookCatalog;
 
+it('keeps the original Muscle-up selection keys when reading a released catalogue', () => {
+  const definition = catalog.compositions!.find(entry => entry.id === 'muscle-up')!;
+  const result = resolveWorkbookConfiguration(catalog, definition.id, defaultSelections(definition));
+  expect(result).toMatchObject({ status: 'resolved', row: { variantId: 'muscle-up-strict-overhand' } });
+  if (result.status !== 'resolved') throw new Error('Expected the original bar preset');
+  expect(result.key).toContain('grip=overhand');
+  expect(result.key).not.toContain('hand-direction');
+});
+
 it('preserves an unknown movement unit alongside reviewed zero load sensitivity', () => {
   const result = resolveWorkbookPair(catalog, { variantId: 'mike-tyson-push-up', setupId: 'no-equipment' });
   expect(result.status).toBe('resolved');

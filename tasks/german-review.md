@@ -145,18 +145,12 @@ English for that entry. Keep `{placeholders}` in interface text as they are.
 | muscle-up-transition/finish/transition | Dip position |  |
 | muscle-up-transition/tempo-concentric | Concentric |  |
 | muscle-up-transition/tempo-eccentric | Eccentric |  |
-| muscle-up/equipment | Apparatus |  |
-| muscle-up/equipment/bar | Straight bar |  |
-| muscle-up/equipment/rings | Rings |  |
 | muscle-up/execution | Technique |  |
 | muscle-up/execution/strict | Strict |  |
 | muscle-up/execution/kipping | Kipping |  |
 | muscle-up/execution/jumping | Jumping |  |
 | muscle-up/range | Movement |  |
 | muscle-up/range/full | Full muscle-up |  |
-| muscle-up/grip | Grip method |  |
-| muscle-up/grip/overhand | Overhand on bar |  |
-| muscle-up/grip/false-grip | False grip on rings |  |
 | muscle-up/resistance | Resistance |  |
 | muscle-up/resistance/none | None |  |
 | muscle-up/resistance/band-assisted | Band assistance |  |
@@ -339,8 +333,6 @@ English for that entry. Keep `{placeholders}` in interface text as they are.
 
 | ID | English | Deutsch |
 |---|---|---|
-| muscle-up/grip/overhand | Overhand on bar requires a straight bar. Choose the ring grip or change the equipment. |  |
-| muscle-up/grip/false-grip | False grip on rings requires rings. Choose a bar grip or change the equipment. |  |
 | push-up/hand-direction/underhand | The underhand grip requires a straight bar. |  |
 
 ## Muscles and movement terms

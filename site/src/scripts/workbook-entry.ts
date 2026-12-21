@@ -9,6 +9,7 @@ export function initLibraryExports() {
       const text = (value: {en: string; de?: string}) => value[locale] ?? value.en;
       status.hidden = true;
       try {
+        const list = readExportList(sessionStorage, root.dataset.release!);
         const reference = JSON.parse(root.dataset.reference!) as { exerciseId?: string; variantId?: string; setupId?: string; compositeId?: string };
         const entry: ExportListEntry = { id: '', name: document.querySelector<HTMLElement>('h1')!.innerText.trim(), detail: '', href: location.pathname + location.search };
         if (reference.compositeId) { entry.id = `workout:${reference.compositeId}`; entry.workout = { key: reference.compositeId, compositeId: reference.compositeId }; }
@@ -23,16 +24,22 @@ export function initLibraryExports() {
           if (!configuration.permitted) throw new Error('invalid');
           entry.id = configuration.key;
           entry.exercise = { key: definition.id, exerciseId: definition.id, selections: configuration.selections };
+          if (definition.id === 'muscle-up') {
+            const previous = list.entries.find(({ exercise }) => exercise && 'exerciseId' in exercise
+              && exercise.exerciseId === definition.id && !('hand-direction' in exercise.selections)
+              && resolveConfiguration(definition, exercise.selections).key === configuration.key);
+            if (previous) previous.id = configuration.key;
+          }
           entry.detail = configuration.activeTuners.flatMap(tuner => {
             const value = configuration.selections[tuner.id];
             if (value === null) return [];
             if (tuner.type !== 'choice') return [`${tuner.type === 'seconds' ? text(tuner.name) + ': ' : ''}${value} ${tuner.type === 'kilograms' ? 'kg' : 's'}`];
-            if (value === tuner.emptyOption || !['equipment', 'resistance', 'range'].includes(tuner.category)) return [];
+            const showGrip = definition.id === 'muscle-up' && tuner.category === 'grip';
+            if (value === tuner.emptyOption || (!showGrip && !['equipment', 'resistance', 'range'].includes(tuner.category))) return [];
             const option = tuner.options.find(option => option.id === value);
             return option ? [text(option.name)] : [];
           }).join(' · ');
         }
-        const list = readExportList(sessionStorage, root.dataset.release!);
         const updated = list.entries.some(previous => previous.id === entry.id);
         const next = addExportEntry(list, root.dataset.release!, entry);
         sessionStorage.setItem(EXPORT_LIST_KEY, JSON.stringify(next));

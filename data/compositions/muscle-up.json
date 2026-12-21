@@ -9,7 +9,7 @@
       "relation": "related",
       "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
       "path": "templates/exercise-references.json",
-      "note": "Balance 0.3 follows the user's approximate 70% pull / 30% push estimate."
+      "note": "Balance 0.3 follows the user's approximate 70% pull / 30% push estimate. The maintainer chose neutral as the starting hand orientation for ring presets on 2026-12-21. The rings may rotate during the movement."
     },
     {
       "source": "usasl-rules-2026",
@@ -25,7 +25,8 @@
       "id": "equipment",
       "category": "equipment",
       "name": {
-        "en": "Apparatus"
+        "en": "Apparatus",
+        "de": "Ausrüstung"
       },
       "type": "choice",
       "default": "bar",
@@ -33,7 +34,8 @@
         {
           "id": "bar",
           "name": {
-            "en": "Straight bar"
+            "en": "Straight bar",
+            "de": "Stange"
           },
           "equipmentIds": [
             "straight-bar"
@@ -42,7 +44,8 @@
         {
           "id": "rings",
           "name": {
-            "en": "Rings"
+            "en": "Rings",
+            "de": "Ringe"
           },
           "equipmentIds": [
             "gymnastic-rings"
@@ -120,7 +123,45 @@
       "id": "grip",
       "category": "grip",
       "name": {
-        "en": "Grip method"
+        "en": "Grip method",
+        "de": "Griffart"
+      },
+      "type": "choice",
+      "default": "regular",
+      "options": [
+        {
+          "id": "regular",
+          "name": {
+            "en": "Regular grip",
+            "de": "Normalgriff"
+          },
+          "facets": {
+            "grip": [
+              "composition:muscle-up/grip/regular"
+            ]
+          }
+        },
+        {
+          "id": "false-grip",
+          "name": {
+            "en": "False grip",
+            "de": "False Grip"
+          },
+          "facets": {
+            "grip": [
+              "described",
+              "composition:muscle-up/grip/false-grip"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "hand-direction",
+      "category": "grip",
+      "name": {
+        "en": "Hand orientation",
+        "de": "Handorientierung"
       },
       "type": "choice",
       "default": "overhand",
@@ -128,18 +169,8 @@
         {
           "id": "overhand",
           "name": {
-            "en": "Overhand on bar"
-          },
-          "requires": [
-            {
-              "tunerId": "equipment",
-              "values": [
-                "bar"
-              ]
-            }
-          ],
-          "explanation": {
-            "en": "Overhand on bar requires a straight bar. Choose the ring grip or change the equipment."
+            "en": "Overhand",
+            "de": "Obergriff"
           },
           "facets": {
             "grip": [
@@ -148,25 +179,26 @@
           }
         },
         {
-          "id": "false-grip",
+          "id": "neutral",
           "name": {
-            "en": "False grip on rings"
-          },
-          "requires": [
-            {
-              "tunerId": "equipment",
-              "values": [
-                "rings"
-              ]
-            }
-          ],
-          "explanation": {
-            "en": "False grip on rings requires rings. Choose a bar grip or change the equipment."
+            "en": "Neutral",
+            "de": "Neutralgriff"
           },
           "facets": {
             "grip": [
-              "described",
-              "composition:muscle-up/grip/false-grip"
+              "neutral"
+            ]
+          }
+        },
+        {
+          "id": "underhand",
+          "name": {
+            "en": "Underhand",
+            "de": "Untergriff"
+          },
+          "facets": {
+            "grip": [
+              "underhand"
             ]
           }
         }
@@ -267,7 +299,8 @@
         "equipment": "bar",
         "execution": "strict",
         "range": "full",
-        "grip": "overhand",
+        "grip": "regular",
+        "hand-direction": "overhand",
         "resistance": "none",
         "laterality": "bilateral"
       }
@@ -279,7 +312,8 @@
         "equipment": "bar",
         "execution": "strict",
         "range": "full",
-        "grip": "overhand",
+        "grip": "regular",
+        "hand-direction": "overhand",
         "resistance": "band-assisted",
         "laterality": "bilateral"
       }
@@ -292,6 +326,7 @@
         "execution": "strict",
         "range": "full",
         "grip": "false-grip",
+        "hand-direction": "neutral",
         "resistance": "none",
         "laterality": "bilateral"
       }
@@ -304,6 +339,7 @@
         "execution": "kipping",
         "range": "full",
         "grip": "false-grip",
+        "hand-direction": "neutral",
         "resistance": "none",
         "laterality": "bilateral"
       }
@@ -326,7 +362,8 @@
         "equipment": "bar",
         "execution": "strict",
         "range": "full",
-        "grip": "overhand",
+        "grip": "regular",
+        "hand-direction": "overhand",
         "resistance": "dip-belt",
         "laterality": "bilateral"
       }
@@ -339,6 +376,7 @@
         "execution": "strict",
         "range": "full",
         "grip": "false-grip",
+        "hand-direction": "neutral",
         "resistance": "dip-belt",
         "laterality": "bilateral"
       }

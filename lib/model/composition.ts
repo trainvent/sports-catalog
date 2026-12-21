@@ -184,17 +184,28 @@ export function configurationQuery(definition: CompositionDefinition, selections
   return query.toString();
 }
 
+// Older Muscle-up links and workbook selections combined grip and orientation.
+function expandMuscleUpGrip(definition: CompositionDefinition, input: Selections, hasDirection = 'hand-direction' in input): Selections {
+  if (definition.id !== 'muscle-up' || hasDirection
+    || !definition.tuners.some(tuner => tuner.id === 'hand-direction')) return input;
+  if (input.grip === 'overhand') return { ...input, grip: 'regular', 'hand-direction': 'overhand' };
+  if (input.grip === 'false-grip') return { ...input, 'hand-direction': 'neutral' };
+  return input;
+}
+
 export function readSelections(definition: CompositionDefinition, query: URLSearchParams): Selections {
   const supplied = definition.tuners.some((tuner) => query.has(tuner.id));
   if (!supplied) return defaultSelections(definition);
-  return Object.fromEntries(definition.tuners.map((tuner) => {
+  const selections = Object.fromEntries(definition.tuners.map((tuner) => {
     const raw = query.get(tuner.id);
     if (raw === null || raw.trim() === '') return [tuner.id, null];
     return [tuner.id, tuner.type !== 'choice' ? Number(raw) : raw];
   }));
+  return expandMuscleUpGrip(definition, selections, query.has('hand-direction'));
 }
 
-function resolveActiveSelections(definition: CompositionDefinition, input: Selections) {
+function resolveActiveSelections(definition: CompositionDefinition, supplied: Selections) {
+  const input = expandMuscleUpGrip(definition, supplied);
   const selections: Selections = {};
   const tunersById = new Map(definition.tuners.map((tuner) => [tuner.id, tuner]));
   const active = new Map<string, boolean>();

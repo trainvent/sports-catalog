@@ -76,9 +76,18 @@ describe('configuration discovery', () => {
     expect(choices.get('resistance')).toEqual(new Set(['band-assisted']));
   });
 
+  it('finds overhand on rings and false grip on a bar independently of named presets', () => {
+    const model = tunerData(data, muscleUp, 'en').discovery;
+    const state = emptyDiscovery();
+    state.facets = { equipment: ['gymnastic-rings'], grip: ['overhand'] };
+    expect(projectDiscoveryChoices(model, state).get('grip')).toEqual(new Set(['regular', 'false-grip']));
+    state.facets = { equipment: ['straight-bar'], grip: ['composition:muscle-up/grip/false-grip'] };
+    expect(projectDiscoveryChoices(model, state).get('hand-direction')).toContain('neutral');
+  });
+
   it('labels configuration-specific facet values for the shared sidebar', () => {
     const groups = filterGroups('en', data);
     expect(groups.find((group) => group.key === 'range')!.options).toContainEqual({ value: 'composition:push-up/range/standard', label: 'Standard push-up' });
-    expect(groups.find((group) => group.key === 'grip')!.options).toContainEqual({ value: 'composition:muscle-up/grip/false-grip', label: 'False grip on rings' });
+    expect(groups.find((group) => group.key === 'grip')!.options).toContainEqual({ value: 'composition:muscle-up/grip/false-grip', label: 'False grip' });
   });
 });

@@ -100,6 +100,12 @@ tuner IDs and encode their values as a query string after the exercise ID.
 The website's query string uses the same keys, retaining the selected page
 language and independently saved body-model preference.
 
+Muscle-up separates `grip` (`regular` or `false-grip`) from `hand-direction`
+(`overhand`, `neutral` or `underhand`) on both the bar and rings.
+For older links and workbook selections without `hand-direction`, the current
+definition reads `grip=overhand` as regular overhand and `grip=false-grip` as
+false grip with a neutral starting position. Retained definitions keep their original keys.
+
 Permission follows the explicitly declared options and dependencies, never the
 existence of a preset. Preset omissions stay unclassified rather than taking
 page defaults. Metadata matches only complete, exact configurations with no

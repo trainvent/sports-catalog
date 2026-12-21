@@ -21,13 +21,41 @@ describe('exercise composition', () => {
     expect(result.evidence).toEqual([]);
   });
 
-  it('retains a conflicting grip when apparatus changes, until the user resolves it', () => {
-    const selected: Selections = { ...defaultSelections(muscleUp), equipment: 'rings' };
-    expect(resolveConfiguration(muscleUp, selected).problems).toContainEqual(expect.objectContaining({ tunerId: 'grip', kind: 'incompatible' }));
-    expect(selected.grip).toBe('overhand');
-    const resolved = resolveConfiguration(muscleUp, { ...selected, grip: 'false-grip' });
-    expect(resolved.permitted).toBe(true);
-    expect(resolved.evidence).toEqual([expect.objectContaining({ variantId: 'muscle-up-strict-false-grip', setupId: 'gymnastic-rings' })]);
+  it('allows independent grip and hand orientation on the bar and rings', () => {
+    const keys = new Set<string>();
+    for (const equipment of ['bar', 'rings']) {
+      for (const grip of ['regular', 'false-grip']) {
+        for (const direction of ['overhand', 'neutral', 'underhand']) {
+          const selected = { ...defaultSelections(muscleUp), equipment, grip, 'hand-direction': direction };
+          const result = resolveConfiguration(muscleUp, selected);
+          expect(result.permitted).toBe(true);
+          expect(readSelections(muscleUp, new URLSearchParams(configurationQuery(muscleUp, selected)))).toEqual(selected);
+          const known = (equipment === 'bar' && grip === 'regular' && direction === 'overhand')
+            || (equipment === 'rings' && grip === 'false-grip' && direction === 'neutral');
+          expect(result.evidence).toHaveLength(known ? 1 : 0);
+          keys.add(result.key);
+        }
+      }
+    }
+    expect(keys.size).toBe(12);
+  });
+
+  it('keeps old Muscle-up links and saved selections matched to their presets', () => {
+    for (const preset of muscleUp.presets.filter(preset => preset.selections.grip)) {
+      const current = presetSelections(muscleUp, preset);
+      const old: Selections = { ...current };
+      delete old['hand-direction'];
+      if (old.grip === 'regular') old.grip = 'overhand';
+      const query = new URLSearchParams();
+      for (const [key, value] of Object.entries(old)) if (value !== null) query.set(key, String(value));
+      expect(readSelections(muscleUp, query)).toEqual(current);
+      expect(resolveConfiguration(muscleUp, old)).toMatchObject({ selections: current, evidence: [preset] });
+      if (old.equipment === 'rings') expect(current['hand-direction']).toBe('neutral');
+    }
+    const ringLink = new URLSearchParams('equipment=rings&execution=strict&grip=overhand&laterality=bilateral&range=full&resistance=band-assisted');
+    expect(resolveConfiguration(muscleUp, readSelections(muscleUp, ringLink))).toMatchObject({
+      permitted: true, evidence: [], selections: { equipment: 'rings', grip: 'regular', 'hand-direction': 'overhand', resistance: 'band-assisted' },
+    });
   });
 
   it('separates laterality, support and execution, excluding inactive hand spacing', () => {
@@ -152,8 +180,9 @@ describe('composition integration', () => {
 
   it('requires user approval for German nested tuner wording', async () => {
     const changed = structuredClone(catalog);
-    changed.compositions.find((definition) => definition.id === 'muscle-up')!.tuners[0]!.name.de = 'Gerät';
-    expect(await validateCatalog(changed)).toContainEqual({ where: 'composition:muscle-up/equipment', message: 'German name has no approved review entry' });
+    const definition = changed.compositions.find((definition) => definition.id === 'muscle-up')!;
+    definition.tuners.find(tuner => tuner.id === 'execution')!.name.de = 'Technik';
+    expect(await validateCatalog(changed)).toContainEqual({ where: 'composition:muscle-up/execution', message: 'German name has no approved review entry' });
   });
 
   it('rejects broken filter references and contradictory preset filter facts', async () => {
