@@ -35,6 +35,8 @@ it('prefers an explicit setup time, then a variant time, before the shared fallb
 it('carries resolved timing through catalogue exports and workbook preparation', () => {
   expect(resolveAssumptions(catalog).find(row=>row.variantId==='pull-up'&&row.setupId==='straight-bar')?.planningSecondsPerUnit).toBe(3);
   const exported = buildExport(catalog, 'test');
+  const explosive = resolveWorkbookPair(JSON.parse(exported.catalog), {variantId:'pull-up-explosive',setupId:'straight-bar'});
+  expect(explosive).toMatchObject({status:'resolved',row:{planning:{secondsPerUnit:2.5}}});
   const result = resolveWorkbookPair(JSON.parse(exported.catalog), {variantId:'handstand-walk',setupId:'no-equipment'});
   expect(result.status).toBe('resolved');
   if(result.status==='resolved') expect(result.row.planning.secondsPerUnit).toBe(2);

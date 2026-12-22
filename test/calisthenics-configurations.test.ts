@@ -60,15 +60,12 @@ it('rejects apparatus-incompatible ranges, grips and loads without changing sele
   expect(configured('pull-up', { 'bar-hands': 'one', resistance: 'none' }).permitted).toBe(false);
 });
 
-it('keeps a high-pull intention distinct from an achieved chest-to-bar endpoint', () => {
+it('uses one chest-to-bar target and retains the older variant for history', () => {
   const composition = definition('pull-up');
-  const aimed = composition.presets.find((preset) => preset.variantId === 'high-pull-chest-to-bar-intent')!;
-  const achieved = composition.presets.find((preset) => preset.variantId === 'pull-up-chest-to-bar')!;
-  expect(aimed.selections['pull-target']).toBe('aim-chest');
-  expect(achieved.selections['pull-target']).toBe('chest-contact');
-  expect(configured('pull-up', { execution: 'strict', 'pull-target': 'aim-chest' }).permitted).toBe(false);
-  const variant = catalog.variants.find((variant) => variant.id === aimed.variantId)!;
-  expect(resolveMetadata(catalog.exercises.find((exercise) => exercise.id === 'pull-up')!, variant).balance.value).toBeNull();
+  const old = 'high-pull-chest-to-bar-intent';
+  expect(composition.presets.some(p => p.variantId === old)).toBe(false);
+  expect(composition.presets.find(p => p.variantId === 'pull-up-chest-to-bar')?.selections['pull-target']).toBe('chest-contact');
+  expect(catalog.variants.find(v => v.id === old)).toMatchObject({status: 'deprecated', replacedBy: ['pull-up-chest-to-bar']});
 });
 
 it('keeps ambiguous presets partial and never fills their gaps from page defaults', () => {

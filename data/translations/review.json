@@ -2164,6 +2164,28 @@
           "de": "Handstand-Liegestütz (Brust zur Wand)"
         }
       ]
+    },
+    {
+      "id": "pull-up-names-2026-12-21",
+      "kind": "entries",
+      "status": "approved",
+      "requestedOn": "2026-12-21",
+      "approvedOn": "2026-12-21",
+      "approval": "Ja, ja, lass es so machen. (Hoher Klimmzug und Klimmzug (Brust zur Stange))",
+      "entries": [
+        {
+          "target": "variant:high-pull",
+          "field": "name",
+          "en": "High pull-up",
+          "de": "Hoher Klimmzug"
+        },
+        {
+          "target": "variant:pull-up-chest-to-bar",
+          "field": "name",
+          "en": "Pull-up (chest to bar)",
+          "de": "Klimmzug (Brust zur Stange)"
+        }
+      ]
     }
   ]
 }

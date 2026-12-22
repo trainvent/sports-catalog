@@ -7,6 +7,10 @@ stations. This is coverage of that explicit inventory, not the whole catalogue.
 The coefficients are editable planning assumptions, not measured physiological
 intensity, RPE, training recommendations or an ordinal skill classification.
 
+Standard pull-ups use 1 second up and 2 seconds down. Explosive pull-ups use
+0.5 seconds up and 2 seconds down. The workbook receives the full repetition
+time (3 or 2.5 seconds). Explicit setup or variant times take precedence.
+
 Planning time defaults to 3 seconds per repetition and 2 seconds per metre,
 approved on 2026-12-15. An assumption entry can specify `planningSecondsPerUnit`;
 an exact setup overrides the variant-wide value, which overrides the shared

@@ -387,7 +387,7 @@
       "status": "mapped",
       "targets": [
         {
-          "variantId": "high-pull-chest-to-bar-intent",
+          "variantId": "pull-up-chest-to-bar",
           "setupId": "straight-bar"
         }
       ]

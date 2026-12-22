@@ -5,8 +5,8 @@
   "status": "active",
   "reviewStatus": "reviewed",
   "name": {
-    "en": "Chest-to-bar pull-up",
-    "de": "Klimmzug Brust zur Stange"
+    "en": "Pull-up (chest to bar)",
+    "de": "Klimmzug (Brust zur Stange)"
   },
   "execution": "unknown",
   "range": "pull-up-chest-to-bar",

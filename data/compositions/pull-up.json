@@ -458,31 +458,6 @@
           }
         },
         {
-          "id": "aim-chest",
-          "name": {
-            "en": "Aim for chest to bar"
-          },
-          "requires": [
-            {
-              "tunerId": "execution",
-              "values": [
-                "explosive"
-              ]
-            },
-            {
-              "tunerId": "equipment",
-              "values": [
-                "bar"
-              ]
-            }
-          ],
-          "facets": {
-            "range": [
-              "composition:pull-up/pull-target/aim-chest"
-            ]
-          }
-        },
-        {
           "id": "near-handles",
           "name": {
             "en": "Chest near handles"
@@ -723,28 +698,6 @@
         "resistance": "band-assisted",
         "execution": "explosive",
         "pull-target": "highest",
-        "bar-hands": "two"
-      }
-    },
-    {
-      "variantId": "high-pull-chest-to-bar-intent",
-      "setupId": "straight-bar",
-      "selections": {
-        "equipment": "bar",
-        "resistance": "none",
-        "execution": "explosive",
-        "pull-target": "aim-chest",
-        "bar-hands": "two"
-      }
-    },
-    {
-      "variantId": "high-pull-chest-to-bar-intent",
-      "setupId": "straight-bar-band-assisted",
-      "selections": {
-        "equipment": "bar",
-        "resistance": "band-assisted",
-        "execution": "explosive",
-        "pull-target": "aim-chest",
         "bar-hands": "two"
       }
     },

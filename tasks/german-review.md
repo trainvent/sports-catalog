@@ -217,7 +217,6 @@ English for that entry. Keep `{placeholders}` in interface text as they are.
 | pull-up/pull-target/chest-contact | Chest touches bar |  |
 | pull-up/pull-target/behind-neck | Behind head |  |
 | pull-up/pull-target/highest | As high as possible |  |
-| pull-up/pull-target/aim-chest | Aim for chest to bar |  |
 | pull-up/pull-target/near-handles | Chest near handles |  |
 | pull-up/pull-target/alternating-front-back | Alternate chest and behind head |  |
 | pull-up/resistance | Resistance |  |

@@ -2,7 +2,7 @@
   "$schema": "../../schemas/variant.schema.json",
   "id": "high-pull-chest-to-bar-intent",
   "exerciseId": "pull-up",
-  "status": "active",
+  "status": "deprecated",
   "reviewStatus": "reviewed",
   "name": {
     "en": "High pull (chest-to-bar intent)",
@@ -60,5 +60,8 @@
       "path": "templates/exercise-references.json",
       "note": "Curated on 2026-12-07 from this approved movement definition: Classification made explicit from the existing English execution instructions; no skill level or numerical balance inferred."
     }
+  ],
+  "replacedBy": [
+    "pull-up-chest-to-bar"
   ]
 }
