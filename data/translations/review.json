@@ -2186,6 +2186,28 @@
           "de": "Klimmzug (Brust zur Stange)"
         }
       ]
+    },
+    {
+      "id": "mobility-routine-name-2026-12-22",
+      "kind": "entries",
+      "status": "approved",
+      "requestedOn": "2026-12-22",
+      "approvedOn": "2026-12-22",
+      "approval": "Ach so, und die Übersetzung kannst du aber genau bitte einfügen (Hand- und Schultermobilität)",
+      "entries": [
+        {
+          "target": "exercise:wrist-shoulder-stretch-routine",
+          "field": "name",
+          "en": "Wrist/shoulder mobility",
+          "de": "Hand- und Schultermobilität"
+        },
+        {
+          "target": "variant:wrist-shoulder-stretch-routine",
+          "field": "name",
+          "en": "Wrist/shoulder mobility",
+          "de": "Hand- und Schultermobilität"
+        }
+      ]
     }
   ]
 }

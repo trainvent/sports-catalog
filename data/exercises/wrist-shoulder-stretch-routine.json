@@ -5,7 +5,8 @@
   "reviewStatus": "reviewed",
   "familyStatus": "resolved",
   "name": {
-    "en": "Wrist/shoulder mobility"
+    "en": "Wrist/shoulder mobility",
+    "de": "Hand- und Schultermobilität"
   },
   "description": {
     "en": "A defined two-minute, no-equipment stretch sequence: wrist flexors, wrist extensors and cross-body shoulders, each held for 20 seconds per side."
