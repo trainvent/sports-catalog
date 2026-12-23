@@ -7,6 +7,10 @@ stations. This is coverage of that explicit inventory, not the whole catalogue.
 The coefficients are editable planning assumptions, not measured physiological
 intensity, RPE, training recommendations or an ordinal skill classification.
 
+Dead Bug and the one-leg glute bridge use a zero weight factor for the
+bodyweight-only setup. Difficulty still follows the level mapping. The
+one-leg bridge uses the push classification for this setup.
+
 Standard pull-ups use 1 second up and 2 seconds down. Explosive pull-ups use
 0.5 seconds up and 2 seconds down. The workbook receives the full repetition
 time (3 or 2.5 seconds). Explicit setup or variant times take precedence.

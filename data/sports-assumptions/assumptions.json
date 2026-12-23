@@ -566,6 +566,30 @@
         "path": "data/sources/sports/wrist-shoulder-routine.json",
         "note": "Specific catalogue-authored stretch sequence requested by the user. Timings and scoring defaults are planning conventions, not measured force or exercise intensity."
       }
+    },
+    {
+      "variantId": "glute-bridge-one-leg",
+      "setupId": "source-body-only",
+      "defaultDifficulty": null,
+      "weightFactor": 0,
+      "provenance": {
+        "source": "sports",
+        "sourceId": "local:glute-bridge-one-leg",
+        "relation": "local-definition",
+        "note": "Bodyweight-only setup with no external load. The planning factor is zero and difficulty follows the level mapping."
+      }
+    },
+    {
+      "variantId": "fedb-dead-bug",
+      "setupId": "source-body-only",
+      "defaultDifficulty": null,
+      "weightFactor": 0,
+      "provenance": {
+        "source": "sports",
+        "sourceId": "local:fedb-dead-bug",
+        "relation": "local-definition",
+        "note": "Bodyweight-only setup with no external load. The planning factor is zero and difficulty follows the level mapping."
+      }
     }
   ]
 }

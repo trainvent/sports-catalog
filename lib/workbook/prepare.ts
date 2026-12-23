@@ -50,7 +50,7 @@ export function prepareWorkbook(catalog: WorkbookCatalog, input: unknown, existi
       if (language === 'en') return id;
       const term = catalog.vocabulary?.muscles.find((entry) => entry.id === id);
       return term ? workbookText(term.name, language) : id;
-    }).join(', ') : 'none' : 'unknown';
+    }).join(', ') : workbookChoice('none', language) : 'unknown';
     const force = source?.metadata.force;
     const sourceForce = source ? catalog.exercises.find((exercise) => exercise.id === source.exerciseId)?.sourceForce : undefined;
     const dynamic = force?.dynamic ?? (['pull', 'push', 'mixed'].includes(sourceForce ?? '') ? sourceForce : null);

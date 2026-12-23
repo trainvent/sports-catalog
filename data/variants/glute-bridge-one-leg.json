@@ -35,6 +35,7 @@
   "setups": [
     {
       "setupId": "source-body-only",
+      "balance": 1,
       "reviewStatus": "unreviewed"
     }
   ],
