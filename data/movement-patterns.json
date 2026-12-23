@@ -355,7 +355,7 @@
   "floor-press": {"primary": "push", "secondary": [], "mode": "dynamic"},
   "front-raise": {"primary": "isolation", "secondary": [], "mode": "dynamic"},
   "glute-bridge": {"primary": "hinge", "secondary": ["core"], "mode": "dynamic"},
-  "glute-ham-raise": {"primary": "hinge", "secondary": ["isolation"], "mode": "dynamic"},
+  "glute-ham-raise": {"primary": "isolation", "secondary": ["hinge"], "mode": "dynamic"},
   "glute-kickback": {"primary": "isolation", "secondary": [], "mode": "dynamic"},
   "good-morning": {"primary": "hinge", "secondary": ["core"], "mode": "dynamic"},
   "hack-squat": {"primary": "squat", "secondary": [], "mode": "dynamic"},

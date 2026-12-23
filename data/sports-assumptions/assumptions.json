@@ -590,6 +590,42 @@
         "relation": "local-definition",
         "note": "Bodyweight-only setup with no external load. The planning factor is zero and difficulty follows the level mapping."
       }
+    },
+    {
+      "variantId": "glute-ham-raise-natural",
+      "setupId": "no-equipment",
+      "defaultDifficulty": 9,
+      "weightFactor": 0,
+      "provenance": {
+        "source": "sports",
+        "sourceId": "local:glute-ham-raise-natural",
+        "relation": "local-definition",
+        "note": "Bodyweight leg curl progression with anchored feet. Band assistance reduces the planning difficulty. No added load is planned."
+      }
+    },
+    {
+      "variantId": "glute-ham-raise-natural",
+      "setupId": "source-body-only",
+      "defaultDifficulty": 9,
+      "weightFactor": 0,
+      "provenance": {
+        "source": "sports",
+        "sourceId": "local:glute-ham-raise-natural",
+        "relation": "local-definition",
+        "note": "Bodyweight leg curl progression with anchored feet. Band assistance reduces the planning difficulty. No added load is planned."
+      }
+    },
+    {
+      "variantId": "glute-ham-raise-natural",
+      "setupId": "band-assisted",
+      "defaultDifficulty": 6,
+      "weightFactor": 0,
+      "provenance": {
+        "source": "sports",
+        "sourceId": "local:glute-ham-raise-natural",
+        "relation": "local-definition",
+        "note": "Bodyweight leg curl progression with anchored feet. Band assistance reduces the planning difficulty. No added load is planned."
+      }
     }
   ]
 }

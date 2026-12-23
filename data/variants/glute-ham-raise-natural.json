@@ -5,14 +5,14 @@
   "status": "active",
   "reviewStatus": "unreviewed",
   "name": {
-    "en": "Natural glute-ham raise"
+    "en": "Glute-ham raise"
   },
   "execution": "unknown",
   "range": "unknown",
   "grip": "unknown",
-  "unit": "unknown",
-  "countBasis": "unknown",
-  "loadConvention": "unknown",
+  "unit": "reps",
+  "countBasis": "bilateral",
+  "loadConvention": "added",
   "level": "intermediate",
   "description": {
     "en": "Kneeling, the feet held by a partner or a pad."
@@ -40,6 +40,10 @@
     },
     {
       "setupId": "no-equipment",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "setupId": "band-assisted",
       "reviewStatus": "unreviewed"
     }
   ],

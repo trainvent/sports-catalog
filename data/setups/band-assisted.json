@@ -1,0 +1,14 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "band-assisted",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "equipment": [
+    "resistance-band"
+  ],
+  "resistance": {
+    "device": "resistance-band",
+    "effect": "assisting"
+  },
+  "sources": []
+}

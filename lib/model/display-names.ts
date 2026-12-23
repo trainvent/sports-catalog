@@ -1,6 +1,7 @@
 import type { LocalizedText } from './types.ts';
 
 const PAIR_NAMES: Record<string, LocalizedText> = {
+  'glute-ham-raise-natural|band-assisted': { en: 'Glute-ham raise (band-assisted)', de: 'Glute-ham raise (Band)' },
   'pistol-squat|no-equipment': { en: 'Pistol squat', de: 'Pistol Squat' },
   'pistol-squat|support-assisted': { en: 'Pistol squat with support', de: 'Pistol Squat mit Halt' },
   'pistol-squat|counterweight': { en: 'Pistol squat with counterweight', de: 'Pistol Squat mit Gegengewicht' },
