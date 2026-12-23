@@ -1,3 +1,4 @@
+import { targetsIndex, writeTargets } from "./strategy-phases.ts";
 import { readCircuits } from "./strategy-circuit.ts";
 import type { WorkbookCatalog } from "../../audit/workbook-coverage.ts";
 import { canonical } from "../scoring/labels.ts";
@@ -54,7 +55,9 @@ function existingGroups(library: Sheet) {
 function linkedDraft(strategy: Sheet, library: Sheet, existing: ReturnType<typeof existingGroups>) {
   const values = strategy.values.map((row) => row.slice());
   const formulas = strategy.formulas!.map((row) => row.slice());
+  const stop = targetsIndex(strategy);
   for (const [index, row] of formulas.entries()) {
+    if (index === stop) break;
     for (const col of [3, 6]) {
       const formula = row[col];
       if (!formula) continue;
@@ -109,7 +112,7 @@ export function completeStrategy(
   const library = table.sheet;
   const existing = existingGroups(library);
   const refresh = existing.groups.size > 0;
-  const { groups, links } = readStrategy(
+  const { groups, links, partGroups } = readStrategy(
     refresh ? linkedDraft(strategy, library, existing) : strategy,
     readCircuits(book, library),
   );
@@ -163,6 +166,7 @@ export function completeStrategy(
       }
     }
     report = completeLibrary(book, catalog, undefined, undefined);
+    writeTargets(book, strategy, library, partGroups);
     if (report.refreshed !== [...groups.values()].reduce((count, group) => count + group.exercises.length, 0))
       throw new Error("Check the exercise table range. Some exercises were not refreshed.");
   }

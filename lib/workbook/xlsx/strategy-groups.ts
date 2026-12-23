@@ -107,6 +107,7 @@ export function readStrategy(sheet: Sheet, circuits: ReadonlyMap<string, string>
     }
     if (names.length) links.push({ row, col: 6, names, location });
   }
+  const partGroups = new Map<number, string[]>();
   const merged = new Set(
     elements(sheet.doc, "mergeCell").map((node) => node.getAttribute("ref")?.split(":")[0]),
   );
@@ -131,11 +132,12 @@ export function readStrategy(sheet: Sheet, circuits: ReadonlyMap<string, string>
         throw new Error(where("F" + row) + ": unknown or repeated weekday " + day);
       days.add(index);
     }
+    partGroups.set(row, names);
     if (!fixed) links.push({ row, col: 3, names, location });
   }
   for (const id of circuits.keys())
     if (!parts.has(id)) throw new Error("Missing matching part for circuit " + id + ".");
   if (!goals.size || !parts.size || !groups.size)
     throw new Error("Fill in Goals, Exercise groups and Parts before completion.");
-  return { groups, links };
+  return { groups, links, partGroups };
 }
