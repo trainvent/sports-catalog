@@ -1,4 +1,4 @@
-import { readCircuit } from "./strategy-circuit.ts";
+import { readCircuits } from "./strategy-circuit.ts";
 import type { WorkbookCatalog } from "../../audit/workbook-coverage.ts";
 import { canonical } from "../scoring/labels.ts";
 import { normalize } from "../scoring/types.ts";
@@ -109,7 +109,7 @@ export function completeStrategy(
   const refresh = existing.groups.size > 0;
   const { groups, links } = readStrategy(
     refresh ? linkedDraft(strategy, library, existing) : strategy,
-    readCircuit(book, library),
+    readCircuits(book, library),
   );
   const first = existing.first;
   if (refresh) {

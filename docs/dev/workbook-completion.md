@@ -172,9 +172,11 @@ Leave a blank line between groups. In Parts column D, list group names in
 training order separated by commas. Keep goal IDs in E and weekdays in F.
 
 Optionally fill StrategyCircuit and StrategyCircuitStations in Library. Use the
-same ID and name in Parts and leave D blank for that part. The first run checks
-the interval times, station order and targets. Station names remain local.
-Earlier drafts without these tables still work.
+same ID and name in Parts and leave D blank for each fixed workout. Each
+station references its workout ID. Number stations from 1 per workout. The
+first run validates each workout’s interval times, station order and targets
+independently. Station names remain local. Earlier drafts without these tables
+or with a single workout and five station columns still work.
 
 ```sh
 node scripts/export-current-catalog.ts --output current-catalog.json
