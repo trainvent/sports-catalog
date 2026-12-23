@@ -24,6 +24,12 @@ export class ReviewRequired extends Error {
     this.choices = choices;
   }
 }
+const correctedSetups = new Map([
+  ["catalog:muscle-up-jumping|apparatus-unspecified", "straight-bar"],
+  ["catalog:glute-ham-raise-natural|no-equipment", "ground-level-bar"],
+  ["catalog:glute-ham-raise-natural|band-assisted", "ground-level-bar-band-assisted"],
+]);
+
 export function completeLibrary(
   book: XlsxPackage,
   catalog: WorkbookCatalog,
@@ -102,9 +108,9 @@ export function completeLibrary(
     let exercise: PreparedExercise | undefined;
     if (pair) {
       const [, variant, setup] = pair;
-      const corrected = id === "catalog:muscle-up-jumping|apparatus-unspecified" &&
-        catalog.variants.find(v => v.id === variant)?.setups.some(s => s.setupId === "straight-bar");
-      exercise = get(variant!, corrected ? "straight-bar" : setup!, true);
+      const corrected = correctedSetups.get(id);
+      const available = corrected && catalog.variants.find(v => v.id === variant)?.setups.some(s => s.setupId === corrected);
+      exercise = get(variant!, available ? corrected : setup!, true);
     }
     else if (source?.status === "mapped" && !source.composite) {
       const candidates = source.targets.map((t) => ({

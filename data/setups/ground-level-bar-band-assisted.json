@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "ground-level-bar-band-assisted",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "equipment": [
+    "ground-level-bar",
+    "resistance-band"
+  ],
+  "resistance": {
+    "device": "resistance-band",
+    "effect": "assisting"
+  },
+  "sources": []
+}

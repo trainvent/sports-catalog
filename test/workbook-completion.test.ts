@@ -663,3 +663,24 @@ it('refreshes the legacy jumping muscle-up key to a straight bar and retains its
     expect(book.info.aliases[key]).toContain(old);
   }
 });
+
+it.each([
+  ['no-equipment', 'ground-level-bar', 'ground-level-bar'],
+  ['band-assisted', 'ground-level-bar-band-assisted', 'ground-level-bar, resistance-band'],
+])('refreshes the %s glute-ham raise with a foot anchor', (previous, setupId, equipment) => {
+  const variantId = 'glute-ham-raise-natural';
+  const prepared = prepareWorkbook(catalog, {version: 1, catalogRelease: catalog.release, language: 'en',
+    exercises: [{key:'curl', variantId, setupId}]});
+  const book = new XlsxPackage(generateWorkbook(prepared));
+  const table = book.tables[0]!;
+  table.headers.push('Required equipment');
+  const old = `catalog:${variantId}|${previous}`;
+  const key = `catalog:${variantId}|${setupId}`;
+  book.set(table.sheet, 3, 2, old);
+  for (let pass = 0; pass < 2; pass++) {
+    completeLibrary(book, catalog, undefined, undefined);
+    expect(table.sheet.values[2]![2]).toBe(key);
+    expect(table.sheet.values[2]![12]).toBe(equipment);
+    expect(book.info.aliases[key]).toContain(old);
+  }
+});

@@ -1,0 +1,14 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "ground-level-bar",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "equipment": [
+    "ground-level-bar"
+  ],
+  "resistance": {
+    "device": null,
+    "effect": "none"
+  },
+  "sources": []
+}

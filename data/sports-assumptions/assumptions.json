@@ -593,7 +593,7 @@
     },
     {
       "variantId": "glute-ham-raise-natural",
-      "setupId": "no-equipment",
+      "setupId": "ground-level-bar",
       "defaultDifficulty": 9,
       "weightFactor": 0,
       "provenance": {
@@ -617,7 +617,7 @@
     },
     {
       "variantId": "glute-ham-raise-natural",
-      "setupId": "band-assisted",
+      "setupId": "ground-level-bar-band-assisted",
       "defaultDifficulty": 6,
       "weightFactor": 0,
       "provenance": {

@@ -21,16 +21,16 @@ export function resolveStrategyExercises(
       const setup = row.setupName[language] ?? row.setupName.en;
       const candidate = { id: "catalog:" + row.key, name: title + " · " + setup };
       titles.set(candidate.id, title);
-      // Both body-only setups share a label. Keep the imported setup addressable by ID.
+      // Keep the imported partner-assisted setup addressable by ID only.
       if (row.key === "glute-ham-raise-natural|source-body-only") continue;
       const aliases = [
-        ...(row.key === "glute-ham-raise-natural|band-assisted" ? [] : [row.name.en, row.name.de]),
+        ...(row.key === "glute-ham-raise-natural|ground-level-bar-band-assisted" ? [] : [row.name.en, row.name.de]),
         workbookExerciseName(row, "en"),
         workbookExerciseName(row, "de"),
       ];
       if (row.key === "muscle-up-strict-overhand|straight-bar-band-assisted")
         aliases.push("Unterstützter Muscle-up", "Assisted muscle-up");
-      if (row.key === "glute-ham-raise-natural|no-equipment") {
+      if (row.key === "glute-ham-raise-natural|ground-level-bar") {
         const family = catalog.exercises.find(exercise => exercise.id === row.exerciseId);
         aliases.push(...(family?.aliases?.en ?? []), row.exerciseId);
       }

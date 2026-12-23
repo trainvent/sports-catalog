@@ -2264,6 +2264,22 @@
           "de": "Einbeinige Hüftbrücke"
         }
       ]
+    },
+    {
+      "id": "ground-level-bar-name-2026-12-23",
+      "kind": "entries",
+      "status": "approved",
+      "requestedOn": "2026-12-23",
+      "approvedOn": "2026-12-23",
+      "approval": "Ja, wobei niedrig noch fast zu hoch klingt. Also ich würde Bodennahe Stange verwenden",
+      "entries": [
+        {
+          "target": "equipment:ground-level-bar",
+          "field": "name",
+          "en": "Ground-level bar",
+          "de": "Bodennahe Stange"
+        }
+      ]
     }
   ]
 }

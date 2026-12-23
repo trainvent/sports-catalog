@@ -39,11 +39,11 @@
       "reviewStatus": "unreviewed"
     },
     {
-      "setupId": "no-equipment",
+      "setupId": "ground-level-bar",
       "reviewStatus": "unreviewed"
     },
     {
-      "setupId": "band-assisted",
+      "setupId": "ground-level-bar-band-assisted",
       "reviewStatus": "unreviewed"
     }
   ],

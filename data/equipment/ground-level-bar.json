@@ -1,0 +1,14 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "ground-level-bar",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Ground-level bar",
+    "de": "Bodennahe Stange"
+  },
+  "description": {
+    "en": "A fixed horizontal bar close to the ground for anchoring the feet. The example park setup uses a bar about 15 cm above the ground or lower."
+  },
+  "sources": []
+}
