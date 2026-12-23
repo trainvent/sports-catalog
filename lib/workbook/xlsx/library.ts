@@ -53,7 +53,7 @@ export function completeLibrary(
   const requiredColumn = headers.indexOf('Required equipment');
   const equipment = equipmentWriter(book, table.sheet, catalog, lang);
   const secondsColumn = headers.indexOf('Seconds per unit');
-  const keepDisplayNames=isDynamicScoring(book);
+  const keepDisplayNames=isDynamicScoring(book) || table.headers.includes(lang === 'de' ? 'Progressionsstufe' : 'Progression stage');
   const writeExercise = (exercise: PreparedExercise, row: number) => {
     const displayName=table.sheet.values[row-1]?.[nameCol];
     const unitColumn=r.col+headers.indexOf('Unit');

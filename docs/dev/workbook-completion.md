@@ -162,3 +162,26 @@ and resolves their own reviewed planning assumptions. It does not follow
 coefficients to older training. Deprecated exercises or setups remain rejected,
 as do retired variants in new requests. New exports use the current canonical
 Sports mapping and explicit setup names.
+
+## First pass for a Strategy draft
+
+Use the separate Custom Workout Flow starter in the Sports plugin repository.
+Enter Plan, Goals and Parts on Strategy. In Goals column G, put the group name
+with a trailing colon on its own line. List exercises below, easiest first.
+Leave a blank line between groups. In Parts column D, list group names in
+training order separated by commas. Keep goal IDs in E and weekdays in F.
+
+```sh
+node scripts/export-current-catalog.ts --output current-catalog.json
+node scripts/complete-workbook.ts --strategy-only --interactive \
+  --catalog current-catalog.json --workbook input.xlsx --output output.xlsx
+```
+
+The terminal asks for exact setups when names have multiple matches.
+Without --interactive a review exits with status 2. Supply a flat JSON map
+of returned keys to candidate IDs via --choices to continue. Unknown names
+must be corrected in the draft. A catalogue ID occupies one group and stage.
+Reuse a whole group across goals with the same definition and across parts
+by name. The new copy contains the Library and direct group references in
+Strategy. Run the same command with the linked copy and a fresh output path
+to refresh catalogue data. This mode skips Daily and Scoring.
