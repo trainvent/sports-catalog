@@ -1,3 +1,4 @@
+import { movementLabels, patternHeader } from "../../model/movement.ts";
 import { equipmentWriter } from './equipment.ts';
 import { isDynamicScoring } from './dynamic-scoring.ts';
 import type { WorkbookCatalog } from "../../audit/workbook-coverage.ts";
@@ -38,10 +39,15 @@ export function completeLibrary(
     headers = table.headers.map(canonical),
     idCol = r.col + headers.indexOf("Exercise ID"),
     nameCol = r.col + headers.indexOf("Exercise");
+  const pattern = table.headers.includes(patternHeader[lang]);
+  const fields = LIBRARY_LAYOUTS[lang].headers.map((header, i) =>
+    pattern && LIBRARY_LAYOUTS.en.headers[i] === "Force" ? patternHeader[lang] : header);
+  const movements = new Map(catalog.exercises.map(e => [e.id, e.movement]));
   if (
+    (pattern && table.headers.includes(LIBRARY_LAYOUTS[lang].headers[LIBRARY_LAYOUTS.en.headers.indexOf("Force")]!)) ||
     headers.indexOf("Exercise ID") < 0 ||
     headers.indexOf("Exercise") < 0 ||
-    !LIBRARY_LAYOUTS[lang].headers.every(h => table.headers.includes(h)) ||
+    !fields.every(h => table.headers.includes(h)) ||
     new Set(headers).size !== headers.length
   )
     throw new Error("Use unique Library headers and include all required exercise fields.");
@@ -58,7 +64,14 @@ export function completeLibrary(
     const displayName=table.sheet.values[row-1]?.[nameCol];
     const unitColumn=r.col+headers.indexOf('Unit');
     const originalUnit=table.sheet.values[row-1]?.[unitColumn];
-    libraryCoreRowValues(exercise).forEach((value, index) => book.set(table.sheet, row, r.col + table.headers.indexOf(LIBRARY_LAYOUTS[lang].headers[index]!), value));
+    const values = libraryCoreRowValues(exercise);
+    if (pattern) {
+      const primary = movements.get(exercise.exerciseId)?.primary;
+      if (!primary || !Object.hasOwn(movementLabels, primary))
+        throw new Error("Missing movement pattern for " + exercise.name + ". Use a current catalogue.");
+      values[fields.indexOf(patternHeader[lang])] = movementLabels[primary][lang];
+    }
+    values.forEach((value, index) => book.set(table.sheet, row, r.col + table.headers.indexOf(fields[index]!), value));
     if(keepDisplayNames&&typeof displayName==='string'&&displayName.trim())book.set(table.sheet,row,nameCol,displayName);
     if(typeof originalUnit==='string'&&['Wdh.','s','m','Rd.'].includes(originalUnit)&&unit(originalUnit)===exercise.source?.unit)book.set(table.sheet,row,unitColumn,originalUnit);
     if (requiredColumn >= 0) book.set(table.sheet, row, r.col + requiredColumn, equipment.describe(exercise.equipmentIds));

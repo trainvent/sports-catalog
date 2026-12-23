@@ -1,3 +1,4 @@
+import { movementProfile } from "../model/movement.ts";
 import { API_BASE, API_VERSION, SCHEMA_VERSION } from '../config.ts';
 import { sha256 } from '../model/load.ts';
 import { forceFrom, resolveAssumptions, resolveInstructions, resolveMetadata } from '../model/resolve.ts';
@@ -59,7 +60,7 @@ export function exportVariant(exercise: Exercise, variant: Variant) {
 }
 
 export function exportExercise(exercise: Exercise) {
-  return { ...exercise, force: forceFrom(exercise.balance, exercise.static) };
+  return { ...exercise, movement: movementProfile(exercise.id), force: forceFrom(exercise.balance, exercise.static) };
 }
 
 export function gripFacet(grip: Grip): string {

@@ -31,6 +31,12 @@ building the whole site. For contribution forms and Cloudflare routing, set up
 Developer docs: [setup](docs/dev/setup.md), [API contract](docs/dev/api.md),
 [operations](docs/dev/operations.md), [launch](docs/dev/launch.md).
 
+## Movement patterns
+
+Each active exercise has one primary pattern, optional secondary patterns and a typical execution mode in [movement-patterns.json](data/movement-patterns.json). Variants inherit the family profile. The exercise detail page and current catalogue export show the full profile. Custom Workout Flow spreadsheets use only the primary pattern. Legacy Force columns retain their original meaning.
+
+These assignments are editorial suggestions. Review complex lifts, jumps, stretches and variants with different execution modes first. For example, a muscle-up starts with a pull and also involves pushing and trunk control. A plank or a passive hang belongs to Core, while a pull-up belongs to Pull. The upstream force, static flags and muscle data remain independent.
+
 ## Workbooks
 
 The Export page completes an existing XLSX in the browser: catalogue Library
@@ -69,7 +75,7 @@ say so—we can work it out together.
 
 ## License
 
-Catalogue planning-time defaults, exercise naming, muscle defaults for configurable exercises, configuration controls and consolidation, exercise detail layouts, session export lists, workbook integration shared by the CLI and website, the local preview, parallel builds, tests and documentation were created or revised with AI assistance from OpenAI.
+Movement pattern assignments, catalogue planning-time defaults, exercise naming, muscle defaults for configurable exercises, configuration controls and consolidation, exercise detail layouts, session export lists, workbook integration shared by the CLI and website, the local preview, parallel builds, tests and documentation were created or revised with AI assistance from OpenAI.
 
 Original project code, documentation and catalogue contributions are available
 under the [MIT License](LICENSE). Imported material keeps its original licence
