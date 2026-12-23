@@ -506,15 +506,25 @@
     {
       "variantId": "wall-handstand-chest-to-wall",
       "setupId": "wall",
-      "defaultDifficulty": 4.0,
-      "weightFactor": 0.0,
+      "defaultDifficulty": 2,
+      "weightFactor": 0,
       "provenance": {
         "source": "sports",
-        "sourceId": "local:chest_to_wall_handstand",
+        "sourceId": "local:wall-handstand-chest-to-wall",
         "relation": "local-definition",
-        "revision": "061c5d942654606105e48ac8ebd89ad316293e36",
-        "path": "templates/Training-Example.xlsx#Library",
-        "note": "Existing editable exercise planning defaults; imported independently of prescriptions and results on 2026-12-07. Not a measured physiological coefficient."
+        "note": "Handstand difficulty selected by the user on 2026-12-23. Zero load factor follows the existing wall holds."
+      }
+    },
+    {
+      "variantId": "freestanding-handstand",
+      "setupId": "no-equipment",
+      "defaultDifficulty": 5,
+      "weightFactor": 0,
+      "provenance": {
+        "source": "sports",
+        "sourceId": "local:freestanding-handstand",
+        "relation": "local-definition",
+        "note": "Handstand difficulty selected by the user on 2026-12-23. Zero load factor follows the existing wall holds."
       }
     },
     {

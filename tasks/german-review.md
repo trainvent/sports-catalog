@@ -35,6 +35,7 @@ English for that entry. Keep `{placeholders}` in interface text as they are.
 |---|---|---|
 | hamstring-curl | Bending the knees against resistance, using a machine, band, sliders or an exercise ball. |  |
 | kettlebell-snatch | Swinging one or two kettlebells overhead in one motion. |  |
+| wrist-shoulder-stretch-routine | A defined two-minute, no-equipment stretch sequence: wrist flexors, wrist extensors and cross-body shoulders, each held for 20 seconds per side. |  |
 
 ## Equipment descriptions
 
@@ -95,6 +96,7 @@ English for that entry. Keep `{placeholders}` in interface text as they are.
 | handstand-push-up/foot-support/wall | Wall |  |
 | handstand-push-up/wall-orientation | Wall orientation |  |
 | handstand-push-up/wall-orientation/back-to-wall | Back to wall |  |
+| handstand-push-up/wall-orientation/chest-to-wall | Chest to wall |  |
 | handstand-push-up/range | Depth |  |
 | handstand-push-up/range/head-to-floor | Head to floor |  |
 | handstand-push-up/range/below-hands | Head below hands |  |
@@ -172,28 +174,8 @@ English for that entry. Keep `{placeholders}` in interface text as they are.
 | pike-push-up/laterality/bilateral | Bilateral |  |
 | pike-push-up/tempo-concentric | Concentric |  |
 | pike-push-up/tempo-eccentric | Eccentric |  |
-| pistol-squat/support | Support |  |
 | pistol-squat/support/none | No hand support |  |
-| pistol-squat/support/hand | Hand support |  |
-| pistol-squat/support/smith | Smith machine |  |
-| pistol-squat/depth-target | Depth target |  |
-| pistol-squat/depth-target/none | No box |  |
-| pistol-squat/depth-target/box | Box |  |
-| pistol-squat/resistance | Load |  |
 | pistol-squat/resistance/none | None |  |
-| pistol-squat/resistance/counterweight | Counterweight |  |
-| pistol-squat/resistance/smith-bar | Smith bar |  |
-| pistol-squat/execution | Technique |  |
-| pistol-squat/execution/controlled | Controlled |  |
-| pistol-squat/range | Depth |  |
-| pistol-squat/range/controlled-depth | As far as controlled |  |
-| pistol-squat/range/full-depth | Full depth |  |
-| pistol-squat/range/box | To the box |  |
-| pistol-squat/range/target | To a set target |  |
-| pistol-squat/laterality | Leg use |  |
-| pistol-squat/laterality/unilateral | One leg |  |
-| pistol-squat/tempo-concentric | Concentric |  |
-| pistol-squat/tempo-eccentric | Eccentric |  |
 | pull-up/equipment | Hand support |  |
 | pull-up/equipment/bar | Straight bar |  |
 | pull-up/equipment/neutral-handles | Neutral-grip handles |  |
@@ -323,6 +305,7 @@ English for that entry. Keep `{placeholders}` in interface text as they are.
 | wall-handstand/surface | Surface |  |
 | wall-handstand/surface/floor | Floor |  |
 | wall-handstand/wall-orientation | Wall support |  |
+| wall-handstand/wall-orientation/none | No wall support |  |
 | wall-handstand/wall-orientation/back-to-wall | Back to wall |  |
 | wall-handstand/wall-orientation/chest-to-wall | Chest to wall |  |
 | wall-handstand/arm-position | Arms |  |

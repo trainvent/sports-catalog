@@ -12,8 +12,8 @@ const catalog = await loadCatalog();
 const definition = (id: string) => catalog.compositions.find((entry) => entry.id === id)!;
 const configured = (id: string, values: Record<string, string | number>) => resolveConfiguration(definition(id), { ...defaultSelections(definition(id)), ...values });
 
-it('covers every active Calisthenics and Streetlifting exercise and every active preset pair', () => {
-  const exercises = catalog.exercises.filter((exercise) => exercise.status === 'active' && exercise.tags?.some((tag) => tag === 'calisthenics' || tag === 'streetlifting'));
+it('covers every active Calisthenics, Yoga and Streetlifting exercise and every active preset pair', () => {
+  const exercises = catalog.exercises.filter((exercise) => exercise.status === 'active' && exercise.tags?.some((tag) => tag === 'calisthenics' || tag === 'streetlifting' || tag === 'yoga'));
   expect(exercises).toHaveLength(17);
   for (const exercise of exercises) {
     const composition = definition(exercise.id);
@@ -147,4 +147,21 @@ it('filters hand-supported pistol squats by pole', async () => {
 
 it('validates all new definitions, attribution and pending German wording', async () => {
   expect(await validateCatalog(catalog)).toEqual([]);
+});
+
+it('keeps the timed yoga handstand freestanding by default and preserves both wall presets', () => {
+  const id = 'wall-handstand';
+  const family = catalog.exercises.find(exercise => exercise.id === id)!;
+  expect(family.name.de).toBe('Handstand');
+  expect(family.tags).toContain('yoga');
+  expect(family.static).toBe(true);
+  for (const [support, variantId, setupId] of [
+    ['none', 'freestanding-handstand', 'no-equipment'],
+    ['back-to-wall', 'wall-handstand', 'wall'],
+    ['chest-to-wall', 'wall-handstand-chest-to-wall', 'wall'],
+  ] as const) {
+    const selection: Record<string, string> = support === 'none' ? {} : { 'wall-orientation': support };
+    expect(configured(id, selection).evidence).toMatchObject([{ variantId, setupId }]);
+    expect(catalog.variants.find(variant => variant.id === variantId)?.unit).toBe('seconds');
+  }
 });

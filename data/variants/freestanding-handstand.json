@@ -1,0 +1,39 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "freestanding-handstand",
+  "exerciseId": "wall-handstand",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Handstand",
+    "de": "Handstand"
+  },
+  "execution": "unknown",
+  "range": "inapplicable",
+  "grip": "inapplicable",
+  "unit": "seconds",
+  "countBasis": "inapplicable",
+  "loadConvention": "added",
+  "level": "unknown",
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "triceps",
+    "abdominals"
+  ],
+  "setups": [
+    {
+      "setupId": "no-equipment",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "sports",
+      "sourceId": "local:freestanding_handstand",
+      "relation": "local-definition",
+      "note": "User requested a timed handstand without wall support on 2026-12-23. Muscle groups follow the existing handstand family."
+    }
+  ]
+}

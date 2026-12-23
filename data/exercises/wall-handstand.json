@@ -5,12 +5,12 @@
   "reviewStatus": "reviewed",
   "familyStatus": "resolved",
   "name": {
-    "en": "Wall handstand",
-    "de": "Handstand an der Wand"
+    "en": "Handstand",
+    "de": "Handstand"
   },
   "description": {
-    "en": "A handstand hold using a wall for balance.",
-    "de": "Ein gehaltener Handstand mit der Wand als Gleichgewichtshilfe."
+    "en": "A handstand held freely or with support from a wall.",
+    "de": "Handstand frei oder mit Unterstützung an der Wand."
   },
   "balance": null,
   "static": true,
@@ -22,7 +22,7 @@
     "abdominals"
   ],
   "tags": [
-    "calisthenics",
+    "yoga",
     "inverted"
   ],
   "sources": [

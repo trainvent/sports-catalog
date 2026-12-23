@@ -2208,6 +2208,34 @@
           "de": "Hand- und Schultermobilität"
         }
       ]
+    },
+    {
+      "id": "handstand-2026-12-23",
+      "kind": "entries",
+      "status": "approved",
+      "requestedOn": "2026-12-23",
+      "approvedOn": "2026-12-23",
+      "approval": "Basis „Handstand“ · Beschreibung „Handstand frei oder mit Unterstützung an der Wand.“ · Korrektur des Nutzers für die Variante „einfach nur Handstand nennen“",
+      "entries": [
+        {
+          "target": "exercise:wall-handstand",
+          "field": "name",
+          "en": "Handstand",
+          "de": "Handstand"
+        },
+        {
+          "target": "exercise:wall-handstand",
+          "field": "description",
+          "en": "A handstand held freely or with support from a wall.",
+          "de": "Handstand frei oder mit Unterstützung an der Wand."
+        },
+        {
+          "target": "variant:freestanding-handstand",
+          "field": "name",
+          "en": "Handstand",
+          "de": "Handstand"
+        }
+      ]
     }
   ]
 }

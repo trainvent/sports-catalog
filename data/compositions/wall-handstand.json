@@ -17,6 +17,12 @@
       "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
       "path": "templates/exercise-references.json",
       "note": "Grouped per user decision 2026-12-03."
+    },
+    {
+      "source": "sports",
+      "sourceId": "local:freestanding_handstand",
+      "relation": "local-definition",
+      "note": "User requested a timed handstand without wall support on 2026-12-23. Muscle groups follow the existing handstand family."
     }
   ],
   "tuners": [
@@ -45,8 +51,15 @@
         "en": "Wall support"
       },
       "type": "choice",
-      "default": "back-to-wall",
+      "default": "none",
       "options": [
+        {
+          "id": "none",
+          "name": {
+            "en": "No wall support"
+          },
+          "equipmentIds": []
+        },
         {
           "id": "back-to-wall",
           "name": {
@@ -91,6 +104,15 @@
     }
   ],
   "presets": [
+    {
+      "variantId": "freestanding-handstand",
+      "setupId": "no-equipment",
+      "selections": {
+        "surface": "floor",
+        "wall-orientation": "none",
+        "arm-position": "straight"
+      }
+    },
     {
       "variantId": "wall-handstand",
       "setupId": "wall",
