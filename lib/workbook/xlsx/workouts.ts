@@ -183,8 +183,10 @@ export function writeFixedWorkout(
       0,
     );
   const lr = range(library),
-    ids = `ExerciseArsenal[${library.headers[2]}]`,
-    difficulty = `ExerciseArsenal[${library.headers[4]}]`,
+    headers = library.headers.map(canonical),
+    idColumn = headers.indexOf("Exercise ID"),
+    ids = `ExerciseArsenal[${library.headers[idColumn]}]`,
+    difficulty = `ExerciseArsenal[${library.headers[headers.indexOf("Default difficulty (0–10)")]}]`,
     end = sr.first + workout.stations.length;
   for (
     let i = 0;
@@ -196,7 +198,7 @@ export function writeFixedWorkout(
       cell = (col: number) => column(sr.col + col) + row;
     const index = s
       ? library.sheet.values.findIndex(
-          (v) => v?.[lr.col + 2] === s.exercise.key,
+          (v) => v?.[lr.col + idColumn] === s.exercise.key,
         ) +
         1 -
         lr.first

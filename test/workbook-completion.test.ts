@@ -262,7 +262,7 @@ it("rejects encrypted entries, declared expansion bombs, XML entities and corrup
   parts["xl/workbook.xml"] = strToU8("<!DOCTYPE workbook><workbook/>");
   expect(() => new XlsxPackage(zipSync(parts))).toThrow();
 });
-it("imports an explicit catalogue circuit beside the eight-column Library and calculates it from its stations", () => {
+it.each([false, true])("calculates circuit stations with exercise ID last: %s", (idLast) => {
   const book = new XlsxPackage(fixture(catalog)),
     lib = book.sheets[0]!,
     t = book.tables[0]!;
@@ -274,6 +274,14 @@ it("imports an explicit catalogue circuit beside the eight-column Library and ca
   const columns = elements(t.doc, "tableColumns")[0]!;
   for (const c of elements(columns, "tableColumn").slice(8))
     columns.removeChild(c);
+  if (idLast) {
+    columns.appendChild(elements(columns, "tableColumn")[2]!);
+    for (const row of [2,3]) {
+      const values = lib.values[row-1]!.slice(0,8);
+      values.push(values.splice(2,1)[0]!);
+      values.forEach((value,i) => book.set(lib,row,i,value));
+    }
+  }
   columns.setAttribute("count", "8");
   for (const filter of elements(t.doc, "autoFilter"))
     filter.setAttribute("ref", t.ref);
@@ -303,6 +311,9 @@ it("imports an explicit catalogue circuit beside the eight-column Library and ca
   expect(
     output.tables.find((t) => t.name === "FixedWorkoutStations")!.ref,
   ).toBe("L7:T11");
+  expect(output.sheets[0]!.formulas![7]![18]).toContain("ExerciseArsenal[Exercise ID]");
+  expect(output.sheets[0]!.formulas![7]![14]).toContain("ExerciseArsenal[Default difficulty (0–10)]");
+  expect(output.sheets[0]!.values[7]![18]).toBe(1);
   expect(output.info.workouts).toEqual({
     workout_fixed_1: { compositeId: "cal-intervals" },
   });

@@ -41,9 +41,10 @@ export function completeLibrary(
   if (
     headers.indexOf("Exercise ID") < 0 ||
     headers.indexOf("Exercise") < 0 ||
-    !LIBRARY_LAYOUTS[lang].headers.every((h, index) => index < 6 ? table.headers[index] === h : table.headers.includes(h))
+    !LIBRARY_LAYOUTS[lang].headers.every(h => table.headers.includes(h)) ||
+    new Set(headers).size !== headers.length
   )
-    throw new Error("Use the current eight-column Library template.");
+    throw new Error("Use unique Library headers and include all required exercise fields.");
   const pending: Choice[] = [],
     prepared = new Map<string, PreparedExercise>(),
     aliases = new Map<string, Set<string>>(),
