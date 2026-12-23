@@ -5,10 +5,11 @@
   "reviewStatus": "unreviewed",
   "familyStatus": "unresolved",
   "name": {
-    "en": "Dead Bug"
+    "en": "Dead Bug",
+    "de": "Dead Bug"
   },
   "balance": null,
-  "static": "unknown",
+  "static": false,
   "sourceForce": "pull",
   "sources": [
     {

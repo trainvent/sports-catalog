@@ -5,14 +5,15 @@
   "status": "active",
   "reviewStatus": "unreviewed",
   "name": {
-    "en": "Dead Bug"
+    "en": "Dead Bug",
+    "de": "Dead Bug"
   },
   "execution": "unknown",
   "range": "unknown",
   "grip": "unknown",
-  "unit": "unknown",
-  "countBasis": "unknown",
-  "loadConvention": "unknown",
+  "unit": "reps",
+  "countBasis": "per-side",
+  "loadConvention": "inapplicable",
   "level": "beginner",
   "primaryMuscles": [
     "abdominals"

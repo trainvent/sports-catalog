@@ -5,14 +5,15 @@
   "status": "active",
   "reviewStatus": "unreviewed",
   "name": {
-    "en": "One-leg glute bridge"
+    "en": "One-leg glute bridge",
+    "de": "Einbeinige Hüftbrücke"
   },
   "execution": "unknown",
   "range": "unknown",
   "grip": "unknown",
-  "unit": "unknown",
-  "countBasis": "unknown",
-  "loadConvention": "unknown",
+  "unit": "reps",
+  "countBasis": "per-side",
+  "loadConvention": "inapplicable",
   "level": "beginner",
   "description": {
     "en": "One foot on the floor, the other leg raised."

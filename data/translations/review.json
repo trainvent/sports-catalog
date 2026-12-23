@@ -2236,6 +2236,34 @@
           "de": "Handstand"
         }
       ]
+    },
+    {
+      "id": "core-stability-2026-12-23",
+      "kind": "entries",
+      "status": "approved",
+      "requestedOn": "2026-12-23",
+      "approvedOn": "2026-12-23",
+      "approval": "User accepted both proposed names Dead Bug and Einbeinige Hüftbrücke for Rumpfstabilität: „Nimm noch beide dazu“",
+      "entries": [
+        {
+          "target": "variant:fedb-dead-bug",
+          "field": "name",
+          "en": "Dead Bug",
+          "de": "Dead Bug"
+        },
+        {
+          "target": "exercise:fedb-dead-bug",
+          "field": "name",
+          "en": "Dead Bug",
+          "de": "Dead Bug"
+        },
+        {
+          "target": "variant:glute-bridge-one-leg",
+          "field": "name",
+          "en": "One-leg glute bridge",
+          "de": "Einbeinige Hüftbrücke"
+        }
+      ]
     }
   ]
 }
