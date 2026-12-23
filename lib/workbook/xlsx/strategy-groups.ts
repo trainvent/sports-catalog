@@ -44,7 +44,7 @@ const weekdays = new Map<string, number>();
   ["Sunday", "Sun", "Sonntag", "So"],
 ].forEach((aliases, index) => aliases.forEach((name) => weekdays.set(normalize(name), index)));
 
-export function readStrategy(sheet: Sheet) {
+export function readStrategy(sheet: Sheet, circuit?: { id: string; name: string }) {
   const de = sheet.name === "Strategie";
   const where = (cell: string) => sheet.name + "!" + cell;
   const text = (row: number, col: number) => String(sheet.values[row - 1]?.[col] ?? "").trim();
@@ -117,7 +117,10 @@ export function readStrategy(sheet: Sheet) {
     const location = where("D" + row);
     if (sheet.formulas?.[row - 1]?.[3])
       throw new Error(location + ": unexpected formula in the initial draft.");
-    const names = splitNames(text(row, 3), location).map(normalize);
+    const fixed = circuit && normalize(text(row, 0)) === circuit.id;
+    if (fixed && (text(row, 1) !== circuit.name || text(row, 3)))
+      throw new Error(location + ": fixed workouts use the workout name and no progression groups.");
+    const names = fixed ? [] : splitNames(text(row, 3), location).map(normalize);
     for (const name of names) if (!groups.has(name)) throw new Error(location + ": unknown group " + name);
     for (const id of splitNames(text(row, 4), where("E" + row)))
       if (!goals.has(normalize(id))) throw new Error(where("E" + row) + ": unknown goal " + id);
@@ -128,8 +131,9 @@ export function readStrategy(sheet: Sheet) {
         throw new Error(where("F" + row) + ": unknown or repeated weekday " + day);
       days.add(index);
     }
-    links.push({ row, col: 3, names, location });
+    if (!fixed) links.push({ row, col: 3, names, location });
   }
+  if (circuit && !parts.has(circuit.id)) throw new Error("The circuit needs a matching part ID.");
   if (!goals.size || !parts.size || !groups.size)
     throw new Error("Fill in Goals, Exercise groups and Parts before completion.");
   return { groups, links };
