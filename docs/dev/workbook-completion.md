@@ -184,7 +184,16 @@ node scripts/complete-workbook.ts --strategy-only --interactive \
   --catalog current-catalog.json --workbook input.xlsx --output output.xlsx
 ```
 
-The terminal asks for exact setups when names have multiple matches.
+By default both steps run together. With `--strategy-only --step library`,
+omit --catalog. This writes exercise names, groups, stages and group links even
+for unknown names. Review Library column A and run `--strategy-only --step catalog`
+on this linked workbook with --catalog and --interactive. Existing IDs and
+display names survive refreshes.
+
+The terminal asks for exact setups when names have multiple matches. Once
+setups are resolved, it offers the original and catalogue workbook names for
+each difference. For scripted runs keep the setup choices and add the returned
+`display:catalog:…` keys with `own` or `catalog` in the same choices file.
 Without --interactive a review exits with status 2. Supply a flat JSON map
 of returned keys to candidate IDs via --choices to continue. Unknown names
 must be corrected in the draft. A catalogue ID occupies one group and stage.

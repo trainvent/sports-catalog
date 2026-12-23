@@ -8,11 +8,12 @@ import { ReviewRequired } from "../lib/workbook/xlsx/library.ts";
 import { completeWorkbook } from "../lib/workbook/complete.ts";
 import { XLSX_LIMITS } from "../lib/workbook/xlsx/package.ts";
 const USAGE =
-  "node scripts/complete-workbook.ts --workbook input.xlsx --output output.xlsx --catalog catalog.json [--strategy-only [--interactive]] [--mappings workbook-mappings.json] [--request request.json] [--choices choices.json] [--bindings bindings.json]";
+  "node scripts/complete-workbook.ts --workbook input.xlsx --output output.xlsx [--catalog catalog.json] [--strategy-only [--step library|catalog|both] [--interactive]] [--mappings workbook-mappings.json] [--request request.json] [--choices choices.json] [--bindings bindings.json]";
 async function main() {
   const { values } = parseArgs({
     options: {
       "strategy-only": { type: "boolean" },
+      step: { type: "string" },
       interactive: { type: "boolean" },
       workbook: { type: "string" },
       output: { type: "string" },
@@ -23,7 +24,15 @@ async function main() {
       bindings: { type: "string" },
     },
   });
-  if (!values.workbook || !values.output || !values.catalog) throw new Error(USAGE);
+  const step = values.step ?? "both";
+  if (
+    (values.step !== undefined && !values["strategy-only"]) ||
+    (step !== "both" && step !== "library" && step !== "catalog") ||
+    !values.workbook ||
+    !values.output ||
+    (step !== "library" && !values.catalog)
+  )
+    throw new Error(USAGE);
   const input = resolve(values.workbook),
     output = resolve(values.output);
   if (
@@ -45,14 +54,14 @@ async function main() {
     return JSON.parse(await readFile(path, "utf8"));
   };
   const bytes = new Uint8Array(await readFile(input)),
-    catalog = await json(values.catalog),
+    catalog = step === "library" ? undefined : await json(values.catalog),
     mappings = await json(values.mappings);
   if (values["strategy-only"] && (values.request || values.bindings || values.mappings))
     throw new Error("Strategy completion uses only --workbook, --output, --catalog and optional --choices.");
   if (values.interactive && !values["strategy-only"]) throw new Error(USAGE);
   const strategy = values.interactive ? guidedStrategy : completeStrategy;
   const result = values["strategy-only"]
-    ? await strategy(bytes, catalog, await json(values.choices))
+    ? await strategy(bytes, catalog, await json(values.choices), step)
     : completeWorkbook({
         bytes,
         catalog,

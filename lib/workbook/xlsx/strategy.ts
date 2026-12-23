@@ -31,14 +31,13 @@ function existingGroups(library: Sheet) {
     if (
       !name ||
       !exercise ||
-      !/^catalog:[^|]+\|[^|]+$/.test(id) ||
-      ids.has(id) ||
+      (id && (!/^catalog:[^|]+\|[^|]+$/.test(id) || ids.has(id))) ||
       !Number.isSafeInteger(stage) ||
       stage < 1 ||
       stage > library.values.length
     )
       throw new Error(location + ": incomplete or conflicting library entry.");
-    ids.add(id);
+    if (id) ids.add(id);
     const group = groups.get(key) ?? { name, exercises: [], location };
     if (group.exercises[stage - 1]) throw new Error(location + ": duplicate stage for " + name);
     group.exercises[stage - 1] = exercise;
@@ -78,10 +77,13 @@ function referenceFormula(library: Sheet, names: string[], first: Map<string, nu
   return "=" + names.map((key) => "'" + library.name + "'!$J$" + first.get(key)).join(separator);
 }
 
+export type StrategyStep = "both" | "library" | "catalog";
+
 export function completeStrategy(
   bytes: Uint8Array,
-  catalog: WorkbookCatalog,
+  catalog: WorkbookCatalog | undefined,
   choices?: Record<string, string>,
+  step: StrategyStep = "both",
 ) {
   const book = new XlsxPackage(bytes);
   const table = book.tables.find((t) => t.name === "ExerciseArsenal");
@@ -111,6 +113,8 @@ export function completeStrategy(
     refresh ? linkedDraft(strategy, library, existing) : strategy,
     readCircuits(book, library),
   );
+  if (step === "catalog" && (!refresh || links.some(({ row, col }) => !strategy.formulas?.[row - 1]?.[col])))
+    throw new Error("Build the linked exercise library before running the catalogue step.");
   const first = existing.first;
   if (refresh) {
     if (
@@ -121,7 +125,6 @@ export function completeStrategy(
     )
       throw new Error("Existing library differs from the strategy. Check the group definitions.");
   } else {
-    const ids = resolveStrategyExercises(catalog, groups.values(), de ? "de" : "en", choices);
     let row = firstRow;
     for (const [key, group] of groups) {
       first.set(key, row);
@@ -131,20 +134,37 @@ export function completeStrategy(
         book.set(library, row, 0, name);
         book.set(library, row, groupColumn, group.name);
         book.set(library, row, stageColumn, index + 1);
-        book.set(library, row, idColumn, ids[row - firstRow]!);
         row++;
       }
     }
     if (row - 1 > range(table).last) resize(book, table, row - 1);
   }
-  const report = completeLibrary(book, catalog, undefined, undefined);
-  if (report.refreshed !== [...groups.values()].reduce((count, group) => count + group.exercises.length, 0))
-    throw new Error("Check the exercise table range. Some exercises were not refreshed.");
   for (const { row, col, names, location } of links) {
     const display = names.map((key) => groups.get(key)!.name).join(col === 6 ? "\n" : ", ");
     const formula = referenceFormula(library, names, first, col);
     if (formula.length > 8192) throw new Error(location + ": too many group references for Excel.");
     book.set(strategy, row, col, display, formula);
+  }
+  let report;
+  if (step !== "library") {
+    if (!catalog) throw new Error("Catalogue required.");
+    const missing = [];
+    for (let row = firstRow; row <= library.values.length; row++) {
+      const cells = library.values[row - 1];
+      if (!cells?.[0] || cells[idColumn]) continue;
+      const group = groups.get(normalize(String(cells[groupColumn])))!;
+      const location = refresh ? library.name + "!A" + row : group.location;
+      missing.push({ row, name: String(cells[0]).trim(), group: group.name, location });
+    }
+    if (missing.length) {
+      for (const entry of resolveStrategyExercises(catalog, missing, de ? "de" : "en", choices)) {
+        book.set(library, entry.row, 0, entry.name);
+        book.set(library, entry.row, idColumn, entry.id);
+      }
+    }
+    report = completeLibrary(book, catalog, undefined, undefined);
+    if (report.refreshed !== [...groups.values()].reduce((count, group) => count + group.exercises.length, 0))
+      throw new Error("Check the exercise table range. Some exercises were not refreshed.");
   }
   return {
     ok: true as const,
