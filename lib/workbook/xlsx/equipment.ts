@@ -20,26 +20,37 @@ export function equipmentWriter(book: XlsxPackage, sheet: Sheet, catalog: Workbo
   // The original Sports template predates the catalogue's "Weighted vest" label.
   if (devices.has('weighted-vest') && !names.has('weight vest')) names.set('weight vest', 'weighted-vest');
 
+  const header = sheet.values.findIndex(row => row?.some(cell => canonical(cell) === 'Equipment ID') &&
+    row.some(cell => canonical(cell) === 'Equipment'));
+  const columns = sheet.values[header]?.map(canonical) ?? [];
+  const nameCol = columns.indexOf('Equipment'), idCol = columns.indexOf('Equipment ID');
+  if (header >= 0 && idCol < nameCol) throw new Error('Invalid Equipment table.');
+  const labels = new Map<string,string>();
+  for (const row of sheet.values.slice(header + 1)) {
+    const name = String(row[nameCol] ?? '').trim();
+    const id = String(row[idCol] ?? '').trim() || names.get(normalized(name));
+    if (!name && !id) break;
+    if (id && name) labels.set(id, name);
+  }
   const required = new Set<string>();
   function describe(ids: string[] | 'unknown'): string {
-    if (ids === 'unknown') return 'unknown';
-    if (!ids.length) return 'none';
+    if (ids === 'unknown') return header < 0 ? 'unknown' : lang === 'de' ? 'Unbekannt' : 'Unknown';
+    if (!ids.length) return header < 0 ? 'none' : lang === 'de' ? 'Keine' : 'None';
     const counts = new Map<string, number>();
     for (const id of ids) {
       if (!devices.has(id)) throw new Error(`Catalogue equipment missing: ${id}`);
       required.add(id);
       counts.set(id, (counts.get(id) ?? 0) + 1);
     }
-    return [...counts].map(([id, count]) => count === 1 ? id : `${id} (${count}×)`).join(', ');
+    return [...counts].map(([id, count]) => {
+      const label = header < 0 ? id : labels.get(id) ?? workbookText(devices.get(id)!.name, lang);
+      if (label.includes(',')) throw new Error(`Equipment names cannot contain commas: ${label}`);
+      return count === 1 ? label : `${label} (${count}×)`;
+    }).join(', ');
   }
 
   function finish() {
-    const header = sheet.values.findIndex(row => row?.some(cell => canonical(cell) === 'Equipment ID') &&
-      row.some(cell => canonical(cell) === 'Equipment'));
     if (header < 0) return;
-    const columns = sheet.values[header]!.map(canonical);
-    const nameCol = columns.indexOf('Equipment'), idCol = columns.indexOf('Equipment ID');
-    if (nameCol < 0 || idCol < nameCol) throw new Error('Invalid Equipment table.');
     const present = new Set<string>();
     let row = header + 2;
     for (; row <= sheet.values.length; row++) {

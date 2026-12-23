@@ -17,10 +17,13 @@ No new release snapshot is cut by building this feature.
 
 ## Equipment
 
-When the Library has a **Required equipment** column, completion writes the
-equipment IDs of each resolved setup in catalogue order. It combines repeated
-IDs into a quantity such as `kettlebell (2×)`. A known empty setup gives
-`none`. Missing information gives `unknown`. Configured exercises without an
+With an Equipment table, **Required equipment** uses the device names in that
+table, preserving custom names and adding missing devices in the workbook language.
+Separate names with commas and combine repeated devices as `Kettlebell (2×)`.
+A known empty setup gives `None` or `Keine`. Missing information gives `Unknown`
+or `Unbekannt`. Files without an Equipment table retain ID references.
+
+Configured exercises without an
 exact preset use the equipment options of the active configuration.
 
 In the **Equipment** section, add an **Equipment ID** heading to enable ID

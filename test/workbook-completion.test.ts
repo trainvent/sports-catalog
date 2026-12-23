@@ -638,8 +638,9 @@ it('resolves equipment from the setup, counts duplicate devices and preserves cu
   book.set(sheet,12,0,'My own gear');
   for (let pass=0;pass<2;pass++) {
     completeLibrary(book,catalog,undefined,undefined);
-    expect(sheet.values[2]![12]).toBe('straight-bar, resistance-band');
-    expect(sheet.values[3]![12]).toBe('kettlebell (2×)');
+    expect(sheet.values[2]![12]).toBe(pass ? 'My bar, Resistance band' : 'Straight bar, Resistance band');
+    book.set(sheet,13,0,'My bar');
+    expect(sheet.values[3]![12]).toBe('Kettlebell (2×)');
     expect(sheet.values[10]!.slice(0,5)).toEqual(['Weight vest',6,10,'weighted-vest','My note']);
     expect(sheet.values[11]![0]).toBe('My own gear');
     expect(sheet.values.slice(12).map(row=>row[3])).toEqual(['straight-bar','resistance-band','kettlebell']);
