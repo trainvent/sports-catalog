@@ -61,5 +61,13 @@ export function diarySheet(book: XlsxPackage, name: string, widths: number[], fr
       } else add(c, "v").textContent = String(value);
     };
   }
-  return { row, merge, save: () => book.write(path, doc) };
+  function choices(col: number, last: number, values: readonly string[]) {
+    if (last < 3) return;
+    const letter = column(col);
+    const list = add(add(root, "dataValidations", { count: 1 }), "dataValidation", {
+      type: "list", allowBlank: 1, sqref: letter + "3:" + letter + last,
+    });
+    add(list, "formula1").textContent = '"' + values.join(",") + '"';
+  }
+  return { row, merge, choices, save: () => book.write(path, doc) };
 }

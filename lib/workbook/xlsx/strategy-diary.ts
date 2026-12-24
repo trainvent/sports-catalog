@@ -16,6 +16,7 @@ const labels = {
     load: "Last",
     effort: "Anstrengung",
     done: "Erledigt",
+    choices: ["Ja", "Nein"],
     headers: [
       "Datum",
       "Woche",
@@ -58,6 +59,7 @@ const labels = {
     load: "Load",
     effort: "Effort",
     done: "Done",
+    choices: ["Yes", "No"],
     headers: [
       "Date",
       "Week",
@@ -156,6 +158,7 @@ export function generateDiary(bytes: Uint8Array) {
   banner(end, text.result, band);
   daily.merge(end, end + 2);
   [text.done, text.effort, text.notes].forEach((v, i) => columns(end + i, v, header));
+  daily.choices(end, sessions.length + 2, text.choices);
   const groups = calc.row(1, 23),
     metrics = calc.row(2, 34);
   groups(0, text.section, colors.section);
@@ -173,6 +176,9 @@ export function generateDiary(bytes: Uint8Array) {
     const n = index + 3,
       first = next,
       date = plan.date + session.day;
+    const status = D + column(end) + n;
+    const confirmed = `OR(${status}="${text.choices[0]}",${status}="x",${status}=1,${status}=TRUE())`;
+    const amounts: number[] = [];
     const block = strategy.values[session.part - 1]![0]!;
     const stripe = index % 2 ? colors.odd : colors.even;
     const body = stripe.body;
@@ -198,6 +204,7 @@ export function generateDiary(bytes: Uint8Array) {
       const amount = session.span
         ? Math.round(t.start + ((t.goal - t.start) * session.step) / session.span)
         : t.start;
+      amounts.push(amount);
       const a = S + "E" + t.row,
         b = S + "F" + t.row;
       const goal = session.span
@@ -217,7 +224,7 @@ export function generateDiary(bytes: Uint8Array) {
       w(6, t.sets, body, S + "D" + t.row);
       w(7, amount, body, goal);
       w(8, t.sets * amount, body, "G" + r + "*H" + r);
-      w(9, null, body, `IF(COUNT(${values})=G${r},SUM(${values}),"")`);
+      w(9, null, body, `IF(AND(${confirmed},COUNT(${values})=G${r}),SUM(${values}),"")`);
       w(10, null, body, `IF(AND(ISNUMBER(J${r}),I${r}>0),ROUND(J${r}/I${r}*100,1),"")`);
       w(11, 0, body, load + (plan.unit === "lb" ? "*" + KG_PER_LB : ""));
       w(12, intensity, body, `MIN(10,${L}D${t.source}*IF(L${r}<0,1/(1-L${r}*${factor}),1+L${r}*${factor}))`);
@@ -243,7 +250,7 @@ export function generateDiary(bytes: Uint8Array) {
       w(6, rounds, body, L + "V" + c.row);
       w(7, 1, body);
       w(8, rounds, body, "G" + r);
-      w(9, null, body, `IF(ISNUMBER(${value}),${value},"")`);
+      w(9, null, body, `IF(AND(${confirmed},ISNUMBER(${value})),${value},"")`);
       w(10, null, body, `IF(ISNUMBER(J${r}),ROUND(J${r}/I${r}*100,1),"")`);
       w(11, null, colors.unused);
       w(12, null, colors.unused);
@@ -263,13 +270,14 @@ export function generateDiary(bytes: Uint8Array) {
     write(1, session.week, body);
     write(2, block, body, S + "A" + session.part);
     write(3, lines.join("\n"), body, refs.join("&CHAR(10)&"));
+    const minutes = Math.ceil((seconds + (last - first) * change) / 60);
     write(
       4,
-      Math.ceil((seconds + (last - first) * change) / 60),
+      minutes,
       body,
       `ROUNDUP((SUM(${span("N")})+${last - first}*${S}$H$3)/60,0)`,
     );
-    write(5, null, input);
+    write(5, minutes, input, "E" + n);
     const ordinary = first + session.targets.length - 1;
     if (sets)
       write(
@@ -283,11 +291,17 @@ export function generateDiary(bytes: Uint8Array) {
     slots.forEach((capacity, i) => {
       const start = starts[i]!;
       const count = session.targets[i]?.sets ?? 0;
-      for (let j = 0; j < capacity; j++) write(start + j, null, j < count ? input : colors.unused);
-      write(start + capacity, null, count ? input : colors.unused);
+      for (let j = 0; j < capacity; j++) {
+        if (j < count) write(start + j, amounts[i]!, input, C + "H" + (first + i));
+        else write(start + j, null, colors.unused);
+      }
+      write(start + capacity, count ? 0 : null, count ? input : colors.unused);
     });
-    for (let i = 0; i < workoutSlots; i++)
-      write(workoutStart + i, null, i < session.circuits.length ? input : colors.unused);
+    for (let i = 0; i < workoutSlots; i++) {
+      const circuit = session.circuits[i];
+      if (circuit) write(workoutStart + i, Number(library.values[circuit.row - 1]![21]), input, C + "G" + (ordinary + 1 + i));
+      else write(workoutStart + i, null, colors.unused);
+    }
     for (let j = 0; j < 3; j++) write(end + j, null, input);
   }
   daily.save();
