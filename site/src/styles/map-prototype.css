@@ -10,7 +10,6 @@
   --map-grid: color-mix(in srgb, var(--muted) 12%, transparent);
   padding-bottom: 1rem;
 }
-body:has(.map-prototype) main { max-width: 96rem; }
 .map-heading { margin-bottom: 1.4rem; }
 .map-eyebrow { color: var(--muted); font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; margin: 0 0 0.35rem; }
 .map-heading h1 { font-size: 1.6rem; }
