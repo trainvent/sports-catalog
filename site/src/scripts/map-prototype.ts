@@ -1,12 +1,12 @@
 import { MAP_PROTOTYPE_UI as ui } from '../lib/map-ui.ts';
 import type { MapPrototype } from '../lib/map-prototype.ts';
-import { directionLabel, directions, MAP_CENTER, MAP_GRID, mapPoints } from '../lib/map-grid.ts';
+import { directionLabel, directions, MAP_CENTER, MAP_GRID, mapPoints, mapViewBox } from '../lib/map-grid.ts';
 
 const GEOMETRY = {
-  nodeRadius: 7, haloRadius: 21,
+  haloRadius: 21,
   labelGap: 6, minCompassHeight: 280,
-  labelY: 27, labelLength: 26, labelEllipsis: '…',
-  zoomStep: 1.2, minZoom: 0.5, maxZoom: 3, dragThreshold: 4,
+  tooltipOffset: 12,
+  zoomStep: 1.2, minZoom: 0.5, maxZoom: 12, dragThreshold: 4,
 } as const;
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const INITIAL_SELECTION = 'push-up';
@@ -17,9 +17,13 @@ export function initMapPrototype() {
   const root = document.querySelector<HTMLElement>('[data-map-prototype]');
   if (!root) return;
   const graph = JSON.parse(root.querySelector('[data-map-data]')!.textContent!) as MapPrototype;
-  const points = mapPoints(graph.nodes);
+  const sort = root.querySelector<HTMLSelectElement>('[data-map-order]')!;
+  const layout = () => mapPoints(graph.nodes, sort.value === 'difficulty' ? 'difficulty' : 'specialisation');
+  let points = layout();
   const byId = new Map(graph.nodes.map((node) => [node.id, node]));
   const svg = root.querySelector<SVGSVGElement>('[data-map-svg]')!;
+  svg.setAttribute('viewBox', mapViewBox(points));
+  const tooltip = root.querySelector<HTMLElement>('[data-map-tooltip]')!;
   const transform = root.querySelector<SVGGElement>('[data-map-transform]')!;
   const heading = root.querySelector<HTMLElement>('.map-heading')!;
   const compass = root.querySelector<HTMLElement>('.map-directions')!;
@@ -48,7 +52,19 @@ export function initMapPrototype() {
     return element;
   };
   const neighbors = (id: string) => new Set(graph.edges.flatMap((edge) => edge.from === id ? [edge.to] : edge.to === id ? [edge.from] : []));
-  const shorten = (name: string) => name.length > GEOMETRY.labelLength ? `${name.slice(0, GEOMETRY.labelLength)}${GEOMETRY.labelEllipsis}` : name;
+  function showName(id: string) {
+    if (pointer?.moved) return;
+    const point = points.get(id)!;
+    const pos = new DOMPoint(point.x, point.y).matrixTransform(transform.getScreenCTM()!);
+    const area = svg.getBoundingClientRect();
+    const right = compass.getBoundingClientRect().right - area.left;
+    tooltip.textContent = byId.get(id)!.name;
+    tooltip.hidden = false;
+    const x = Math.max(0, Math.min(pos.x - area.left - tooltip.offsetWidth / 2, right - tooltip.offsetWidth));
+    const above = pos.y - GEOMETRY.tooltipOffset - tooltip.offsetHeight;
+    const y = (above < heading.getBoundingClientRect().bottom ? pos.y + GEOMETRY.tooltipOffset : above) - area.top;
+    tooltip.style.transform = `translate(${x}px, ${y}px)`;
+  }
   // Cover the visible area in graph coordinates, including the space outside the SVG viewBox.
   const fitGrid = () => {
     const matrix = transform.getScreenCTM();
@@ -65,6 +81,7 @@ export function initMapPrototype() {
     const area = compass.getBoundingClientRect();
     const bottom = Math.min(controls.getBoundingClientRect().top, status.getBoundingClientRect().top, area.bottom) - GEOMETRY.labelGap;
     const top = Math.max(heading.getBoundingClientRect().bottom, area.top, Math.min(0, bottom - GEOMETRY.minCompassHeight)) + GEOMETRY.labelGap;
+    const overview = svg.getScreenCTM()!;
     const sizes = guides.map(({ label }) => label.getBoundingClientRect());
     for (const [i, { direction, ray, label }] of guides.entries()) {
       ray.x2.baseVal.value = MAP_CENTER.x + direction.dx * reach;
@@ -74,6 +91,19 @@ export function initMapPrototype() {
         left: area.left + width / 2, right: area.right - width / 2,
         top: top + height / 2, bottom: bottom - height / 2,
       });
+      // Reserve space for the full overview along narrow edges, independent of zoom.
+      if (Math.abs(direction.dx) > Math.abs(direction.dy) && Math.abs(direction.dy) > Number.EPSILON) {
+        const sign = Math.sign(direction.dy);
+        const clearance = MAP_GRID.hitRadius * overview.a;
+        for (const cell of points.values()) {
+          const x = overview.a * cell.x + overview.e;
+          if (Math.abs(x - point.x) > width / 2 + clearance) continue;
+          const y = overview.d * cell.y + overview.f;
+          const limit = y + sign * (height / 2 + clearance);
+          if ((limit - point.y) * sign > 0) point.y = limit;
+        }
+        point.y = Math.max(top + height / 2, Math.min(bottom - height / 2, point.y));
+      }
       label.style.transform = `translate(${point.x - area.left - width / 2}px, ${point.y - area.top - height / 2}px)`;
     }
     grid.x.baseVal.value = start.x;
@@ -85,18 +115,20 @@ export function initMapPrototype() {
   for (const element of [svg, heading, compass, controls, status]) resize.observe(element);
   window.addEventListener('scroll', fitGrid, { passive: true });
   const updateTransform = () => {
+    tooltip.hidden = true;
     transform.setAttribute('transform', `translate(${pan.x} ${pan.y}) translate(${MAP_CENTER.x} ${MAP_CENTER.y}) scale(${zoom}) translate(${-MAP_CENTER.x} ${-MAP_CENTER.y})`);
     fitGrid();
   };
   const reset = () => { zoom = 1; pan = { x: 0, y: 0 }; updateTransform(); };
 
-  function choose(id: string) {
+  function choose(id: string, fromPanel = false) {
     if (connecting && id !== selected) {
       if (!graph.edges.some((edge) => (edge.from === selected && edge.to === id) || (edge.to === selected && edge.from === id))) graph.edges.push({ from: selected, to: id, label: ui.related });
       connecting = false;
     } else selected = id;
-    reset();
+    if (fromPanel) reset();
     render();
+    showName(selected);
   }
 
   function renderDetails() {
@@ -140,7 +172,7 @@ export function initMapPrototype() {
       const name = document.createElement('span');
       name.textContent = other.name;
       button.append(relation, name);
-      button.addEventListener('click', () => choose(other.id));
+      button.addEventListener('click', () => choose(other.id, true));
       item.append(button); list.append(item);
     }
     if (!list.childElementCount) { const item = document.createElement('li'); item.textContent = ui.noConnections; list.append(item); }
@@ -172,15 +204,11 @@ export function initMapPrototype() {
       const point = points.get(node.id)!;
       const labels = node.categories.map((id) => graph.categories.find((category) => category.id === id)!.label);
       const group = make('g', { transform: `translate(${point.x} ${point.y})`, role: 'button', tabindex: 0, 'aria-label': [node.name, node.kind, ...labels].join(', '), 'aria-pressed': String(node.id === selected), class: `map-node${node.id === selected ? ' is-selected' : adjacent.has(node.id) ? ' is-neighbor' : ' is-dim'}`, 'data-node': node.id, 'data-categories': node.categories.join(' ') });
-      const title = make('title'); title.textContent = node.name;
-      group.append(title, make('circle', { r: MAP_GRID.hitRadius, fill: 'transparent' }), make('circle', { r: GEOMETRY.haloRadius, class: 'node-halo' }), make('circle', { r: GEOMETRY.nodeRadius, class: 'node-dot' }));
-      const label = make('text', { y: GEOMETRY.labelY, 'text-anchor': 'middle' }); label.textContent = shorten(node.name);
-      label.style.visibility = node.id !== selected && !adjacent.has(node.id) ? 'hidden' : 'visible';
-      if (point.y <= MAP_CENTER.y) label.classList.add('label-above');
-      group.append(label);
-      group.addEventListener('pointerenter', () => { label.style.visibility = 'visible'; });
-      group.addEventListener('pointerleave', () => { if (node.id !== selected && !adjacent.has(node.id)) label.style.visibility = 'hidden'; });
-      group.addEventListener('focus', () => { label.style.visibility = 'visible'; });
+      group.append(make('circle', { r: MAP_GRID.hitRadius, fill: 'transparent' }), make('circle', { r: GEOMETRY.haloRadius, class: 'node-halo' }), make('circle', { class: 'node-dot' }));
+      group.addEventListener('pointerenter', () => showName(node.id));
+      group.addEventListener('pointerleave', () => { tooltip.hidden = true; });
+      group.addEventListener('focus', () => showName(node.id));
+      group.addEventListener('blur', () => { tooltip.hidden = true; });
       group.addEventListener('click', () => { if (!pointer?.moved) choose(node.id); });
       group.addEventListener('keydown', (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); choose(node.id); } });
       nodeLayer.append(group);
@@ -199,12 +227,23 @@ export function initMapPrototype() {
   });
   search.addEventListener('input', () => { reset(); render(); });
   inspector.querySelector('[data-map-connect]')!.addEventListener('click', () => { connecting = !connecting; render(); });
+  sort.addEventListener('change', () => { points = layout(); reset(); render(); });
+  function zoomAt(inward: boolean, anchor: Point) {
+    const next = Math.max(GEOMETRY.minZoom, Math.min(GEOMETRY.maxZoom, zoom * (inward ? GEOMETRY.zoomStep : 1 / GEOMETRY.zoomStep)));
+    const factor = next / zoom;
+    pan.x += (anchor.x - MAP_CENTER.x - pan.x) * (1 - factor);
+    pan.y += (anchor.y - MAP_CENTER.y - pan.y) * (1 - factor);
+    zoom = next;
+    updateTransform();
+  }
   for (const button of root.querySelectorAll<HTMLButtonElement>('[data-map-zoom]')) button.addEventListener('click', () => {
     if (button.dataset.mapZoom === 'reset') reset();
-    else { zoom = Math.max(GEOMETRY.minZoom, Math.min(GEOMETRY.maxZoom, zoom * (button.dataset.mapZoom === 'in' ? GEOMETRY.zoomStep : 1 / GEOMETRY.zoomStep))); updateTransform(); }
+    else zoomAt(button.dataset.mapZoom === 'in', MAP_CENTER);
   });
   svg.addEventListener('wheel', (event) => {
-    event.preventDefault(); zoom = Math.max(GEOMETRY.minZoom, Math.min(GEOMETRY.maxZoom, zoom * (event.deltaY < 0 ? GEOMETRY.zoomStep : 1 / GEOMETRY.zoomStep))); updateTransform();
+    event.preventDefault();
+    const anchor = new DOMPoint(event.clientX, event.clientY).matrixTransform(svg.getScreenCTM()!.inverse());
+    zoomAt(event.deltaY < 0, anchor);
   }, { passive: false });
   svg.addEventListener('pointerdown', (event) => { pointer = { start: { x: event.clientX, y: event.clientY }, pan: { ...pan }, moved: false }; });
   svg.addEventListener('pointermove', (event) => {

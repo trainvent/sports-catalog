@@ -27,7 +27,7 @@ const graph = mapPrototype(await siteData(), locale);
           <ExerciseSearch locale={locale} mapSearch={ui.search} />
           <ExerciseViews locale={locale} current="map" />
         </header>
-        <svg data-map-svg viewBox="0 0 1000 680" aria-label="Connected movements">
+        <svg data-map-svg aria-label="Connected movements">
           <defs>
             <pattern id="map-grid" patternUnits="userSpaceOnUse" width={MAP_GRID.step} height={MAP_GRID.step}>
               <circle cx={MAP_GRID.step / 2} cy={MAP_GRID.step / 2} r={MAP_GRID.radius} fill="var(--map-grid)" />
@@ -44,6 +44,7 @@ const graph = mapPrototype(await siteData(), locale);
             <g data-map-nodes></g>
           </g>
         </svg>
+        <span class="map-tooltip" data-map-tooltip hidden aria-hidden="true"></span>
         <div class="map-directions">
           {directions.map(({ pattern }) => <span data-map-direction={pattern}>{movementLabels[pattern].en}</span>)}
         </div>
@@ -51,6 +52,13 @@ const graph = mapPrototype(await siteData(), locale);
         <p class="map-connect-prompt" data-map-connect-prompt hidden role="status"></p>
         <output class="map-status" data-map-status></output>
         <div class="map-zoom" role="group" aria-label="Map view">
+          <label class="map-order" lang={locale}>
+            {ui.outside[locale].label}
+            <select data-map-order>
+              <option value="specialisation">{ui.outside[locale].specialisation}</option>
+              <option value="difficulty">{ui.outside[locale].difficulty}</option>
+            </select>
+          </label>
           <button type="button" data-map-zoom="out" aria-label={ui.zoomOut}>−</button>
           <button type="button" data-map-zoom="reset">{ui.reset}</button>
           <button type="button" data-map-zoom="in" aria-label={ui.zoomIn}>+</button>

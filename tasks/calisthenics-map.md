@@ -31,16 +31,22 @@ The original three rough layouts are retained in commit `ff8dee6`; the losing
 layouts and layout switcher have been removed from the current page.
 
 The map shows all twelve primary movement patterns as radial guides.
-Within each pattern, [specialisation increases outwards](../docs/adr/0007-movement-map-specialisation.md).
-Use difficulty to break ties between similarly specialised exercises.
+By default, [specialisation increases outwards](../docs/adr/0007-movement-map-specialisation.md).
+The [editorial tiers](../site/src/lib/map-order.ts) use difficulty to break ties.
+The alternative order puts harder exercises farther out and uses specialisation
+to break ties. Difficulty uses the easiest known level among active variants.
+Unknown levels sort in the middle and remain unknown in the data.
+
+Popularity and professional usage are nullable map fields. Neither has a data
+source yet. The map collects no clicks and exposes only the two supported orders.
 The grid and guides move with the graph while pattern names stay at the viewport edge.
 
 Knowledge capture is pending until project resolution is available. ADR 0007 supersedes ADR 0006.
 
-Alongside the tagged exercises and five native Yoga positions, the unfiltered
-map adds Arm Circles, Lunge, Glute bridge, Farmer's Walk, Biceps curl and
-Russian twist to cover the six remaining patterns. Sport filters still use
-only native tags. Wide, close-grip and one-arm push-ups stay under Push-up.
+The unfiltered map includes all active exercises and the five native Yoga
+positions. Larger groups extend farther along their bearing. Search and sport
+filters hide points without moving the others. Sport filters use native tags.
+Wide, close-grip and one-arm push-ups stay under Push-up.
 High pulls stay under Pull-up.
 Names and exercise links come from the current catalogue. Position dots read
 active records from `data/positions/`; their endpoints use

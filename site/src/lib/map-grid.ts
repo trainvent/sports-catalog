@@ -1,8 +1,8 @@
 import type { MovementProfile } from '../../../lib/model/movement.ts';
+import { compareOrder, type MapSort } from './map-order.ts';
+import type { MapNode } from './map-prototype.ts';
 
 export const MAP_GRID = { step: 22, radius: 1, hitRadius: 24 } as const;
-
-type Cell = readonly [column: number, row: number];
 type Pattern = MovementProfile['primary'];
 const center = (index: number) => index * MAP_GRID.step + MAP_GRID.step / 2;
 export const MAP_CENTER = { x: center(21), y: center(15) };
@@ -42,49 +42,67 @@ export function directionLabel(center: Point, { dx, dy }: typeof directions[numb
   return { x: x + dx * distance, y: y + dy * distance };
 }
 
-export const additionalBasics = new Map<string, Cell>([
-  ['fedb-arm-circles', [4, 2]],
-  ['lunge', [3, 4]],
-  ['glute-bridge', [-3, 4]],
-  ['fedb-farmers-walk', [-8, 4]],
-  ['biceps-curl', [-7, -4]],
-  ['russian-twist', [3, -4]],
-]);
+const layout = {
+  innerRadius: 4, initialRadius: 12, growth: 2, sectorFill: 0.9,
+  denseCount: 60, mediumCount: 20, stride: 2,
+} as const;
 
-// Within each pattern, move from familiar standards to specialised exercises.
-// Difficulty only breaks ties between similarly specialised exercises (ADR 0007).
-const offsets = new Map<string, Cell>([
-  ...additionalBasics,
-  ['push-up', [5, 0]],
-  ['dip', [8, -1]],
-  ['fedb-bench-dips', [11, 1]],
-  ['pike-push-up', [12, -1]],
-  ['handstand-push-up', [16, -2]],
-  ['mike-tyson-push-up', [17, 1]],
-  ['pull-up', [-5, 0]],
-  ['inverted-row', [-8, -1]],
-  ['scapular-pull-up', [-10, 1]],
-  ['muscle-up', [-12, 0]],
-  ['muscle-up-transition', [-16, -2]],
-  ['squat', [0, 4]],
-  ['pistol-squat', [0, 9]],
-  ['bear-crawl', [-3, -4]],
-  ['handstand-walk', [-7, -8]],
-  ['inverted-ring-pike', [0, -9]],
-  ['wall-handstand', [11, -5]],
-  ['position:high-plank', [0, -4]],
-  ['position:tabletop', [7, 3]],
-  ['position:childs-pose', [9, 4]],
-  ['position:downward-dog', [12, 4]],
-  ['position:cobra', [13, 6]],
-]);
+type LayoutNode = Pick<MapNode, 'id' | 'pattern' | 'order' | 'kind'>;
+function bearing(node: LayoutNode) {
+  if (node.kind === 'Position') return node.id === 'position:high-plank' ? 'core' : 'mobility';
+  if (!node.pattern) throw new Error('Missing movement pattern for ' + node.id);
+  return node.pattern;
+}
 
-const fallback = { column: -15, row: 13, gap: 4 } as const;
+function cellsFor(pattern: Pattern, count: number) {
+  const sector = 2 * Math.PI / clockwise.length;
+  const angle = clockwise.indexOf(pattern) * sector;
+  const cells: { x: number; y: number; distance: number }[] = [];
+  let previous = 0;
+  for (let radius: number = layout.initialRadius; cells.length < count; radius *= layout.growth) {
+    for (let a = -radius; a <= radius; a++) {
+      for (let b = -radius; b <= radius; b++) {
+        if (count < layout.denseCount && (a + b) % layout.stride) continue;
+        if (count < layout.mediumCount && a % layout.stride) continue;
+        // A rotated square lattice keeps centres at least sqrt(5) grid steps apart across sectors.
+        const x = layout.stride * a - b;
+        const y = a + layout.stride * b;
+        const distance = Math.hypot(x, y);
+        if (distance < layout.innerRadius || distance <= previous || distance > radius) continue;
+        const delta = Math.atan2(y, x / aspect) - angle;
+        if (Math.cos(delta) < Math.cos(sector * layout.sectorFill / 2)) continue;
+        cells.push({ x, y, distance });
+      }
+    }
+    previous = radius;
+  }
+  return cells.sort((a, b) => a.distance - b.distance || a.y - b.y);
+}
 
-export function mapPoints(nodes: readonly { id: string }[]) {
-  let extra = 0;
-  return new Map(nodes.map(({ id }) => {
-    const [x, y] = offsets.get(id) ?? [fallback.column + extra++ * fallback.gap, fallback.row];
-    return [id, { x: MAP_CENTER.x + x * MAP_GRID.step, y: MAP_CENTER.y + y * MAP_GRID.step }] as const;
-  }));
+export function mapPoints(nodes: readonly LayoutNode[], sort: MapSort = 'specialisation') {
+  const points = new Map<string, Point>();
+  const groups = Object.groupBy(nodes, bearing);
+  for (const pattern of clockwise) {
+    const group = (groups[pattern] ?? []).sort((a, b) => compareOrder(a.order, b.order, sort)
+      || a.id.localeCompare(b.id, 'en'));
+    const cells = cellsFor(pattern, group.length);
+    group.forEach(({ id }, index) => {
+      const { x, y } = cells[index]!;
+      points.set(id, { x: MAP_CENTER.x + x * MAP_GRID.step, y: MAP_CENTER.y + y * MAP_GRID.step });
+    });
+  }
+  return points;
+}
+
+const margin = { x: 1.2, y: 1.15 };
+export function mapViewBox(points: ReadonlyMap<string, Point>) {
+  let width: number = MAP_GRID.step;
+  let height: number = MAP_GRID.step;
+  for (const point of points.values()) {
+    width = Math.max(width, Math.abs(point.x - MAP_CENTER.x) + MAP_GRID.hitRadius);
+    height = Math.max(height, Math.abs(point.y - MAP_CENTER.y) + MAP_GRID.hitRadius);
+  }
+  width *= margin.x;
+  height *= margin.y;
+  return [MAP_CENTER.x - width, MAP_CENTER.y - height, 2 * width, 2 * height].join(' ');
 }

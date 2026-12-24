@@ -8,7 +8,8 @@ import { loadCatalog } from '../lib/model/load.ts';
 import { checkRetainedIds, validateCatalog } from '../lib/model/validate.ts';
 import { siteData } from '../site/src/lib/catalog.ts';
 import { movementLabels, movementProfile } from '../lib/model/movement.ts';
-import { directionLabel, directions, MAP_CENTER, mapPoints, MAP_GRID } from '../site/src/lib/map-grid.ts';
+import { directionLabel, directions, MAP_CENTER, mapPoints, mapViewBox, MAP_GRID } from '../site/src/lib/map-grid.ts';
+import { mapOrder } from '../site/src/lib/map-order.ts';
 import { mapPrototype } from '../site/src/lib/map-prototype.ts';
 
 const base = await loadCatalog();
@@ -45,11 +46,12 @@ it('derives map positions from native records and isolates their identities and 
 
 it('centers map nodes on the dot grid with separate hit areas', async () => {
   const { nodes } = mapPrototype(await siteData(), 'en');
-  const points = mapPoints([...nodes, { id: 'new-exercise' }]);
+  const points = mapPoints([...nodes, { ...nodes[0]!, id: 'new-exercise' }]);
+  expect(points.size).toBe(nodes.length + 1);
   const entries = [...points];
   for (const [index, [id, point]] of entries.entries()) {
-    expect(point.x % MAP_GRID.step, id).toBe(MAP_GRID.step / 2);
-    expect(point.y % MAP_GRID.step, id).toBe(MAP_GRID.step / 2);
+    expect(Math.abs(point.x) % MAP_GRID.step, id).toBe(MAP_GRID.step / 2);
+    expect(Math.abs(point.y) % MAP_GRID.step, id).toBe(MAP_GRID.step / 2);
     for (const [other, target] of entries.slice(index + 1)) {
       expect(Math.hypot(point.x - target.x, point.y - target.y), `${id} and ${other}`).toBeGreaterThanOrEqual(2 * MAP_GRID.hitRadius);
     }
@@ -63,7 +65,7 @@ it('shows every pattern once and places exercises in their primary direction', a
   const vector = ({ x, y }: typeof MAP_CENTER) => [(x - MAP_CENTER.x) / 3, (y - MAP_CENTER.y) / 2] as const;
   const exercises = nodes.filter(n => n.kind === 'Exercise');
   expect(new Set(exercises.map(node => node.pattern))).toEqual(new Set(Object.keys(movementLabels)));
-  expect(exercises.filter(node => !node.categories.length)).toHaveLength(6);
+  expect(exercises.map(node => node.id).sort()).toEqual(base.exercises.filter(e => e.status === 'active').map(e => e.id).sort());
   for (const node of exercises) {
     expect(node.pattern, node.id).toBe(movementProfile(node.id)?.primary);
     const [x, y] = vector(points.get(node.id)!);
@@ -75,6 +77,39 @@ it('shows every pattern once and places exercises in their primary direction', a
   }
 });
 
+it('uses the easiest known variant without inventing levels or usage data', () => {
+  const unknown = mapOrder('new-exercise', [{ level: 'unknown' }]);
+  expect(unknown).toMatchObject({ difficulty: null, popularity: null, professionalUsage: null });
+  const mixed = mapOrder('new-exercise', [{ level: 'expert' }, { level: 'beginner' }, { level: 'unknown' }]);
+  expect(mixed.difficulty).toBe(mapOrder('new-exercise', [{ level: 'beginner' }]).difficulty);
+  expect(mapOrder('new-exercise', [{ level: 'expert' }, { level: 'unknown' }]).difficulty)
+    .toBe(mapOrder('new-exercise', [{ level: 'expert' }]).difficulty);
+});
+
+it('assigns stable grid cells and fits the entire catalogue in either order', async () => {
+  const { nodes } = mapPrototype(await siteData(), 'en');
+  const points = mapPoints(nodes);
+  expect(mapPoints([...nodes].reverse())).toEqual(points);
+  const [left, top, width, height] = mapViewBox(points).split(' ').map(Number) as [number, number, number, number];
+  for (const { x, y } of points.values()) {
+    expect(Math.min(x - left, left + width - x, y - top, top + height - y)).toBeGreaterThan(MAP_GRID.hitRadius);
+  }
+  const byDifficulty = mapPoints(nodes, 'difficulty');
+  expect(new Set(byDifficulty.values())).toEqual(new Set(points.values()));
+  expect(byDifficulty).not.toEqual(points);
+  for (const pattern of directions) {
+    const exercises = nodes.filter(n => n.pattern === pattern.pattern);
+    const distances = exercises.map(n => {
+      const { x, y } = byDifficulty.get(n.id)!;
+      return { distance: Math.hypot(x - MAP_CENTER.x, y - MAP_CENTER.y), level: n.order.difficulty };
+    });
+    for (const a of distances) for (const b of distances) {
+      if (a.level !== null && b.level !== null && a.level < b.level) expect(a.distance).toBeLessThanOrEqual(b.distance);
+    }
+  }
+  expect(nodes.every(n => n.order.popularity === null && n.order.professionalUsage === null)).toBe(true);
+});
+
 it('places familiar movements closer to the centre than specialised exercises', async () => {
   const { nodes } = mapPrototype(await siteData(), 'en');
   const points = mapPoints(nodes);
@@ -83,6 +118,9 @@ it('places familiar movements closer to the centre than specialised exercises', 
     return Math.hypot(point.x - MAP_CENTER.x, point.y - MAP_CENTER.y);
   };
   for (const [standard, specialised] of [
+    ['bench-press', 'fedb-circus-bell'],
+    ['deadlift', 'fedb-keg-load'],
+    ['biceps-curl', 'zottman-curl'],
     ['pull-up', 'scapular-pull-up'],
     ['pull-up', 'inverted-row'],
     ['inverted-row', 'muscle-up'],
