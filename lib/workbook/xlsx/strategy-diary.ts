@@ -96,6 +96,7 @@ const GREEN = "FF16A085";
 const KG_PER_LB = 0.45359237;
 const DAY_HEIGHT = 18;
 const MAX_ROW_HEIGHT = 409;
+const MAX_WORKOUT_WIDTH = 48;
 const formatRef = (sheet: string) => "'" + sheet + "'!";
 const round = (n: number) => Math.round(n * 10) / 10;
 
@@ -124,7 +125,12 @@ export function generateDiary(bytes: Uint8Array) {
     return start;
   });
   const workoutStart = widths.length;
-  widths.push(...Array<number>(workoutSlots).fill(12), 12, 16, 40);
+  const workoutIds = Array.from({ length: workoutSlots }, () => new Set<string>());
+  for (const session of sessions) {
+    session.circuits.forEach(({ row }, i) => workoutIds[i]!.add(String(library.values[row - 1]![19])));
+  }
+  const workoutHeaders = workoutIds.map(ids => text.workout + " " + [...ids].join(" / "));
+  widths.push(...workoutHeaders.map(title => Math.min(MAX_WORKOUT_WIDTH, Math.max(12, title.length + 2))), 12, 16, 40);
   if (
     widths.length > LIMITS.columns ||
     widths.length * sessions.length + 15 * plan.calculations > XLSX_LIMITS.cells - 5000
@@ -151,7 +157,7 @@ export function generateDiary(bytes: Uint8Array) {
     columns(start + n, text.load + " (" + plan.unit + ")", header);
   });
   for (let i = 0; i < workoutSlots; i++) {
-    banner(workoutStart + i, text.workout + (workoutSlots > 1 ? " " + (i + 1) : ""), band);
+    banner(workoutStart + i, workoutHeaders[i]!, band);
     columns(workoutStart + i, text.rounds, header);
   }
   const end = workoutStart + workoutSlots;
