@@ -2,7 +2,7 @@ import { checkPlanInputs } from "./strategy-inputs.ts";
 import { LIMITS, normalize } from "../scoring/types.ts";
 import { XlsxPackage } from "./package.ts";
 import { targetsIndex, writeTargets } from "./strategy-phases.ts";
-import { writeWeekly, weeklyName, weekday, WEEK } from "./strategy-weekly.ts";
+import { writeWeekly, isReview, weekday, WEEK } from "./strategy-weekly.ts";
 import { markLibraryInputs } from "./strategy-local.ts";
 
 export interface Target {
@@ -29,7 +29,7 @@ export interface Session {
 export function planSessions(book: XlsxPackage) {
   const [strategy, library] = book.sheets;
   if (!strategy || !library || targetsIndex(strategy) < 0 ||
-      (book.sheets.length !== 2 && (book.sheets.length !== 3 || book.sheets[2]?.name !== weeklyName(strategy))))
+      (book.sheets.length !== 2 && (book.sheets.length !== 3 || !isReview(strategy, book.sheets[2]!))))
     throw new Error(
       "Use a catalogue workbook with training targets and optional weekly reviews. Keep existing logs separately.",
     );

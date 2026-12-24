@@ -52,9 +52,9 @@ export function diarySheet(book: XlsxPackage, name: string, widths: number[], fr
   const data = add(root, "sheetData"),
     merges = add(root, "mergeCells");
   let count = 0;
-  function merge(first: number, last: number) {
+  function merge(first: number, last: number, index = 1) {
     if (last <= first) return;
-    add(merges, "mergeCell", { ref: column(first) + "1:" + column(last) + "1" });
+    add(merges, "mergeCell", { ref: column(first) + index + ":" + column(last) + index });
     merges.setAttribute("count", String(++count));
   }
   function row(index: number, height: number) {

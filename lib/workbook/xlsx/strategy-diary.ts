@@ -1,3 +1,4 @@
+import { writeSummary } from "./strategy-summary.ts";
 import { column, LIMITS } from "../scoring/types.ts";
 import { elements, XlsxPackage, XLSX_LIMITS } from "./package.ts";
 import { styles, SCORING_TAB_COLOR } from "./scoring-layout.ts";
@@ -342,6 +343,7 @@ export function generateDiary(bytes: Uint8Array) {
     const from = column(widths.length), to = column(widths.length + names.length - 1);
     daily.choices(end + 2, n, `$${from}$${n}:$${to}$${n}`, n, true);
   }
+  writeSummary(book, strategy, base, D, sessions.length, end, text.choices[0]!);
   daily.save();
   calc.save();
   return {

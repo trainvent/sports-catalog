@@ -1,12 +1,18 @@
 import { diarySheet, JOURNAL_COLOR } from "./diary-sheet.ts";
 import { styles } from "./scoring-layout.ts";
-import { XLSX_LIMITS, type Sheet, type XlsxPackage } from "./package.ts";
+import { elements, XLSX_LIMITS, type Sheet, type XlsxPackage } from "./package.ts";
 import type { ExerciseGroup } from "./strategy-groups.ts";
 import { phaseName, phaseWeeks } from "./strategy-phases.ts";
 
 const labels = {
   de: {
-    name: "Wochenrückblick",
+    name: "Rückblick",
+    legacy: "Wochenrückblick",
+    weekly: "Wochenrückblick",
+    recap: "Planrückblick",
+    prompt: "Frage",
+    response: "Antwort",
+    questions: ["Zielfortschritt", "Was funktioniert hat", "Was ich ändere", "Erholung und Wohlbefinden", "Beobachtungen zu Weste und Last", "Nächster Plan"],
     columns: [
       "Wochenbeginn",
       "Programmwoche",
@@ -20,7 +26,13 @@ const labels = {
     choices: ["Ja", "Nein"],
   },
   en: {
-    name: "Weekly",
+    name: "Review",
+    legacy: "Weekly",
+    weekly: "Weekly review",
+    recap: "Plan recap",
+    prompt: "Prompt",
+    response: "Response",
+    questions: ["Goal progress", "What worked", "What to change", "Recovery and comfort", "Vest / load observations", "Next plan"],
     columns: [
       "Week start",
       "Program week",
@@ -43,8 +55,9 @@ export function weekday(date: number) {
   return new Date(EXCEL_EPOCH + date * DAY).getUTCDay();
 }
 
-export function weeklyName(strategy: Sheet) {
-  return labels[strategy.name === "Strategie" ? "de" : "en"].name;
+export function isReview(strategy: Sheet, sheet: Sheet) {
+  const text = labels[strategy.name === "Strategie" ? "de" : "en"];
+  return sheet.name === text.name || sheet.name === text.legacy;
 }
 
 export function writeWeekly(book: XlsxPackage, strategy: Sheet, groups: ReadonlyMap<string, ExerciseGroup>) {
@@ -57,7 +70,7 @@ export function writeWeekly(book: XlsxPackage, strategy: Sheet, groups: Readonly
     !Number.isInteger(date) ||
     date < 1 ||
     date + WEEK * duration - 1 > LAST_EXCEL_DATE ||
-    duration + 2 > XLSX_LIMITS.rows
+    duration + 5 + text.questions.length > XLSX_LIMITS.rows
   )
     throw new Error("Check Strategy E3 and I3.");
   const phases = phaseWeeks(duration, Math.max(...[...groups.values()].map((g) => g.exercises.length)));
@@ -65,15 +78,35 @@ export function writeWeekly(book: XlsxPackage, strategy: Sheet, groups: Readonly
   const names = phases.flatMap(({ start, end }, i) =>
     Array<string>(end - start + 1).fill(phaseName(de, phases.length, i)),
   );
-  const existing = book.sheets.find((sheet) => sheet.name === text.name);
+  const reviews = book.sheets.filter(sheet => isReview(strategy, sheet));
+  if (reviews.length > 1) throw new Error("Keep only one review sheet.");
+  const existing = reviews[0];
+  const answers: string[] = [];
+  let previousWeeks = 0;
   if (existing) {
     if (!text.columns.every((name, i) => existing.values[1]?.[i] === name))
       throw new Error("Unexpected weekly review columns.");
-    const rows = existing.values.slice(2);
-    if (
-      rows.length === duration &&
-      rows.every((r, i) => r[0] === date + i * WEEK && r[1] === i + 1 && r[2] === names[i])
-    )
+    const recap = existing.values.findIndex(row => row[0] === text.recap);
+    const legacy = existing.name === text.legacy;
+    const end = recap < 0 ? existing.values.length : recap - 1;
+    if (!legacy && recap < 0) throw new Error("Missing plan recap.");
+    if (recap >= 0) {
+      for (const [i, prompt] of text.questions.entries()) {
+        const index = recap + 2 + i;
+        const row = existing.values[index];
+        const answer = row?.[3];
+        if (row?.[0] !== prompt || (answer != null && typeof answer !== "string") ||
+            existing.formulas?.[index]?.some(Boolean) || row.some((v, col) => col !== 0 && col !== 3 && v != null && v !== ""))
+          throw new Error(existing.name + "!D" + (index + 1) + ": check the plan recap.");
+        answers.push(answer ?? "");
+      }
+      if (existing.values.slice(recap + 2 + answers.length).some(row => row.some(v => v != null && v !== "")))
+        throw new Error("Unexpected data below the plan recap.");
+    }
+    const rows = existing.values.slice(2, end);
+    previousWeeks = rows.length;
+    if (!legacy && rows.length === duration &&
+        rows.every((r, i) => r[0] === date + i * WEEK && r[1] === i + 1 && r[2] === names[i]))
       return calendar;
     for (const [i, row] of rows.entries()) {
       if (
@@ -83,11 +116,17 @@ export function writeWeekly(book: XlsxPackage, strategy: Sheet, groups: Readonly
       )
         throw new Error(text.name + " " + (i + 3) + ": changing the plan would displace a weekly review.");
     }
+    if (legacy) {
+      const workbook = book.read("xl/workbook.xml");
+      elements(workbook, "sheet").find(s => s.getAttribute("name") === text.legacy)!.setAttribute("name", text.name);
+      book.write("xl/workbook.xml", workbook);
+      existing.name = text.name;
+    }
   }
   const base = styles(book, true);
   const colors = base.calculations!;
   const sheet = diarySheet(book, text.name, [18, 19, 17, 36, 36, 36, 36, 16], 3, JOURNAL_COLOR);
-  sheet.row(1, 23)(0, text.name, colors.section);
+  sheet.row(1, 23)(0, text.weekly, colors.section);
   sheet.merge(0, text.columns.length - 1);
   const header = sheet.row(2, 34);
   text.columns.forEach((value, i) => header(i, value, base.header));
@@ -100,7 +139,24 @@ export function writeWeekly(book: XlsxPackage, strategy: Sheet, groups: Readonly
     write(1, i + 1, stripe.body);
     write(2, name, stripe.body);
     for (let col = 3; col < text.columns.length; col++)
-      write(col, existing?.values[i + 2]?.[col] ?? null, stripe.input);
+      write(col, i < previousWeeks ? existing?.values[i + 2]?.[col] ?? null : null, stripe.input);
+  });
+  const recap = duration + 4;
+  sheet.row(recap, 23)(0, text.recap, colors.section);
+  sheet.merge(0, 7, recap);
+  const fields = sheet.row(recap + 1, 26);
+  fields(0, text.prompt, base.header);
+  fields(3, text.response, base.header);
+  sheet.merge(0, 2, recap + 1);
+  sheet.merge(3, 7, recap + 1);
+  text.questions.forEach((question, i) => {
+    const n = recap + 2 + i;
+    const stripe = i % 2 ? colors.odd : colors.even;
+    const write = sheet.row(n, 60);
+    write(0, question, stripe.body);
+    write(3, answers[i] || null, stripe.input);
+    sheet.merge(0, 2, n);
+    sheet.merge(3, 7, n);
   });
   sheet.choices(7, duration + 2, text.choices, 3, true);
   sheet.save();
