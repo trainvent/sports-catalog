@@ -1,0 +1,10 @@
+---
+import { t, type Locale } from '../lib/i18n.ts';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+---
+<div class="search">
+  <label for="q" class="visually-hidden">{t(locale, 'browse.search')}</label>
+  <input id="q" type="search" name="q" placeholder={t(locale, 'browse.searchPlaceholder')} autocomplete="off" />
+</div>

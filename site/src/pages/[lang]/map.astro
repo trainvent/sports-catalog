@@ -13,9 +13,9 @@ const graph = mapPrototype(await siteData(), locale);
 <Base locale={locale} title={ui.title} section="catalogue" noindex>
   <section class="map-prototype" data-map-prototype data-layout="A" lang="en">
     <script type="application/json" data-map-data set:html={JSON.stringify(graph).replaceAll('<', '\u003c')} />
-    <header class="map-heading">
+    <header class="catalogue-heading map-heading">
       <div><p class="map-eyebrow">{ui.sketch}</p><h1>{ui.title}</h1></div>
-      <label class="map-search"><span class="visually-hidden">{ui.search}</span><input type="search" data-map-search placeholder={ui.search} autocomplete="off" /></label>
+      <label class="search map-search"><span class="visually-hidden">{ui.search}</span><input type="search" data-map-search placeholder={ui.search} autocomplete="off" /></label>
       <ExerciseViews locale={locale} current="map" />
     </header>
     <div class="map-workspace">

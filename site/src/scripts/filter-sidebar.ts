@@ -17,7 +17,7 @@ export function updateDiscoveryLinks(state: DiscoveryState, applyFilters?: boole
 }
 
 export function bindFilterSidebar(sidebar: HTMLElement, onChange: (state: DiscoveryState) => void) {
-  const search = sidebar.querySelector<HTMLInputElement>('.search input')!;
+  const search = document.querySelector<HTMLInputElement>('#q')!;
   const longGroups = [...sidebar.querySelectorAll('details')].filter((details) => details.querySelector('fieldset.long'));
   const metadata = JSON.parse(sidebar.querySelector('[data-sidebar-data]')!.textContent!) as { customIds: string[]; scope?: DiscoveryScope };
   const { customIds, scope } = metadata;
