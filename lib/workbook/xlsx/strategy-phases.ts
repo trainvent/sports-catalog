@@ -3,14 +3,14 @@ import { add, elements, XLSX_LIMITS, type Sheet, type XlsxPackage } from "./pack
 
 const labels = {
   de: {
-    duration: "Dauer (Wochen)", title: "Trainingsvorgaben", weeks: "Woche", rounds: "Runden",
+    duration: "Dauer (Wochen)", title: "Trainingsvorgaben", weeks: "Woche", legacySets: "Sätze / Runden", rounds: "Runden",
     phases: ["Basis", "Aufbau", "Zielphase"],
-    columns: ["Baustein", "Übungsgruppe", "Übung", "Sätze / Runden", "Start je Satz", "Ziel je Satz", "Einheit"],
+    columns: ["Baustein", "Übungsgruppe", "Übung", "Sätze", "Start je Satz", "Ziel je Satz", "Einheit"],
   },
   en: {
-    duration: "Duration (weeks)", title: "Training targets", weeks: "Week", rounds: "Rounds",
+    duration: "Duration (weeks)", title: "Training targets", weeks: "Week", legacySets: "Sets / rounds", rounds: "Rounds",
     phases: ["Base", "Build", "Target"],
-    columns: ["Block", "Exercise group", "Exercise", "Sets / rounds", "Start per set", "Goal per set", "Unit"],
+    columns: ["Block", "Exercise group", "Exercise", "Sets", "Start per set", "Goal per set", "Unit"],
   },
 };
 
@@ -36,10 +36,9 @@ export function writeTargets(book: XlsxPackage, sheet: Sheet, library: Sheet, pa
   if (sheet.values[1]?.[8] !== text.duration || typeof sheet.values[2]?.[8] === "boolean")
     throw new Error("Check " + sheet.name + "!I2:I3 (" + text.duration + ").");
   const groups = new Map<string, number[]>();
-  const circuits = new Map<string, number>();
+
   for (const [i, cells] of library.values.entries()) {
     if (i < 2) continue;
-    if (cells[19]) circuits.set(normalize(String(cells[19])), i + 1);
     if (!cells[9]) continue;
     const key = normalize(String(cells[9]));
     const rows = groups.get(key) ?? [];
@@ -50,7 +49,8 @@ export function writeTargets(book: XlsxPackage, sheet: Sheet, library: Sheet, pa
   const weeks = phaseWeeks(Number(sheet.values[2]?.[8]), count);
   const old = targetsIndex(sheet);
   const first = old >= 0 ? old + 1 : Math.max(19, ...parts.keys()) + 2;
-  const size = [...parts.values()].reduce((n, names) => n + Math.max(1, names.length), 0);
+  const size = [...parts.values()].reduce((n, names) => n + names.length, 0);
+  if (!size && old < 0) return;
   const last = first + count * (size + 3) - 1;
   if (last > XLSX_LIMITS.rows) throw new Error("Too many training targets for this workbook.");
   const merges = elements(sheet.doc, "mergeCells")[0]!;
@@ -58,8 +58,30 @@ export function writeTargets(book: XlsxPackage, sheet: Sheet, library: Sheet, pa
   const style = (ref: string) => styles.get(ref) ?? 0;
   const conflict = () => { throw new Error("Check existing training targets before rebuilding the plan."); };
   if (old < 0 && sheet.values.slice(first - 1, last).some(row => row.some(v => v != null && v !== ""))) conflict();
-  if (old >= 0 && sheet.values.slice(first).filter(cells =>
-    text.columns.every((name, col) => cells[col] === name)).length !== count) conflict();
+  const headers: number[] = [];
+  if (old >= 0) {
+    for (let i = first; i < sheet.values.length; i++) {
+      const cells = sheet.values[i]!;
+      if (!text.columns.every((name, col) => cells[col] === name || (col === 3 && cells[col] === text.legacySets))) continue;
+      headers.push(i + 1);
+      if (cells[3] === text.legacySets) book.set(sheet, i + 1, 3, text.columns[3]!);
+    }
+    if (headers.length !== count) conflict();
+    // Keep user inputs and references at their original addresses on legacy refreshes.
+    for (let i = headers[0]!; i < sheet.values.length; i++) {
+      const cells = sheet.values[i]!;
+      const formulas = sheet.formulas?.[i] ?? [];
+      const part = Number(/^=\$A\$(\d+)$/.exec(formulas[0] ?? "")?.[1]);
+      if (parts.get(part)?.length !== 0) continue;
+      const source = library.values.findIndex((r, index) => index >= 2 &&
+        normalize(String(r[19])) === normalize(String(sheet.values[part - 1]![0]))) + 1;
+      const ref = (col: number, letter: string) =>
+        formulas[col]?.replaceAll("'", "") === "=" + library.name + "!$" + letter + "$" + source;
+      if (!source || !ref(2, "U") || !ref(3, "V") || cells[6] !== text.rounds || formulas[6] ||
+          [1, 4, 5].some(col => formulas[col] || cells[col] != null)) conflict();
+      for (const col of [0, 2, 3, 6]) book.set(sheet, i + 1, col, null, undefined, 0);
+    }
+  }
   let row = first;
   function set(col: number, value: Cell, format: string, formula?: string, phaseTitle = false) {
     if (old >= 0) {
@@ -86,26 +108,22 @@ export function writeTargets(book: XlsxPackage, sheet: Sheet, library: Sheet, pa
   }
   heading(text.title, "A1");
   for (const [i, {start, end}] of weeks.entries()) {
+    if (old >= 0) row = headers[i]! - 1;
     const phase = count === 3 ? text.phases[i] : "Phase " + (i + 1);
     heading(phase + " · " + text.weeks + " " + start + (start === end ? "" : "–" + end), "A2");
     text.columns.forEach((value, col) => set(col, value, "A2"));
     finish(30);
     let stripe = false;
     for (const [part, names] of parts) {
+      if (!names.length) continue;
       const id = sheet.values[part - 1]![0]!;
       const fill = stripe ? "A16" : "A15";
       stripe = !stripe;
       const link = (col: number, source: number, field: number, letter: string) =>
         set(col, library.values[source - 1]![field]!, fill, "='" + library.name + "'!$" + letter + "$" + source);
-      if (!names.length) {
-        const source = circuits.get(normalize(String(id)))!;
-        set(0, id, fill, "=$A$" + part);
-        link(2, source, 20, "U");
-        link(3, source, 21, "V");
-        set(6, text.rounds, fill);
-        finish(30);
-      }
       for (const key of names) {
+        while (old >= 0 && row <= sheet.values.length && !sheet.values[row - 1]?.some(v => v != null)
+          && !sheet.formulas?.[row - 1]?.some(Boolean)) row++;
         const stages = groups.get(key)!;
         const source = stages[Math.min(i, stages.length - 1)]!;
         set(0, id, fill, "=$A$" + part);
