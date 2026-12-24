@@ -97,6 +97,13 @@ async function main() {
     if (created) await rm(output);
     throw e;
   }
+  if (values.interactive && "strategy" in result && result.strategy.unmatched) {
+    const open = result.strategy.unmatched;
+    console.error(open[0]?.location.startsWith("Übungsbibliothek!")
+      ? "Kein Katalogtreffer. Ergänze vor der Planung B bis I und eine eigene ID in L (z. B. local:meine_uebung)."
+      : "No catalogue match. Before planning, fill B through I and a local ID in L (e.g. local:my_exercise).");
+    for (const { location, name } of open) console.error(location + " · " + name);
+  }
   console.log(
     JSON.stringify({
       ok: true,

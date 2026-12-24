@@ -51,11 +51,7 @@ export function resolveStrategyExercises(
     const candidates = index.get(normalized) ?? [];
     const key = "strategy:" + normalized;
     const label = location + " · " + group + " · " + name;
-    if (!candidates.length)
-      throw new Error(
-        label + ": no exact catalogue match. Correct the name or use --step library, " +
-        "fill B–I and enter a unique ID like local:my_exercise in L, then run --step catalog.",
-      );
+    if (!candidates.length) continue;
     const choice = choices[key];
     const result = choice
       ? candidates.find((c) => c.id === choice)

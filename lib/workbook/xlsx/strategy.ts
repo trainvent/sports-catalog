@@ -106,8 +106,23 @@ function referenceFormula(library: Sheet, names: string[], first: Map<string, nu
   return "=" + names.map((key) => "'" + library.name + "'!$J$" + first.get(key)).join(separator);
 }
 
+function openExercises(library: Sheet) {
+  return library.values.flatMap((cells, i) =>
+    i >= firstRow - 1 && cells[0] && !cells[idColumn]
+      ? [{ location: library.name + "!A" + (i + 1), name: String(cells[0]) }]
+      : [],
+  );
+}
+
 export function readLinkedStrategy(book: XlsxPackage, strategy: Sheet, library: Sheet) {
   const existing = existingGroups(library);
+  const open = openExercises(library);
+  if (open.length) {
+    const hint = library.name === "Übungsbibliothek"
+      ? "Ergänze B bis I und eine eigene ID in L (z. B. local:meine_uebung) oder korrigiere den Namen und wiederhole den Katalogabgleich."
+      : "Fill B through I and a local ID in L (e.g. local:my_exercise), or correct the name and rerun catalogue matching.";
+    throw new Error(open.map(item => item.location + " · " + item.name).join("\n") + "\n" + hint);
+  }
   const draft = linkedDraft(strategy, library, existing);
   return readStrategy(draft, readCircuits(book, library));
 }
@@ -182,6 +197,7 @@ export function completeStrategy(
     book.set(strategy, row, col, display, formula);
   }
   let report;
+  let unmatched: ReturnType<typeof openExercises> = [];
   if (step !== "library") {
     if (!catalog) throw new Error("Catalogue required.");
     const missing = [];
@@ -198,16 +214,17 @@ export function completeStrategy(
         book.set(library, entry.row, idColumn, entry.id);
       }
     }
+    unmatched = openExercises(library);
     report = completeLibrary(book, catalog, undefined, undefined);
     writeTargets(book, strategy, library, partGroups);
     if (strategy.values[1]?.[8]) writeWeekly(book, strategy, groups);
-    if (report.refreshed + existing.localCount !== [...groups.values()].reduce((count, group) => count + group.exercises.length, 0))
+    if (report.refreshed + existing.localCount + unmatched.length !== [...groups.values()].reduce((count, group) => count + group.exercises.length, 0))
       throw new Error("Check the exercise table range. Some exercises were not refreshed.");
   }
   return {
     ok: true as const,
     bytes: book.save(),
     library: report,
-    strategy: { groups: groups.size, references: links.length, refresh },
+    strategy: { groups: groups.size, references: links.length, refresh, ...(unmatched.length ? { unmatched } : {}) },
   };
 }

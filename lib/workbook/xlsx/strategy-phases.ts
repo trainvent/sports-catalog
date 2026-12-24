@@ -156,7 +156,12 @@ export function writeTargets(book: XlsxPackage, sheet: Sheet, library: Sheet, pa
         link(1, stages[0]!, 9, "J");
         link(2, source, 0, "A");
         if (old < 0) for (const col of [3, 4, 5]) book.set(sheet, row, col, null, undefined, inputStyle);
-        link(6, source, 1, "B");
+        const unit = library.values[source - 1]![1];
+        const ref = "'" + library.name + "'!$B$" + source;
+        const optional = '=IF(' + ref + '="","",' + ref + ')';
+        if (!unit || sheet.formulas?.[row - 1]?.[6]?.replaceAll("'", "") === optional.replaceAll("'", ""))
+          set(6, unit || "", fill, optional);
+        else link(6, source, 1, "B");
         finish(32);
       }
     }
