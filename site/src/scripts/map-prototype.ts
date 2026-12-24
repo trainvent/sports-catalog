@@ -138,7 +138,7 @@ export function initMapPrototype() {
     inspector.querySelector('[data-map-kind]')!.textContent = node.kind;
     inspector.querySelector('[data-map-selected-categories]')!.replaceChildren(...node.categories.map((id) => {
       const badge = document.createElement('span');
-      badge.className = 'map-category-badge'; badge.dataset.category = id;
+      badge.className = 'map-category-badge';
       badge.textContent = graph.categories.find((category) => category.id === id)!.label;
       return badge;
     }));
@@ -211,7 +211,7 @@ export function initMapPrototype() {
     for (const node of nodes) {
       const point = points.get(node.id)!;
       const labels = node.categories.map((id) => graph.categories.find((category) => category.id === id)!.label);
-      const group = make('g', { transform: `translate(${point.x} ${point.y})`, role: 'button', tabindex: 0, 'aria-label': [node.name, node.kind, ...labels].join(', '), 'aria-pressed': String(node.id === selected), class: `map-node${node.id === selected ? ' is-selected' : adjacent.has(node.id) ? ' is-neighbor' : ' is-dim'}`, 'data-node': node.id, 'data-categories': node.categories.join(' ') });
+      const group = make('g', { transform: `translate(${point.x} ${point.y})`, role: 'button', tabindex: 0, 'aria-label': [node.name, node.kind, ...labels].join(', '), 'aria-pressed': String(node.id === selected), class: `map-node${node.id === selected ? ' is-selected' : adjacent.has(node.id) ? ' is-neighbor' : ' is-dim'}`, 'data-node': node.id });
       group.append(make('circle', { r: MAP_GRID.hitRadius, fill: 'transparent' }), make('circle', { r: GEOMETRY.haloRadius, class: 'node-halo' }), make('circle', { class: 'node-dot' }));
       group.addEventListener('pointerenter', () => showName(node.id));
       group.addEventListener('pointerleave', () => { tooltip.hidden = true; });
