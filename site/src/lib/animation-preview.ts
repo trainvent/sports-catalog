@@ -1,10 +1,20 @@
 export const PUSH_UP_PREVIEW = {
   asset: '/models/push-up/push-up.glb',
   title: 'Standard push-up · male model',
-  reference: 'Reference animation; your settings aren’t shown yet.',
-  plateReference: 'Plate shown; other settings aren’t shown yet.',
-  handlesReference: 'Handles shown; other settings aren’t shown yet.',
-  plateHandlesReference: 'Plate and handles shown; other settings aren’t shown yet.',
+  coverage: {
+    en: {
+      reference: 'Preview follows your tempo.',
+      plate: 'Preview shows your tempo and weight plate.',
+      handles: 'Preview shows your tempo and handles.',
+      both: 'Preview shows your tempo, handles and weight plate.',
+    },
+    de: {
+      reference: 'Die Vorschau folgt deinem Tempo.',
+      plate: 'Die Vorschau zeigt dein Tempo und die Hantelscheibe.',
+      handles: 'Die Vorschau zeigt dein Tempo und die Griffe.',
+      both: 'Die Vorschau zeigt dein Tempo, die Griffe und die Hantelscheibe.',
+    },
+  },
   loading: 'Loading animation…',
   unavailable: '3D preview unavailable. The muscle map is still available.',
   play: 'Play',
@@ -22,6 +32,6 @@ export const PUSH_UP_PREVIEW = {
   cameraFov: 40,
   near: 0.01,
   far: 100,
-  maxFrameDelta: 0.05,
+  millisecondsPerSecond: 1000,
   scrubSteps: 1000,
 } as const;

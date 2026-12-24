@@ -1,4 +1,5 @@
 import { PUSH_UP_PREVIEW } from '../lib/animation-preview.ts';
+import { pushUpTempo } from '../lib/push-up-tempo.ts';
 import type { Selections } from '../../../lib/model/composition.ts';
 
 export function initAnimationPreview() {
@@ -10,14 +11,22 @@ export function initAnimationPreview() {
     let loading: Promise<void> | undefined;
     let selected = 'animation';
     const tuner = document.querySelector<HTMLElement>('[data-exercise-tuner]')!;
+    const concentric = tuner.querySelector<HTMLInputElement>('[name="tempo-concentric"]')!;
+    const eccentric = tuner.querySelector<HTMLInputElement>('[name="tempo-eccentric"]')!;
+    const tempo = () => pushUpTempo(concentric.valueAsNumber, eccentric.valueAsNumber);
+    const caption = root.querySelector<HTMLElement>('[data-animation-coverage]')!;
+    const locale = document.documentElement.lang === 'de' ? 'de' : 'en';
+    const coverage = PUSH_UP_PREVIEW.coverage[locale];
+    caption.lang = locale;
     let plateSelected = tuner.querySelector<HTMLButtonElement>('[data-tuner="resistance"] [aria-pressed="true"]')?.dataset.option === 'plate';
     let handlesSelected = tuner.querySelector<HTMLButtonElement>('[data-tuner="equipment"] [aria-pressed="true"]')?.dataset.option === 'handles';
     const updateProps = () => {
+      viewer?.setTempo(tempo());
       viewer?.setPlateVisible(plateSelected);
       viewer?.setHandlesVisible(handlesSelected);
-      root.querySelector<HTMLElement>('[data-animation-coverage]')!.textContent = handlesSelected
-        ? plateSelected ? PUSH_UP_PREVIEW.plateHandlesReference : PUSH_UP_PREVIEW.handlesReference
-        : plateSelected ? PUSH_UP_PREVIEW.plateReference : PUSH_UP_PREVIEW.reference;
+      caption.textContent = handlesSelected
+        ? plateSelected ? coverage.both : coverage.handles
+        : plateSelected ? coverage.plate : coverage.reference;
     };
     tuner.addEventListener('configurationchange', (event) => {
       plateSelected = (event as CustomEvent<Selections>).detail.resistance === 'plate';
@@ -33,7 +42,7 @@ export function initAnimationPreview() {
       viewer?.setVisible(value === 'animation');
       if (value === 'animation' && !loading) {
         loading = import('./push-up-scene.ts').then(async ({ createPushUpScene }) => {
-          viewer = await createPushUpScene(root, !reducedMotion.matches);
+          viewer = await createPushUpScene(root, !reducedMotion.matches, tempo());
           updateProps();
           viewer?.setVisible(selected === 'animation');
         }).catch(() => {

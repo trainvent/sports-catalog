@@ -8,8 +8,8 @@ pretend to change that asset.
 
 The movement is a reference animation. Selecting Plate adds a procedural plate
 to the back; Push-up handles adds fixed grips and adapts both arms and hands to
-them. Other equipment, hand spacing, support height, laterality, resistance and
-tempo settings do not yet change the movement. Its visible caption states that
+them. Other equipment, hand spacing, support height, laterality and resistance
+settings do not yet change the movement. Its visible caption states that
 coverage. It does not validate configurations. Source vertex
 colours are disabled so upstream muscle painting cannot be confused with our
 catalogue facts.
@@ -21,9 +21,16 @@ the preview or document is hidden or the canvas is offscreen. Reduced motion
 starts paused. WebGL/loading failure leaves the muscle view accessible. Static
 HTML without JavaScript keeps the original muscle map.
 
-The scene plays both exported animation tracks, samples bounds over a full rep
+The scene samples bounds over a full rep
 for camera framing, and offers orbit/zoom, play/pause, seeking and reset view.
 There is no remote runtime asset dependency or Blender requirement.
+
+The clip starts at the top and reaches its lowest chest position halfway
+through. The eccentric field sets the lowering time and the concentric field
+sets the press time. Playback and seeking share a normalized clip position,
+so changing either duration preserves the current pose. Empty or invalid
+values fall back to the standard time for that phase. The test checks the
+turning point against the local GLB.
 
 `push-up-props.ts` builds the plate with a centre hole. It attaches to the pinned
 rig's `spine03` bone, with an offset measured from the skinned back over a full

@@ -208,11 +208,11 @@ same reference clip with fixed push-up handles when selected; the arms reach
 the grips and fingers curl around them. Handles can be combined with the plate.
 Removing them restores a flat-hand floor-contact pose. Feet are grounded using
 their skin surfaces, toes bend onto the floor, and body tilt follows hand-support
-height. Other configuration axes are still
-unsupported by the animation. The trial uses the
+height. The eccentric and concentric fields set the lowering and pressing
+times during playback. The trial uses the
 OpenGym3D CC0 push-up export, with original model/motion license checks and local
-asset notices. It is a standard male push-up and explicitly does not follow
-tuner settings apart from the plate and handle adaptations. Muscle-map
+asset notices. The preview shows a standard male push-up with the selected
+tempo, optional plate and optional handles. Muscle-map
 preferences remain in the Muscles view. See
 [animation-preview.md](../docs/dev/animation-preview.md) for provenance,
 limitations and implementation. No paid pack is required for this trial.

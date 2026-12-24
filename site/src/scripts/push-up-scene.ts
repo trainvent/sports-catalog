@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { PUSH_UP_PREVIEW as ui } from '../lib/animation-preview.ts';
+import { advancePushUp, type PushUpTempo } from '../lib/push-up-tempo.ts';
 import { createBackPlate } from './push-up-props.ts';
 import { createPushUpHandles } from './push-up-handles.ts';
 import { measurePushUpScene } from './push-up-contact.ts';
@@ -21,7 +22,7 @@ const SCENE = {
   cameraDirection: new THREE.Vector3(0.3, 0.45, 1).normalize(),
 } as const;
 
-export async function createPushUpScene(root: HTMLElement, autoplay: boolean) {
+export async function createPushUpScene(root: HTMLElement, autoplay: boolean, initialTempo: PushUpTempo) {
   const stage = root.querySelector<HTMLElement>('[data-animation-stage]')!;
   const status = root.querySelector<HTMLElement>('[data-animation-status]')!;
   const controlsElement = root.querySelector<HTMLElement>('[data-animation-controls]')!;
@@ -54,22 +55,25 @@ export async function createPushUpScene(root: HTMLElement, autoplay: boolean) {
   scene.add(model);
   const bounds = new THREE.Box3();
   let lastTime = performance.now();
-  const actions: THREE.AnimationAction[] = [];
+  let tempo = initialTempo;
+  let position = 0;
   let duration = 0;
   const setPlaying = (value: boolean) => {
+    lastTime = performance.now();
     playing = value;
     play.textContent = value ? ui.pause : ui.play;
     play.setAttribute('aria-pressed', String(value));
   };
   const frame = () => {
     const now = performance.now();
-    const delta = Math.min((now - lastTime) / 1000, ui.maxFrameDelta);
+    const delta = (now - lastTime) / ui.millisecondsPerSecond;
     lastTime = now;
     handles?.restore();
     grounding?.restore();
     if (playing && mixer) {
-      mixer.update(delta);
-      scrub.value = String(Math.round((actions[0]!.time / duration) * ui.scrubSteps));
+      position = advancePushUp(position, delta, tempo);
+      mixer.setTime(position * duration);
+      scrub.value = String(Math.round(position * ui.scrubSteps));
     }
     grounding?.update(handles?.pitch());
     handles?.update();
@@ -112,11 +116,10 @@ export async function createPushUpScene(root: HTMLElement, autoplay: boolean) {
   const toggle = () => setPlaying(!playing);
   const seek = () => {
     setPlaying(false);
-    const time = Number(scrub.value) / ui.scrubSteps * duration;
+    position = Number(scrub.value) / ui.scrubSteps;
     handles?.restore();
     grounding?.restore();
-    for (const action of actions) action.time = Math.min(time, action.getClip().duration);
-    mixer?.update(0);
+    mixer?.setTime(position * duration);
     grounding?.update(handles?.pitch());
     handles?.update();
   };
@@ -179,7 +182,7 @@ export async function createPushUpScene(root: HTMLElement, autoplay: boolean) {
     if (!clips.length) throw new Error('Push-up asset has no animation');
     duration = clips[0]!.duration;
     mixer = new THREE.AnimationMixer(model);
-    for (const clip of clips) actions.push(mixer.clipAction(clip).play());
+    for (const clip of clips) mixer.clipAction(clip).play();
     const plate = createBackPlate(gltf.scene);
     const measured = measurePushUpScene(model, gltf.scene, mixer, duration, () => plate.sampleClearance());
     grounding = measured.grounding;
@@ -212,6 +215,7 @@ export async function createPushUpScene(root: HTMLElement, autoplay: boolean) {
     updateLoop();
     return {
       setVisible(value: boolean) { visible = value; updateLoop(); },
+      setTempo(value: PushUpTempo) { tempo = value; },
       setPlateVisible(value: boolean) { plate.setVisible(value); },
       setHandlesVisible(value: boolean) { handles!.setVisible(value); },
       dispose,
