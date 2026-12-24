@@ -44,6 +44,39 @@ it('derives map positions from native records and isolates their identities and 
   expect(updated.edges.some((edge) => edge.to === 'position:downward-dog')).toBe(false);
 });
 
+it('marks a map exercise as fully reviewed only when all active variants and setups are reviewed', async () => {
+  const data = await siteData();
+  const id = 'mike-tyson-push-up';
+  const catalog = structuredClone(data.catalog);
+  const exercise = catalog.exercises.find(item => item.id === id)!;
+  const variants = structuredClone(data.variantsByExercise.get(id)!);
+  const variantsByExercise = new Map(data.variantsByExercise).set(id, variants);
+  const setups = structuredClone(data.setups);
+  const review = () => mapPrototype({ ...data, catalog, variantsByExercise, setups }, 'de')
+    .nodes.find(node => node.id === id)!.reviewStatus;
+
+  const extra = structuredClone(variants[0]!);
+  extra.id = 'additional-variant';
+  extra.reviewStatus = 'unreviewed';
+  extra.status = 'deprecated';
+  variants.push(extra);
+  expect(review()).toBe('reviewed');
+  extra.status = 'active';
+  expect(review()).toBe('unreviewed');
+  extra.reviewStatus = 'reviewed';
+  const pair = extra.setups[0]!;
+  pair.reviewStatus = 'unreviewed';
+  expect(review()).toBe('unreviewed');
+  pair.reviewStatus = 'reviewed';
+  expect(review()).toBe('reviewed');
+  const setup = setups.get(pair.setupId)!;
+  setup.reviewStatus = 'unreviewed';
+  expect(review()).toBe('unreviewed');
+  setup.reviewStatus = 'reviewed';
+  exercise.reviewStatus = 'unreviewed';
+  expect(review()).toBe('unreviewed');
+});
+
 it('centers map nodes on the dot grid with separate hit areas', async () => {
   const { nodes } = mapPrototype(await siteData(), 'en');
   const points = mapPoints([...nodes, { ...nodes[0]!, id: 'new-exercise' }]);

@@ -5,6 +5,7 @@
   --muted: #5f6368;
   --line: #e4e4e2;
   --accent: #2f6f4f;
+  --secondary: #2465b5;
   --accent-text: #ffffff;
   --accent-soft: #a9d4b9;
   --region: #e9ebe8;
@@ -53,6 +54,7 @@
     --muted: #a3a6a3;
     --line: #2e302e;
     --accent: #6fbf8f;
+    --secondary: #80baff;
     --accent-text: #0f1a13;
     --accent-soft: #3f6b52;
     --region: #525953;

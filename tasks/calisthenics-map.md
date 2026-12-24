@@ -40,9 +40,13 @@ Unknown levels sort in the middle and remain unknown in the data.
 Popularity and professional usage are nullable map fields. Neither has a data
 source yet. The map collects no clicks and exposes only the two supported orders.
 The grid and guides move with the graph while pattern names stay at the viewport edge.
-Use neutral dots for the overview. The selection, its direct neighbours and their
-connecting lines share one accent colour. A ring marks the selected dot. Category
-membership appears in the filter and detail panel and has no colour of its own.
+The map uses the theme's secondary colour for fully reviewed movements and muted
+grey for pending reviews. An exercise requires review of the exercise itself,
+every active variant, each compatible setup and its pairing with the variant.
+Positions use their own review status. The selected dot uses the accent colour
+and its panel retains the review status. Direct neighbours keep their status
+colour with an accent ring and matching connection line. Categories appear in
+the filter and detail panel and have no colour of their own.
 
 Knowledge capture is pending until project resolution is available. ADR 0007 supersedes ADR 0006.
 

@@ -1,5 +1,9 @@
 export const MAP_PROTOTYPE_UI = {
   title: 'Movement map', search: 'Find a movement',
+  review: {
+    en: { reviewed: 'Fully reviewed', unreviewed: 'Review pending' },
+    de: { reviewed: 'Vollständig geprüft', unreviewed: 'Prüfung offen' },
+  },
   categories: {
     en: { label: 'Category', all: 'All categories' },
     de: { label: 'Kategorie', all: 'Alle Kategorien' },
