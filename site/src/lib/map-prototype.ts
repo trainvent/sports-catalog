@@ -1,16 +1,7 @@
+import { movementProfile, type MovementProfile } from '../../../lib/model/movement.ts';
+import { additionalBasics } from './map-grid.ts';
 import type { SiteData } from './catalog.ts';
 import { path, type Locale } from './i18n.ts';
-
-export const MAP_PROTOTYPE_UI = {
-  title: 'Movement map', search: 'Find a movement', all: 'All',
-  open: 'Open exercise', variants: 'Variants', connect: 'Connect', cancel: 'Cancel',
-  connections: 'Connections', noConnections: 'No connections yet', empty: 'No matching movements',
-  reset: 'Reset view', zoomIn: 'Zoom in', zoomOut: 'Zoom out',
-  connectionPrompt: 'Choose a dot to connect to {name}',
-  status: '{nodes} movements · {edges} connections', related: 'Related movement',
-  positions: { en: 'Body positions for the movement map' },
-  position: { en: 'One body position' },
-} as const;
 
 const MAP_TAGS = ['calisthenics', 'streetlifting', 'yoga'] as const;
 export type MapCategory = (typeof MAP_TAGS)[number];
@@ -21,6 +12,7 @@ export interface MapNode {
   description: string;
   categories: MapCategory[];
   kind: 'Exercise' | 'Position';
+  pattern?: MovementProfile['primary'];
   href: string | null;
   variants: { name: string; href: string }[];
 }
@@ -29,9 +21,10 @@ export interface MapPrototype { categories: MapCategoryLabel[]; nodes: MapNode[]
 
 export function mapPrototype(data: SiteData, locale: Locale): MapPrototype {
   const categories: MapCategoryLabel[] = MAP_TAGS.map((id) => ({ id, label: data.terms.get(id)!.name.en }));
-  const nodes: MapNode[] = data.catalog.exercises.filter((exercise) => exercise.status === 'active' && MAP_TAGS.some((tag) => exercise.tags?.includes(tag))).map((exercise) => ({
+  const nodes: MapNode[] = data.catalog.exercises.filter((exercise) => exercise.status === 'active'
+    && (additionalBasics.has(exercise.id) || MAP_TAGS.some((tag) => exercise.tags?.includes(tag)))).map((exercise) => ({
     id: exercise.id, name: exercise.name.en, description: exercise.description?.en ?? '',
-    categories: MAP_TAGS.filter((tag) => exercise.tags?.includes(tag)), kind: 'Exercise', href: path(locale, 'exercises', exercise.id),
+    categories: MAP_TAGS.filter((tag) => exercise.tags?.includes(tag)), kind: 'Exercise', pattern: movementProfile(exercise.id)?.primary, href: path(locale, 'exercises', exercise.id),
     variants: (data.variantsByExercise.get(exercise.id) ?? []).filter((variant) => variant.status === 'active').map((variant) => ({ name: variant.name.en, href: path(locale, 'variants', variant.id) })),
   }));
   nodes.push(...data.catalog.positions.filter((position) => position.status === 'active' && MAP_TAGS.some((tag) => position.tags.includes(tag))).map((position): MapNode => ({

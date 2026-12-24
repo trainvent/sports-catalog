@@ -1,46 +1,89 @@
+import type { MovementProfile } from '../../../lib/model/movement.ts';
+
 export const MAP_GRID = { step: 22, radius: 1, hitRadius: 24 } as const;
 
 type Cell = readonly [column: number, row: number];
+type Pattern = MovementProfile['primary'];
+const center = (index: number) => index * MAP_GRID.step + MAP_GRID.step / 2;
+export const MAP_CENTER = { x: center(21), y: center(15) };
 
-const cells = new Map<string, Cell>([
-  ['push-up', [17, 11]],
-  ['mike-tyson-push-up', [8, 16]],
-  ['pike-push-up', [8, 7]],
-  ['pull-up', [29, 21]],
-  ['scapular-pull-up', [19, 25]],
-  ['inverted-row', [19, 17]],
-  ['handstand-push-up', [29, 8]],
-  ['wall-handstand', [23, 12]],
-  ['handstand-walk', [17, 8]],
-  ['inverted-ring-pike', [23, 4]],
-  ['muscle-up', [12, 23]],
-  ['muscle-up-transition', [5, 25]],
-  ['dip', [5, 20]],
-  ['pistol-squat', [20, 4]],
-  ['bear-crawl', [13, 4]],
-  ['squat', [19, 28]],
-  ['fedb-bench-dips', [4, 28]],
-  ['position:downward-dog', [35, 17]],
-  ['position:high-plank', [31, 23]],
-  ['position:tabletop', [24, 21]],
-  ['position:childs-pose', [26, 13]],
-  ['position:cobra', [31, 10]],
+const clockwise: readonly Pattern[] = [
+  'push', 'mobility', 'lunge', 'squat', 'hinge', 'carry',
+  'pull', 'isolation', 'locomotion', 'core', 'rotation', 'balance',
+];
+const aspect = 3 / 2;
+const guideStart = MAP_GRID.step * 1.5;
+
+export const directions = clockwise.map((pattern, index) => {
+  const angle = index * Math.PI * 2 / clockwise.length;
+  const x = aspect * Math.cos(angle);
+  const y = Math.sin(angle);
+  const length = Math.hypot(x, y);
+  const dx = x / length;
+  const dy = y / length;
+  return { pattern, dx, dy, start: { x: MAP_CENTER.x + guideStart * dx, y: MAP_CENTER.y + guideStart * dy } };
+});
+
+type Point = { x: number; y: number };
+type Frame = { left: number; top: number; right: number; bottom: number };
+
+// Keep all compass bearings distinct even when the map centre is dragged out of view.
+const compassInset = { x: 110, y: 130 };
+const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(value, max));
+export function directionLabel(center: Point, { dx, dy }: typeof directions[number], frame: Frame) {
+  const insetX = Math.min(compassInset.x, (frame.right - frame.left) / 2);
+  const insetY = Math.min(compassInset.y, (frame.bottom - frame.top) / 2);
+  const x = clamp(center.x, frame.left + insetX, frame.right - insetX);
+  const y = clamp(center.y, frame.top + insetY, frame.bottom - insetY);
+  const distance = Math.min(
+    dx === 0 ? Infinity : ((dx > 0 ? frame.right : frame.left) - x) / dx,
+    dy === 0 ? Infinity : ((dy > 0 ? frame.bottom : frame.top) - y) / dy,
+  );
+  return { x: x + dx * distance, y: y + dy * distance };
+}
+
+// Grid offsets describe the layout only. Individual variants can have different skill levels.
+export const additionalBasics = new Map<string, Cell>([
+  ['fedb-arm-circles', [4, 2]],
+  ['lunge', [3, 4]],
+  ['glute-bridge', [-3, 4]],
+  ['fedb-farmers-walk', [-6, 2]],
+  ['biceps-curl', [-6, -2]],
+  ['russian-twist', [3, -4]],
 ]);
 
-const fallback = { columns: [7, 11, 15, 23, 27, 31, 35], row: 28, gap: 4 } as const;
-const center = (index: number) => index * MAP_GRID.step + MAP_GRID.step / 2;
+const offsets = new Map<string, Cell>([
+  ...additionalBasics,
+  ['push-up', [5, 0]],
+  ['fedb-bench-dips', [8, -1]],
+  ['dip', [9, 1]],
+  ['mike-tyson-push-up', [12, 1]],
+  ['pike-push-up', [12, -2]],
+  ['handstand-push-up', [15, 0]],
+  ['inverted-row', [-5, 0]],
+  ['scapular-pull-up', [-8, -1]],
+  ['pull-up', [-9, 1]],
+  ['muscle-up-transition', [-12, -1]],
+  ['muscle-up', [-15, 0]],
+  ['squat', [0, 4]],
+  ['pistol-squat', [0, 9]],
+  ['bear-crawl', [-3, -4]],
+  ['handstand-walk', [-7, -8]],
+  ['inverted-ring-pike', [0, -9]],
+  ['wall-handstand', [11, -5]],
+  ['position:high-plank', [0, -4]],
+  ['position:tabletop', [7, 3]],
+  ['position:childs-pose', [9, 4]],
+  ['position:downward-dog', [12, 4]],
+  ['position:cobra', [13, 6]],
+]);
+
+const fallback = { column: -15, row: 13, gap: 4 } as const;
 
 export function mapPoints(nodes: readonly { id: string }[]) {
   let extra = 0;
   return new Map(nodes.map(({ id }) => {
-    let cell = cells.get(id);
-    if (!cell) {
-      cell = [
-        fallback.columns[extra % fallback.columns.length]!,
-        fallback.row + Math.floor(extra / fallback.columns.length) * fallback.gap,
-      ];
-      extra++;
-    }
-    return [id, { x: center(cell[0]), y: center(cell[1]) }] as const;
+    const [x, y] = offsets.get(id) ?? [fallback.column + extra++ * fallback.gap, fallback.row];
+    return [id, { x: MAP_CENTER.x + x * MAP_GRID.step, y: MAP_CENTER.y + y * MAP_GRID.step }] as const;
   }));
 }

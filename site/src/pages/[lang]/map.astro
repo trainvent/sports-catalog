@@ -4,8 +4,10 @@ import ExerciseSearch from '../../components/ExerciseSearch.astro';
 import ExerciseViews from '../../components/ExerciseViews.astro';
 import { siteData } from '../../lib/catalog.ts';
 import { localePaths, type Locale } from '../../lib/i18n.ts';
-import { MAP_GRID } from '../../lib/map-grid.ts';
-import { mapPrototype, MAP_PROTOTYPE_UI as ui } from '../../lib/map-prototype.ts';
+import { movementLabels } from '../../../../lib/model/movement.ts';
+import { directions, MAP_GRID } from '../../lib/map-grid.ts';
+import { MAP_PROTOTYPE_UI as ui } from '../../lib/map-ui.ts';
+import { mapPrototype } from '../../lib/map-prototype.ts';
 import '../../styles/map-prototype.css';
 
 export const getStaticPaths = localePaths;
@@ -33,10 +35,18 @@ const graph = mapPrototype(await siteData(), locale);
           </defs>
           <g data-map-transform>
             <rect data-map-grid fill="url(#map-grid)" pointer-events="none" aria-hidden="true" />
+            <g class="map-guides" aria-hidden="true">
+              {directions.map(({ pattern, start }) => (
+                <line data-map-direction={pattern} x1={start.x} y1={start.y} vector-effect="non-scaling-stroke" />
+              ))}
+            </g>
             <g data-map-edges></g>
             <g data-map-nodes></g>
           </g>
         </svg>
+        <div class="map-directions">
+          {directions.map(({ pattern }) => <span data-map-direction={pattern}>{movementLabels[pattern].en}</span>)}
+        </div>
         <p class="map-empty" data-map-empty hidden>{ui.empty}</p>
         <p class="map-connect-prompt" data-map-connect-prompt hidden role="status"></p>
         <output class="map-status" data-map-status></output>

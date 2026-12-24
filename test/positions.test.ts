@@ -7,7 +7,8 @@ import { releasedIds } from '../lib/export/releases.ts';
 import { loadCatalog } from '../lib/model/load.ts';
 import { checkRetainedIds, validateCatalog } from '../lib/model/validate.ts';
 import { siteData } from '../site/src/lib/catalog.ts';
-import { mapPoints, MAP_GRID } from '../site/src/lib/map-grid.ts';
+import { movementLabels, movementProfile } from '../lib/model/movement.ts';
+import { directionLabel, directions, MAP_CENTER, mapPoints, MAP_GRID } from '../site/src/lib/map-grid.ts';
 import { mapPrototype } from '../site/src/lib/map-prototype.ts';
 
 const base = await loadCatalog();
@@ -51,6 +52,43 @@ it('centers map nodes on the dot grid with separate hit areas', async () => {
     expect(point.y % MAP_GRID.step, id).toBe(MAP_GRID.step / 2);
     for (const [other, target] of entries.slice(index + 1)) {
       expect(Math.hypot(point.x - target.x, point.y - target.y), `${id} and ${other}`).toBeGreaterThanOrEqual(2 * MAP_GRID.hitRadius);
+    }
+  }
+});
+
+it('shows every pattern once and places exercises in their primary direction', async () => {
+  expect(directions.map(d => d.pattern).sort()).toEqual(Object.keys(movementLabels).sort());
+  const { nodes } = mapPrototype(await siteData(), 'en');
+  const points = mapPoints(nodes);
+  const vector = ({ x, y }: typeof MAP_CENTER) => [(x - MAP_CENTER.x) / 3, (y - MAP_CENTER.y) / 2] as const;
+  const exercises = nodes.filter(n => n.kind === 'Exercise');
+  expect(new Set(exercises.map(node => node.pattern))).toEqual(new Set(Object.keys(movementLabels)));
+  expect(exercises.filter(node => !node.categories.length)).toHaveLength(6);
+  for (const node of exercises) {
+    expect(node.pattern, node.id).toBe(movementProfile(node.id)?.primary);
+    const [x, y] = vector(points.get(node.id)!);
+    const alignment = directions.map(({ pattern, start }) => {
+      const [dx, dy] = vector(start);
+      return { pattern, score: (x * dx + y * dy) / Math.hypot(dx, dy) };
+    });
+    expect(alignment.sort((a, b) => b.score - a.score)[0]?.pattern, node.id).toBe(node.pattern);
+  }
+  const distance = (id: string) => Math.hypot(...vector(points.get(id)!));
+  for (const [basic, advanced] of [
+    ['push-up', 'handstand-push-up'], ['inverted-row', 'muscle-up'],
+    ['squat', 'pistol-squat'], ['bear-crawl', 'handstand-walk'],
+  ] as const) {
+    expect(distance(basic)).toBeLessThan(distance(advanced));
+  }
+});
+
+it('keeps all twelve bearings on the visible edge when panning past the map centre', () => {
+  const frame = { top: 80, bottom: 620, left: 40, right: 960 };
+  for (const center of [MAP_CENTER, { x: -350, y: 900 }, { x: 1700, y: -50 }]) {
+    const labels = directions.map(direction => directionLabel(center, direction, frame));
+    expect(new Set(labels.map(({ x, y }) => [Math.round(x), Math.round(y)].join()))).toHaveLength(12);
+    for (const { x, y } of labels) {
+      expect(Math.min(x - frame.left, frame.right - x, y - frame.top, frame.bottom - y)).toBeCloseTo(0);
     }
   }
 });

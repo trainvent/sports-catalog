@@ -1,14 +1,15 @@
-import { MAP_PROTOTYPE_UI as ui, type MapPrototype } from '../lib/map-prototype.ts';
-import { MAP_GRID, mapPoints } from '../lib/map-grid.ts';
+import { MAP_PROTOTYPE_UI as ui } from '../lib/map-ui.ts';
+import type { MapPrototype } from '../lib/map-prototype.ts';
+import { directionLabel, directions, MAP_CENTER, MAP_GRID, mapPoints } from '../lib/map-grid.ts';
 
 const GEOMETRY = {
-  centerX: 470, centerY: 350,
   nodeRadius: 7, haloRadius: 21,
+  labelGap: 6, minCompassHeight: 280,
   labelY: 27, labelLength: 26, labelEllipsis: '…',
   zoomStep: 1.2, minZoom: 0.5, maxZoom: 3, dragThreshold: 4,
 } as const;
 const SVG_NS = 'http://www.w3.org/2000/svg';
-const INITIAL_SELECTION = 'mike-tyson-push-up';
+const INITIAL_SELECTION = 'push-up';
 const ALL_CATEGORIES = 'all';
 type Point = { x: number; y: number };
 
@@ -20,6 +21,15 @@ export function initMapPrototype() {
   const byId = new Map(graph.nodes.map((node) => [node.id, node]));
   const svg = root.querySelector<SVGSVGElement>('[data-map-svg]')!;
   const transform = root.querySelector<SVGGElement>('[data-map-transform]')!;
+  const heading = root.querySelector<HTMLElement>('.map-heading')!;
+  const compass = root.querySelector<HTMLElement>('.map-directions')!;
+  const controls = root.querySelector<HTMLElement>('.map-zoom')!;
+  const status = root.querySelector<HTMLElement>('[data-map-status]')!;
+  const guides = directions.map(direction => ({
+    direction,
+    ray: svg.querySelector<SVGLineElement>(`[data-map-direction="${direction.pattern}"]`)!,
+    label: compass.querySelector<HTMLElement>(`[data-map-direction="${direction.pattern}"]`)!,
+  }));
   const nodeLayer = root.querySelector<SVGGElement>('[data-map-nodes]')!;
   const grid = root.querySelector<SVGRectElement>('[data-map-grid]')!;
   const edgeLayer = root.querySelector<SVGGElement>('[data-map-edges]')!;
@@ -41,19 +51,41 @@ export function initMapPrototype() {
   const shorten = (name: string) => name.length > GEOMETRY.labelLength ? `${name.slice(0, GEOMETRY.labelLength)}${GEOMETRY.labelEllipsis}` : name;
   // Cover the visible area in graph coordinates, including the space outside the SVG viewBox.
   const fitGrid = () => {
-    const inverse = transform.getScreenCTM()?.inverse();
-    if (!inverse) return;
+    const matrix = transform.getScreenCTM();
+    if (!matrix) return;
+    const inverse = matrix.inverse();
     const bounds = svg.getBoundingClientRect();
     const start = new DOMPoint(bounds.left, bounds.top).matrixTransform(inverse);
     const end = new DOMPoint(bounds.right, bounds.bottom).matrixTransform(inverse);
+    const origin = new DOMPoint(MAP_CENTER.x, MAP_CENTER.y).matrixTransform(matrix);
+    const reach = Math.hypot(
+      Math.max(Math.abs(start.x - MAP_CENTER.x), Math.abs(end.x - MAP_CENTER.x)),
+      Math.max(Math.abs(start.y - MAP_CENTER.y), Math.abs(end.y - MAP_CENTER.y)),
+    );
+    const area = compass.getBoundingClientRect();
+    const bottom = Math.min(controls.getBoundingClientRect().top, status.getBoundingClientRect().top, area.bottom) - GEOMETRY.labelGap;
+    const top = Math.max(heading.getBoundingClientRect().bottom, area.top, Math.min(0, bottom - GEOMETRY.minCompassHeight)) + GEOMETRY.labelGap;
+    const sizes = guides.map(({ label }) => label.getBoundingClientRect());
+    for (const [i, { direction, ray, label }] of guides.entries()) {
+      ray.x2.baseVal.value = MAP_CENTER.x + direction.dx * reach;
+      ray.y2.baseVal.value = MAP_CENTER.y + direction.dy * reach;
+      const { width, height } = sizes[i]!;
+      const point = directionLabel(origin, direction, {
+        left: area.left + width / 2, right: area.right - width / 2,
+        top: top + height / 2, bottom: bottom - height / 2,
+      });
+      label.style.transform = `translate(${point.x - area.left - width / 2}px, ${point.y - area.top - height / 2}px)`;
+    }
     grid.x.baseVal.value = start.x;
     grid.y.baseVal.value = start.y;
     grid.width.baseVal.value = end.x - start.x;
     grid.height.baseVal.value = end.y - start.y;
   };
-  new ResizeObserver(fitGrid).observe(svg);
+  const resize = new ResizeObserver(fitGrid);
+  for (const element of [svg, heading, compass, controls, status]) resize.observe(element);
+  window.addEventListener('scroll', fitGrid, { passive: true });
   const updateTransform = () => {
-    transform.setAttribute('transform', `translate(${pan.x} ${pan.y}) translate(${GEOMETRY.centerX} ${GEOMETRY.centerY}) scale(${zoom}) translate(${-GEOMETRY.centerX} ${-GEOMETRY.centerY})`);
+    transform.setAttribute('transform', `translate(${pan.x} ${pan.y}) translate(${MAP_CENTER.x} ${MAP_CENTER.y}) scale(${zoom}) translate(${-MAP_CENTER.x} ${-MAP_CENTER.y})`);
     fitGrid();
   };
   const reset = () => { zoom = 1; pan = { x: 0, y: 0 }; updateTransform(); };
@@ -122,6 +154,11 @@ export function initMapPrototype() {
     const query = search.value.toLowerCase().trim();
     const matches = graph.nodes.filter((node) => (!query || node.name.toLowerCase().includes(query) || node.variants.some((variant) => variant.name.toLowerCase().includes(query))) && (category === ALL_CATEGORIES || node.categories.some((id) => id === category)));
     if (matches.length && !matches.some((node) => node.id === selected)) selected = matches[0]!.id;
+    const pattern = matches.length ? byId.get(selected)?.pattern : undefined;
+    for (const { direction, ray, label } of guides) {
+      ray.classList.toggle('is-current', direction.pattern === pattern);
+      label.classList.toggle('is-current', direction.pattern === pattern);
+    }
     const adjacent = neighbors(selected);
     const nodes = matches;
     const edges = graph.edges.filter((edge) => nodes.some((node) => node.id === edge.from) && nodes.some((node) => node.id === edge.to));
@@ -134,7 +171,7 @@ export function initMapPrototype() {
     for (const node of nodes) {
       const point = points.get(node.id)!;
       const labels = node.categories.map((id) => graph.categories.find((category) => category.id === id)!.label);
-      const group = make('g', { transform: `translate(${point.x} ${point.y})`, role: 'button', tabindex: 0, 'aria-label': `${node.name}, ${node.kind}, ${labels.join(', ')}`, 'aria-pressed': String(node.id === selected), class: `map-node${node.id === selected ? ' is-selected' : adjacent.has(node.id) ? ' is-neighbor' : ' is-dim'}`, 'data-node': node.id, 'data-categories': node.categories.join(' ') });
+      const group = make('g', { transform: `translate(${point.x} ${point.y})`, role: 'button', tabindex: 0, 'aria-label': [node.name, node.kind, ...labels].join(', '), 'aria-pressed': String(node.id === selected), class: `map-node${node.id === selected ? ' is-selected' : adjacent.has(node.id) ? ' is-neighbor' : ' is-dim'}`, 'data-node': node.id, 'data-categories': node.categories.join(' ') });
       const title = make('title'); title.textContent = node.name;
       group.append(title, make('circle', { r: MAP_GRID.hitRadius, fill: 'transparent' }), make('circle', { r: GEOMETRY.haloRadius, class: 'node-halo' }), make('circle', { r: GEOMETRY.nodeRadius, class: 'node-dot' }));
       const label = make('text', { y: GEOMETRY.labelY, 'text-anchor': 'middle' }); label.textContent = shorten(node.name);
@@ -149,7 +186,7 @@ export function initMapPrototype() {
     }
     root!.querySelector<HTMLElement>('[data-map-empty]')!.hidden = matches.length > 0;
     inspector.hidden = matches.length === 0;
-    root!.querySelector('[data-map-status]')!.textContent = ui.status.replace('{nodes}', String(nodes.length)).replace('{edges}', String(edges.length));
+    status.textContent = ui.status.replace('{nodes}', String(nodes.length)).replace('{edges}', String(edges.length));
     renderDetails(); updateTransform();
     root!.dataset.ready = 'true';
   }

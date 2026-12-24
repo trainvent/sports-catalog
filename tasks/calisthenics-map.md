@@ -30,10 +30,16 @@ or updates catalogue records.
 The original three rough layouts are retained in commit `ff8dee6`; the losing
 layouts and layout switcher have been removed from the current page.
 
-The sample contains active Calisthenics and Streetlifting exercises, plus five
-native Yoga positions. Wide, close-grip and one-arm push-ups do not
-get dots; they stay under Push-up. High pulls stay under Pull-up. The sample
-does not expand general gym exercise coverage.
+The map shows all twelve primary movement patterns as radial guides. Basic
+movements sit closer to the centre where possible. Distance is a layout cue,
+as individual variants can have different difficulty levels. The grid and
+guides move with the graph while pattern names stay at the viewport edge.
+
+Alongside the tagged exercises and five native Yoga positions, the unfiltered
+map adds Arm Circles, Lunge, Glute bridge, Farmer's Walk, Biceps curl and
+Russian twist to cover the six remaining patterns. Sport filters still use
+only native tags. Wide, close-grip and one-arm push-ups stay under Push-up.
+High pulls stay under Pull-up.
 Names and exercise links come from the current catalogue. Position dots read
 active records from `data/positions/`; their endpoints use
 `position:<id>` and do not imply an exercise page or workout prescription.

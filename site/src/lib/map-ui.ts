@@ -1,0 +1,10 @@
+export const MAP_PROTOTYPE_UI = {
+  title: 'Movement map', search: 'Find a movement', all: 'All',
+  open: 'Open exercise', variants: 'Variants', connect: 'Connect', cancel: 'Cancel',
+  connections: 'Connections', noConnections: 'No connections yet', empty: 'No matching movements',
+  reset: 'Reset view', zoomIn: 'Zoom in', zoomOut: 'Zoom out',
+  connectionPrompt: 'Choose a dot to connect to {name}',
+  status: '{nodes} movements · {edges} connections', related: 'Related movement',
+  positions: { en: 'Body positions for the movement map' },
+  position: { en: 'One body position' },
+} as const;
