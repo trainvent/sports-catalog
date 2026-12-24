@@ -8,6 +8,7 @@
   "scripts": {
     "validate": "node scripts/validate.ts",
     "build": "node scripts/build.ts",
+    "build:cli": "node scripts/build-cli.ts",
     "build:api": "node scripts/build.ts --api-only",
     "dev": "astro dev --root site --ignore-lock",
     "dev:worker": "npm run build && wrangler dev",
@@ -32,6 +33,7 @@
     "ajv-formats": "^3.0.1",
     "astro": "^7.4.14",
     "jose": "^6.2.19",
+    "esbuild": "^0.28.2",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2",
     "wrangler": "^4.170.0"

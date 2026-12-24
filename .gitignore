@@ -9,3 +9,5 @@ site/.astro/
 !.dev.vars.test
 .env*
 .DS_Store
+
+cli-dist/

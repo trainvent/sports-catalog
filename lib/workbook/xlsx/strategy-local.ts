@@ -1,4 +1,4 @@
-import { movementLabels } from "../../model/movement.ts";
+import { movementLabels } from "../../model/movement-labels.ts";
 import { unit } from "../scoring/labels.ts";
 import { column, type Cell } from "../scoring/types.ts";
 import { elements, type Sheet, type XlsxPackage } from "./package.ts";

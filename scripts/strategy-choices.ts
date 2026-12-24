@@ -24,13 +24,20 @@ export async function guidedStrategy(
   choices: Record<string, string> = {},
   step: StrategyStep = "both",
 ) {
+  return guidedChoices(answers => completeStrategy(bytes, catalog, answers, step), choices);
+}
+
+export async function guidedChoices<T>(
+  run: (answers: Record<string, string>) => T,
+  choices: Record<string, string>,
+) {
   const answers = { ...choices };
   let input: ReturnType<typeof createInterface> | undefined;
   let lines: AsyncIterator<string> | undefined;
   try {
     while (true) {
       try {
-        return completeStrategy(bytes, catalog, answers, step);
+        return run(answers);
       } catch (error) {
         if (!(error instanceof ReviewRequired)) throw error;
         input ??= createInterface({ input: process.stdin, output: process.stderr });

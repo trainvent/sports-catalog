@@ -1,4 +1,4 @@
-import { movementLabels, patternHeader } from "../../model/movement.ts";
+import { movementLabels, patternHeader } from "../../model/movement-labels.ts";
 import { equipmentWriter } from './equipment.ts';
 import { isDynamicScoring } from './dynamic-scoring.ts';
 import type { WorkbookCatalog } from "../../audit/workbook-coverage.ts";

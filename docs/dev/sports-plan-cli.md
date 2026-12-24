@@ -1,0 +1,32 @@
+# Sports Plan CLI
+
+Use the [web planner](https://trnvnt.com/en/export/#plan) for the guided workflow.
+The optional terminal client runs the same two XLSX steps with Node.js 24 or later.
+It needs no checkout, package installation, API key or local catalogue.
+
+## Run
+
+Keep the input file and choose a new output name at each step.
+
+```sh
+node sports-plan.cjs check
+node sports-plan.cjs start Strategy.xlsx Targets.xlsx
+node sports-plan.cjs plan Targets.xlsx Training.xlsx
+```
+
+1. Check that the online catalogue includes movement patterns.
+2. Run `start` with the filled starter workbook. Select variants and display names when prompted.
+3. Open Targets.xlsx, complete any unmatched exercises and enter sets, start, goal and optional added weight. Save and close.
+4. Run `plan`. Choose equipment for weighted exercises. Open Training.xlsx in Obsidian.
+
+Each invocation downloads the current public manifest and catalogue over HTTPS from trnvnt.com. The client checks file length and SHA-256, then works in memory. Workbook contents, paths and choices stay local. The server sees ordinary requests for those two public files. No persistent cache, automatic updates or background sync. An unavailable or invalid catalogue stops processing.
+
+## Automation
+
+Pass `--json` to skip prompts. Noninteractive stdin does this automatically. Success prints a JSON summary with the catalogue release. Exit code 2 returns pending choices on stdout without creating an output. Supply a JSON object mapping each returned key to a candidate ID using `--choices answers.json`. Repeat if a further choice is needed. Other errors exit with code 1. Treat stdout as private because it can contain exercise names and output paths.
+
+## Prepare a release
+
+Run `npm run build:cli` in the catalogue checkout. Distribute only `cli-dist/sports-plan.cjs` and its sibling SHA-256 file as release assets. The script includes the runtime libraries and license notices. The build rejects embedded catalogue data. Keep cli-dist outside the website deployment.
+
+Before publishing, run the built client against the live API. Require a successful check and both workflow steps with German and English workbooks, including name and equipment choices. Verify the resulting diary in Sports. Run `sha256sum -c sports-plan.cjs.sha256` from the asset directory. A matching release number alone does not establish that the public catalogue includes the required fields.

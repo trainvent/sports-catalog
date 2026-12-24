@@ -1,20 +1,19 @@
-import vest from "../../../data/equipment/weighted-vest.json" with { type: "json" };
-import belt from "../../../data/equipment/dip-belt.json" with { type: "json" };
 import { ReviewRequired, type Choice } from "./library.ts";
 import { elements, type XlsxPackage } from "./package.ts";
 import type { DiaryPlan } from "./strategy-plan.ts";
 
 export const KG_PER_LB = 0.45359237;
-const defaults = [
-  { item: vest, min: 6, max: 10 },
-  { item: belt, min: 5, max: 80 },
-];
+export type LoadEquipment = { id: string; name: { en: string; de?: string } };
+const ranges = new Map([
+  ["weighted-vest", {min: 6, max: 10}],
+  ["dip-belt", {min: 5, max: 80}],
+]);
 const labels = {
   de: { heading: "Zusatzausrüstung", missing: "Keine passende Ausrüstung", check: "Ausrüstung prüfen" },
   en: { heading: "Added equipment", missing: "No matching equipment", check: "Check equipment" },
 };
 
-export function assignEquipment(book: XlsxPackage, plan: DiaryPlan, choices: Record<string, string>) {
+export function assignEquipment(book: XlsxPackage, plan: DiaryPlan, choices: Record<string, string>, devices: LoadEquipment[]) {
   const { strategy, library, de, unit, sessions, blockByTargetRow } = plan;
   const lang = de ? "de" : "en";
   const text = labels[lang];
@@ -22,10 +21,14 @@ export function assignEquipment(book: XlsxPackage, plan: DiaryPlan, choices: Rec
   const assigned = new Map<number, string>();
   if (!targets.size) return assigned;
   const display = (kg: number) => unit === "kg" ? kg : Number((kg / KG_PER_LB).toFixed(2));
+  const defaults = [...ranges].flatMap(([id, range]) => {
+    const item = devices.find(device => device.id === id);
+    return item ? [{item, ...range}] : [];
+  });
   const options = defaults.map(({item, min, max}) => {
     const index = library.values.findIndex((r,i) => i >= 2 && r[16] === item.id);
     const cells = library.values[index];
-    const name = String(cells?.[13] || item.name[lang]);
+    const name = String(cells?.[13] || item.name[lang] || item.name.en);
     const low = cells?.[14] ?? display(min);
     const high = cells?.[15] ?? display(max);
     if (typeof low !== "number" || typeof high !== "number" || low < 0 || high < low ||

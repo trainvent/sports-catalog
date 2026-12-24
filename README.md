@@ -13,6 +13,8 @@ Imported exercises and variants are stored alongside our own records and can be
 edited directly. Free Exercise DB is retained as historical provenance; its
 snapshot does not generate records during builds.
 
+The optional [Sports Plan CLI](docs/dev/sports-plan-cli.md) uses the current online catalogue and processes workbooks locally.
+
 The [spec](tasks/spec.md) defines the agreed behaviour and the
 [glossary](GLOSSARY.md) defines the shared terms. [Tasks](tasks/README.md) tracks
 the current state. The catalogue, website, API and request intake are live at
@@ -75,7 +77,7 @@ say so—we can work it out together.
 
 ## License
 
-Movement pattern assignments, catalogue planning-time defaults, exercise naming and the English name toggle, catalogue layout, movement map grid, pattern directions, exercise ordering and category filters, muscle defaults for configurable exercises, configuration controls and consolidation, exercise detail layouts, tempo and hold duration controls, session export lists, workbook integration shared by the CLI and website, the local preview, parallel builds, tests and documentation were created or revised with AI assistance from OpenAI.
+Movement pattern assignments, catalogue planning-time defaults, exercise naming and the English name toggle, catalogue layout, movement map grid, pattern directions, exercise ordering and category filters, muscle defaults for configurable exercises, configuration controls and consolidation, exercise detail layouts, tempo and hold duration controls, push-up animation timing, session export lists, online CLI, workbook integration shared by the CLI and website, the local preview, parallel builds, tests and documentation were created or revised with AI assistance from OpenAI.
 
 Original project code, documentation and catalogue contributions are available
 under the [MIT License](LICENSE). Imported material keeps its original licence

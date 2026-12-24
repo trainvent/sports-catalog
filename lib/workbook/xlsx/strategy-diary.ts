@@ -1,4 +1,6 @@
-import { assignEquipment, KG_PER_LB } from "./strategy-equipment.ts";
+import vest from "../../../data/equipment/weighted-vest.json" with { type: "json" };
+import belt from "../../../data/equipment/dip-belt.json" with { type: "json" };
+import { assignEquipment, KG_PER_LB, type LoadEquipment } from "./strategy-equipment.ts";
 import { writeSummary } from "./strategy-summary.ts";
 import { column, LIMITS } from "../scoring/types.ts";
 import { elements, XlsxPackage, XLSX_LIMITS } from "./package.ts";
@@ -109,6 +111,10 @@ const formatRef = (sheet: string) => "'" + sheet + "'!";
 const round = (n: number) => Math.round(n * 10) / 10;
 
 export function generateDiary(bytes: Uint8Array, choices: Record<string, string> = {}) {
+  return createDiary(bytes, choices, [vest, belt]);
+}
+
+export function createDiary(bytes: Uint8Array, choices: Record<string, string>, devices: LoadEquipment[]) {
   const book = new XlsxPackage(bytes);
   const plan = planSessions(book);
   const { strategy, library, sessions, de, slots, workoutSlots } = plan;
@@ -125,7 +131,7 @@ export function generateDiary(bytes: Uint8Array, choices: Record<string, string>
     const block = plan.blockByTargetRow.get(Number(ref[1]));
     if (block !== undefined) cell.setAttribute("s", String(block % 2 ? colors.odd.body : colors.even.body));
   }
-  const equipment = assignEquipment(book, plan, choices);
+  const equipment = assignEquipment(book, plan, choices, devices);
   const header = base.header, band = colors.section;
   const widths = [15, 9, 13, 58, 14, 14, 14, 14];
   const starts = slots.map((sets) => {
