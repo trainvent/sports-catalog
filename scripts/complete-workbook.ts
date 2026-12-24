@@ -100,8 +100,8 @@ async function main() {
   if (values.interactive && "strategy" in result && result.strategy.unmatched) {
     const open = result.strategy.unmatched;
     console.error(open[0]?.location.startsWith("Übungsbibliothek!")
-      ? "Kein Katalogtreffer. Ergänze vor der Planung B bis I und eine eigene ID in L (z. B. local:meine_uebung)."
-      : "No catalogue match. Before planning, fill B through I and a local ID in L (e.g. local:my_exercise).");
+      ? "Ergänze vor der Planung die grünen Felder in der Übungsbibliothek."
+      : "Complete the green fields in Library before planning.");
     for (const { location, name } of open) console.error(location + " · " + name);
   }
   console.log(

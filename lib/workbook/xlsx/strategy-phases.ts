@@ -34,11 +34,11 @@ export function phaseWeeks(weeks: number, count: number) {
   });
 }
 
-const INPUT_COLOR = "FFD8EDDF";
+export const INPUT_COLOR = "FFD8EDDF";
 
-function targetInputStyle(book: XlsxPackage, base: number) {
+export function targetInputStyle(book: XlsxPackage, base: number, shared?: ReturnType<XlsxPackage["read"]>) {
   const path = "xl/styles.xml";
-  const doc = book.read(path);
+  const doc = shared ?? book.read(path);
   const fills = elements(doc, "fills")[0]!;
   const formats = elements(doc, "cellXfs")[0]!;
   const fillId = elements(fills, "fill").length;
@@ -51,7 +51,7 @@ function targetInputStyle(book: XlsxPackage, base: number) {
   input.setAttribute("fillId", String(fillId));
   input.setAttribute("applyFill", "1");
   formats.setAttribute("count", String(index + 1));
-  book.write(path, doc);
+  if (!shared) book.write(path, doc);
   return index;
 }
 

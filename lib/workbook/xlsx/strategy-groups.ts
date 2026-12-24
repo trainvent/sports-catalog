@@ -58,32 +58,43 @@ export function readStrategy(sheet: Sheet, circuits: ReadonlyMap<string, string>
     text(partHeader, 5) !== (de ? "Wochentage" : "Weekdays")
   )
     throw new Error("Use the Strategy starter template with Exercise groups in Goals and Parts.");
+  const issues: string[] = [];
   for (const col of [1, 2, 3, 4, 6, 7]) {
-    if (!text(3, col)) throw new Error(where(String.fromCharCode(65 + col) + "3") + ": missing plan value.");
+    if (!text(3, col)) issues.push(where(String.fromCharCode(65 + col) + "3") + ": missing plan value.");
   }
   for (const col of [6, 7]) {
+    if (!text(3, col)) continue;
     const value = Number(text(3, col));
     if (!Number.isFinite(value) || value < 0)
-      throw new Error(where(col === 6 ? "G3" : "H3") + ": invalid duration.");
+      issues.push(where(col === 6 ? "G3" : "H3") + ": invalid duration.");
   }
   const start = text(3, 4);
   if (
-    !(Number(start) > 0 && Number(start) < 2958466) &&
+    start && !(Number(start) > 0 && Number(start) < 2958466) &&
     !(
       /^\d{4}-\d\d-\d\d$/.test(start) &&
       Number.isFinite(Date.parse(start)) &&
       new Date(start).toISOString().startsWith(start)
     )
   )
-    throw new Error(where("E3") + ": invalid start date.");
+    issues.push(where("E3") + ": invalid start date.");
   const goals = new Set<string>(),
     parts = new Set<string>();
   const groups = new Map<string, ExerciseGroup>();
   const links: { row: number; col: number; names: string[]; location: string }[] = [];
+  function namesAt(row: number, col: number) {
+    try {
+      return splitNames(text(row, col), where(String.fromCharCode(65 + col) + row));
+    } catch (error) {
+      if (!(error instanceof Error)) throw error;
+      issues.push(error.message);
+      return [];
+    }
+  }
   function register(row: number, ids: Set<string>) {
     const key = normalize(text(row, 0));
-    if (!key || ids.has(key)) throw new Error(where("A" + row) + ": missing or duplicate ID.");
-    if (!text(row, 1)) throw new Error(where("B" + row) + ": missing name.");
+    if (!key || ids.has(key)) issues.push(where("A" + row) + ": missing or duplicate ID.");
+    if (!text(row, 1)) issues.push(where("B" + row) + ": missing name.");
     ids.add(key);
   }
   for (let row = 7; row < partHeader - 2; row++) {
@@ -122,21 +133,22 @@ export function readStrategy(sheet: Sheet, circuits: ReadonlyMap<string, string>
     const fixed = circuits.get(normalize(text(row, 0)));
     if (fixed && (text(row, 1) !== fixed || text(row, 3)))
       throw new Error(location + ": fixed workouts use the workout name and no progression groups.");
-    const names = fixed ? [] : splitNames(text(row, 3), location).map(normalize);
-    for (const name of names) if (!groups.has(name)) throw new Error(location + ": unknown group " + name);
-    for (const id of splitNames(text(row, 4), where("E" + row)))
-      if (!goals.has(normalize(id))) throw new Error(where("E" + row) + ": unknown goal " + id);
+    const names = fixed ? [] : namesAt(row, 3).map(normalize);
+    for (const name of names) if (!groups.has(name)) issues.push(location + ": unknown group " + name);
+    for (const id of namesAt(row, 4))
+      if (!goals.has(normalize(id))) issues.push(where("E" + row) + ": unknown goal " + id);
     const days = new Set<number>();
-    for (const day of splitNames(text(row, 5), where("F" + row))) {
+    for (const day of namesAt(row, 5)) {
       const index = weekdays.get(normalize(day));
       if (index === undefined || days.has(index))
-        throw new Error(where("F" + row) + ": unknown or repeated weekday " + day);
-      days.add(index);
+        issues.push(where("F" + row) + ": unknown or repeated weekday " + day);
+      else days.add(index);
     }
     schedule.set(row, days);
     partGroups.set(row, names);
     if (!fixed) links.push({ row, col: 3, names, location });
   }
+  if (issues.length) throw new Error(issues.join("\n"));
   for (const id of circuits.keys())
     if (!parts.has(id)) throw new Error("Missing matching part for circuit " + id + ".");
   if (!goals.size || !parts.size || !groups.size)

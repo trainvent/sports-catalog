@@ -1,9 +1,9 @@
-import { applyStrategyUnit } from "./strategy-unit.ts";
+import { checkPlanInputs } from "./strategy-inputs.ts";
 import { LIMITS, normalize } from "../scoring/types.ts";
 import { XlsxPackage } from "./package.ts";
 import { targetsIndex, writeTargets } from "./strategy-phases.ts";
 import { writeWeekly, weeklyName, weekday, WEEK } from "./strategy-weekly.ts";
-import { readLinkedStrategy } from "./strategy.ts";
+import { markLibraryInputs } from "./strategy-local.ts";
 
 export interface Target {
   row: number;
@@ -39,7 +39,8 @@ export function planSessions(book: XlsxPackage) {
     library.name !== (de ? "Übungsbibliothek" : "Library")
   )
     throw new Error("Expected Strategy and Library.");
-  const { schedule, partGroups, groups } = readLinkedStrategy(book, strategy, library);
+  const { schedule, partGroups, groups, unit } = checkPlanInputs(book, strategy, library);
+  markLibraryInputs(book, library, false);
   writeTargets(book, strategy, library, partGroups);
   const { date, duration, phases } = writeWeekly(book, strategy, groups);
   const firstDay = weekday(date);
@@ -92,19 +93,7 @@ export function planSessions(book: XlsxPackage) {
         !exercise[5]
       )
         throw new Error("Check exercise metadata for " + strategy.name + "!C" + row);
-      const numbers = [3, 4, 5].map((col) => {
-        const value = cells[col];
-        if (
-          typeof value !== "number" ||
-          !Number.isSafeInteger(value) ||
-          value < 1 ||
-          (col === 3 && value > LIMITS.sets)
-        )
-          throw new Error(
-            strategy.name + "!" + String.fromCharCode(65 + col) + row + ": enter a positive whole number.",
-          );
-        return value;
-      });
+      const numbers = [3, 4, 5].map(col => Number(cells[col]));
       const list = targets.get(part) ?? [];
       slots[list.length] = Math.max(slots[list.length] ?? 0, numbers[0]!);
       list.push({ row, source, sets: numbers[0]!, start: numbers[1]!, goal: numbers[2]! });
@@ -152,7 +141,7 @@ export function planSessions(book: XlsxPackage) {
     sessions,
     blockByTargetRow,
     calculations,
-    unit: applyStrategyUnit(book, strategy, library),
+    unit,
   };
 }
 export type DiaryPlan = ReturnType<typeof planSessions>;

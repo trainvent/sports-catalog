@@ -3,8 +3,8 @@ import { applyStrategyUnit } from "./strategy-unit.ts";
 import { targetsIndex, writeTargets } from "./strategy-phases.ts";
 import { readCircuits } from "./strategy-circuit.ts";
 import type { WorkbookCatalog } from "../../audit/workbook-coverage.ts";
-import { movementLabels } from "../../model/movement.ts";
-import { canonical, unit } from "../scoring/labels.ts";
+import { idColumn, invalidMetadata, localId, markLibraryInputs, metadata, nextLocalId } from "./strategy-local.ts";
+import { canonical } from "../scoring/labels.ts";
 import { normalize } from "../scoring/types.ts";
 import { XlsxPackage, type Sheet } from "./package.ts";
 import { completeLibrary } from "./library.ts";
@@ -15,27 +15,8 @@ import { resolveStrategyExercises } from "./strategy-catalog.ts";
 const firstRow = 3;
 const groupColumn = 9;
 const stageColumn = 10;
-const idColumn = 11;
-
-const localId = /^local:[a-z][a-z0-9]*(?:_[a-z0-9]+)*$/;
-const exerciseUnits = new Set(["reps", "seconds", "minutes", "metres", "per-side"]);
-const maxDifficulty = 10;
-
-function validateLocalExercise(cells: Sheet["values"][number], location: string) {
-  const [, measure, pattern, difficulty, factor, seconds] = cells;
-  if (
-    !exerciseUnits.has(unit(measure)) ||
-    !Object.values(movementLabels).some(({ en, de }) => pattern === en || pattern === de) ||
-    typeof difficulty !== "number" || difficulty < 0 || difficulty > maxDifficulty ||
-    typeof factor !== "number" || factor < 0 ||
-    typeof seconds !== "number" || seconds <= 0 ||
-    ![6, 7, 8].every((col) => typeof cells[col] === "string" && cells[col].trim())
-  )
-    throw new Error(location + ": incomplete local exercise. Check B–I, including seconds per unit.");
-}
 
 function existingGroups(library: Sheet) {
-  let localCount = 0;
   const groups = new Map<string, ExerciseGroup>();
   const first = new Map<string, number>();
   const ids = new Set<string>();
@@ -60,10 +41,6 @@ function existingGroups(library: Sheet) {
       stage > library.values.length
     )
       throw new Error(location + ": incomplete or conflicting library entry.");
-    if (local) {
-      validateLocalExercise(cells, location);
-      localCount++;
-    }
     if (id) ids.add(id);
     const group = groups.get(key) ?? { name, exercises: [], location };
     if (group.exercises[stage - 1]) throw new Error(location + ": duplicate stage for " + name);
@@ -75,7 +52,7 @@ function existingGroups(library: Sheet) {
     if (Array.from(group.exercises).some((value) => !value))
       throw new Error(group.location + ": missing stage for " + group.name);
   }
-  return { groups, first, localCount };
+  return { groups, first, ids };
 }
 
 function linkedDraft(strategy: Sheet, library: Sheet, existing: ReturnType<typeof existingGroups>) {
@@ -106,25 +83,10 @@ function referenceFormula(library: Sheet, names: string[], first: Map<string, nu
   return "=" + names.map((key) => "'" + library.name + "'!$J$" + first.get(key)).join(separator);
 }
 
-function openExercises(library: Sheet) {
-  return library.values.flatMap((cells, i) =>
-    i >= firstRow - 1 && cells[0] && !cells[idColumn]
-      ? [{ location: library.name + "!A" + (i + 1), name: String(cells[0]) }]
-      : [],
-  );
-}
-
-export function readLinkedStrategy(book: XlsxPackage, strategy: Sheet, library: Sheet) {
+export function readLinkedStrategy(book: XlsxPackage, strategy: Sheet, library: Sheet, issues: string[]) {
   const existing = existingGroups(library);
-  const open = openExercises(library);
-  if (open.length) {
-    const hint = library.name === "Übungsbibliothek"
-      ? "Ergänze B bis I und eine eigene ID in L (z. B. local:meine_uebung) oder korrigiere den Namen und wiederhole den Katalogabgleich."
-      : "Fill B through I and a local ID in L (e.g. local:my_exercise), or correct the name and rerun catalogue matching.";
-    throw new Error(open.map(item => item.location + " · " + item.name).join("\n") + "\n" + hint);
-  }
   const draft = linkedDraft(strategy, library, existing);
-  return readStrategy(draft, readCircuits(book, library));
+  return readStrategy(draft, readCircuits(book, library, issues));
 }
 
 export type StrategyStep = "both" | "library" | "catalog";
@@ -197,13 +159,15 @@ export function completeStrategy(
     book.set(strategy, row, col, display, formula);
   }
   let report;
-  let unmatched: ReturnType<typeof openExercises> = [];
+  const unmatched: { location: string; name: string }[] = [];
   if (step !== "library") {
     if (!catalog) throw new Error("Catalogue required.");
     const missing = [];
     for (let row = firstRow; row <= library.values.length; row++) {
       const cells = library.values[row - 1];
-      if (!cells?.[0] || cells[idColumn]) continue;
+      if (!cells?.[0]) continue;
+      const id = String(cells[idColumn] ?? "");
+      if (id && (!localId.test(id) || metadata.some(col => cells[col] != null && cells[col] !== ""))) continue;
       const group = groups.get(normalize(String(cells[groupColumn])))!;
       const location = refresh ? library.name + "!A" + row : group.location;
       missing.push({ row, name: String(cells[0]).trim(), group: group.name, location });
@@ -214,11 +178,20 @@ export function completeStrategy(
         book.set(library, entry.row, idColumn, entry.id);
       }
     }
-    unmatched = openExercises(library);
+    let localCount = 0;
+    for (const [i, cells] of library.values.entries()) {
+      if (i < firstRow - 1 || !cells[0]) continue;
+      const name = String(cells[0]);
+      if (!cells[idColumn]) book.set(library, i + 1, idColumn, nextLocalId(name, existing.ids));
+      if (!localId.test(String(cells[idColumn]))) continue;
+      localCount++;
+      if (invalidMetadata(cells, true).length) unmatched.push({ location: library.name + "!A" + (i + 1), name });
+    }
     report = completeLibrary(book, catalog, undefined, undefined);
+    markLibraryInputs(book, library, true);
     writeTargets(book, strategy, library, partGroups);
     if (strategy.values[1]?.[8]) writeWeekly(book, strategy, groups);
-    if (report.refreshed + existing.localCount + unmatched.length !== [...groups.values()].reduce((count, group) => count + group.exercises.length, 0))
+    if (report.refreshed + localCount !== [...groups.values()].reduce((count, group) => count + group.exercises.length, 0))
       throw new Error("Check the exercise table range. Some exercises were not refreshed.");
   }
   return {
