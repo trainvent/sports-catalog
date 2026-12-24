@@ -30,6 +30,27 @@ export function phaseWeeks(weeks: number, count: number) {
   });
 }
 
+const INPUT_COLOR = "FFD8EDDF";
+
+function targetInputStyle(book: XlsxPackage, base: number) {
+  const path = "xl/styles.xml";
+  const doc = book.read(path);
+  const fills = elements(doc, "fills")[0]!;
+  const formats = elements(doc, "cellXfs")[0]!;
+  const fillId = elements(fills, "fill").length;
+  const pattern = add(add(fills, "fill"), "patternFill", { patternType: "solid" });
+  add(pattern, "fgColor", { rgb: INPUT_COLOR });
+  fills.setAttribute("count", String(fillId + 1));
+  const index = elements(formats, "xf").length;
+  formats.appendChild(elements(formats, "xf")[base]!.cloneNode(true));
+  const input = elements(formats, "xf")[index]!;
+  input.setAttribute("fillId", String(fillId));
+  input.setAttribute("applyFill", "1");
+  formats.setAttribute("count", String(index + 1));
+  book.write(path, doc);
+  return index;
+}
+
 export function writeTargets(book: XlsxPackage, sheet: Sheet, library: Sheet, parts: Map<number, string[]>) {
   const text = labels[sheet.name === "Strategie" ? "de" : "en"];
   if (!sheet.values[1]?.[8] && !sheet.values[2]?.[8] && targetsIndex(sheet) < 0) return;
@@ -82,6 +103,7 @@ export function writeTargets(book: XlsxPackage, sheet: Sheet, library: Sheet, pa
       for (const col of [0, 2, 3, 6]) book.set(sheet, i + 1, col, null, undefined, 0);
     }
   }
+  const inputStyle = old < 0 ? targetInputStyle(book, style("H3")) : undefined;
   let row = first;
   function set(col: number, value: Cell, format: string, formula?: string, phaseTitle = false) {
     if (old >= 0) {
@@ -129,14 +151,14 @@ export function writeTargets(book: XlsxPackage, sheet: Sheet, library: Sheet, pa
         set(0, id, fill, "=$A$" + part);
         link(1, stages[0]!, 9, "J");
         link(2, source, 0, "A");
-        if (old < 0) for (const col of [3, 4, 5]) book.set(sheet, row, col, null, undefined, style("I3"));
+        if (old < 0) for (const col of [3, 4, 5]) book.set(sheet, row, col, null, undefined, inputStyle);
         link(6, source, 1, "B");
         finish(32);
       }
     }
     row++;
   }
-  // The starter's duration cell supplies the input style until targets have been created.
+  // Clear the duration and unit highlights in earlier starters.
   for (const ref of ["I3", "J3"]) {
     const cell = elements(sheet.doc, "c").find(c => c.getAttribute("r") === ref);
     cell?.setAttribute("s", String(style("H3")));
