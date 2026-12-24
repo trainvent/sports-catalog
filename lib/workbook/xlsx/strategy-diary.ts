@@ -14,7 +14,9 @@ const labels = {
     notes: "Notizen",
     session: "Trainingseinheit",
     load: "Last",
-    effort: "Anstrengung",
+    effort: "Anstrengung (1–5)",
+    topic: "Notizthema",
+    general: "Allgemein",
     done: "Erledigt",
     choices: ["Ja", "Nein"],
     headers: [
@@ -57,7 +59,9 @@ const labels = {
     notes: "Notes",
     session: "Session",
     load: "Load",
-    effort: "Effort",
+    effort: "Effort (1–5)",
+    topic: "Notes topic",
+    general: "General",
     done: "Done",
     choices: ["Yes", "No"],
     headers: [
@@ -92,6 +96,7 @@ const labels = {
     duration: "Time and targets",
   },
 };
+const EFFORT_RATINGS = ["1", "2", "3", "4", "5"];
 const GREEN = "FF16A085";
 const KG_PER_LB = 0.45359237;
 const DAY_HEIGHT = 18;
@@ -130,10 +135,20 @@ export function generateDiary(bytes: Uint8Array) {
     session.circuits.forEach(({ row }, i) => workoutIds[i]!.add(String(library.values[row - 1]![19])));
   }
   const workoutHeaders = workoutIds.map(ids => text.workout + " " + [...ids].join(" / "));
-  widths.push(...workoutHeaders.map(title => Math.min(MAX_WORKOUT_WIDTH, Math.max(12, title.length + 2))), 12, 16, 40);
+  widths.push(...workoutHeaders.map(title => Math.min(MAX_WORKOUT_WIDTH, Math.max(12, title.length + 2))), 12, 18, 32, 40);
+  const topics = sessions.map(session => {
+    const names = new Set([text.general]);
+    for (const target of session.targets) names.add(String(library.values[target.source - 1]![0]));
+    for (const circuit of session.circuits) {
+      names.add(String(library.values[circuit.row - 1]![20]));
+      for (const station of circuit.stations) names.add(String(library.values[station - 1]![27]));
+    }
+    return [...names];
+  });
+  const topicWidth = Math.max(0, ...topics.map(names => names.length));
   if (
-    widths.length > LIMITS.columns ||
-    widths.length * sessions.length + 15 * plan.calculations > XLSX_LIMITS.cells - 5000
+    widths.length + topicWidth > LIMITS.columns ||
+    topics.reduce((sum, names) => sum + names.length, 0) + widths.length * sessions.length + 15 * plan.calculations > XLSX_LIMITS.cells - 5000
   )
     throw new Error("Too many set columns or sessions. Reduce the plan size.");
   const daily = diarySheet(book, text.daily, widths, 3, GREEN);
@@ -162,9 +177,11 @@ export function generateDiary(bytes: Uint8Array) {
   }
   const end = workoutStart + workoutSlots;
   banner(end, text.result, band);
-  daily.merge(end, end + 2);
-  [text.done, text.effort, text.notes].forEach((v, i) => columns(end + i, v, header));
+  daily.merge(end, end + 3);
+  [text.done, text.effort, text.topic, text.notes].forEach((v, i) => columns(end + i, v, header));
   daily.choices(end, sessions.length + 2, text.choices);
+  daily.choices(end + 1, sessions.length + 2, EFFORT_RATINGS, 3, true);
+  daily.hideAfterLastColumn(topicWidth);
   const groups = calc.row(1, 23),
     metrics = calc.row(2, 34);
   groups(0, text.section, colors.section);
@@ -308,7 +325,15 @@ export function generateDiary(bytes: Uint8Array) {
       if (circuit) write(workoutStart + i, Number(library.values[circuit.row - 1]![21]), input, C + "G" + (ordinary + 1 + i));
       else write(workoutStart + i, null, colors.unused);
     }
-    for (let j = 0; j < 3; j++) write(end + j, null, input);
+    write(end, null, input);
+    write(end + 1, null, input);
+    write(end + 2, text.general, input);
+    write(end + 3, null, input);
+    // Range-backed choices support commas and lists longer than Excel's inline limit.
+    const names = topics[index]!;
+    names.forEach((name, i) => write(widths.length + i, name, body));
+    const from = column(widths.length), to = column(widths.length + names.length - 1);
+    daily.choices(end + 2, n, `$${from}$${n}:$${to}$${n}`, n, true);
   }
   daily.save();
   calc.save();

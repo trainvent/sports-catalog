@@ -61,13 +61,21 @@ export function diarySheet(book: XlsxPackage, name: string, widths: number[], fr
       } else add(c, "v").textContent = String(value);
     };
   }
-  function choices(col: number, last: number, values: readonly string[]) {
-    if (last < 3) return;
+  let validations: ReturnType<typeof add> | undefined;
+  let validationCount = 0;
+  function choices(col: number, last: number, values: readonly string[] | string, first = 3, strict = false) {
+    if (last < first) return;
     const letter = column(col);
-    const list = add(add(root, "dataValidations", { count: 1 }), "dataValidation", {
-      type: "list", allowBlank: 1, sqref: letter + "3:" + letter + last,
+    validations ??= add(root, "dataValidations");
+    validations.setAttribute("count", String(++validationCount));
+    const list = add(validations, "dataValidation", {
+      type: "list", allowBlank: 1, showErrorMessage: Number(strict), errorStyle: "stop",
+      sqref: first === last ? letter + first : letter + first + ":" + letter + last,
     });
-    add(list, "formula1").textContent = '"' + values.join(",") + '"';
+    add(list, "formula1").textContent = typeof values === "string" ? values : '"' + values.join(",") + '"';
   }
-  return { row, merge, choices, save: () => book.write(path, doc) };
+  function hideAfterLastColumn(size: number) {
+    if (size) add(cols, "col", { min: widths.length + 1, max: widths.length + size, hidden: 1 });
+  }
+  return { row, merge, choices, hideAfterLastColumn, save: () => book.write(path, doc) };
 }
