@@ -30,10 +30,11 @@ or updates catalogue records.
 The original three rough layouts are retained in commit `ff8dee6`; the losing
 layouts and layout switcher have been removed from the current page.
 
-The map shows all twelve primary movement patterns as radial guides. Basic
-movements sit closer to the centre where possible. Distance is a layout cue,
-as individual variants can have different difficulty levels. The grid and
-guides move with the graph while pattern names stay at the viewport edge.
+The map shows all twelve primary movement patterns as radial guides.
+Within each pattern, [difficulty generally increases outwards](../docs/adr/0006-movement-map-difficulty.md).
+The grid and guides move with the graph while pattern names stay at the viewport edge.
+
+Knowledge capture for ADR 0006 is pending until project resolution is available.
 
 Alongside the tagged exercises and five native Yoga positions, the unfiltered
 map adds Arm Circles, Lunge, Glute bridge, Farmer's Walk, Biceps curl and
