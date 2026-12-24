@@ -1,3 +1,4 @@
+import { applyStrategyUnit } from "./strategy-unit.ts";
 import { LIMITS, normalize } from "../scoring/types.ts";
 import { XlsxPackage } from "./package.ts";
 import { phaseWeeks, targetsIndex, writeTargets } from "./strategy-phases.ts";
@@ -155,7 +156,7 @@ export function planSessions(book: XlsxPackage) {
     workoutSlots,
     sessions,
     calculations,
-    unit: String(library.values[1]?.[14]).endsWith("lb") ? "lb" : "kg",
+    unit: applyStrategyUnit(book, strategy, library),
   };
 }
 export type DiaryPlan = ReturnType<typeof planSessions>;

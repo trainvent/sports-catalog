@@ -1,3 +1,4 @@
+import { applyStrategyUnit } from "./strategy-unit.ts";
 import { targetsIndex, writeTargets } from "./strategy-phases.ts";
 import { readCircuits } from "./strategy-circuit.ts";
 import type { WorkbookCatalog } from "../../audit/workbook-coverage.ts";
@@ -116,6 +117,7 @@ export function completeStrategy(
   )
     throw new Error("Use the Strategy starter workbook with an exercise group and progression stage.");
   const library = table.sheet;
+  applyStrategyUnit(book, strategy, library);
   const existing = existingGroups(library);
   const refresh = existing.groups.size > 0;
   const { groups, links, partGroups } = readStrategy(
