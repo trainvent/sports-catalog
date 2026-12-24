@@ -10,15 +10,15 @@ import { guidedChoices } from "./strategy-choices.ts";
 
 const commands = new Map([
   ["phase-1", "phase-1"],
-  ["fill-library", "phase-1"],
+  ["library", "phase-1"],
   ["phase-2", "phase-2"],
-  ["generate-training", "phase-2"],
+  ["daily", "phase-2"],
   ["check", "check"],
 ]);
 const help = `Sports Plan · Node.js 24+
   sports-plan check
-  sports-plan phase-1 Strategy.xlsx Targets.xlsx    (alias: fill-library)
-  sports-plan phase-2 Targets.xlsx Training.xlsx    (alias: generate-training)
+  sports-plan phase-1 Strategy.xlsx Targets.xlsx    (alias: library)
+  sports-plan phase-2 Targets.xlsx Training.xlsx    (alias: daily)
   Options: --json (no prompts), --choices answers.json
 
 Fetches the current catalog from ${SITE_ORIGIN} into memory.
