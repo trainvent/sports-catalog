@@ -14,14 +14,13 @@
   --map-label-size: 13px;
   --map-shadow: 0 0.8rem 2.5rem #0002;
   --map-grid: color-mix(in srgb, var(--muted) 12%, transparent);
-  padding-bottom: 1rem;
 }
-body:has(.map-prototype) main { padding-top: var(--space); }
+body:has(.map-prototype) main { padding-block: var(--space) 0; }
 .map-heading { margin-bottom: var(--space); }
 .map-eyebrow { color: var(--muted); font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; margin: 0 0 0.35rem; }
 .map-heading h1 { font-size: 1.6rem; }
 .map-search input { margin: 0; padding: 0.65rem 0.85rem; border-radius: var(--radius); font-size: 0.85rem; }
-.map-workspace { position: relative; border: 1px solid var(--line); border-radius: var(--radius); overflow: clip; background: var(--surface); }
+.map-workspace { position: relative; border: 1px solid var(--line); border-bottom: 0; border-radius: var(--radius) var(--radius) 0 0; overflow: clip; background: var(--surface); }
 .map-canvas { position: relative; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); min-width: 0; height: var(--map-stage-height); background-image: radial-gradient(var(--map-grid) 1px, transparent 1px); background-size: 22px 22px; }
 .map-canvas svg, .map-zoom { grid-area: 1 / 1; }
 .map-canvas svg { width: 100%; height: 100%; touch-action: none; user-select: none; cursor: grab; }
