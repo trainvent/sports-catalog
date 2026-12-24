@@ -77,6 +77,7 @@ export const PLAN_UI = {
     working:'Datei wird vorbereitet …', privacy:'Die Datei bleibt auf deinem Gerät.',
     targets:'Trage als Nächstes Sätze, Start und Ziel in die grünen Felder ein.',
     missing:'Ergänze auch die eigenen Übungen in der Bibliothek.',
+    equipment:'Ausrüstung wählen', chooseEquipment:'Wähle die Ausrüstung für das Zusatzgewicht und starte den Schritt erneut.',
     ready:'Geplante Einheiten', choose:'Wähle die passenden Einträge aus und starte den Schritt erneut.',
   },
   en: {
@@ -86,6 +87,7 @@ export const PLAN_UI = {
     second:'Select the file from step 1 with completed targets. Use a copy without diary entries.',
     file:COMPLETION_UI.file,action:COMPLETION_UI.action,download:COMPLETION_UI.download,
     working:'Preparing workbook…',privacy:COMPLETION_UI.privacy,targets:'Next, fill in sets, start and goal in the green cells.',
+    equipment:'Select equipment', chooseEquipment:'Choose equipment for the added weight and run this step again.',
     missing:'Also complete your own exercises in Library.',ready:'Planned sessions',choose:'Choose the matching entries and run this step again.',
   }
 } as const;

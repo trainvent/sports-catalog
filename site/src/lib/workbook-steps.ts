@@ -7,7 +7,7 @@ import { ReviewRequired } from "../../../lib/workbook/xlsx/library.ts";
 import { completeStrategy } from "../../../lib/workbook/xlsx/strategy.ts";
 import { generateDiary } from "../../../lib/workbook/xlsx/strategy-diary.ts";
 
-export type Job = (CompletionInput & { step?: "start" | "refresh" }) | { step: "plan"; bytes: Uint8Array };
+export type Job = (CompletionInput & { step?: "start" | "refresh" }) | { step: "plan"; bytes: Uint8Array; choices?: Record<string, string> };
 export type Result =
   | CompletionResult
   | { ok: true; step: "start"; bytes: Uint8Array; missing: string[] }
@@ -25,7 +25,7 @@ export function processWorkbook(job: Job): Result {
       };
     }
     if (job.step === "plan") {
-      const { bytes, sessions } = generateDiary(job.bytes);
+      const { bytes, sessions } = generateDiary(job.bytes, job.choices);
       return { ok: true, step: "plan", bytes, sessions };
     }
     return completeWorkbook(job);

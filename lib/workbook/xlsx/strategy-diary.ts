@@ -1,3 +1,4 @@
+import { assignEquipment, KG_PER_LB } from "./strategy-equipment.ts";
 import { writeSummary } from "./strategy-summary.ts";
 import { column, LIMITS } from "../scoring/types.ts";
 import { elements, XlsxPackage, XLSX_LIMITS } from "./package.ts";
@@ -100,14 +101,14 @@ const labels = {
 const INLINE_LIST_LIMIT = 255;
 const LIST_SPECIAL_CHARACTERS = /[,;"\r\n]/;
 const EFFORT_RATINGS = ["1", "2", "3", "4", "5"];
-const KG_PER_LB = 0.45359237;
+
 const DAY_HEIGHT = 18;
 const MAX_ROW_HEIGHT = 409;
 const MAX_WORKOUT_WIDTH = 48;
 const formatRef = (sheet: string) => "'" + sheet + "'!";
 const round = (n: number) => Math.round(n * 10) / 10;
 
-export function generateDiary(bytes: Uint8Array) {
+export function generateDiary(bytes: Uint8Array, choices: Record<string, string> = {}) {
   const book = new XlsxPackage(bytes);
   const plan = planSessions(book);
   const { strategy, library, sessions, de, slots, workoutSlots } = plan;
@@ -124,6 +125,7 @@ export function generateDiary(bytes: Uint8Array) {
     const block = plan.blockByTargetRow.get(Number(ref[1]));
     if (block !== undefined) cell.setAttribute("s", String(block % 2 ? colors.odd.body : colors.even.body));
   }
+  const equipment = assignEquipment(book, plan, choices);
   const header = base.header, band = colors.section;
   const widths = [15, 9, 13, 58, 14, 14, 14, 14];
   const starts = slots.map((sets) => {
@@ -259,9 +261,12 @@ export function generateDiary(bytes: Uint8Array) {
       w(12, intensity, body, `MIN(10,${L}D${t.source}*IF(L${r}<0,1/(1-L${r}*${factor}),1+L${r}*${factor}))`);
       w(13, time, body, `I${r}*${L}F${t.source}+(G${r}-1)*${S}$G$3`);
       const prefix = column(i) + ") ";
-      const line = prefix + e[0] + " · " + t.sets + " × " + amount + " " + e[1];
+      const device = equipment.get(t.row);
+      const suffix = device ? " · " + device + " +" + t.weight + " " + plan.unit : "";
+      const deviceFormula = device ? `&" · "&${S}I${t.row}&" +"&${S}H${t.row}&" ${plan.unit}"` : "";
+      const line = prefix + e[0] + " · " + t.sets + " × " + amount + " " + e[1] + suffix;
       lines.push(line);
-      w(14, line, body, `"${prefix}"&D${r}&" · "&G${r}&" × "&H${r}&" "&F${r}`);
+      w(14, line, body, `"${prefix}"&D${r}&" · "&G${r}&" × "&H${r}&" "&F${r}` + deviceFormula);
       next++;
     }
     for (const [i, c] of session.circuits.entries()) {

@@ -109,7 +109,7 @@ export function initWorkbookCompletion(root: HTMLElement) {
           try {
             worker!.postMessage(
               step.value === "plan"
-                ? { step: "plan", bytes: new Uint8Array(buffer) }
+                ? { step: "plan", choices, bytes: new Uint8Array(buffer) }
                 : {
                     step: step.value,
                     bytes: new Uint8Array(buffer),
@@ -150,7 +150,7 @@ export function initWorkbookCompletion(root: HTMLElement) {
         } else {
           message(
             result.choices.length
-              ? ui.choose
+              ? step.value === "plan" ? ui.chooseEquipment : ui.choose
               : result.issues.length
                 ? result.issues.map((i) => `${i.location}: ${i.message}`).join("\n")
                 : result.message,
@@ -164,13 +164,14 @@ export function initWorkbookCompletion(root: HTMLElement) {
             title.textContent = choice.label;
             const placeholder = document.createElement("option");
             placeholder.value = "";
-            placeholder.textContent = UI.placeholder;
+            placeholder.textContent = step.value === "plan" ? ui.equipment : UI.placeholder;
             placeholder.disabled = true;
             placeholder.selected = true;
             select.append(placeholder);
             for (const candidate of choice.candidates) {
               const option = document.createElement("option");
               option.value = candidate.id;
+              option.selected = choices[choice.key] === candidate.id;
               option.textContent = candidate.name;
               select.append(option);
             }
