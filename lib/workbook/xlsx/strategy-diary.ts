@@ -1,5 +1,5 @@
 import { column, LIMITS } from "../scoring/types.ts";
-import { elements, XlsxPackage, XLSX_LIMITS } from "./package.ts";
+import { XlsxPackage, XLSX_LIMITS } from "./package.ts";
 import { styles, SCORING_TAB_COLOR } from "./scoring-layout.ts";
 import { diarySheet } from "./diary-sheet.ts";
 import { planSessions } from "./strategy-plan.ts";
@@ -108,13 +108,7 @@ export function generateDiary(bytes: Uint8Array) {
     D = formatRef(text.daily);
   const base = styles(book, true);
   const colors = base.calculations!;
-  const cells = new Map(
-    elements(strategy.doc, "c").map((c) => [c.getAttribute("r"), Number(c.getAttribute("s"))]),
-  );
-  const header = cells.get("A2")!,
-    band = cells.get("A1")!;
-  const firstTarget = sessions.find((s) => s.targets.length)?.targets[0];
-  const input = firstTarget ? (cells.get("D" + firstTarget.row) ?? base.body) : base.body;
+  const header = base.header, band = colors.section;
   const widths = [15, 9, 13, 58, 14, 14, 14, 14];
   const starts = slots.map((sets) => {
     const start = widths.length;
@@ -257,16 +251,16 @@ export function generateDiary(bytes: Uint8Array) {
     }
     const last = next - 1,
       span = (col: string, to = last) => C + col + first + ":" + col + to;
-    const dailyBody = index % 2 ? base.body : cells.get("A15")!;
+    const input = stripe.input;
     const write = daily.row(n, Math.min(MAX_ROW_HEIGHT, DAY_HEIGHT * (lines.length + 1)));
-    write(0, date, base.date, dateRef + "+" + session.day);
-    write(1, session.week, dailyBody);
-    write(2, block, dailyBody, S + "A" + session.part);
-    write(3, lines.join("\n"), dailyBody, refs.join("&CHAR(10)&"));
+    write(0, date, stripe.date, dateRef + "+" + session.day);
+    write(1, session.week, body);
+    write(2, block, body, S + "A" + session.part);
+    write(3, lines.join("\n"), body, refs.join("&CHAR(10)&"));
     write(
       4,
       Math.ceil((seconds + (last - first) * change) / 60),
-      dailyBody,
+      body,
       `ROUNDUP((SUM(${span("N")})+${last - first}*${S}$H$3)/60,0)`,
     );
     write(5, null, input);
@@ -275,16 +269,19 @@ export function generateDiary(bytes: Uint8Array) {
       write(
         6,
         round(total / sets),
-        dailyBody,
+        body,
         `ROUND(SUMPRODUCT(${span("G", ordinary)},${span("M", ordinary)})/SUM(${span("G", ordinary)}),1)`,
       );
-    write(7, null, dailyBody, `IF(COUNT(${span("K")}),MEDIAN(${span("K")}),"")`);
-    session.targets.forEach((t, i) => {
+    else write(6, null, colors.unused);
+    write(7, null, body, `IF(COUNT(${span("K")}),MEDIAN(${span("K")}),"")`);
+    slots.forEach((capacity, i) => {
       const start = starts[i]!;
-      for (let j = 0; j < t.sets; j++) write(start + j, null, input);
-      write(start + slots[i]!, null, input);
+      const count = session.targets[i]?.sets ?? 0;
+      for (let j = 0; j < capacity; j++) write(start + j, null, j < count ? input : colors.unused);
+      write(start + capacity, null, count ? input : colors.unused);
     });
-    session.circuits.forEach((_, i) => write(workoutStart + i, null, input));
+    for (let i = 0; i < workoutSlots; i++)
+      write(workoutStart + i, null, i < session.circuits.length ? input : colors.unused);
     for (let j = 0; j < 3; j++) write(end + j, null, input);
   }
   daily.save();

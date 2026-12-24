@@ -42,6 +42,8 @@ const CALCULATION_COLORS = {
   header: "FFC4DCF3",
   even: "FFFFFFFF",
   odd: "FFF3F4F6",
+  evenInput: "FFE6F3EA",
+  oddInput: "FFD8ECDD",
   unused: "FFCDD5DF",
 };
 
@@ -104,9 +106,9 @@ export function styles(book: XlsxPackage, withCalculationBands = false) {
     return id;
   };
   const dateFormat = format("yyyy-mm-dd");
-  const band = (color: string) => {
+  const band = (color: string, input: string) => {
     const background = solid(color);
-    return { body: xf(0, false, background), date: xf(dateFormat, false, background) };
+    return { body: xf(0, false, background), date: xf(dateFormat, false, background), input: xf(0, false, solid(input)) };
   };
   const result = {
     body: xf(0),
@@ -114,8 +116,8 @@ export function styles(book: XlsxPackage, withCalculationBands = false) {
     date: xf(dateFormat),
     calculations: withCalculationBands ? {
       section: xf(0, true, solid(CALCULATION_COLORS.section)),
-      even: band(CALCULATION_COLORS.even),
-      odd: band(CALCULATION_COLORS.odd),
+      even: band(CALCULATION_COLORS.even, CALCULATION_COLORS.evenInput),
+      odd: band(CALCULATION_COLORS.odd, CALCULATION_COLORS.oddInput),
       unused: xf(0, false, solid(CALCULATION_COLORS.unused)),
     } : undefined,
     factor: xf(format("0.0%")),
