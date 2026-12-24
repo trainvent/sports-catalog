@@ -6,6 +6,9 @@ vi.mock("../site/src/lib/workbook-catalog.ts", () => ({
 }));
 
 class Control {
+  closest() {
+    return null;
+  }
   value = "";
   hidden = false;
   disabled = false;
@@ -60,13 +63,9 @@ it("treats a worker script load failure as a page startup failure, keeping the s
   expect(f.controls.get("[data-complete-status]")!.textContent).toBe(
     "The workbook tool could not start. Reload this page and try again.",
   );
-  expect(f.controls.get("[data-complete-status]")!.textContent).not.toContain(
-    "Check the file",
-  );
+  expect(f.controls.get("[data-complete-status]")!.textContent).not.toContain("Check the file");
   expect(f.controls.get("[data-complete-reload]")!.hidden).toBe(false);
-  expect(f.controls.get("[data-complete-file]")!.files[0]!.name).toBe(
-    "input.xlsx",
-  );
+  expect(f.controls.get("[data-complete-file]")!.files[0]!.name).toBe("input.xlsx");
   f.controls.get("[data-complete-reload]")!.events.get("click")!();
   expect(f.reload).toHaveBeenCalledOnce();
 });
@@ -79,9 +78,7 @@ it("waits for worker startup before sending the workbook and keeps processing fa
   expect(worker.postMessage).toHaveBeenCalledOnce();
   expect(worker.terminate).not.toHaveBeenCalled();
   worker.onerror!();
-  expect(f.controls.get("[data-complete-status]")!.textContent).toBe(
-    COMPLETION_UI.interrupted,
-  );
+  expect(f.controls.get("[data-complete-status]")!.textContent).toBe(COMPLETION_UI.interrupted);
   expect(f.controls.get("[data-complete-reload]")!.hidden).toBe(true);
 });
 it("shows a completed download after the ready handshake and ignores a cancelled worker error", async () => {
@@ -98,11 +95,28 @@ it("shows a completed download after the ready handshake and ignores a cancelled
     },
   });
   expect(f.controls.get("[data-complete-download]")!.hidden).toBe(false);
-  expect(f.controls.get("[data-complete-status]")!.textContent).toContain(
-    "48 sessions",
-  );
+  expect(f.controls.get("[data-complete-status]")!.textContent).toContain("48 sessions");
   f.controls.get("[data-complete-file]")!.events.get("change")!();
   worker.onerror!();
   expect(f.controls.get("[data-complete-status]")!.textContent).toBe("");
   expect(f.controls.get("[data-complete-download]")!.hidden).toBe(true);
+});
+it("keeps the two planning passes separate from standard refresh", async () => {
+  const f = fixture();
+  const control = f.controls.get("[data-plan-step]")!;
+  for (const step of ["start", "plan"]) {
+    control.value = step;
+    control.events.get("change")!();
+    expect(f.controls.get("[data-complete-download]")!.hidden).toBe(true);
+    await f.start();
+    const worker = WorkerStub.current;
+    worker.onmessage!({ data: { ready: true } });
+    expect(worker.postMessage.mock.calls[0]![0].step).toBe(step);
+    worker.onmessage!({
+      data: { ok: true, step, bytes: new Uint8Array([0]), sessions: 60, missing: ["Arm swings"] },
+    });
+    expect(f.controls.get("[data-complete-status]")!.textContent).toContain(
+      step === "start" ? "Arm swings" : "60",
+    );
+  }
 });

@@ -65,3 +65,27 @@ export const COMPLETION_TIMEOUT_MS=60000;
 export const XLSX_FILE_ACCEPT='.xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 
 export const XLSX_UPLOAD_LIMIT=16*1024*1024;
+
+const templates = 'https://raw.githubusercontent.com/trainvent/obsidian-sports-plugin-releases/main/templates/custom-workout/';
+export const PLAN_UI = {
+  de: {
+    title:'Trainingsplan erstellen', template:'Startvorlage herunterladen', url:templates+'Training-Vorlage.xlsx',
+    label:'Arbeitsschritt', start:'1 · Übungsbibliothek erstellen', plan:'2 · Trainingstagebuch erstellen', refresh:'Bestehende Standardmappe aktualisieren',
+    first:'Fülle Plan, Ziele und Bausteine in der Startvorlage aus. Wähle dann die gespeicherte XLSX-Datei.',
+    second:'Wähle die Datei aus Schritt 1 mit ausgefüllten Trainingsvorgaben. Verwende eine Kopie ohne Tagebucheinträge.',
+    file:'XLSX-Datei auswählen', action:'Datei vorbereiten', download:'Ergebnis herunterladen',
+    working:'Datei wird vorbereitet …', privacy:'Die Datei bleibt auf deinem Gerät.',
+    targets:'Trage als Nächstes Sätze, Start und Ziel in die grünen Felder ein.',
+    missing:'Ergänze auch die eigenen Übungen in der Bibliothek.',
+    ready:'Geplante Einheiten', choose:'Wähle die passenden Einträge aus und starte den Schritt erneut.',
+  },
+  en: {
+    title:'Build a training plan',template:'Download starter workbook',url:templates+'Training-Template.xlsx',
+    label:'Step',start:'1 · Build exercise library',plan:'2 · Create training log',refresh:'Update a standard workbook',
+    first:'Fill in Plan, Goals and Parts in the starter workbook. Select the saved XLSX file.',
+    second:'Select the file from step 1 with completed targets. Use a copy without diary entries.',
+    file:COMPLETION_UI.file,action:COMPLETION_UI.action,download:COMPLETION_UI.download,
+    working:'Preparing workbook…',privacy:COMPLETION_UI.privacy,targets:'Next, fill in sets, start and goal in the green cells.',
+    missing:'Also complete your own exercises in Library.',ready:'Planned sessions',choose:'Choose the matching entries and run this step again.',
+  }
+} as const;

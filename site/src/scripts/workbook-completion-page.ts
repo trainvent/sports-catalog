@@ -1,27 +1,22 @@
 import { DATA_RELEASE } from "../../../lib/config.ts";
 import { WORKBOOK_MIME } from "../../../lib/workbook/generate.ts";
 import { XLSX_UPLOAD_LIMIT } from "../lib/workbook-ui.ts";
-import {
-  WORKBOOK_LIMITS,
-  validateWorkbookRequest,
-} from "../../../lib/workbook/request.ts";
+import { WORKBOOK_LIMITS, validateWorkbookRequest } from "../../../lib/workbook/request.ts";
 import type { CompletionWorkerMessage } from "./workbook-completion-worker.ts";
 import { loadWorkbookCatalog } from "../lib/workbook-catalog.ts";
-import {
-  COMPLETION_UI as UI,
-  COMPLETION_TIMEOUT_MS,
-} from "../lib/workbook-ui.ts";
+import { PLAN_UI, COMPLETION_UI as UI, COMPLETION_TIMEOUT_MS } from "../lib/workbook-ui.ts";
 
 export function initWorkbookCompletion(root: HTMLElement) {
   const file = root.querySelector<HTMLInputElement>("[data-complete-file]")!,
     run = root.querySelector<HTMLButtonElement>("[data-complete-run]")!,
-    download = root.querySelector<HTMLButtonElement>(
-      "[data-complete-download]",
-    )!,
+    download = root.querySelector<HTMLButtonElement>("[data-complete-download]")!,
     status = root.querySelector<HTMLElement>("[data-complete-status]")!,
     reload = root.querySelector<HTMLButtonElement>("[data-complete-reload]")!,
     review = root.querySelector<HTMLElement>("[data-complete-choices]")!,
     request = root.querySelector<HTMLTextAreaElement>("[data-export-input]")!;
+  const step = root.querySelector<HTMLSelectElement>("[data-plan-step]")!;
+  const hint = root.querySelector<HTMLElement>("[data-plan-hint]")!;
+  const ui = PLAN_UI[step.closest("[lang]")?.getAttribute("lang") === "de" ? "de" : "en"];
   let revision = 0,
     worker: Worker | undefined,
     timer: ReturnType<typeof setTimeout> | undefined,
@@ -50,12 +45,19 @@ export function initWorkbookCompletion(root: HTMLElement) {
       review.hidden = true;
     }
   };
+  const updateStep = () => {
+    file.value = "";
+    hint.textContent = step.value === "start" ? ui.first : step.value === "plan" ? ui.second : UI.scope;
+    invalidate(true);
+  };
+  if (window.location.hash === "#diary") step.value = "plan";
+  else if (window.location.hash !== "#plan") step.value = "refresh";
+  updateStep();
+  step.addEventListener("change", updateStep);
   file.addEventListener("change", () => invalidate(true));
   reload.addEventListener("click", () => window.location.reload());
   request.addEventListener("input", () => invalidate(true));
-  root
-    .querySelector("[data-export-file]")!
-    .addEventListener("change", () => invalidate(true));
+  root.querySelector("[data-export-file]")!.addEventListener("change", () => invalidate(true));
   run.addEventListener("click", async () => {
     invalidate();
     const selected = file.files?.[0],
@@ -70,31 +72,24 @@ export function initWorkbookCompletion(root: HTMLElement) {
       return;
     }
     run.disabled = true;
-    message(UI.working);
+    message(ui.working);
     try {
       let selection: unknown,
         release = DATA_RELEASE;
-      if (request.value.trim()) {
-        if (
-          new TextEncoder().encode(request.value).length >
-          WORKBOOK_LIMITS.requestBytes
-        )
+      if (step.value === "refresh" && request.value.trim()) {
+        if (new TextEncoder().encode(request.value).length > WORKBOOK_LIMITS.requestBytes)
           throw new Error("The selection is too large.");
         const result = validateWorkbookRequest(JSON.parse(request.value));
-        if (!result.request)
-          throw new Error(result.issues.map((i) => i.message).join(" "));
+        if (!result.request) throw new Error(result.issues.map((i) => i.message).join(" "));
         selection = result.request;
         release = result.request.catalogRelease;
       }
       const [{ catalog, mapping }, buffer] = await Promise.all([
-        loadWorkbookCatalog(release),
+        step.value === "plan" ? { catalog: undefined, mapping: undefined } : loadWorkbookCatalog(release),
         selected.arrayBuffer(),
       ]);
       if (current !== revision) return;
-      worker = new Worker(
-        new URL("./workbook-completion-worker.ts", import.meta.url),
-        { type: "module" },
-      );
+      worker = new Worker(new URL("./workbook-completion-worker.ts", import.meta.url), { type: "module" });
       let ready = false;
       const finish = () => {
         stop();
@@ -113,13 +108,16 @@ export function initWorkbookCompletion(root: HTMLElement) {
           ready = true;
           try {
             worker!.postMessage(
-              {
-                bytes: new Uint8Array(buffer),
-                catalog,
-                mapping,
-                request: selection,
-                choices,
-              },
+              step.value === "plan"
+                ? { step: "plan", bytes: new Uint8Array(buffer) }
+                : {
+                    step: step.value,
+                    bytes: new Uint8Array(buffer),
+                    catalog,
+                    mapping,
+                    request: selection,
+                    choices,
+                  },
               [buffer],
             );
           } catch {
@@ -134,6 +132,14 @@ export function initWorkbookCompletion(root: HTMLElement) {
           output = result.bytes;
           download.hidden = false;
           review.hidden = true;
+          if ("step" in result) {
+            message(
+              result.step === "plan"
+                ? ui.ready + " · " + result.sessions
+                : [ui.targets, ...(result.missing.length ? [ui.missing, ...result.missing] : [])].join("\n"),
+            );
+            return;
+          }
           message(
             UI.ready
               .replace("{exercises}", String(result.library.refreshed))
@@ -143,11 +149,11 @@ export function initWorkbookCompletion(root: HTMLElement) {
           );
         } else {
           message(
-            result.issues.length
-              ? result.issues
-                  .map((i) => `${i.location}: ${i.message}`)
-                  .join("\n")
-              : result.message,
+            result.choices.length
+              ? ui.choose
+              : result.issues.length
+                ? result.issues.map((i) => `${i.location}: ${i.message}`).join("\n")
+                : result.message,
           );
           review.replaceChildren();
           review.hidden = !result.choices.length;
@@ -191,14 +197,16 @@ export function initWorkbookCompletion(root: HTMLElement) {
   });
   download.addEventListener("click", () => {
     if (!output) return;
-    const url = URL.createObjectURL(
-        new Blob([new Uint8Array(output).buffer], { type: WORKBOOK_MIME }),
-      ),
+    const url = URL.createObjectURL(new Blob([new Uint8Array(output).buffer], { type: WORKBOOK_MIME })),
       link = document.createElement("a");
     link.href = url;
     link.download =
       (file.files?.[0]?.name ?? "training.xlsx").replace(/\.xlsx$/i, "") +
-      "-completed.xlsx";
+      (step.value === "start"
+        ? "-targets.xlsx"
+        : step.value === "plan"
+          ? "-training.xlsx"
+          : "-completed.xlsx");
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
