@@ -46,7 +46,7 @@ rows are refreshed and Scoring is rebuilt from Daily and Library. The file stays
 on the device. Ambiguous exercises require an exact selection before download.
 The same generator is available through the
 [completion CLI](docs/dev/workbook-completion.md); no private authoring runtime
-is needed. This is available in the next site build, not yet deployed.
+is needed. The [training plan page](https://trnvnt.com/en/export/#plan) offers blank XLSX and ODS starters. In LibreOffice, save the filled ODS as XLSX before step one. Both steps process XLSX locally.
 
 ## Help build the catalogue
 

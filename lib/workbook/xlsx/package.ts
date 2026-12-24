@@ -271,14 +271,12 @@ export class XlsxPackage {
     for (const sheet of this.sheets) {
       const dimension = elements(sheet.doc, "dimension")[0];
       if (dimension) {
-        const last = /([A-Z]+)([0-9]+)$/.exec(
-          dimension.getAttribute("ref") ?? "A1",
-        )!;
-        const row = Math.max(Number(last[2]), sheet.values.length),
-          col = Math.max(
-            colIndex(last[1]!),
-            ...sheet.values.map((r) => r.length - 1),
-          );
+        const last = /([A-Z]+)([0-9]+)$/.exec(dimension.getAttribute("ref") ?? "");
+        const row = Math.max(last ? Number(last[2]) : 1, sheet.values.length);
+        const col = sheet.values.reduce(
+          (max, cells) => Math.max(max, cells.length - 1),
+          last ? colIndex(last[1]!) : 0,
+        );
         dimension.setAttribute("ref", `A1:${column(col)}${row}`);
       }
       this.write(sheet.path, sheet.doc);

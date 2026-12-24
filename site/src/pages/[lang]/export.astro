@@ -17,7 +17,12 @@ const example = { version: WORKBOOK_REQUEST_VERSION, catalogRelease: DATA_RELEAS
     <section class="stack" id="plan" lang={locale} aria-labelledby="complete-title">
       <span id="diary"></span>
       <h2 id="complete-title">{ui.title}</h2>
-      <a href={ui.url}>{ui.template}</a>
+      <div class="actions">
+        <span>{ui.template}</span>
+        {["xlsx", "ods"].map(format => (
+          <a class="button secondary" href={ui.base + "." + format} download>{format.toUpperCase()}</a>
+        ))}
+      </div>
       <label>{ui.label}<select data-plan-step>
         <option value="start">{ui.start}</option>
         <option value="plan">{ui.plan}</option>

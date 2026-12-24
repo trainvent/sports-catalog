@@ -1,3 +1,4 @@
+import { column } from "../lib/workbook/scoring/types.ts";
 import { completeLibrary } from '../lib/workbook/xlsx/library.ts';
 import { libraryCoreRowValues } from "../lib/workbook/generate.ts";
 import { beforeAll, expect, it } from "vitest";
@@ -682,5 +683,22 @@ it.each([
     expect(table.sheet.values[2]![2]).toBe(key);
     expect(table.sheet.values[2]![12]).toBe(equipment);
     expect(book.info.aliases[key]).toContain(old);
+  }
+});
+
+it("keeps a valid Calc range across blank rows and repairs a missing end column", () => {
+  const book = new XlsxPackage(fixture(catalog));
+  const sheet = book.sheets[0]!;
+  const dimension = elements(sheet.doc, "dimension")[0] ??
+    add(sheet.doc.documentElement!, "dimension", {});
+  const row = sheet.values.length + 3;
+  const col = Math.max(...sheet.values.map(cells => cells.length)) + 1;
+  book.set(sheet, row, col, "Final target");
+  for (const ref of ["A1:A1", "A1:62"]) {
+    dimension.setAttribute("ref", ref);
+    const saved = new XlsxPackage(book.save());
+    expect(elements(saved.sheets[0]!.doc, "dimension")[0]!.getAttribute("ref"))
+      .toBe("A1:" + column(col) + row);
+    expect(new XlsxPackage(saved.save()).sheets[0]!.values[row - 1]![col]).toBe("Final target");
   }
 });
