@@ -27,11 +27,12 @@ export interface Session {
 }
 
 export function planSessions(book: XlsxPackage) {
-  const [strategy, library] = book.sheets;
+  const [strategy, library, ...extra] = book.sheets;
+  const scheduleName = strategy?.name === "Strategie" ? "Wochenplan" : "Recurring";
   if (!strategy || !library || targetsIndex(strategy) < 0 ||
-      (book.sheets.length !== 2 && (book.sheets.length !== 3 || !isReview(strategy, book.sheets[2]!))))
+      extra.some(sheet => sheet.name !== scheduleName && !isReview(strategy, sheet)))
     throw new Error(
-      "Use a catalogue workbook with training targets and optional weekly reviews. Keep existing logs separately.",
+      "Use a catalogue workbook with training targets, optional schedule and reviews. Keep existing logs separately.",
     );
   const de = strategy.name === "Strategie";
   if (
