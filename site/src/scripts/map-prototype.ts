@@ -1,10 +1,11 @@
-import { MAP_PROTOTYPE_UI as ui, type MapNode, type MapPrototype } from '../lib/map-prototype.ts';
+import { MAP_PROTOTYPE_UI as ui, type MapPrototype } from '../lib/map-prototype.ts';
+import { MAP_GRID, mapPoints } from '../lib/map-grid.ts';
 
 const GEOMETRY = {
-  height: 680, centerX: 470, centerY: 350,
-  nodeRadius: 7, haloRadius: 21, hitRadius: 24,
-  labelY: 27, labelLength: 26, labelEllipsis: '…', fallbackGap: 175,
-  zoomStep: 1.2, minZoom: 0.5, maxZoom: 3, dragThreshold: 4, padding: 55,
+  centerX: 470, centerY: 350,
+  nodeRadius: 7, haloRadius: 21,
+  labelY: 27, labelLength: 26, labelEllipsis: '…',
+  zoomStep: 1.2, minZoom: 0.5, maxZoom: 3, dragThreshold: 4,
 } as const;
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const INITIAL_SELECTION = 'mike-tyson-push-up';
@@ -15,10 +16,12 @@ export function initMapPrototype() {
   const root = document.querySelector<HTMLElement>('[data-map-prototype]');
   if (!root) return;
   const graph = JSON.parse(root.querySelector('[data-map-data]')!.textContent!) as MapPrototype;
+  const points = mapPoints(graph.nodes);
   const byId = new Map(graph.nodes.map((node) => [node.id, node]));
   const svg = root.querySelector<SVGSVGElement>('[data-map-svg]')!;
   const transform = root.querySelector<SVGGElement>('[data-map-transform]')!;
   const nodeLayer = root.querySelector<SVGGElement>('[data-map-nodes]')!;
+  const grid = root.querySelector<SVGRectElement>('[data-map-grid]')!;
   const edgeLayer = root.querySelector<SVGGElement>('[data-map-edges]')!;
   const search = root.querySelector<HTMLInputElement>('[data-map-search]')!;
   const inspector = root.querySelector<HTMLElement>('[data-map-inspector]')!;
@@ -36,7 +39,23 @@ export function initMapPrototype() {
   };
   const neighbors = (id: string) => new Set(graph.edges.flatMap((edge) => edge.from === id ? [edge.to] : edge.to === id ? [edge.from] : []));
   const shorten = (name: string) => name.length > GEOMETRY.labelLength ? `${name.slice(0, GEOMETRY.labelLength)}${GEOMETRY.labelEllipsis}` : name;
-  const updateTransform = () => transform.setAttribute('transform', `translate(${pan.x} ${pan.y}) translate(${GEOMETRY.centerX} ${GEOMETRY.centerY}) scale(${zoom}) translate(${-GEOMETRY.centerX} ${-GEOMETRY.centerY})`);
+  // Cover the visible area in graph coordinates, including the space outside the SVG viewBox.
+  const fitGrid = () => {
+    const inverse = transform.getScreenCTM()?.inverse();
+    if (!inverse) return;
+    const bounds = svg.getBoundingClientRect();
+    const start = new DOMPoint(bounds.left, bounds.top).matrixTransform(inverse);
+    const end = new DOMPoint(bounds.right, bounds.bottom).matrixTransform(inverse);
+    grid.x.baseVal.value = start.x;
+    grid.y.baseVal.value = start.y;
+    grid.width.baseVal.value = end.x - start.x;
+    grid.height.baseVal.value = end.y - start.y;
+  };
+  new ResizeObserver(fitGrid).observe(svg);
+  const updateTransform = () => {
+    transform.setAttribute('transform', `translate(${pan.x} ${pan.y}) translate(${GEOMETRY.centerX} ${GEOMETRY.centerY}) scale(${zoom}) translate(${-GEOMETRY.centerX} ${-GEOMETRY.centerY})`);
+    fitGrid();
+  };
   const reset = () => { zoom = 1; pan = { x: 0, y: 0 }; updateTransform(); };
 
   function choose(id: string) {
@@ -46,26 +65,6 @@ export function initMapPrototype() {
     } else selected = id;
     reset();
     render();
-  }
-
-  function positions(nodes: MapNode[]): Map<string, Point> {
-    const result = new Map<string, Point>();
-    const groups = [
-      { ids: ['push-up', 'mike-tyson-push-up', 'pike-push-up'], x: 245, y: 260, rx: 135, ry: 120 },
-      { ids: ['pull-up', 'scapular-pull-up', 'inverted-row'], x: 505, y: 475, rx: 135, ry: 100 },
-      { ids: ['handstand-push-up', 'wall-handstand', 'handstand-walk', 'inverted-ring-pike'], x: 520, y: 190, rx: 125, ry: 85 },
-      { ids: ['muscle-up', 'muscle-up-transition', 'dip'], x: 175, y: 515, rx: 100, ry: 65 },
-      { ids: ['pistol-squat', 'bear-crawl'], x: 380, y: 95, rx: 75, ry: 20 },
-      { ids: ['position:downward-dog', 'position:high-plank', 'position:tabletop', 'position:childs-pose', 'position:cobra'], x: 650, y: 380, rx: 125, ry: 150 },
-      { ids: ['squat'], x: 420, y: 600, rx: 0, ry: 0 },
-      { ids: ['fedb-bench-dips'], x: 100, y: 650, rx: 0, ry: 0 },
-    ];
-    for (const group of groups) for (const [index, id] of group.ids.entries()) {
-      const angle = index / group.ids.length * Math.PI * 2;
-      result.set(id, { x: group.x + Math.cos(angle) * group.rx, y: group.y + Math.sin(angle) * group.ry });
-    }
-    for (const [index, node] of nodes.filter((node) => !result.has(node.id)).entries()) result.set(node.id, { x: GEOMETRY.padding + index * GEOMETRY.fallbackGap, y: GEOMETRY.height - GEOMETRY.padding });
-    return result;
   }
 
   function renderDetails() {
@@ -126,7 +125,6 @@ export function initMapPrototype() {
     const adjacent = neighbors(selected);
     const nodes = matches;
     const edges = graph.edges.filter((edge) => nodes.some((node) => node.id === edge.from) && nodes.some((node) => node.id === edge.to));
-    const points = positions(nodes);
     nodeLayer.replaceChildren(); edgeLayer.replaceChildren();
     for (const edge of edges) {
       const from = points.get(edge.from)!; const to = points.get(edge.to)!;
@@ -138,7 +136,7 @@ export function initMapPrototype() {
       const labels = node.categories.map((id) => graph.categories.find((category) => category.id === id)!.label);
       const group = make('g', { transform: `translate(${point.x} ${point.y})`, role: 'button', tabindex: 0, 'aria-label': `${node.name}, ${node.kind}, ${labels.join(', ')}`, 'aria-pressed': String(node.id === selected), class: `map-node${node.id === selected ? ' is-selected' : adjacent.has(node.id) ? ' is-neighbor' : ' is-dim'}`, 'data-node': node.id, 'data-categories': node.categories.join(' ') });
       const title = make('title'); title.textContent = node.name;
-      group.append(title, make('circle', { r: GEOMETRY.hitRadius, fill: 'transparent' }), make('circle', { r: GEOMETRY.haloRadius, class: 'node-halo' }), make('circle', { r: GEOMETRY.nodeRadius, class: 'node-dot' }));
+      group.append(title, make('circle', { r: MAP_GRID.hitRadius, fill: 'transparent' }), make('circle', { r: GEOMETRY.haloRadius, class: 'node-halo' }), make('circle', { r: GEOMETRY.nodeRadius, class: 'node-dot' }));
       const label = make('text', { y: GEOMETRY.labelY, 'text-anchor': 'middle' }); label.textContent = shorten(node.name);
       label.style.visibility = node.id !== selected && !adjacent.has(node.id) ? 'hidden' : 'visible';
       group.append(label);

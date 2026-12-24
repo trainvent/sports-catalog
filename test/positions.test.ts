@@ -7,6 +7,7 @@ import { releasedIds } from '../lib/export/releases.ts';
 import { loadCatalog } from '../lib/model/load.ts';
 import { checkRetainedIds, validateCatalog } from '../lib/model/validate.ts';
 import { siteData } from '../site/src/lib/catalog.ts';
+import { mapPoints, MAP_GRID } from '../site/src/lib/map-grid.ts';
 import { mapPrototype } from '../site/src/lib/map-prototype.ts';
 
 const base = await loadCatalog();
@@ -39,6 +40,19 @@ it('derives map positions from native records and isolates their identities and 
   const updated = mapPrototype({ ...data, catalog: changed }, 'en');
   expect(updated.nodes.find((node) => node.id === 'position:tabletop')!.name).toBe('Edited tabletop');
   expect(updated.edges.some((edge) => edge.to === 'position:downward-dog')).toBe(false);
+});
+
+it('centers map nodes on the dot grid with separate hit areas', async () => {
+  const { nodes } = mapPrototype(await siteData(), 'en');
+  const points = mapPoints([...nodes, { id: 'new-exercise' }]);
+  const entries = [...points];
+  for (const [index, [id, point]] of entries.entries()) {
+    expect(point.x % MAP_GRID.step, id).toBe(MAP_GRID.step / 2);
+    expect(point.y % MAP_GRID.step, id).toBe(MAP_GRID.step / 2);
+    for (const [other, target] of entries.slice(index + 1)) {
+      expect(Math.hypot(point.x - target.x, point.y - target.y), `${id} and ${other}`).toBeGreaterThanOrEqual(2 * MAP_GRID.hitRadius);
+    }
+  }
 });
 
 it('validates position shape, duplicate IDs, categories, sources and pinned revisions', async () => {

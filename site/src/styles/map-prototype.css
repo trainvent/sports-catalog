@@ -29,9 +29,9 @@ body:has(.map-prototype) main { padding: 0; }
   box-shadow: var(--map-shadow);
 }
 .map-heading .search { border-radius: var(--radius); }
-.map-canvas { position: relative; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); min-width: 0; height: var(--map-stage-height); background-image: radial-gradient(var(--map-grid) 1px, transparent 1px); background-size: 22px 22px; }
+.map-canvas { position: relative; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); min-width: 0; height: var(--map-stage-height); overflow: clip; }
 .map-canvas > svg, .map-zoom { grid-area: 1 / 1; }
-.map-canvas > svg { width: 100%; height: 100%; touch-action: none; user-select: none; cursor: grab; }
+.map-canvas > svg { overflow: visible; width: 100%; height: 100%; touch-action: none; user-select: none; cursor: grab; }
 .map-canvas > svg:active { cursor: grabbing; }
 .map-categories { display: flex; flex-wrap: wrap; gap: var(--control-gap); }
 .map-categories button, .map-zoom button { font: inherit; background: var(--surface); color: var(--muted); border: 1px solid var(--line); cursor: pointer; border-radius: 999px; padding: 0.35rem 0.7rem; font-size: 0.8rem; }
