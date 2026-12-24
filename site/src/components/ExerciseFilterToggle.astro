@@ -3,7 +3,7 @@ import { localized, type Locale } from '../lib/i18n.ts';
 import { TUNER_UI } from '../lib/tuner-ui.ts';
 const { locale } = Astro.props as { locale: Locale };
 ---
-<label class="exercise-filter-switch" lang={locale}>
+<label class="toggle-switch exercise-filter-switch" lang={locale}>
   <input type="checkbox" role="switch" data-apply-exercise-filters checked />
   {localized(locale, TUNER_UI.applyFilters)!.text}
 </label>

@@ -7,11 +7,10 @@ interface Props {
 const { locale } = Astro.props;
 ---
 {locale !== 'en' && (
-  <div class="preference-switch name-switch" role="group" aria-label={t(locale, 'names.label')}>
-    <span class="muted">{t(locale, 'names.label')}:</span>
-    <button type="button" data-names="local">{t(locale, 'names.german')}</button>
-    <button type="button" data-names="en">{t(locale, 'names.english')}</button>
-  </div>
+  <label class="toggle-switch name-switch">
+    <input type="checkbox" role="switch" data-english-names />
+    <span><span class="visually-hidden">{t(locale, 'names.label')}: </span>{t(locale, 'names.english')}</span>
+  </label>
 )}
 <script>
   import { initNameSwitch } from '../scripts/names.ts';
