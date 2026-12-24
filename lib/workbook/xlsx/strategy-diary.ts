@@ -106,7 +106,8 @@ export function generateDiary(bytes: Uint8Array) {
     L = formatRef(library.name);
   const C = formatRef(text.calc),
     D = formatRef(text.daily);
-  const base = styles(book);
+  const base = styles(book, true);
+  const colors = base.calculations!;
   const cells = new Map(
     elements(strategy.doc, "c").map((c) => [c.getAttribute("r"), Number(c.getAttribute("s"))]),
   );
@@ -157,13 +158,13 @@ export function generateDiary(bytes: Uint8Array) {
   [text.done, text.effort, text.notes].forEach((v, i) => columns(end + i, v, header));
   const groups = calc.row(1, 23),
     metrics = calc.row(2, 34);
-  groups(0, text.section, band);
+  groups(0, text.section, colors.section);
   calc.merge(0, 8);
-  groups(9, text.result, band);
+  groups(9, text.result, colors.section);
   calc.merge(9, 12);
-  groups(13, text.duration, band);
+  groups(13, text.duration, colors.section);
   calc.merge(13, 14);
-  text.metrics.forEach((v, i) => metrics(i, v, header));
+  text.metrics.forEach((v, i) => metrics(i, v, base.header));
   const rest = Number(strategy.values[2]![6]),
     change = Number(strategy.values[2]![7]);
   const dateRef = typeof strategy.values[2]![4] === "number" ? S + "$E$3" : "DATEVALUE(" + S + "$E$3)";
@@ -173,7 +174,8 @@ export function generateDiary(bytes: Uint8Array) {
       first = next,
       date = plan.date + session.day;
     const block = strategy.values[session.part - 1]![0]!;
-    const body = index % 2 ? base.body : cells.get("A15")!;
+    const stripe = index % 2 ? colors.odd : colors.even;
+    const body = stripe.body;
     const lines: string[] = [],
       refs: string[] = [];
     let seconds = 0,
@@ -182,7 +184,7 @@ export function generateDiary(bytes: Uint8Array) {
     function begin() {
       const write = calc.row(next, 32);
       write(0, session.week, body, D + "B" + n);
-      write(1, date, base.date, D + "A" + n);
+      write(1, date, stripe.date, D + "A" + n);
       write(2, block, body, D + "C" + n);
       refs.push(C + "O" + next);
       return write;
@@ -243,6 +245,8 @@ export function generateDiary(bytes: Uint8Array) {
       w(8, rounds, body, "G" + r);
       w(9, null, body, `IF(ISNUMBER(${value}),${value},"")`);
       w(10, null, body, `IF(ISNUMBER(J${r}),ROUND(J${r}/I${r}*100,1),"")`);
+      w(11, null, colors.unused);
+      w(12, null, colors.unused);
       const work = L + "W" + c.row,
         pause = L + "X" + c.row;
       w(13, time, body, `G${r}*${c.stations.length}*(${work}+${pause})-${pause}`);
@@ -253,15 +257,16 @@ export function generateDiary(bytes: Uint8Array) {
     }
     const last = next - 1,
       span = (col: string, to = last) => C + col + first + ":" + col + to;
+    const dailyBody = index % 2 ? base.body : cells.get("A15")!;
     const write = daily.row(n, Math.min(MAX_ROW_HEIGHT, DAY_HEIGHT * (lines.length + 1)));
     write(0, date, base.date, dateRef + "+" + session.day);
-    write(1, session.week, body);
-    write(2, block, body, S + "A" + session.part);
-    write(3, lines.join("\n"), body, refs.join("&CHAR(10)&"));
+    write(1, session.week, dailyBody);
+    write(2, block, dailyBody, S + "A" + session.part);
+    write(3, lines.join("\n"), dailyBody, refs.join("&CHAR(10)&"));
     write(
       4,
       Math.ceil((seconds + (last - first) * change) / 60),
-      body,
+      dailyBody,
       `ROUNDUP((SUM(${span("N")})+${last - first}*${S}$H$3)/60,0)`,
     );
     write(5, null, input);
@@ -270,10 +275,10 @@ export function generateDiary(bytes: Uint8Array) {
       write(
         6,
         round(total / sets),
-        body,
+        dailyBody,
         `ROUND(SUMPRODUCT(${span("G", ordinary)},${span("M", ordinary)})/SUM(${span("G", ordinary)}),1)`,
       );
-    write(7, null, body, `IF(COUNT(${span("K")}),MEDIAN(${span("K")}),"")`);
+    write(7, null, dailyBody, `IF(COUNT(${span("K")}),MEDIAN(${span("K")}),"")`);
     session.targets.forEach((t, i) => {
       const start = starts[i]!;
       for (let j = 0; j < t.sets; j++) write(start + j, null, input);

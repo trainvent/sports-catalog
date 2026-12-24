@@ -37,7 +37,15 @@ export const MIME = {
   table:
     "application/vnd.openxmlformats-officedocument.spreadsheetml.table+xml",
 };
-export function styles(book: XlsxPackage) {
+const CALCULATION_COLORS = {
+  section: "FF94BFE8",
+  header: "FFC4DCF3",
+  even: "FFFFFFFF",
+  odd: "FFF3F4F6",
+  unused: "FFCDD5DF",
+};
+
+export function styles(book: XlsxPackage, withCalculationBands = false) {
   const path = book
     .relationships("xl/workbook.xml")
     .find((r) => r.type.endsWith("/styles"));
@@ -64,14 +72,15 @@ export function styles(book: XlsxPackage) {
     "fonts",
     `<font xmlns="${NS.sheet}"><b/><sz val="10"/><color rgb="FF475569"/><name val="Arial"/></font>`,
   );
-  const fill = append(
+  const solid = (rgb: string) => append(
     "fills",
-    `<fill xmlns="${NS.sheet}"><patternFill patternType="solid"><fgColor rgb="FFE4EAF0"/><bgColor indexed="64"/></patternFill></fill>`,
+    `<fill xmlns="${NS.sheet}"><patternFill patternType="solid"><fgColor rgb="${rgb}"/><bgColor indexed="64"/></patternFill></fill>`,
   );
-  const xf = (num: number, header = false) =>
+  const fill = solid(withCalculationBands ? CALCULATION_COLORS.header : "FFE4EAF0");
+  const xf = (num: number, header = false, background = header ? fill : 0) =>
     append(
       "cellXfs",
-      `<xf xmlns="${NS.sheet}" numFmtId="${num}" fontId="${header ? bold : font}" fillId="${header ? fill : 0}" borderId="0" xfId="0" applyNumberFormat="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>`,
+      `<xf xmlns="${NS.sheet}" numFmtId="${num}" fontId="${header ? bold : font}" fillId="${background}"${withCalculationBands && background ? ' applyFill="1"' : ""} borderId="0" xfId="0" applyNumberFormat="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>`,
     );
   const format = (code: string) => {
     const existing = elements(root, "numFmt").find(
@@ -94,10 +103,21 @@ export function styles(book: XlsxPackage) {
     formats.setAttribute("count", String(elements(formats, "numFmt").length));
     return id;
   };
+  const dateFormat = format("yyyy-mm-dd");
+  const band = (color: string) => {
+    const background = solid(color);
+    return { body: xf(0, false, background), date: xf(dateFormat, false, background) };
+  };
   const result = {
     body: xf(0),
     header: xf(0, true),
-    date: xf(format("yyyy-mm-dd")),
+    date: xf(dateFormat),
+    calculations: withCalculationBands ? {
+      section: xf(0, true, solid(CALCULATION_COLORS.section)),
+      even: band(CALCULATION_COLORS.even),
+      odd: band(CALCULATION_COLORS.odd),
+      unused: xf(0, false, solid(CALCULATION_COLORS.unused)),
+    } : undefined,
     factor: xf(format("0.0%")),
   };
   book.write(
