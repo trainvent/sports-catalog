@@ -1,7 +1,7 @@
 import { column, LIMITS } from "../scoring/types.ts";
 import { elements, XlsxPackage, XLSX_LIMITS } from "./package.ts";
 import { styles, SCORING_TAB_COLOR } from "./scoring-layout.ts";
-import { diarySheet } from "./diary-sheet.ts";
+import { diarySheet, JOURNAL_COLOR } from "./diary-sheet.ts";
 import { planSessions } from "./strategy-plan.ts";
 
 const labels = {
@@ -99,7 +99,6 @@ const labels = {
 const INLINE_LIST_LIMIT = 255;
 const LIST_SPECIAL_CHARACTERS = /[,;"\r\n]/;
 const EFFORT_RATINGS = ["1", "2", "3", "4", "5"];
-const GREEN = "FF16A085";
 const KG_PER_LB = 0.45359237;
 const DAY_HEIGHT = 18;
 const MAX_ROW_HEIGHT = 409;
@@ -156,7 +155,7 @@ export function generateDiary(bytes: Uint8Array) {
     topics.reduce((sum, topic) => sum + topic.helperCount, 0) + widths.length * sessions.length + 15 * plan.calculations > XLSX_LIMITS.cells - 5000
   )
     throw new Error("Too many set columns or sessions. Reduce the plan size.");
-  const daily = diarySheet(book, text.daily, widths, 3, GREEN);
+  const daily = diarySheet(book, text.daily, widths, 3, JOURNAL_COLOR);
   const calc = diarySheet(
     book,
     text.calc,

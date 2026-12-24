@@ -19,6 +19,10 @@ export function targetsIndex(sheet: Sheet) {
   return sheet.values.findIndex((row, i) => i >= 14 && row[0] === title && !row[1]);
 }
 
+export function phaseName(de: boolean, count: number, index: number) {
+  return count === 3 ? labels[de ? "de" : "en"].phases[index]! : "Phase " + (index + 1);
+}
+
 export function phaseWeeks(weeks: number, count: number) {
   if (!Number.isSafeInteger(weeks) || weeks < count || weeks > XLSX_LIMITS.rows)
     throw new Error("I3: enter a whole number of weeks with at least one week per phase (" + count + ").");
@@ -131,7 +135,7 @@ export function writeTargets(book: XlsxPackage, sheet: Sheet, library: Sheet, pa
   heading(text.title, "A1");
   for (const [i, {start, end}] of weeks.entries()) {
     if (old >= 0) row = headers[i]! - 1;
-    const phase = count === 3 ? text.phases[i] : "Phase " + (i + 1);
+    const phase = phaseName(sheet.name === "Strategie", count, i);
     heading(phase + " · " + text.weeks + " " + start + (start === end ? "" : "–" + end), "A2");
     text.columns.forEach((value, col) => set(col, value, "A2"));
     finish(30);

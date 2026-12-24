@@ -1,7 +1,8 @@
 import { applyStrategyUnit } from "./strategy-unit.ts";
 import { LIMITS, normalize } from "../scoring/types.ts";
 import { XlsxPackage } from "./package.ts";
-import { phaseWeeks, targetsIndex, writeTargets } from "./strategy-phases.ts";
+import { targetsIndex, writeTargets } from "./strategy-phases.ts";
+import { writeWeekly, weeklyName, weekday, WEEK } from "./strategy-weekly.ts";
 import { readLinkedStrategy } from "./strategy.ts";
 
 export interface Target {
@@ -25,16 +26,12 @@ export interface Session {
   span: number;
 }
 
-const DAY = 86400000;
-const EXCEL_EPOCH = Date.UTC(1899, 11, 30);
-const WEEK = 7;
-const LAST_EXCEL_DATE = 2958465;
-
 export function planSessions(book: XlsxPackage) {
   const [strategy, library] = book.sheets;
-  if (book.sheets.length !== 2 || !strategy || !library || targetsIndex(strategy) < 0)
+  if (!strategy || !library || targetsIndex(strategy) < 0 ||
+      (book.sheets.length !== 2 && (book.sheets.length !== 3 || book.sheets[2]?.name !== weeklyName(strategy))))
     throw new Error(
-      "Use a two-sheet catalogue workbook with training targets. Keep existing logs separately.",
+      "Use a catalogue workbook with training targets and optional weekly reviews. Keep existing logs separately.",
     );
   const de = strategy.name === "Strategie";
   if (
@@ -44,13 +41,8 @@ export function planSessions(book: XlsxPackage) {
     throw new Error("Expected Strategy and Library.");
   const { schedule, partGroups, groups } = readLinkedStrategy(book, strategy, library);
   writeTargets(book, strategy, library, partGroups);
-  const plan = strategy.values[2]!;
-  const date = typeof plan[4] === "number" ? plan[4] : (Date.parse(String(plan[4])) - EXCEL_EPOCH) / DAY;
-  const duration = Number(plan[8]);
-  if (!Number.isInteger(date) || date < 1 || date + WEEK * duration - 1 > LAST_EXCEL_DATE)
-    throw new Error("Check Strategy E3 and I3.");
-  const firstDay = new Date(EXCEL_EPOCH + date * DAY).getUTCDay();
-  const phases = phaseWeeks(duration, Math.max(...[...groups.values()].map((g) => g.exercises.length)));
+  const { date, duration, phases } = writeWeekly(book, strategy, groups);
+  const firstDay = weekday(date);
   const firstTarget = targetsIndex(strategy);
   const headers = strategy.values.flatMap((cells, i) =>
     i > firstTarget && cells[3] === (de ? "Sätze" : "Sets") ? [i] : [],

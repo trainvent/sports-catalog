@@ -2,7 +2,9 @@ import { add, elements, NS, xml, type XlsxPackage } from "./package.ts";
 import { column, type Cell } from "../scoring/types.ts";
 import { MIME } from "./scoring-layout.ts";
 
-export function diarySheet(book: XlsxPackage, name: string, widths: number[], frozen: number, color: string) {
+export const JOURNAL_COLOR = "FF16A085";
+
+function registerSheet(book: XlsxPackage, name: string) {
   const workbook = book.read("xl/workbook.xml");
   const rels = book.read("xl/_rels/workbook.xml.rels");
   const types = book.read("[Content_Types].xml");
@@ -24,6 +26,12 @@ export function diarySheet(book: XlsxPackage, name: string, widths: number[], fr
   book.write("xl/workbook.xml", workbook);
   book.write("xl/_rels/workbook.xml.rels", rels);
   book.write("[Content_Types].xml", types);
+  return path;
+}
+
+export function diarySheet(book: XlsxPackage, name: string, widths: number[], frozen: number, color: string) {
+  const existing = book.sheets.find(sheet => sheet.name === name);
+  const path = existing?.path ?? registerSheet(book, name);
   const doc = xml(`<worksheet xmlns="${NS.sheet}"/>`);
   const root = doc.documentElement!;
   add(add(root, "sheetPr"), "tabColor", { rgb: color });
@@ -77,5 +85,9 @@ export function diarySheet(book: XlsxPackage, name: string, widths: number[], fr
   function hideAfterLastColumn(size: number) {
     if (size) add(cols, "col", { min: widths.length + 1, max: widths.length + size, hidden: 1 });
   }
-  return { row, merge, choices, hideAfterLastColumn, save: () => book.write(path, doc) };
+  function save() {
+    if (existing) existing.doc = doc;
+    else book.write(path, doc);
+  }
+  return { row, merge, choices, hideAfterLastColumn, save };
 }

@@ -1,3 +1,4 @@
+import { writeWeekly } from "./strategy-weekly.ts";
 import { applyStrategyUnit } from "./strategy-unit.ts";
 import { targetsIndex, writeTargets } from "./strategy-phases.ts";
 import { readCircuits } from "./strategy-circuit.ts";
@@ -175,6 +176,7 @@ export function completeStrategy(
     }
     report = completeLibrary(book, catalog, undefined, undefined);
     writeTargets(book, strategy, library, partGroups);
+    if (strategy.values[1]?.[8]) writeWeekly(book, strategy, groups);
     if (report.refreshed !== [...groups.values()].reduce((count, group) => count + group.exercises.length, 0))
       throw new Error("Check the exercise table range. Some exercises were not refreshed.");
   }
