@@ -80,6 +80,12 @@ function referenceFormula(library: Sheet, names: string[], first: Map<string, nu
   return "=" + names.map((key) => "'" + library.name + "'!$J$" + first.get(key)).join(separator);
 }
 
+export function readLinkedStrategy(book: XlsxPackage, strategy: Sheet, library: Sheet) {
+  const existing = existingGroups(library);
+  const draft = linkedDraft(strategy, library, existing);
+  return readStrategy(draft, readCircuits(book, library));
+}
+
 export type StrategyStep = "both" | "library" | "catalog";
 
 export function completeStrategy(

@@ -1,0 +1,293 @@
+import { column, LIMITS } from "../scoring/types.ts";
+import { elements, XlsxPackage, XLSX_LIMITS } from "./package.ts";
+import { styles, SCORING_TAB_COLOR } from "./scoring-layout.ts";
+import { diarySheet } from "./diary-sheet.ts";
+import { planSessions } from "./strategy-plan.ts";
+
+const labels = {
+  de: {
+    daily: "Trainingstagebuch",
+    calc: "Berechnungen",
+    exercise: "Übung",
+    workout: "Workout",
+    rounds: "Runden",
+    notes: "Notizen",
+    session: "Trainingseinheit",
+    load: "Last",
+    effort: "Anstrengung",
+    done: "Erledigt",
+    headers: [
+      "Datum",
+      "Woche",
+      "Baustein",
+      "Plan",
+      "Geplante Minuten",
+      "Tatsächliche Minuten",
+      "Intensität (0–10)",
+      "Leistung (%)",
+    ],
+    metrics: [
+      "Woche",
+      "Datum",
+      "Baustein",
+      "Übung / Workout",
+      "ID",
+      "Einheit",
+      "Sätze / Runden",
+      "Je Satz",
+      "Soll",
+      "Ist",
+      "Leistung (%)",
+      "Last (kg)",
+      "Intensität",
+      "Zeit (s)",
+      "Vorgabe",
+    ],
+    section: "Übungsberechnung",
+    result: "Auswertung",
+    duration: "Zeit und Vorgaben",
+  },
+  en: {
+    daily: "Daily",
+    calc: "Calculations",
+    exercise: "Exercise",
+    workout: "Workout",
+    rounds: "Rounds",
+    notes: "Notes",
+    session: "Session",
+    load: "Load",
+    effort: "Effort",
+    done: "Done",
+    headers: [
+      "Date",
+      "Week",
+      "Block",
+      "Plan",
+      "Planned minutes",
+      "Actual minutes",
+      "Intensity (0–10)",
+      "Performance (%)",
+    ],
+    metrics: [
+      "Week",
+      "Date",
+      "Block",
+      "Exercise / workout",
+      "ID",
+      "Unit",
+      "Sets / rounds",
+      "Per set",
+      "Target",
+      "Result",
+      "Performance (%)",
+      "Load (kg)",
+      "Intensity",
+      "Time (s)",
+      "Prescription",
+    ],
+    section: "Exercise calculations",
+    result: "Results",
+    duration: "Time and targets",
+  },
+};
+const GREEN = "FF16A085";
+const KG_PER_LB = 0.45359237;
+const DAY_HEIGHT = 18;
+const MAX_ROW_HEIGHT = 409;
+const formatRef = (sheet: string) => "'" + sheet + "'!";
+const round = (n: number) => Math.round(n * 10) / 10;
+
+export function generateDiary(bytes: Uint8Array) {
+  const book = new XlsxPackage(bytes);
+  const plan = planSessions(book);
+  const { strategy, library, sessions, de, slots, workoutSlots } = plan;
+  const text = labels[de ? "de" : "en"];
+  const S = formatRef(strategy.name),
+    L = formatRef(library.name);
+  const C = formatRef(text.calc),
+    D = formatRef(text.daily);
+  const base = styles(book);
+  const cells = new Map(
+    elements(strategy.doc, "c").map((c) => [c.getAttribute("r"), Number(c.getAttribute("s"))]),
+  );
+  const header = cells.get("A2")!,
+    band = cells.get("A1")!;
+  const firstTarget = sessions.find((s) => s.targets.length)?.targets[0];
+  const input = firstTarget ? (cells.get("D" + firstTarget.row) ?? base.body) : base.body;
+  const widths = [15, 9, 13, 58, 14, 14, 14, 14];
+  const starts = slots.map((sets) => {
+    const start = widths.length;
+    widths.push(...Array<number>(sets).fill(7), 12);
+    return start;
+  });
+  const workoutStart = widths.length;
+  widths.push(...Array<number>(workoutSlots).fill(12), 12, 16, 40);
+  if (
+    widths.length > LIMITS.columns ||
+    widths.length * sessions.length + 15 * plan.calculations > XLSX_LIMITS.cells - 5000
+  )
+    throw new Error("Too many set columns or sessions. Reduce the plan size.");
+  const daily = diarySheet(book, text.daily, widths, 3, GREEN);
+  const calc = diarySheet(
+    book,
+    text.calc,
+    [9, 15, 12, 36, 55, 12, 12, 12, 11, 11, 14, 12, 13, 12, 48],
+    3,
+    SCORING_TAB_COLOR,
+  );
+  const banner = daily.row(1, 23),
+    columns = daily.row(2, 34);
+  banner(0, text.session, band);
+  daily.merge(0, 7);
+  text.headers.forEach((v, i) => columns(i, v, header));
+  slots.forEach((n, i) => {
+    const start = starts[i]!;
+    banner(start, text.exercise + " " + column(i), band);
+    daily.merge(start, start + n);
+    for (let j = 0; j < n; j++) columns(start + j, j + 1, header);
+    columns(start + n, text.load + " (" + plan.unit + ")", header);
+  });
+  for (let i = 0; i < workoutSlots; i++) {
+    banner(workoutStart + i, text.workout + (workoutSlots > 1 ? " " + (i + 1) : ""), band);
+    columns(workoutStart + i, text.rounds, header);
+  }
+  const end = workoutStart + workoutSlots;
+  banner(end, text.result, band);
+  daily.merge(end, end + 2);
+  [text.done, text.effort, text.notes].forEach((v, i) => columns(end + i, v, header));
+  const groups = calc.row(1, 23),
+    metrics = calc.row(2, 34);
+  groups(0, text.section, band);
+  calc.merge(0, 8);
+  groups(9, text.result, band);
+  calc.merge(9, 12);
+  groups(13, text.duration, band);
+  calc.merge(13, 14);
+  text.metrics.forEach((v, i) => metrics(i, v, header));
+  const rest = Number(strategy.values[2]![6]),
+    change = Number(strategy.values[2]![7]);
+  const dateRef = typeof strategy.values[2]![4] === "number" ? S + "$E$3" : "DATEVALUE(" + S + "$E$3)";
+  let next = 3;
+  for (const [index, session] of sessions.entries()) {
+    const n = index + 3,
+      first = next,
+      date = plan.date + session.day;
+    const block = strategy.values[session.part - 1]![0]!;
+    const body = index % 2 ? base.body : cells.get("A15")!;
+    const lines: string[] = [],
+      refs: string[] = [];
+    let seconds = 0,
+      total = 0,
+      sets = 0;
+    function begin() {
+      const write = calc.row(next, 32);
+      write(0, session.week, body, D + "B" + n);
+      write(1, date, base.date, D + "A" + n);
+      write(2, block, body, D + "C" + n);
+      refs.push(C + "O" + next);
+      return write;
+    }
+    for (const [i, t] of session.targets.entries()) {
+      const r = next,
+        e = library.values[t.source - 1]!,
+        start = starts[i]!,
+        max = slots[i]!;
+      const w = begin();
+      const amount = session.span
+        ? Math.round(t.start + ((t.goal - t.start) * session.step) / session.span)
+        : t.start;
+      const a = S + "E" + t.row,
+        b = S + "F" + t.row;
+      const goal = session.span
+        ? "ROUND(" + a + "+(" + b + "-" + a + ")*" + session.step + "/" + session.span + ",0)"
+        : a;
+      const values = D + column(start) + n + ":" + column(start + t.sets - 1) + n;
+      const load = D + column(start + max) + n;
+      const intensity = Number(e[3]),
+        factor = L + "E" + t.source;
+      const time = t.sets * amount * Number(e[5]) + (t.sets - 1) * rest;
+      total += intensity * t.sets;
+      sets += t.sets;
+      seconds += time;
+      w(3, e[0]!, body, S + "C" + t.row);
+      w(4, e[11]!, body, L + "L" + t.source);
+      w(5, e[1]!, body, S + "G" + t.row);
+      w(6, t.sets, body, S + "D" + t.row);
+      w(7, amount, body, goal);
+      w(8, t.sets * amount, body, "G" + r + "*H" + r);
+      w(9, null, body, `IF(COUNT(${values})=G${r},SUM(${values}),"")`);
+      w(10, null, body, `IF(AND(ISNUMBER(J${r}),I${r}>0),ROUND(J${r}/I${r}*100,1),"")`);
+      w(11, 0, body, load + (plan.unit === "lb" ? "*" + KG_PER_LB : ""));
+      w(12, intensity, body, `MIN(10,${L}D${t.source}*IF(L${r}<0,1/(1-L${r}*${factor}),1+L${r}*${factor}))`);
+      w(13, time, body, `I${r}*${L}F${t.source}+(G${r}-1)*${S}$G$3`);
+      const prefix = column(i) + ") ";
+      const line = prefix + e[0] + " · " + t.sets + " × " + amount + " " + e[1];
+      lines.push(line);
+      w(14, line, body, `"${prefix}"&D${r}&" · "&G${r}&" × "&H${r}&" "&F${r}`);
+      next++;
+    }
+    for (const [i, c] of session.circuits.entries()) {
+      const r = next,
+        w = begin(),
+        e = library.values[c.row - 1]!;
+      const rounds = Number(e[21]),
+        intervals = rounds * c.stations.length;
+      const time = intervals * Number(e[22]) + (intervals - 1) * Number(e[23]);
+      const value = D + column(workoutStart + i) + n;
+      seconds += time;
+      w(3, e[20]!, body, L + "U" + c.row);
+      w(4, e[19]!, body, L + "T" + c.row);
+      w(5, text.rounds, body);
+      w(6, rounds, body, L + "V" + c.row);
+      w(7, 1, body);
+      w(8, rounds, body, "G" + r);
+      w(9, null, body, `IF(ISNUMBER(${value}),${value},"")`);
+      w(10, null, body, `IF(ISNUMBER(J${r}),ROUND(J${r}/I${r}*100,1),"")`);
+      const work = L + "W" + c.row,
+        pause = L + "X" + c.row;
+      w(13, time, body, `G${r}*${c.stations.length}*(${work}+${pause})-${pause}`);
+      const line = e[20] + " · " + rounds + " " + text.rounds + " · " + e[22] + " s / " + e[23] + " s";
+      lines.push(line);
+      w(14, line, body, `D${r}&" · "&G${r}&" "&F${r}&" · "&${work}&" s / "&${pause}&" s"`);
+      next++;
+    }
+    const last = next - 1,
+      span = (col: string, to = last) => C + col + first + ":" + col + to;
+    const write = daily.row(n, Math.min(MAX_ROW_HEIGHT, DAY_HEIGHT * (lines.length + 1)));
+    write(0, date, base.date, dateRef + "+" + session.day);
+    write(1, session.week, body);
+    write(2, block, body, S + "A" + session.part);
+    write(3, lines.join("\n"), body, refs.join("&CHAR(10)&"));
+    write(
+      4,
+      Math.ceil((seconds + (last - first) * change) / 60),
+      body,
+      `ROUNDUP((SUM(${span("N")})+${last - first}*${S}$H$3)/60,0)`,
+    );
+    write(5, null, input);
+    const ordinary = first + session.targets.length - 1;
+    if (sets)
+      write(
+        6,
+        round(total / sets),
+        body,
+        `ROUND(SUMPRODUCT(${span("G", ordinary)},${span("M", ordinary)})/SUM(${span("G", ordinary)}),1)`,
+      );
+    write(7, null, body, `IF(COUNT(${span("K")}),MEDIAN(${span("K")}),"")`);
+    session.targets.forEach((t, i) => {
+      const start = starts[i]!;
+      for (let j = 0; j < t.sets; j++) write(start + j, null, input);
+      write(start + slots[i]!, null, input);
+    });
+    session.circuits.forEach((_, i) => write(workoutStart + i, null, input));
+    for (let j = 0; j < 3; j++) write(end + j, null, input);
+  }
+  daily.save();
+  calc.save();
+  return {
+    bytes: book.save(),
+    weeks: plan.duration,
+    sessions: sessions.length,
+    calculations: plan.calculations,
+  };
+}
