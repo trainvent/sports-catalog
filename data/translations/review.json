@@ -2280,6 +2280,16 @@
           "de": "Bodennahe Stange"
         }
       ]
+    },
+    {
+      "id": "ui-2026-12-24",
+      "kind": "ui",
+      "status": "approved",
+      "requestedOn": "2026-12-24",
+      "approvedOn": "2026-12-24",
+      "approval": "User approved both requested updates for 0.4.1 in chat on 2026-12-24: „Mach die beiden Updates noch.“",
+      "uiDictionarySha256": "66791e5fadf1253bcf356092fd56b28a691491abc18845ed6d253e3ce88f27b2",
+      "entries": []
     }
   ]
 }
