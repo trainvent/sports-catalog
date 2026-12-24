@@ -136,5 +136,8 @@ export function writeTargets(book: XlsxPackage, sheet: Sheet, library: Sheet, pa
     }
     row++;
   }
+  // The starter's duration cell supplies the input style until targets have been created.
+  const duration = elements(sheet.doc, "c").find(cell => cell.getAttribute("r") === "I3");
+  duration?.setAttribute("s", String(style("H3")));
   merges.setAttribute("count", String(elements(merges, "mergeCell").length));
 }
