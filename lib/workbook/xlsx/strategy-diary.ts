@@ -96,6 +96,8 @@ const labels = {
     duration: "Time and targets",
   },
 };
+const INLINE_LIST_LIMIT = 255;
+const LIST_SPECIAL_CHARACTERS = /[,;"\r\n]/;
 const EFFORT_RATINGS = ["1", "2", "3", "4", "5"];
 const GREEN = "FF16A085";
 const KG_PER_LB = 0.45359237;
@@ -143,12 +145,15 @@ export function generateDiary(bytes: Uint8Array) {
       names.add(String(library.values[circuit.row - 1]![20]));
       for (const station of circuit.stations) names.add(String(library.values[station - 1]![27]));
     }
-    return [...names];
+    const values = [...names];
+    const inline = values.join(",").length <= INLINE_LIST_LIMIT &&
+      values.every(name => !LIST_SPECIAL_CHARACTERS.test(name));
+    return { values, helperCount: inline ? 0 : values.length };
   });
-  const topicWidth = Math.max(0, ...topics.map(names => names.length));
+  const topicWidth = Math.max(0, ...topics.map(topic => topic.helperCount));
   if (
     widths.length + topicWidth > LIMITS.columns ||
-    topics.reduce((sum, names) => sum + names.length, 0) + widths.length * sessions.length + 15 * plan.calculations > XLSX_LIMITS.cells - 5000
+    topics.reduce((sum, topic) => sum + topic.helperCount, 0) + widths.length * sessions.length + 15 * plan.calculations > XLSX_LIMITS.cells - 5000
   )
     throw new Error("Too many set columns or sessions. Reduce the plan size.");
   const daily = diarySheet(book, text.daily, widths, 3, GREEN);
@@ -329,8 +334,11 @@ export function generateDiary(bytes: Uint8Array) {
     write(end + 1, null, input);
     write(end + 2, text.general, input);
     write(end + 3, null, input);
-    // Range-backed choices support commas and lists longer than Excel's inline limit.
-    const names = topics[index]!;
+    const { values: names, helperCount } = topics[index]!;
+    if (!helperCount) {
+      daily.choices(end + 2, n, names, n, true);
+      continue;
+    }
     names.forEach((name, i) => write(widths.length + i, name, body));
     const from = column(widths.length), to = column(widths.length + names.length - 1);
     daily.choices(end + 2, n, `$${from}$${n}:$${to}$${n}`, n, true);
