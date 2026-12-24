@@ -8,6 +8,7 @@ import { readLinkedStrategy } from "./strategy.ts";
 const messages = {
   de: {
     number: "Positive ganze Zahl eingeben.",
+    weight: "Zusatzgewicht als Zahl ab 0 eingeben oder leer lassen.",
     sets: "Sätze von 1 bis " + LIMITS.sets + " eingeben.",
     missing: "Angabe fehlt oder ist ungültig",
     weeks: "Wochenzahl mindestens",
@@ -15,6 +16,7 @@ const messages = {
   },
   en: {
     number: "Enter a positive whole number.",
+    weight: "Enter a non-negative added weight or leave blank.",
     sets: "Enter 1 to " + LIMITS.sets + " sets.",
     missing: "Missing or invalid value",
     weeks: "Minimum weeks",
@@ -50,6 +52,9 @@ export function checkPlanInputs(book: XlsxPackage, strategy: Sheet, library: She
   for (let i = first + 1; i < strategy.values.length; i++) {
     const formulas = strategy.formulas?.[i];
     if (!/^=\$A\$\d+$/.test(formulas?.[0] ?? "") || !/!\$A\$\d+$/.test(formulas?.[2] ?? "")) continue;
+    const weight = strategy.values[i]?.[7];
+    if (weight != null && (typeof weight !== "number" || !Number.isFinite(weight) || weight < 0))
+      issues.push(strategy.name + "!H" + (i + 1) + " · " + text.weight);
     for (const col of [3, 4, 5]) {
       const value = strategy.values[i]?.[col];
       if (!Number.isSafeInteger(value) || Number(value) < 1 || (col === 3 && Number(value) > LIMITS.sets))

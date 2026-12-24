@@ -119,7 +119,7 @@ export function generateDiary(bytes: Uint8Array) {
   const base = styles(book, true);
   const colors = base.calculations!;
   for (const cell of elements(strategy.doc, "c")) {
-    const ref = /^[A-G](\d+)$/.exec(cell.getAttribute("r") ?? "");
+    const ref = /^[A-H](\d+)$/.exec(cell.getAttribute("r") ?? "");
     if (!ref) continue;
     const block = plan.blockByTargetRow.get(Number(ref[1]));
     if (block !== undefined) cell.setAttribute("s", String(block % 2 ? colors.odd.body : colors.even.body));
@@ -240,7 +240,8 @@ export function generateDiary(bytes: Uint8Array) {
         : a;
       const values = D + column(start) + n + ":" + column(start + t.sets - 1) + n;
       const load = D + column(start + max) + n;
-      const intensity = Number(e[3]),
+      const kg = t.weight * (plan.unit === "lb" ? KG_PER_LB : 1);
+      const intensity = Math.min(10, Number(e[3]) * (1 + kg * Number(e[4]))),
         factor = L + "E" + t.source;
       const time = t.sets * amount * Number(e[5]) + (t.sets - 1) * rest;
       total += intensity * t.sets;
@@ -254,7 +255,7 @@ export function generateDiary(bytes: Uint8Array) {
       w(8, t.sets * amount, body, "G" + r + "*H" + r);
       w(9, null, body, `IF(AND(${confirmed},COUNT(${values})=G${r}),SUM(${values}),"")`);
       w(10, null, body, `IF(AND(ISNUMBER(J${r}),I${r}>0),ROUND(J${r}/I${r}*100,1),"")`);
-      w(11, 0, body, load + (plan.unit === "lb" ? "*" + KG_PER_LB : ""));
+      w(11, kg, body, load + (plan.unit === "lb" ? "*" + KG_PER_LB : ""));
       w(12, intensity, body, `MIN(10,${L}D${t.source}*IF(L${r}<0,1/(1-L${r}*${factor}),1+L${r}*${factor}))`);
       w(13, time, body, `I${r}*${L}F${t.source}+(G${r}-1)*${S}$G$3`);
       const prefix = column(i) + ") ";
@@ -323,7 +324,7 @@ export function generateDiary(bytes: Uint8Array) {
         if (j < count) write(start + j, amounts[i]!, input, C + "H" + (first + i));
         else write(start + j, null, colors.unused);
       }
-      write(start + capacity, count ? 0 : null, count ? input : colors.unused);
+      write(start + capacity, session.targets[i]?.weight ?? null, count ? input : colors.unused);
     });
     for (let i = 0; i < workoutSlots; i++) {
       const circuit = session.circuits[i];

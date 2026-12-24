@@ -3,11 +3,15 @@ import { add, elements, XLSX_LIMITS, type Sheet, type XlsxPackage } from "./pack
 
 const labels = {
   de: {
+    weight: "Zusatzgewicht",
+    switchUnit: "Vor dem Einheitenwechsel Zusatzgewichte löschen oder die bisherige Einheit wählen.",
     duration: "Dauer (Wochen)", title: "Trainingsvorgaben", weeks: "Woche", legacySets: "Sätze / Runden", rounds: "Runden",
     phases: ["Basis", "Aufbau", "Zielphase"],
     columns: ["Baustein", "Übungsgruppe", "Übung", "Sätze", "Start je Satz", "Ziel je Satz", "Einheit"],
   },
   en: {
+    weight: "Added weight",
+    switchUnit: "Clear added weights before switching units or restore the original unit.",
     duration: "Duration (weeks)", title: "Training targets", weeks: "Week", legacySets: "Sets / rounds", rounds: "Rounds",
     phases: ["Base", "Build", "Target"],
     columns: ["Block", "Exercise group", "Exercise", "Sets", "Start per set", "Goal per set", "Unit"],
@@ -108,6 +112,8 @@ export function writeTargets(book: XlsxPackage, sheet: Sheet, library: Sheet, pa
     }
   }
   const inputStyle = old < 0 ? targetInputStyle(book, style("H3")) : undefined;
+  const unit = sheet.values[2]?.[9] ?? (String(library.values[1]?.[14]).endsWith(" lb") ? "lb" : "kg");
+  const weightHeader = text.weight + " (" + unit + ")";
   let row = first;
   function set(col: number, value: Cell, format: string, formula?: string, phaseTitle = false) {
     if (old >= 0) {
@@ -129,7 +135,7 @@ export function writeTargets(book: XlsxPackage, sheet: Sheet, library: Sheet, pa
   }
   function heading(title: string, format: string) {
     set(0, title, format, undefined, row !== first);
-    if (old < 0) add(merges, "mergeCell", { ref: "A" + row + ":G" + row });
+    if (old < 0) add(merges, "mergeCell", { ref: "A" + row + ":H" + row });
     finish(23);
   }
   heading(text.title, "A1");
@@ -138,6 +144,17 @@ export function writeTargets(book: XlsxPackage, sheet: Sheet, library: Sheet, pa
     const phase = phaseName(sheet.name === "Strategie", count, i);
     heading(phase + " · " + text.weeks + " " + start + (start === end ? "" : "–" + end), "A2");
     text.columns.forEach((value, col) => set(col, value, "A2"));
+    const previousHeader = sheet.values[row - 1]?.[7];
+    if (old < 0 || previousHeader != null) {
+      if (sheet.formulas?.[row - 1]?.[7]) conflict();
+      if (old >= 0 && previousHeader !== weightHeader) {
+        if (!["kg", "lb"].some(u => previousHeader === text.weight + " (" + u + ")")) conflict();
+        const endRow = headers[i + 1] ? headers[i + 1]! - 2 : sheet.values.length;
+        if (sheet.values.slice(row, endRow).some(cells => cells[7] != null && cells[7] !== 0))
+          throw new Error(sheet.name + "!J3: " + text.switchUnit);
+      }
+      book.set(sheet, row, 7, weightHeader, undefined, style("A2"));
+    }
     finish(30);
     let stripe = false;
     for (const [part, names] of parts) {
@@ -155,7 +172,7 @@ export function writeTargets(book: XlsxPackage, sheet: Sheet, library: Sheet, pa
         set(0, id, fill, "=$A$" + part);
         link(1, stages[0]!, 9, "J");
         link(2, source, 0, "A");
-        if (old < 0) for (const col of [3, 4, 5]) book.set(sheet, row, col, null, undefined, inputStyle);
+        if (old < 0) for (const col of [3, 4, 5, 7]) book.set(sheet, row, col, null, undefined, inputStyle);
         const unit = library.values[source - 1]![1];
         const ref = "'" + library.name + "'!$B$" + source;
         const optional = '=IF(' + ref + '="","",' + ref + ')';

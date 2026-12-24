@@ -8,6 +8,7 @@ import { markLibraryInputs } from "./strategy-local.ts";
 export interface Target {
   row: number;
   source: number;
+  weight: number;
   sets: number;
   start: number;
   goal: number;
@@ -94,10 +95,12 @@ export function planSessions(book: XlsxPackage) {
         !exercise[5]
       )
         throw new Error("Check exercise metadata for " + strategy.name + "!C" + row);
+      if (cells[7] != null && !strategy.values[headers[phase]!]![7])
+        throw new Error(strategy.name + "!H" + (headers[phase]! + 1));
       const numbers = [3, 4, 5].map(col => Number(cells[col]));
       const list = targets.get(part) ?? [];
       slots[list.length] = Math.max(slots[list.length] ?? 0, numbers[0]!);
-      list.push({ row, source, sets: numbers[0]!, start: numbers[1]!, goal: numbers[2]! });
+      list.push({ row, source, weight: Number(cells[7] ?? 0), sets: numbers[0]!, start: numbers[1]!, goal: numbers[2]! });
       targets.set(part, list);
     }
     for (const [part, names] of partGroups)
