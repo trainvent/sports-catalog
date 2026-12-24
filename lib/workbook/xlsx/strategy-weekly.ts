@@ -1,3 +1,4 @@
+import type { WeeklySuggestion } from "./weekly-suggestions.ts";
 import { diarySheet, JOURNAL_COLOR } from "./diary-sheet.ts";
 import { styles } from "./scoring-layout.ts";
 import { elements, XLSX_LIMITS, type Sheet, type XlsxPackage } from "./package.ts";
@@ -17,6 +18,9 @@ const labels = {
       "Wochenbeginn",
       "Programmwoche",
       "Phase",
+      "Geplante Minuten",
+      "Schwerpunkt",
+      "Wochenziel",
       "Was besser wurde",
       "Erholung und Wohlbefinden",
       "Wiederholen oder steigern",
@@ -37,6 +41,9 @@ const labels = {
       "Week start",
       "Program week",
       "Phase",
+      "Planned minutes",
+      "Focus",
+      "Weekly goal",
       "What improved",
       "Recovery and comfort",
       "Repeat or progress",
@@ -60,7 +67,7 @@ export function isReview(strategy: Sheet, sheet: Sheet) {
   return sheet.name === text.name || sheet.name === text.legacy;
 }
 
-export function writeWeekly(book: XlsxPackage, strategy: Sheet, groups: ReadonlyMap<string, ExerciseGroup>) {
+export function weeklyCalendar(strategy: Sheet, groups: ReadonlyMap<string, ExerciseGroup>) {
   const de = strategy.name === "Strategie";
   const text = labels[de ? "de" : "en"];
   const plan = strategy.values[2]!;
@@ -74,7 +81,14 @@ export function writeWeekly(book: XlsxPackage, strategy: Sheet, groups: Readonly
   )
     throw new Error("Check Strategy E3 and I3.");
   const phases = phaseWeeks(duration, Math.max(...[...groups.values()].map((g) => g.exercises.length)));
-  const calendar = { date, duration, phases };
+  return { date, duration, phases };
+}
+
+export function writeWeekly(book: XlsxPackage, strategy: Sheet, groups: ReadonlyMap<string, ExerciseGroup>, suggestions?: WeeklySuggestion[]) {
+  const de = strategy.name === "Strategie";
+  const text = labels[de ? "de" : "en"];
+  const plan = strategy.values[2]!;
+  const { date, duration, phases } = weeklyCalendar(strategy, groups);
   const names = phases.flatMap(({ start, end }, i) =>
     Array<string>(end - start + 1).fill(phaseName(de, phases.length, i)),
   );
@@ -82,9 +96,12 @@ export function writeWeekly(book: XlsxPackage, strategy: Sheet, groups: Readonly
   if (reviews.length > 1) throw new Error("Keep only one review sheet.");
   const existing = reviews[0];
   const answers: string[] = [];
+  const oldColumns = text.columns.filter((_, i) => i < 3 || i >= 6);
+  const oldLayout = existing && oldColumns.every((name, i) => existing.values[1]?.[i] === name);
+  const columns = oldLayout ? oldColumns : text.columns;
   let previousWeeks = 0;
   if (existing) {
-    if (!text.columns.every((name, i) => existing.values[1]?.[i] === name))
+    if (!columns.every((name, i) => existing.values[1]?.[i] === name))
       throw new Error("Unexpected weekly review columns.");
     const recap = existing.values.findIndex(row => row[0] === text.recap);
     const legacy = existing.name === text.legacy;
@@ -105,13 +122,13 @@ export function writeWeekly(book: XlsxPackage, strategy: Sheet, groups: Readonly
     }
     const rows = existing.values.slice(2, end);
     previousWeeks = rows.length;
-    if (!legacy && rows.length === duration &&
+    if (!suggestions && !oldLayout && !legacy && rows.length === duration &&
         rows.every((r, i) => r[0] === date + i * WEEK && r[1] === i + 1 && r[2] === names[i]))
-      return calendar;
+      return;
     for (const [i, row] of rows.entries()) {
       if (
         existing.formulas?.[i + 2]?.slice(3).some(Boolean) ||
-        row.slice(8).some((v) => v != null) ||
+        row.slice(columns.length).some((v) => v != null) ||
         ((i >= duration || row[0] !== date + i * WEEK) && row.slice(3).some((v) => v != null && v !== ""))
       )
         throw new Error(text.name + " " + (i + 3) + ": changing the plan would displace a weekly review.");
@@ -125,7 +142,7 @@ export function writeWeekly(book: XlsxPackage, strategy: Sheet, groups: Readonly
   }
   const base = styles(book, true);
   const colors = base.calculations!;
-  const sheet = diarySheet(book, text.name, [18, 19, 17, 36, 36, 36, 36, 16], 3, JOURNAL_COLOR);
+  const sheet = diarySheet(book, text.name, [18, 19, 17, 18, 27, 44, 36, 36, 36, 36, 16], 3, JOURNAL_COLOR);
   sheet.row(1, 23)(0, text.weekly, colors.section);
   sheet.merge(0, text.columns.length - 1);
   const header = sheet.row(2, 34);
@@ -138,8 +155,17 @@ export function writeWeekly(book: XlsxPackage, strategy: Sheet, groups: Readonly
     write(0, date + i * WEEK, stripe.date, dateRef + "+" + i * WEEK);
     write(1, i + 1, stripe.body);
     write(2, name, stripe.body);
-    for (let col = 3; col < text.columns.length; col++)
-      write(col, i < previousWeeks ? existing?.values[i + 2]?.[col] ?? null : null, stripe.input);
+    const prior = i < previousWeeks ? existing?.values[i + 2] : undefined;
+    const suggestion = suggestions?.[i];
+    write(3, suggestion?.minutes ?? null, stripe.body, suggestion?.formula);
+    const value = (col: number, fallback?: string) => {
+      const saved = oldLayout ? null : prior?.[col];
+      return saved != null && String(saved).trim() ? saved : fallback ?? null;
+    };
+    write(4, value(4, suggestion?.focus), stripe.input);
+    write(5, value(5, suggestion?.goal), stripe.input);
+    for (let col = 6; col < text.columns.length; col++)
+      write(col, prior?.[oldLayout ? col - 3 : col] ?? null, stripe.input);
   });
   const recap = duration + 4;
   sheet.row(recap, 23)(0, text.recap, colors.section);
@@ -158,7 +184,6 @@ export function writeWeekly(book: XlsxPackage, strategy: Sheet, groups: Readonly
     sheet.merge(0, 2, n);
     sheet.merge(3, 7, n);
   });
-  sheet.choices(7, duration + 2, text.choices, 3, true);
+  sheet.choices(text.columns.length - 1, duration + 2, text.choices, 3, true);
   sheet.save();
-  return calendar;
 }

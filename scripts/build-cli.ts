@@ -7,7 +7,7 @@ const dir = "cli-dist";
 const file = "sports-plan.cjs";
 const manifest = {
   name: "sports-plan",
-  version: "0.1.0",
+  version: "0.2.0",
   description: "Build a training plan and diary from an XLSX workbook using the Sports Catalog.",
   homepage: SITE_ORIGIN + "/en/export/#plan",
   license: "MIT",

@@ -2,7 +2,7 @@ import { checkPlanInputs } from "./strategy-inputs.ts";
 import { LIMITS, normalize } from "../scoring/types.ts";
 import { XlsxPackage } from "./package.ts";
 import { targetsIndex, writeTargets } from "./strategy-phases.ts";
-import { writeWeekly, isReview, weekday, WEEK } from "./strategy-weekly.ts";
+import { weeklyCalendar, isReview, weekday, WEEK } from "./strategy-weekly.ts";
 import { markLibraryInputs } from "./strategy-local.ts";
 
 export interface Target {
@@ -44,7 +44,7 @@ export function planSessions(book: XlsxPackage) {
   const { schedule, partGroups, groups, unit } = checkPlanInputs(book, strategy, library);
   markLibraryInputs(book, library, false);
   writeTargets(book, strategy, library, partGroups);
-  const { date, duration, phases } = writeWeekly(book, strategy, groups);
+  const { date, duration, phases } = weeklyCalendar(strategy, groups);
   const firstDay = weekday(date);
   const firstTarget = targetsIndex(strategy);
   const headers = strategy.values.flatMap((cells, i) =>
@@ -140,6 +140,7 @@ export function planSessions(book: XlsxPackage) {
     de,
     date,
     duration,
+    groups,
     slots,
     workoutSlots,
     sessions,

@@ -1,3 +1,5 @@
+import { weeklySuggestions } from "./weekly-suggestions.ts";
+import { writeWeekly } from "./strategy-weekly.ts";
 import vest from "../../../data/equipment/weighted-vest.json" with { type: "json" };
 import belt from "../../../data/equipment/dip-belt.json" with { type: "json" };
 import { assignEquipment, KG_PER_LB, type LoadEquipment } from "./strategy-equipment.ts";
@@ -117,6 +119,7 @@ export function generateDiary(bytes: Uint8Array, choices: Record<string, string>
 export function createDiary(bytes: Uint8Array, choices: Record<string, string>, devices: LoadEquipment[]) {
   const book = new XlsxPackage(bytes);
   const plan = planSessions(book);
+  const weeks = weeklySuggestions(plan.duration);
   const { strategy, library, sessions, de, slots, workoutSlots } = plan;
   const text = labels[de ? "de" : "en"];
   const S = formatRef(strategy.name),
@@ -271,6 +274,10 @@ export function createDiary(bytes: Uint8Array, choices: Record<string, string>, 
       const suffix = device ? " · " + device + " +" + t.weight + " " + plan.unit : "";
       const deviceFormula = device ? `&" · "&${S}I${t.row}&" +"&${S}H${t.row}&" ${plan.unit}"` : "";
       const line = prefix + e[0] + " · " + t.sets + " × " + amount + " " + e[1] + suffix;
+      weeks.exercise(session.week, {
+        part: session.part, group: String(e[9]), stage: Number(e[10]), difficulty: Number(e[3]),
+        sets: t.sets, amount, weight: t.weight, prescription: line.slice(prefix.length),
+      });
       lines.push(line);
       w(14, line, body, `"${prefix}"&D${r}&" · "&G${r}&" × "&H${r}&" "&F${r}` + deviceFormula);
       next++;
@@ -317,6 +324,7 @@ export function createDiary(bytes: Uint8Array, choices: Record<string, string>, 
       body,
       `ROUNDUP((SUM(${span("N")})+${last - first}*${S}$H$3)/60,0)`,
     );
+    weeks.session(session.week, minutes);
     write(5, minutes, input, "E" + n);
     const ordinary = first + session.targets.length - 1;
     if (sets)
@@ -355,6 +363,7 @@ export function createDiary(bytes: Uint8Array, choices: Record<string, string>, 
     const from = column(widths.length), to = column(widths.length + names.length - 1);
     daily.choices(end + 2, n, `$${from}$${n}:$${to}$${n}`, n, true);
   }
+  writeWeekly(book, strategy, plan.groups, weeks.summaries(D, sessions.length + 2));
   writeSummary(book, strategy, base, D, sessions.length, end, text.choices[0]!);
   daily.save();
   calc.save();
