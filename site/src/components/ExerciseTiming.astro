@@ -1,0 +1,28 @@
+---
+import type { Locale } from '../lib/i18n.ts';
+import { tempoDefaults, tempoLabels } from '../lib/tuner-controls.ts';
+import { TEMPO_INPUT, TUNER_ICONS, TUNER_UI } from '../lib/tuner-ui.ts';
+
+interface Props { mode: 'hold' | 'tempo'; locale: Locale; exerciseId: string }
+const { mode, locale, exerciseId } = Astro.props;
+const heading = TUNER_UI[mode][locale];
+const seconds = TUNER_UI.seconds[locale];
+const fields = mode === 'hold' ? { 'hold-seconds': TEMPO_INPUT.holdSeconds } : tempoDefaults(exerciseId, {});
+---
+<section class="tuner-row" data-tuner-category={mode}>
+  <h2 class="tuner-label">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={TUNER_ICONS.tempo} />
+    {heading}
+  </h2>
+  <div class="tuner-fields">
+    {Object.entries(fields).map(([id, value]) => {
+      const label = tempoLabels[id]?.[locale] ?? heading;
+      return <label class="tuner-duration">
+        {mode === 'tempo' && <span>{label}</span>}
+        <input type="number" name={id} data-planning-seconds value={value} min={TEMPO_INPUT.min}
+          step={TEMPO_INPUT.step} aria-label={`${label} (${seconds})`} />
+        <span>{seconds}</span>
+      </label>;
+    })}
+  </div>
+</section>

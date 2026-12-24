@@ -80,9 +80,13 @@ Other filter candidates include target muscles, difficulty, available equipment
 and review status. These do not replace the actual equipment, execution, grip,
 laterality or tempo choices of a configuration.
 
-Tempo contains separate concentric/eccentric durations. A movement preset with
-no timing prescription leaves them unspecified. Existing reviewed examples do
-not establish reviewed instructions or difficulty for newly timed combinations.
+The website shows editable planning defaults of 1 second concentric and
+2 seconds eccentric for simple repetitions. The explosive pull-up uses its
+existing 0.5 / 2 second estimate. Static exercises show one 30-second hold
+instead. The defaults do not change a preset's identity or review status.
+Explicit changes to existing tempo tuners still create a custom configuration.
+Additional timing fields on pages without tempo tuners stay in the page URL
+and do not change the workbook format.
 
 Rules govern combinations of selections, including dependencies involving more
 than two choices. Absence of a contradictory rule is insufficient: each option

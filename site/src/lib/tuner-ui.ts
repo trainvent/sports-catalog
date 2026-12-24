@@ -21,6 +21,9 @@ export const TUNER_UI = {
   equipment: { en: 'Equipment', de: 'Ausrüstung' },
   laterality: { en: 'Laterality', de: 'Beineinsatz' },
   tempo: { en: 'Tempo', de: 'Tempo' },
+  concentric: { en: 'Concentric', de: 'Konzentrisch' },
+  eccentric: { en: 'Eccentric', de: 'Exzentrisch' },
+  hold: { en: 'Hold duration', de: 'Haltedauer' },
   instructions: { en: 'Instructions', de: 'Anleitung' },
   enable: { en: 'Enable JavaScript to change the exercise settings.', de: 'Aktiviere JavaScript, um die Übung anzupassen.' },
   compositions: { en: 'Exercise tuner definitions and preset mappings', de: 'Übungskonfigurationen und Vorlagen' },
@@ -41,4 +44,4 @@ export const TUNER_ICONS: Record<CompositionCategory, string> = {
   tempo: '<circle cx="12" cy="14" r="8"/><path d="M9 2h6M12 2v4m6 2 2-2M12 10v4l3 2"/>',
 };
 
-export const TEMPO_INPUT = { min: 0, step: 'any', placeholder: '—' } as const;
+export const TEMPO_INPUT = { min: 0, step: 'any', placeholder: '—', holdSeconds: 30 } as const;

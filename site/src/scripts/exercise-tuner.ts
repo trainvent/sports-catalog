@@ -1,13 +1,14 @@
 import { configurationQuery, optionAvailable, presetSelections, readSelections, resolveConfiguration, type Selections } from '../../../lib/model/composition.ts';
 import { configurationMatchesDiscovery, emptyDiscovery, exerciseFiltersEnabled, presetMatchesDiscovery, projectDiscoveryScope, readDiscovery, scopedDiscovery, writeDiscovery, writeExerciseFilters } from '../../../lib/model/discovery.ts';
 import { bindFilterSidebar, updateDiscoveryLinks } from './filter-sidebar.ts';
+import { bindPlanningSeconds } from './planning-seconds.ts';
 import type { LocalizedText } from '../../../lib/model/types.ts';
 import type { TunerPayload } from '../lib/tuner-data.ts';
 import { TUNER_UI } from '../lib/tuner-ui.ts';
 import { nameMode } from './names.ts';
 import { presetLabel } from '../lib/tuner-presets.ts';
 import { matchesSearch, prepareSearch, searchTokens } from '../../../lib/search.ts';
-import { selectedTunerOption, applyTunerWeightDefaults, tunerProblemText } from '../lib/tuner-controls.ts';
+import { selectedTunerOption, applyTunerWeightDefaults, tempoDefaults, tunerProblemText } from '../lib/tuner-controls.ts';
 
 export function initExerciseTuners() {
   for (const root of document.querySelectorAll<HTMLElement>('[data-exercise-tuner]')) init(root);
@@ -16,6 +17,7 @@ export function initExerciseTuners() {
 function init(root: HTMLElement) {
   const payload = JSON.parse(root.querySelector('[data-tuner-data]')!.textContent!) as TunerPayload;
   const { definition, locale } = payload;
+  const writeTiming = bindPlanningSeconds(root, () => render());
   let selected = readSelections(definition, new URLSearchParams(location.search));
   const sidebar = document.querySelector<HTMLElement>('[data-filter-sidebar]')!;
   const control = bindFilterSidebar(sidebar, (updated) => { discovery = updated; render(); });
@@ -47,6 +49,7 @@ function init(root: HTMLElement) {
       projectionKey = nextKey;
     }
     const active = new Set(configuration.activeTuners.map((tuner) => tuner.id));
+    const tempo = tempoDefaults(definition.id, selected);
     for (const tuner of definition.tuners) {
       const fieldset = fieldsets.get(tuner.id)!;
       fieldset.disabled = tuner.type !== 'choice' && !active.has(tuner.id);
@@ -64,7 +67,8 @@ function init(root: HTMLElement) {
       } else fieldset.removeAttribute('aria-describedby');
       if (tuner.type !== 'choice') {
         const input = fieldset.querySelector('input')!;
-        if (document.activeElement !== input) input.value = tuner.type === 'kilograms' && !active.has(tuner.id) ? '0' : selected[tuner.id] === null ? '' : String(selected[tuner.id]);
+        const value = tuner.type === 'kilograms' && !active.has(tuner.id) ? 0 : selected[tuner.id] ?? tempo[tuner.id];
+        if (document.activeElement !== input) input.value = String(value ?? '');
         input.setAttribute('aria-invalid', String(configuration.problems.some((problem) => problem.tunerId === tuner.id)));
       } else {
         for (const button of fieldset.querySelectorAll<HTMLButtonElement>('[data-option]')) {
@@ -120,6 +124,7 @@ function init(root: HTMLElement) {
     preview.querySelector<HTMLElement>('[data-tuner-secondary-label]')!.hidden = secondaryText.hidden;
     if (writeUrl) {
       const params = writeExerciseFilters(writeDiscovery(new URLSearchParams(configurationQuery(definition, selected)), discovery), applyFilters);
+      writeTiming(params);
       const query = params.toString();
       history.replaceState(null, '', query ? `${location.pathname}?${query}${location.hash}` : `${location.pathname}${location.hash}`);
       updateDiscoveryLinks(discovery, applyFilters);
@@ -198,9 +203,17 @@ function init(root: HTMLElement) {
   });
   root.addEventListener('input', (event) => {
     const input = event.target;
-    if (!(input instanceof HTMLInputElement) || input.type !== 'number') return;
-    selected = { ...selected, [input.name]: input.value === '' && !input.validity.badInput ? null : input.valueAsNumber } satisfies Selections;
+    if (!(input instanceof HTMLInputElement) || input.type !== 'number' || !fieldsets.has(input.name)) return;
+    const value = input.value === '' && !input.validity.badInput ? null : input.valueAsNumber;
+    const fallback = tempoDefaults(definition.id, selected)[input.name];
+    selected = { ...selected, [input.name]: value === fallback ? null : value };
     render();
+  });
+  root.addEventListener('focusout', (event) => {
+    const input = event.target;
+    if (!(input instanceof HTMLInputElement) || input.value || input.validity.badInput) return;
+    const fallback = tempoDefaults(definition.id, selected)[input.name];
+    if (fallback !== undefined && selected[input.name] === null) input.value = String(fallback);
   });
   window.addEventListener('popstate', () => {
     const query = new URLSearchParams(location.search);

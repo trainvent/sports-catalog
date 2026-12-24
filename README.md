@@ -75,7 +75,7 @@ say so—we can work it out together.
 
 ## License
 
-Movement pattern assignments, catalogue planning-time defaults, exercise naming and the English name toggle, catalogue layout, movement map grid, pattern directions, exercise ordering and category filters, muscle defaults for configurable exercises, configuration controls and consolidation, exercise detail layouts, session export lists, workbook integration shared by the CLI and website, the local preview, parallel builds, tests and documentation were created or revised with AI assistance from OpenAI.
+Movement pattern assignments, catalogue planning-time defaults, exercise naming and the English name toggle, catalogue layout, movement map grid, pattern directions, exercise ordering and category filters, muscle defaults for configurable exercises, configuration controls and consolidation, exercise detail layouts, tempo and hold duration controls, session export lists, workbook integration shared by the CLI and website, the local preview, parallel builds, tests and documentation were created or revised with AI assistance from OpenAI.
 
 Original project code, documentation and catalogue contributions are available
 under the [MIT License](LICENSE). Imported material keeps its original licence

@@ -1,14 +1,33 @@
 import { expect, it } from 'vitest';
-import { defaultSelections, type Selections } from '../lib/model/composition.ts';
+import { defaultSelections, resolveConfiguration, type Selections } from '../lib/model/composition.ts';
 import { emptyDiscovery, projectDiscoveryChoices } from '../lib/model/discovery.ts';
 import { siteData } from '../site/src/lib/catalog.ts';
 import { tunerData } from '../site/src/lib/tuner-data.ts';
-import { availableTunerOptions } from '../site/src/lib/tuner-controls.ts';
+import { availableTunerOptions, tempoDefaults } from '../site/src/lib/tuner-controls.ts';
+import { supplementalTiming } from '../site/src/lib/exercise-timing.ts';
 
 const data = await siteData();
 const definition = data.catalog.compositions.find((definition) => definition.id === 'push-up')!;
 const selected = defaultSelections(definition);
 const choice = (id: string) => definition.tuners.find((tuner) => tuner.id === id && tuner.type === 'choice')! as Extract<(typeof definition.tuners)[number], { type: 'choice' }>;
+
+it('provides editable timing defaults without changing preset identity or evidence', () => {
+  const before = resolveConfiguration(definition, selected);
+  expect(tempoDefaults(definition.id, selected)).toEqual({ 'tempo-concentric': 1, 'tempo-eccentric': 2 });
+  expect(tempoDefaults('pull-up', { execution: 'explosive', 'pull-target': 'chin-over-bar' }))
+    .toEqual({ 'tempo-concentric': 0.5, 'tempo-eccentric': 2 });
+  expect(resolveConfiguration(definition, selected)).toEqual(before);
+  expect(selected['tempo-concentric']).toBeNull();
+  expect(selected['tempo-eccentric']).toBeNull();
+});
+
+it('offers a single hold time on static exercise pages and two phases for simple strength movements', () => {
+  for (const id of ['wall-handstand', 'fedb-childs-pose', 'fedb-plank']) expect(supplementalTiming(data, id), id).toBe('hold');
+  for (const id of ['bench-press', 'biceps-curl', 'deadlift']) expect(supplementalTiming(data, id), id).toBe('tempo');
+  for (const id of ['push-up', 'bear-crawl', 'handstand-walk', 'mike-tyson-push-up', 'fedb-walking-treadmill', 'box-jump', 'snatch']) {
+    expect(supplementalTiming(data, id), id).toBeNull();
+  }
+});
 
 it('disables an incompatible option without changing the selected grip', () => {
   const tuner = choice('hand-direction');

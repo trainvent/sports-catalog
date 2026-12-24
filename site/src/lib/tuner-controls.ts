@@ -1,6 +1,18 @@
 import { optionAvailable, resolveConfiguration, type CompositionDefinition, type ChoiceTuner, type Selections, type ConfigurationProblem } from '../../../lib/model/composition.ts';
 import type { LocalizedText } from '../../../lib/model/types.ts';
+import { EXPLOSIVE_PULL_UP_TEMPO, STANDARD_TEMPO } from '../../../lib/model/planning-time.ts';
 import { TUNER_UI } from './tuner-ui.ts';
+
+export function tempoDefaults(exerciseId: string, selections: Selections): Record<string, number> {
+  const tempo = exerciseId === 'pull-up' && selections.execution === 'explosive' && selections['pull-target'] !== 'highest'
+    ? EXPLOSIVE_PULL_UP_TEMPO : STANDARD_TEMPO;
+  return { 'tempo-concentric': tempo.concentric, 'tempo-eccentric': tempo.eccentric };
+}
+
+export const tempoLabels: Record<string, LocalizedText> = {
+  'tempo-concentric': TUNER_UI.concentric,
+  'tempo-eccentric': TUNER_UI.eccentric,
+};
 
 export function availableTunerOptions(tuner: ChoiceTuner, selections: Selections, projection?: Map<string, Set<string>>) {
   return tuner.options.filter((option) => optionAvailable(option, selections) && (!projection || projection.get(tuner.id)?.has(option.id)));
@@ -52,5 +64,5 @@ export function tunerProblemText(definition: CompositionDefinition, selections: 
     return warningText(TUNER_UI.requires, { choice: option.name, required });
   }
   const template = problem.explanation ?? (problem.kind === 'missing' ? TUNER_UI.choose : problem.kind === 'invalid' ? TUNER_UI.invalid : TUNER_UI.incompatible);
-  return warningText(template, { name: tuner.name });
+  return warningText(template, { name: tempoLabels[tuner.id] ?? tuner.name });
 }

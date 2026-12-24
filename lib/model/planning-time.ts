@@ -1,8 +1,11 @@
 import type { SportsAssumptions, Variant } from './types.ts';
 
+export const STANDARD_TEMPO = { concentric: 1, eccentric: 2 };
+export const EXPLOSIVE_PULL_UP_TEMPO = { concentric: 0.5, eccentric: 2 };
+
 const pullUpTempo = new Map([
-  ['pull-up', { concentric: 1, eccentric: 2 }],
-  ['pull-up-explosive', { concentric: 0.5, eccentric: 2 }],
+  ['pull-up', STANDARD_TEMPO],
+  ['pull-up-explosive', EXPLOSIVE_PULL_UP_TEMPO],
 ]);
 
 /** Planning estimates do not prescribe movement tempo or replace timed work. */

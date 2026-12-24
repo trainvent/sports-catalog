@@ -8,6 +8,8 @@ import AltName from '../../../components/AltName.astro';
 import Name from '../../../components/Name.astro';
 import Text from '../../../components/Text.astro';
 import ExerciseTuner from '../../../components/ExerciseTuner.astro';
+import ExerciseTiming from '../../../components/ExerciseTiming.astro';
+import { supplementalTiming } from '../../../lib/exercise-timing.ts';
 import TunerPreview from '../../../components/TunerPreview.astro';
 import FilterSidebar from '../../../components/FilterSidebar.astro';
 import ExerciseFilterToggle from '../../../components/ExerciseFilterToggle.astro';
@@ -30,6 +32,7 @@ const locale = Astro.params.lang as Locale;
 const data = await siteData();
 const exercise = data.exercises.get(Astro.params.id!)!;
 const movement = movementProfile(exercise.id);
+const timing = supplementalTiming(data, exercise.id);
 const variants = data.variantsByExercise.get(exercise.id) ?? [];
 const composition = exercise.status === 'active' ? data.catalog.compositions.find((definition) => definition.id === exercise.id) : undefined;
 const entry = data.index.find((e) => e.id === exercise.id)!;
@@ -73,7 +76,10 @@ const name = localized(locale, exercise.name)!.text;
       )}
 
       <ExerciseFilterToggle locale={locale} />
-      {composition ? <ExerciseTuner definition={composition} data={data} locale={locale} /> : <>
+      {composition ? <ExerciseTuner definition={composition} data={data} locale={locale}>
+        {timing && <ExerciseTiming mode={timing} locale={locale} exerciseId={exercise.id} />}
+      </ExerciseTuner> : <>
+      {timing && <div class="tuner-controls"><ExerciseTiming mode={timing} locale={locale} exerciseId={exercise.id} /></div>}
       <script type="application/json" data-legacy-discovery set:html={JSON.stringify(exerciseDiscovery(data, exercise.id)).replaceAll('<', '\u003c')} />
       <h2>{t(locale, 'exercise.variants')}</h2>
       <div class="variant-list">
