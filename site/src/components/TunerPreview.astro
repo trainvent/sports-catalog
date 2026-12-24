@@ -13,7 +13,7 @@ const hasSecondary = Array.isArray(secondary) && secondary.length > 0;
 ---
 <div data-tuner-preview>
   {animated && <>
-    <div class="preference-switch animation-view-switch" data-preview-views role="group" aria-label={ui.viewLabel} lang="en" hidden>
+    <div class="segmented animation-view-switch" data-preview-views role="group" aria-label={ui.viewLabel} lang="en" hidden>
       <button type="button" data-preview-view="animation" aria-pressed="false">{ui.threeD}</button>
       <button type="button" data-preview-view="muscles" aria-pressed="true">{ui.muscles}</button>
     </div>

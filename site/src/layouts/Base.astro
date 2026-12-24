@@ -65,7 +65,7 @@ const switchable = locale !== 'en' && titleEn !== undefined && titleEn !== title
         <nav aria-label={siteName}>
           {nav.map((item) => <a href={item.href} data-export-list-link={item.key === 'export' ? '' : undefined} aria-current={section === item.key ? 'page' : undefined}>{item.label}</a>)}
         </nav>
-        <div class="lang" role="group" aria-label={t(locale, 'nav.language')}>
+        <div class="lang segmented" role="group" aria-label={t(locale, 'nav.language')}>
           {LOCALES.map((l) => (
             <a href={otherLocalePath(current, l)} hreflang={l} lang={l} aria-current={l === locale ? 'true' : undefined}>{l.toUpperCase()}</a>
           ))}

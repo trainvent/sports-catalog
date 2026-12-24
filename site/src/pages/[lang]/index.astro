@@ -49,9 +49,11 @@ const labels = Object.fromEntries([
     <section aria-labelledby="result-count">
       <div class="results-head">
         <strong id="result-count" aria-live="polite">{t(locale, 'browse.count', { count: entries.length })}</strong>
-        <div class="chips" id="chips"></div>
-        <button type="button" class="chip" id="clear" hidden>{t(locale, 'browse.clear')}</button>
         <NameSwitch locale={locale} />
+      </div>
+      <div class="active-filters">
+        <div class="chips" id="chips"></div>
+        <button type="button" class="link-button" id="clear" hidden>{t(locale, 'browse.clear')}</button>
       </div>
       {locale !== 'en' && <p class="hint n-local">{t(locale, 'browse.untranslatedNote')}</p>}
       <ul class="results" id="results">

@@ -14,7 +14,7 @@ const { locale, states, interactive = false, regionNames } = Astro.props;
 const views: View[] = ['front', 'back'];
 ---
 <div class="body-model">
-  <div class="preference-switch body-model-switch" role="group" aria-label={t(locale, 'muscles.title')} hidden>
+  <div class="segmented body-model-switch" role="group" aria-label={t(locale, 'muscles.title')} hidden>
     {BODY_SEXES.map((sex) => (
       <button type="button" data-body-sex={sex} lang="en" aria-label={BODY_SEX_CONTROLS[sex].label} title={BODY_SEX_CONTROLS[sex].label}>
         <span aria-hidden="true">{BODY_SEX_CONTROLS[sex].icon}</span>
