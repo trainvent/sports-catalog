@@ -1,5 +1,5 @@
 import { column, LIMITS } from "../scoring/types.ts";
-import { XlsxPackage, XLSX_LIMITS } from "./package.ts";
+import { elements, XlsxPackage, XLSX_LIMITS } from "./package.ts";
 import { styles, SCORING_TAB_COLOR } from "./scoring-layout.ts";
 import { diarySheet } from "./diary-sheet.ts";
 import { planSessions } from "./strategy-plan.ts";
@@ -108,6 +108,12 @@ export function generateDiary(bytes: Uint8Array) {
     D = formatRef(text.daily);
   const base = styles(book, true);
   const colors = base.calculations!;
+  for (const cell of elements(strategy.doc, "c")) {
+    const ref = /^[A-G](\d+)$/.exec(cell.getAttribute("r") ?? "");
+    if (!ref) continue;
+    const block = plan.blockByTargetRow.get(Number(ref[1]));
+    if (block !== undefined) cell.setAttribute("s", String(block % 2 ? colors.odd.body : colors.even.body));
+  }
   const header = base.header, band = colors.section;
   const widths = [15, 9, 13, 58, 14, 14, 14, 14];
   const starts = slots.map((sets) => {

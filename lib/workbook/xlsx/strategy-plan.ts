@@ -79,6 +79,7 @@ export function planSessions(book: XlsxPackage) {
   }
   const slots: number[] = [];
   const sessions: Session[] = [];
+  const blockByTargetRow = new Map<number, number>();
   let workoutSlots = 0,
     calculations = 0;
   for (const [phase, { start, end }] of phases.entries()) {
@@ -120,6 +121,8 @@ export function planSessions(book: XlsxPackage) {
     for (const [part, names] of partGroups)
       if (names.length !== (targets.get(part)?.length ?? 0))
         throw new Error("Check phase targets for A" + part);
+    for (const [index, block] of [...targets.values()].entries())
+      for (const target of block) blockByTargetRow.set(target.row, index);
     for (let week = start; week <= end; week++) {
       for (let offset = 0; offset < WEEK; offset++) {
         const weekday = (firstDay + WEEK - 1 + offset) % WEEK;
@@ -155,6 +158,7 @@ export function planSessions(book: XlsxPackage) {
     slots,
     workoutSlots,
     sessions,
+    blockByTargetRow,
     calculations,
     unit: applyStrategyUnit(book, strategy, library),
   };
