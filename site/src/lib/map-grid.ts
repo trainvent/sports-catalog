@@ -42,29 +42,30 @@ export function directionLabel(center: Point, { dx, dy }: typeof directions[numb
   return { x: x + dx * distance, y: y + dy * distance };
 }
 
-// Grid offsets describe the layout only. Individual variants can have different skill levels.
 export const additionalBasics = new Map<string, Cell>([
   ['fedb-arm-circles', [4, 2]],
   ['lunge', [3, 4]],
   ['glute-bridge', [-3, 4]],
-  ['fedb-farmers-walk', [-6, 2]],
-  ['biceps-curl', [-6, -2]],
+  ['fedb-farmers-walk', [-8, 4]],
+  ['biceps-curl', [-7, -4]],
   ['russian-twist', [3, -4]],
 ]);
 
+// Within each pattern, move from familiar standards to specialised exercises.
+// Difficulty only breaks ties between similarly specialised exercises (ADR 0007).
 const offsets = new Map<string, Cell>([
   ...additionalBasics,
   ['push-up', [5, 0]],
-  ['fedb-bench-dips', [8, -1]],
-  ['dip', [9, 1]],
-  ['mike-tyson-push-up', [12, 1]],
-  ['pike-push-up', [12, -2]],
-  ['handstand-push-up', [15, 0]],
-  ['inverted-row', [-5, 0]],
-  ['scapular-pull-up', [-8, -1]],
-  ['pull-up', [-9, 1]],
-  ['muscle-up-transition', [-12, -1]],
-  ['muscle-up', [-15, 0]],
+  ['dip', [8, -1]],
+  ['fedb-bench-dips', [11, 1]],
+  ['pike-push-up', [12, -1]],
+  ['handstand-push-up', [16, -2]],
+  ['mike-tyson-push-up', [17, 1]],
+  ['pull-up', [-5, 0]],
+  ['inverted-row', [-8, -1]],
+  ['scapular-pull-up', [-10, 1]],
+  ['muscle-up', [-12, 0]],
+  ['muscle-up-transition', [-16, -2]],
   ['squat', [0, 4]],
   ['pistol-squat', [0, 9]],
   ['bear-crawl', [-3, -4]],

@@ -176,6 +176,7 @@ export function initMapPrototype() {
       group.append(title, make('circle', { r: MAP_GRID.hitRadius, fill: 'transparent' }), make('circle', { r: GEOMETRY.haloRadius, class: 'node-halo' }), make('circle', { r: GEOMETRY.nodeRadius, class: 'node-dot' }));
       const label = make('text', { y: GEOMETRY.labelY, 'text-anchor': 'middle' }); label.textContent = shorten(node.name);
       label.style.visibility = node.id !== selected && !adjacent.has(node.id) ? 'hidden' : 'visible';
+      if (point.y <= MAP_CENTER.y) label.classList.add('label-above');
       group.append(label);
       group.addEventListener('pointerenter', () => { label.style.visibility = 'visible'; });
       group.addEventListener('pointerleave', () => { if (node.id !== selected && !adjacent.has(node.id)) label.style.visibility = 'hidden'; });

@@ -138,8 +138,10 @@ body:has(.map-prototype) main { padding: 0; }
     --map-node-size: 10px;
     --map-direction-inset: 0;
   }
+  .map-directions span { padding-block: 0.1rem; line-height: 1.1; }
   .map-node .node-dot { r: var(--map-node-size); }
-  .map-node text { font-size: 26px; transform: translateY(6px); }
+  .map-node text { font-size: 24px; transform: translateY(11px); }
+  .map-node text.label-above { transform: translateY(-48px); }
   .map-node.is-neighbor:not(:hover, :focus) text { display: none; }
   .map-status { bottom: 3.8rem; }
   .map-categories { gap: 0.2rem; }

@@ -1,5 +1,7 @@
 # Let difficulty generally increase outwards on the movement map
 
+Superseded by [ADR 0007](0007-movement-map-specialisation.md).
+
 When placing an exercise, use its primary movement pattern to choose the
 direction. Within that direction, place easier standard exercises closer to
 the centre and more demanding exercises farther out. For example, Squat sits

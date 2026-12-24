@@ -73,12 +73,28 @@ it('shows every pattern once and places exercises in their primary direction', a
     });
     expect(alignment.sort((a, b) => b.score - a.score)[0]?.pattern, node.id).toBe(node.pattern);
   }
-  const distance = (id: string) => Math.hypot(...vector(points.get(id)!));
-  for (const [basic, advanced] of [
-    ['push-up', 'handstand-push-up'], ['inverted-row', 'muscle-up'],
-    ['squat', 'pistol-squat'], ['bear-crawl', 'handstand-walk'],
+});
+
+it('places familiar movements closer to the centre than specialised exercises', async () => {
+  const { nodes } = mapPrototype(await siteData(), 'en');
+  const points = mapPoints(nodes);
+  const distance = (id: string) => {
+    const point = points.get(id)!;
+    return Math.hypot(point.x - MAP_CENTER.x, point.y - MAP_CENTER.y);
+  };
+  for (const [standard, specialised] of [
+    ['pull-up', 'scapular-pull-up'],
+    ['pull-up', 'inverted-row'],
+    ['inverted-row', 'muscle-up'],
+    ['muscle-up', 'muscle-up-transition'],
+    ['push-up', 'pike-push-up'],
+    ['pike-push-up', 'handstand-push-up'],
+    ['handstand-push-up', 'mike-tyson-push-up'],
+    ['dip', 'fedb-bench-dips'],
+    ['squat', 'pistol-squat'],
+    ['bear-crawl', 'handstand-walk'],
   ] as const) {
-    expect(distance(basic)).toBeLessThan(distance(advanced));
+    expect(distance(standard), `${standard} before ${specialised}`).toBeLessThan(distance(specialised));
   }
 });
 
