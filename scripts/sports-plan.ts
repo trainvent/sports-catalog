@@ -8,10 +8,17 @@ import { XLSX_LIMITS } from "../lib/workbook/xlsx/package.ts";
 import { ReviewRequired } from "../lib/workbook/xlsx/library.ts";
 import { guidedChoices } from "./strategy-choices.ts";
 
+const commands = new Map([
+  ["phase-1", "phase-1"],
+  ["fill-library", "phase-1"],
+  ["phase-2", "phase-2"],
+  ["generate-training", "phase-2"],
+  ["check", "check"],
+]);
 const help = `Sports Plan · Node.js 24+
   sports-plan check
-  sports-plan start Strategy.xlsx Targets.xlsx
-  sports-plan plan Targets.xlsx Training.xlsx
+  sports-plan phase-1 Strategy.xlsx Targets.xlsx    (alias: fill-library)
+  sports-plan phase-2 Targets.xlsx Training.xlsx    (alias: generate-training)
   Options: --json (no prompts), --choices answers.json
 
 Fetches the current catalog from ${SITE_ORIGIN} into memory.
@@ -25,14 +32,16 @@ const messages = {
 const timeoutMs = 30_000;
 
 async function main() {
-  const { values, positionals: [step, input, output, extra] } = parseArgs({
+  const { values, positionals: [command, input, output, extra] } = parseArgs({
     options: { help: { type: "boolean", short: "h" }, json: { type: "boolean" }, choices: { type: "string" } },
     allowPositionals: true,
   });
-  if (values.help || !step) return console.log(help);
+  if (values.help || !command) return console.log(help);
+  const step = commands.get(command);
+  if (!step) throw new Error(help);
   const check = step === "check";
   if (check ? input !== undefined || values.choices !== undefined :
-      !["start", "plan"].includes(step) || !input || !output || extra !== undefined ||
+      !input || !output || extra !== undefined ||
       ![input, output].every(path => /\.xlsx$/i.test(path))) throw new Error(help);
   if (!check && (await stat(input!)).size > XLSX_LIMITS.compressed) throw new Error(messages.size);
   const choices = values.choices ? JSON.parse(await readFile(values.choices, "utf8")) : {};
@@ -55,7 +64,7 @@ async function main() {
     return;
   }
   const bytes = await readFile(input!);
-  const run = (answers: Record<string, string>) => step === "start"
+  const run = (answers: Record<string, string>) => step === "phase-1"
     ? completeStrategy(bytes, catalog, answers)
     : createDiary(bytes, answers, catalog.equipment?.filter(e => e.status === "active") ?? []);
   const result = values.json || !process.stdin.isTTY ? run(choices) : await guidedChoices(run, choices);

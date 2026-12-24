@@ -10,14 +10,14 @@ Keep the input file and choose a new output name at each step.
 
 ```sh
 node sports-plan.cjs check
-node sports-plan.cjs start Strategy.xlsx Targets.xlsx
-node sports-plan.cjs plan Targets.xlsx Training.xlsx
+node sports-plan.cjs phase-1 Strategy.xlsx Targets.xlsx
+node sports-plan.cjs phase-2 Targets.xlsx Training.xlsx
 ```
 
 1. Check that the online catalogue includes movement patterns.
-2. Run `start` with the filled starter workbook. Select variants and display names when prompted.
+2. Run `phase-1` (alias `fill-library`) with the filled starter workbook. Select variants and display names when prompted.
 3. Open Targets.xlsx, complete any unmatched exercises and enter sets, start, goal and optional added weight. Save and close.
-4. Run `plan`. Choose equipment for weighted exercises. Open Training.xlsx in Obsidian.
+4. Run `phase-2` (alias `generate-training`). Choose equipment for weighted exercises. Open Training.xlsx in Obsidian.
 
 Each invocation downloads the current public manifest and catalogue over HTTPS from trnvnt.com. The client checks file length and SHA-256, then works in memory. Workbook contents, paths and choices stay local. The server sees ordinary requests for those two public files. No persistent cache, automatic updates or background sync. An unavailable or invalid catalogue stops processing.
 

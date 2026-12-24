@@ -6,7 +6,7 @@ const labels = {
     weight: "Zusatzgewicht",
     switchUnit: "Vor dem Einheitenwechsel Zusatzgewichte löschen oder die bisherige Einheit wählen.",
     duration: "Dauer (Wochen)", title: "Trainingsvorgaben", weeks: "Woche", legacySets: "Sätze / Runden", rounds: "Runden",
-    phases: ["Basis", "Aufbau", "Zielphase"],
+    phases: ["Basis", "Aufbau", "Zielnah"],
     columns: ["Baustein", "Übungsgruppe", "Übung", "Sätze", "Start je Satz", "Ziel je Satz", "Einheit"],
   },
   en: {
