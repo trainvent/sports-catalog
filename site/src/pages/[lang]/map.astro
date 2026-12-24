@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import ExerciseSearch from '../../components/ExerciseSearch.astro';
 import ExerciseViews from '../../components/ExerciseViews.astro';
 import { siteData } from '../../lib/catalog.ts';
 import { localePaths, type Locale } from '../../lib/i18n.ts';
@@ -13,16 +14,16 @@ const graph = mapPrototype(await siteData(), locale);
 <Base locale={locale} title={ui.title} section="catalogue" noindex>
   <section class="map-prototype" data-map-prototype data-layout="A" lang="en">
     <script type="application/json" data-map-data set:html={JSON.stringify(graph).replaceAll('<', '\u003c')} />
-    <header class="catalogue-heading map-heading">
-      <div><p class="map-eyebrow">{ui.sketch}</p><h1>{ui.title}</h1></div>
-      <label class="search map-search"><span class="visually-hidden">{ui.search}</span><input type="search" data-map-search placeholder={ui.search} autocomplete="off" /></label>
-      <ExerciseViews locale={locale} current="map" />
-    </header>
+    <h1 class="visually-hidden">{ui.title}</h1>
     <div class="map-workspace">
       <div class="map-canvas" data-map-canvas>
-        <div class="map-categories" role="group" aria-label="Categories">
-          {[{ id: 'all', label: ui.all }, ...graph.categories].map((category) => <button type="button" data-map-category={category.id} aria-pressed={String(category.id === 'all')}><span class="map-category-dot" data-category={category.id}></span>{category.label}</button>)}
-        </div>
+        <header class="catalogue-heading map-heading">
+          <div class="map-categories" role="group" aria-label="Categories">
+            {[{ id: 'all', label: ui.all }, ...graph.categories].map((category) => <button type="button" data-map-category={category.id} aria-pressed={String(category.id === 'all')}><span class="map-category-dot" data-category={category.id}></span>{category.label}</button>)}
+          </div>
+          <ExerciseSearch locale={locale} mapSearch={ui.search} />
+          <ExerciseViews locale={locale} current="map" />
+        </header>
         <svg data-map-svg viewBox="0 0 1000 680" aria-label="Connected movements"><g data-map-transform><g data-map-edges></g><g data-map-nodes></g></g></svg>
         <p class="map-empty" data-map-empty hidden>{ui.empty}</p>
         <p class="map-connect-prompt" data-map-connect-prompt hidden role="status"></p>

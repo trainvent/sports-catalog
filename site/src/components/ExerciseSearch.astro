@@ -1,14 +1,21 @@
 ---
 import { t, type Locale } from '../lib/i18n.ts';
 
-interface Props { locale: Locale }
-const { locale } = Astro.props;
+interface Props { locale: Locale; mapSearch?: string }
+const { locale, mapSearch } = Astro.props;
 ---
 <div class="search">
-  <label for="q" class="visually-hidden">{t(locale, 'browse.search')}</label>
   <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
     <circle cx="10.5" cy="10.5" r="7" />
     <path d="m16 16 5 5" />
   </svg>
-  <input id="q" type="search" name="q" placeholder={t(locale, 'browse.searchPlaceholder')} autocomplete="off" />
+  <input
+    type="search"
+    id={mapSearch ? undefined : 'q'}
+    name={mapSearch ? undefined : 'q'}
+    data-map-search={mapSearch ? '' : undefined}
+    aria-label={mapSearch ?? t(locale, 'browse.search')}
+    placeholder={mapSearch ?? t(locale, 'browse.searchPlaceholder')}
+    autocomplete="off"
+  />
 </div>

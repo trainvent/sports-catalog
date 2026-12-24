@@ -38,7 +38,7 @@ const labels = Object.fromEntries([
 ---
 <Base locale={locale} title={t(locale, 'site.name')} description={t(locale, 'site.tagline')} section="catalogue">
   <header class="catalogue-heading">
-    <h1>{t(locale, 'browse.title')}</h1>
+    <h1 class="visually-hidden">{t(locale, 'browse.title')}</h1>
     <ExerciseSearch locale={locale} />
     <ExerciseViews locale={locale} current="list" />
   </header>

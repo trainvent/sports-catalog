@@ -1,7 +1,7 @@
 import { MAP_PROTOTYPE_UI as ui, type MapNode, type MapPrototype } from '../lib/map-prototype.ts';
 
 const GEOMETRY = {
-  width: 1000, height: 680, centerX: 470, centerY: 350,
+  height: 680, centerX: 470, centerY: 350,
   nodeRadius: 7, haloRadius: 21, hitRadius: 24,
   labelY: 27, labelLength: 26, labelEllipsis: '…', fallbackGap: 175,
   zoomStep: 1.2, minZoom: 0.5, maxZoom: 3, dragThreshold: 4, padding: 55,
@@ -176,7 +176,7 @@ export function initMapPrototype() {
     const dx = event.clientX - pointer.start.x; const dy = event.clientY - pointer.start.y;
     if (Math.hypot(dx, dy) < GEOMETRY.dragThreshold && !pointer.moved) return;
     pointer.moved = true;
-    const scale = GEOMETRY.width / svg.getBoundingClientRect().width;
+    const scale = 1 / (svg.getScreenCTM()?.a ?? 1);
     pan = { x: pointer.pan.x + dx * scale, y: pointer.pan.y + dy * scale }; updateTransform();
   });
   window.addEventListener('pointerup', () => { setTimeout(() => { pointer = null; }, 0); });

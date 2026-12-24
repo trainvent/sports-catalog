@@ -2,7 +2,7 @@ import type { SiteData } from './catalog.ts';
 import { path, type Locale } from './i18n.ts';
 
 export const MAP_PROTOTYPE_UI = {
-  title: 'Movement map', sketch: 'Map sketch', search: 'Find a movement', all: 'All',
+  title: 'Movement map', search: 'Find a movement', all: 'All',
   open: 'Open exercise', variants: 'Variants', connect: 'Connect', cancel: 'Cancel',
   connections: 'Connections', noConnections: 'No connections yet', empty: 'No matching movements',
   reset: 'Reset view', zoomIn: 'Zoom in', zoomOut: 'Zoom out',
