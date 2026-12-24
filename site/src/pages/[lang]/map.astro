@@ -21,9 +21,10 @@ const graph = mapPrototype(await siteData(), locale);
     <div class="map-workspace">
       <div class="map-canvas" data-map-canvas>
         <header class="catalogue-heading map-heading">
-          <div class="map-categories" role="group" aria-label="Categories">
-            {[{ id: 'all', label: ui.all }, ...graph.categories].map((category) => <button type="button" data-map-category={category.id} aria-pressed={String(category.id === 'all')}><span class="map-category-dot" data-category={category.id}></span>{category.label}</button>)}
-          </div>
+          <select class="map-categories" data-map-category lang={locale} aria-label={ui.categories[locale].label}>
+            <option value="all">{ui.categories[locale].all}</option>
+            {graph.categories.map(({ id, label }) => <option value={id}>{label}</option>)}
+          </select>
           <ExerciseSearch locale={locale} mapSearch={ui.search} />
           <ExerciseViews locale={locale} current="map" />
         </header>
@@ -67,7 +68,7 @@ const graph = mapPrototype(await siteData(), locale);
       <aside class="map-inspector" data-map-inspector aria-label="Selected movement" aria-live="polite">
         <div class="map-selection-type" data-map-kind></div>
         <h2 data-map-name></h2>
-        <div class="map-category-badges" data-map-selected-categories></div>
+        <div class="map-category-badges" lang={locale} data-map-selected-categories></div>
         <p class="map-description" data-map-description></p>
         <a class="button" data-map-open>{ui.open}</a>
         <details class="map-variants" data-map-variants>

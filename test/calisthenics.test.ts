@@ -34,7 +34,7 @@ it('derives overlapping Calisthenics and Streetlifting membership from native ta
   const graph = mapPrototype(data, 'en');
   const streetlifting = graph.nodes.filter((node) => node.categories.includes('streetlifting')).map((node) => node.id);
   expect(streetlifting.sort()).toEqual(['dip', 'muscle-up', 'pull-up', 'squat']);
-  expect(graph.nodes.find((node) => node.id === 'push-up')!.categories).toEqual(['calisthenics']);
+  expect(graph.nodes.find((node) => node.id === 'push-up')!.categories).toEqual(['calisthenics', 'gym', 'plyometrics']);
   expect(graph.nodes.find((node) => node.id === 'mike-tyson-push-up')!.categories).toEqual(['calisthenics']);
   expect(graph.nodes.some((node) => node.id.startsWith('variant:'))).toBe(false);
 });
@@ -77,4 +77,24 @@ it('keeps Bench dip separate from Dip and groups its added weight as a setup', (
   expect(data.variants.get('fedb-weighted-bench-dip')!.instructions!.en![1]).toContain('dumbbell');
   expect(mapPrototype(data, 'en').nodes.some((node) => node.id === 'fedb-bench-dips')).toBe(true);
   expect(mapPrototype(data, 'en').nodes.some((node) => node.id === 'fedb-weighted-bench-dip')).toBe(false);
+});
+
+it('groups mapped exercises and active variants without duplicating exercise dots', () => {
+  const graph = mapPrototype(data, 'de');
+  const members = (category: typeof graph.categories[number]['id']) =>
+    graph.nodes.filter(node => node.categories.includes(category)).map(node => node.id);
+  expect(graph.categories).toHaveLength(10);
+  expect(graph.nodes.every(node => node.categories.length > 0)).toBe(true);
+  for (const node of graph.nodes) expect(new Set(node.categories).size).toBe(node.categories.length);
+  expect(members('gym')).toContain('biceps-curl');
+  expect(members('powerlifting')).toEqual(expect.arrayContaining(['squat', 'bench-press', 'deadlift', 'floor-press']));
+  expect(members('weightlifting')).toEqual(expect.arrayContaining(['snatch', 'clean-and-jerk', 'clean']));
+  expect(members('strongman')).toContain('fedb-atlas-stones');
+  expect(members('cardio')).toContain('fedb-bicycling');
+  expect(members('plyometrics')).toContain('box-jump');
+  expect(members('stretching')).toContain('wrist-shoulder-stretch-routine');
+  expect(members('gym')).not.toContain('fedb-atlas-stones');
+  expect(members('powerlifting')).not.toContain('biceps-curl');
+  expect(graph.nodes.filter(node => node.id === 'squat')).toHaveLength(1);
+  expect(graph.nodes.filter(node => node.kind === 'Position').every(n => n.categories.join() === 'yoga')).toBe(true);
 });

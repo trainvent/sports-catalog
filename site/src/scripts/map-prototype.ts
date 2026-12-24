@@ -40,7 +40,8 @@ export function initMapPrototype() {
   const search = root.querySelector<HTMLInputElement>('[data-map-search]')!;
   const inspector = root.querySelector<HTMLElement>('[data-map-inspector]')!;
   let selected = INITIAL_SELECTION;
-  let category = ALL_CATEGORIES;
+  const category = root.querySelector<HTMLSelectElement>('[data-map-category]')!;
+  const categoryOptions = Array.from(category.options, option => ({ option, label: option.text }));
   let connecting = false;
   let zoom = 1;
   let pan: Point = { x: 0, y: 0 };
@@ -184,7 +185,14 @@ export function initMapPrototype() {
 
   function render() {
     const query = search.value.toLowerCase().trim();
-    const matches = graph.nodes.filter((node) => (!query || node.name.toLowerCase().includes(query) || node.variants.some((variant) => variant.name.toLowerCase().includes(query))) && (category === ALL_CATEGORIES || node.categories.some((id) => id === category)));
+    const results = graph.nodes.filter(node => !query || node.name.toLowerCase().includes(query)
+      || node.variants.some(variant => variant.name.toLowerCase().includes(query)));
+    const counts = new Map<string, number>([[ALL_CATEGORIES, results.length]]);
+    for (const node of results) {
+      for (const id of node.categories) counts.set(id, (counts.get(id) ?? 0) + 1);
+    }
+    for (const { option, label } of categoryOptions) option.text = `${label} (${counts.get(option.value) ?? 0})`;
+    const matches = category.value === ALL_CATEGORIES ? results : results.filter(node => node.categories.some(id => id === category.value));
     if (matches.length && !matches.some((node) => node.id === selected)) selected = matches[0]!.id;
     const pattern = matches.length ? byId.get(selected)?.pattern : undefined;
     for (const { direction, ray, label } of guides) {
@@ -220,11 +228,7 @@ export function initMapPrototype() {
     root!.dataset.ready = 'true';
   }
 
-  for (const button of root.querySelectorAll<HTMLButtonElement>('[data-map-category]')) button.addEventListener('click', () => {
-    category = button.dataset.mapCategory!;
-    for (const other of root.querySelectorAll('[data-map-category]')) other.setAttribute('aria-pressed', String((other as HTMLElement).dataset.mapCategory === category));
-    reset(); render();
-  });
+  category.addEventListener('change', () => { reset(); render(); });
   search.addEventListener('input', () => { reset(); render(); });
   inspector.querySelector('[data-map-connect]')!.addEventListener('click', () => { connecting = !connecting; render(); });
   sort.addEventListener('change', () => { points = layout(); reset(); render(); });

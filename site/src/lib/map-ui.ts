@@ -1,5 +1,9 @@
 export const MAP_PROTOTYPE_UI = {
-  title: 'Movement map', search: 'Find a movement', all: 'All',
+  title: 'Movement map', search: 'Find a movement',
+  categories: {
+    en: { label: 'Category', all: 'All categories' },
+    de: { label: 'Kategorie', all: 'Alle Kategorien' },
+  },
   open: 'Open exercise', variants: 'Variants', connect: 'Connect', cancel: 'Cancel',
   connections: 'Connections', noConnections: 'No connections yet', empty: 'No matching movements',
   reset: 'Reset view', zoomIn: 'Zoom in', zoomOut: 'Zoom out',

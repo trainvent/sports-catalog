@@ -8,7 +8,7 @@ Selected layout: A, Constellation. The user rejected variants appearing as
 exercise dots. Only separate exercises and contextual positions belong on the
 map; variants belong inside their exercise’s details.
 
-Category membership now comes from native tags. Streetlifting includes Pull-up,
+Calisthenics, Streetlifting and Yoga use native tags. Streetlifting includes Pull-up,
 Dip, Muscle-up and Squat; categories overlap without duplicating dots. Chin-up
 is an underhand variation inside Pull-up, following the user's latest decision.
 Mike Tyson remains Calisthenics. See [the current scope](calisthenics-streetlifting.md).
@@ -44,9 +44,17 @@ The grid and guides move with the graph while pattern names stay at the viewport
 Knowledge capture is pending until project resolution is available. ADR 0007 supersedes ADR 0006.
 
 The unfiltered map includes all active exercises and the five native Yoga
-positions. Larger groups extend farther along their bearing. Search and sport
-filters hide points without moving the others. Sport filters use native tags.
-Wide, close-grip and one-arm push-ups stay under Push-up.
+positions. Larger groups extend farther along their bearing. Search and category
+filters hide points without moving the others. Counts reflect the current search.
+The [map categories](../site/src/lib/map-categories.ts) also use the pinned Free
+Exercise DB categories through the catalogue's import mappings. Gym represents
+strength training. Powerlifting and Olympic weightlifting include assistance
+work. Strongman, Cardio, Plyometrics and Stretching follow the same mappings.
+The locally authored wrist and shoulder routine also belongs to Stretching.
+
+A matching active variant includes its parent exercise once in that category.
+The filters describe training contexts and make no claim about competition
+eligibility. Wide, close-grip and one-arm push-ups stay under Push-up.
 High pulls stay under Pull-up.
 Names and exercise links come from the current catalogue. Position dots read
 active records from `data/positions/`; their endpoints use

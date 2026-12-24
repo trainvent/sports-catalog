@@ -10,7 +10,6 @@
   --map-panel-min-height: 12rem;
   --map-panel-width: 17rem;
   --map-node-size: 9px;
-  --map-small-dot: 0.4rem;
   --map-label-size: 0.85rem;
   --map-direction-size: clamp(0.75rem, 1vw, 1rem);
   --map-direction-inset: 0.5rem;
@@ -29,7 +28,7 @@ body:has(.map-prototype) main { padding: 0; }
   margin: var(--space);
   pointer-events: none;
 }
-.map-heading :is(.search, .exercise-views, button) {
+.map-heading :is(.search, .exercise-views, .map-categories) {
   pointer-events: auto;
   box-shadow: var(--map-shadow);
 }
@@ -38,14 +37,23 @@ body:has(.map-prototype) main { padding: 0; }
 .map-canvas > svg, .map-zoom { grid-area: 1 / 1; }
 .map-canvas > svg { padding-block: var(--map-panel-inset) 3.5rem; padding-inline-end: var(--map-panel-width); overflow: visible; width: 100%; height: 100%; touch-action: none; user-select: none; cursor: grab; }
 .map-canvas > svg:active { cursor: grabbing; }
-.map-categories { display: flex; flex-wrap: wrap; gap: var(--control-gap); }
-.map-categories button, .map-zoom button { font: inherit; background: var(--surface); color: var(--muted); border: 1px solid var(--line); cursor: pointer; border-radius: 999px; padding: 0.35rem 0.7rem; font-size: 0.8rem; }
-.map-categories button[aria-pressed='true'] { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
-.map-category-dot { display: inline-block; width: var(--map-small-dot); height: var(--map-small-dot); background: var(--accent); border-radius: 50%; margin-right: 0.4rem; vertical-align: middle; }
-.map-category-dot[data-category='all'] { display: none; }
-.map-category-dot[data-category='yoga'] { background: var(--map-yoga); }
-.map-category-dot[data-category='streetlifting'] { background: var(--map-streetlifting); }
-.map-categories [aria-pressed='true'] .map-category-dot { background: currentColor; }
+.map-categories {
+  justify-self: start;
+  min-width: 0;
+  max-width: 100%;
+  min-height: calc(var(--control-size) + var(--control-inset));
+  padding: 0 var(--control-inset);
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.map-categories:has(option:not([value='all']):checked) { border-color: var(--accent); color: var(--accent); }
+.map-categories option { color: var(--text); background: var(--surface); }
+.map-zoom button { font: inherit; background: var(--surface); color: var(--muted); border: 1px solid var(--line); cursor: pointer; padding: 0.35rem 0.7rem; font-size: 0.8rem; }
 .map-guides, .map-directions { pointer-events: none; user-select: none; }
 .map-guides line { stroke: var(--map-guide-color); stroke-dasharray: var(--map-guide-dash); }
 .map-guides line.is-current { stroke: var(--accent); }
@@ -70,7 +78,7 @@ body:has(.map-prototype) main { padding: 0; }
 .map-node { cursor: pointer; outline: none; }
 .map-node .node-dot { r: var(--map-node-size); fill: var(--accent); stroke: var(--surface); stroke-width: 2; }
 .map-node[data-categories~='yoga'] .node-dot { fill: var(--map-yoga); }
-.map-node[data-categories='streetlifting'] .node-dot { fill: var(--map-streetlifting); }
+.map-node[data-categories~='streetlifting']:not([data-categories~='calisthenics']) .node-dot { fill: var(--map-streetlifting); }
 .map-node .node-halo { fill: var(--accent); opacity: 0; }
 .map-node.is-selected .node-halo { opacity: 0.15; }
 .map-node:hover .node-halo, .map-node:focus-visible .node-halo { opacity: 0.22; }
@@ -145,12 +153,10 @@ body:has(.map-prototype) main { padding: 0; }
 .map-order select { font: inherit; color: var(--text); background: var(--surface); border: 0; cursor: pointer; }
 .map-empty, .map-connect-prompt { position: absolute; left: 50%; transform: translateX(-50%); top: 45%; font-size: 0.9rem; color: var(--muted); }
 .map-connect-prompt { top: auto; bottom: 3rem; background: var(--surface); padding: 0.6rem 1rem; border: 1px solid var(--accent); border-radius: 999px; color: var(--text); text-align: center; width: max-content; max-width: 90%; }
-@media (max-width: 78rem) {
+@media (max-width: 60rem) {
   .map-categories { grid-column: 1 / -1; grid-row: 2; }
   .map-heading { row-gap: var(--control-inset); }
   .map-canvas > svg { padding-top: 7rem; }
-}
-@media (max-width: 60rem) {
   .map-prototype { --map-panel-width: 15rem; }
 }
 @media (max-width: 52rem) {
@@ -168,8 +174,7 @@ body:has(.map-prototype) main { padding: 0; }
   .map-zoom { max-width: calc(100% - 2 * var(--space)); }
   .map-order { min-height: var(--control-size); }
   .map-status { bottom: 5.8rem; }
-  .map-categories { gap: 0.2rem; }
-  .map-categories button { padding: 0.3rem 0.55rem; font-size: 0.7rem; }
+  .map-categories { width: 100%; }
 }
 
 @media (max-width: 26rem) {
