@@ -4,7 +4,7 @@ import type { WorkbookCatalog } from '../../../lib/audit/workbook-coverage.ts';
 import { WORKBOOK_LIMITS, validateWorkbookRequest, type WorkbookIssue } from '../../../lib/workbook/request.ts';
 import { prepareWorkbook, type WorkbookPreparation } from '../../../lib/workbook/prepare.ts';
 import { generateWorkbook, WORKBOOK_MIME } from '../../../lib/workbook/generate.ts';
-import { WORKBOOK_TRANSFER_KEY, WORKBOOK_UI } from '../lib/workbook-ui.ts';
+import { WORKBOOK_TRANSFER_KEY, EXPORT_UI } from '../lib/workbook-ui.ts';
 
 async function loadSnapshot(release:string){return (await loadWorkbookCatalog(release)).catalog;}
 
@@ -12,6 +12,7 @@ export function initLibraryPage() {
   const page = document.querySelector<HTMLElement>('[data-library-page]');
   if (!page) return;
   const root = page;
+  const WORKBOOK_UI = EXPORT_UI[root.lang === "de" ? "de" : "en"];
   initWorkbookCompletion(root);
   const input = root.querySelector<HTMLTextAreaElement>('[data-export-input]')!;
   const file = root.querySelector<HTMLInputElement>('[data-export-file]')!;
@@ -115,6 +116,6 @@ export function initLibraryPage() {
   try {
     const transferred = sessionStorage.getItem(WORKBOOK_TRANSFER_KEY);
     sessionStorage.removeItem(WORKBOOK_TRANSFER_KEY);
-    if (transferred) { input.value = transferred; void check(); }
+    if (transferred) { if (!location.hash) location.hash = "library"; input.value = transferred; void check(); }
   } catch { message(WORKBOOK_UI.storageFailed); }
 }

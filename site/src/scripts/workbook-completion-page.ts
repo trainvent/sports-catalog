@@ -4,7 +4,7 @@ import { XLSX_UPLOAD_LIMIT } from "../lib/workbook-ui.ts";
 import { WORKBOOK_LIMITS, validateWorkbookRequest } from "../../../lib/workbook/request.ts";
 import type { CompletionWorkerMessage } from "./workbook-completion-worker.ts";
 import { loadWorkbookCatalog } from "../lib/workbook-catalog.ts";
-import { PLAN_UI, COMPLETION_UI as UI, COMPLETION_TIMEOUT_MS } from "../lib/workbook-ui.ts";
+import { EXPORT_UI, PLAN_UI, COMPLETION_UI, COMPLETION_DE, COMPLETION_TIMEOUT_MS } from "../lib/workbook-ui.ts";
 
 export function initWorkbookCompletion(root: HTMLElement) {
   const file = root.querySelector<HTMLInputElement>("[data-complete-file]")!,
@@ -14,9 +14,11 @@ export function initWorkbookCompletion(root: HTMLElement) {
     reload = root.querySelector<HTMLButtonElement>("[data-complete-reload]")!,
     review = root.querySelector<HTMLElement>("[data-complete-choices]")!,
     request = root.querySelector<HTMLTextAreaElement>("[data-export-input]")!;
-  const step = root.querySelector<HTMLSelectElement>("[data-plan-step]")!;
+  const step = root.querySelector<HTMLInputElement>("[data-plan-step]")!;
   const hint = root.querySelector<HTMLElement>("[data-plan-hint]")!;
-  const ui = PLAN_UI[step.closest("[lang]")?.getAttribute("lang") === "de" ? "de" : "en"];
+  const locale = root.lang === "de" ? "de" : "en";
+  const ui = PLAN_UI[locale];
+  const UI = locale === "de" ? COMPLETION_DE : COMPLETION_UI;
   let revision = 0,
     worker: Worker | undefined,
     timer: ReturnType<typeof setTimeout> | undefined,
@@ -50,8 +52,7 @@ export function initWorkbookCompletion(root: HTMLElement) {
     hint.textContent = step.value === "start" ? ui.first : step.value === "plan" ? ui.second : UI.scope;
     invalidate(true);
   };
-  if (window.location.hash === "#diary") step.value = "plan";
-  else if (window.location.hash !== "#plan") step.value = "refresh";
+  if (!step.value) step.value = "refresh";
   updateStep();
   step.addEventListener("change", updateStep);
   file.addEventListener("change", () => invalidate(true));
@@ -78,7 +79,7 @@ export function initWorkbookCompletion(root: HTMLElement) {
         release = DATA_RELEASE;
       if (step.value === "refresh" && request.value.trim()) {
         if (new TextEncoder().encode(request.value).length > WORKBOOK_LIMITS.requestBytes)
-          throw new Error("The selection is too large.");
+          throw new Error(EXPORT_UI[locale].tooLarge);
         const result = validateWorkbookRequest(JSON.parse(request.value));
         if (!result.request) throw new Error(result.issues.map((i) => i.message).join(" "));
         selection = result.request;
@@ -193,7 +194,7 @@ export function initWorkbookCompletion(root: HTMLElement) {
       if (current !== revision) return;
       stop();
       run.disabled = false;
-      message(error instanceof Error ? error.message : UI.failed);
+      message(error instanceof SyntaxError ? EXPORT_UI[locale].invalidJson : error instanceof Error ? error.message : UI.failed);
     }
   });
   download.addEventListener("click", () => {

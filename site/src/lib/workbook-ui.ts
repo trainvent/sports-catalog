@@ -91,3 +91,44 @@ export const PLAN_UI = {
     missing:'Also complete your own exercises in Library.',ready:'Planned sessions',choose:'Choose the matching entries and run this step again.',
   }
 } as const;
+
+export const EXPORT_UI = {
+  en: {
+    ...WORKBOOK_UI,
+    title: 'Workbook export', training: 'Training plan', library: 'Exercise selection',
+    guide: 'Planning guide', starter: 'Starter workbook', refresh: 'Update an existing workbook',
+    libraryAction: 'Build exercise library', diaryAction: 'Create training log',
+    importTitle: 'Import selection', selectionHint: 'Download the exercises as a separate Library sheet or add them when updating a workbook.',
+    list: 'Open export list', add: 'Update workbook with this selection',
+    included: 'Your imported selection will be included.', changeSelection: 'Review selection',
+  },
+  de: {
+    title: 'Arbeitsmappe exportieren', training: 'Trainingsplan', library: 'Übungsauswahl',
+    guide: 'Anleitung zum Trainingsplan', starter: 'Startvorlage', refresh: 'Bestehende Arbeitsmappe aktualisieren',
+    libraryAction: 'Übungsbibliothek erstellen', diaryAction: 'Trainingstagebuch erstellen',
+    importTitle: 'Auswahl importieren', selectionHint: 'Lade die Übungen als eigenes Bibliotheksblatt herunter oder füge sie beim Aktualisieren einer Arbeitsmappe hinzu.',
+    list: 'Zur Exportliste', add: 'Arbeitsmappe mit dieser Auswahl aktualisieren',
+    included: 'Deine importierte Auswahl wird übernommen.', changeSelection: 'Auswahl prüfen',
+    file: 'JSON-Datei auswählen', paste: 'Oder Auswahl als JSON einfügen', request: 'Übungen oder Workouts',
+    review: 'Auswahl prüfen', reviewing: 'Auswahl wird geprüft …', download: 'XLSX herunterladen',
+    selection: 'Ausgewählte Übungen', issues: 'Bitte überprüfen', warnings: 'Fehlende Angaben',
+    exercise: 'Übung', setup: 'Ausrüstung', summary: '{count} Übungen · Katalog {release}',
+    summaryOne: '1 Übung · Katalog {release}', emptyRequest: 'Wähle eine Datei aus oder füge eine Auswahl ein.',
+    invalidJson: 'Prüfe das JSON-Format deiner Auswahl.', tooLarge: 'Die Auswahl ist zu groß. Wähle weniger Übungen.',
+    storageFailed: 'Die Auswahl konnte nicht geöffnet werden. Importiere sie erneut.',
+    fetchFailed: 'Die Katalogversion konnte nicht geladen werden.', generationFailed: 'Die Bibliothek konnte nicht erstellt werden. Prüfe deine Auswahl.',
+    example: 'Beispiel für das JSON-Format', offline: 'Das heruntergeladene Blatt funktioniert auch offline.',
+    privacy: 'Deine Auswahl bleibt im Browser.', importHint: 'Bei Workouts werden nur die Übungen übernommen.',
+  },
+} as const;
+
+export const COMPLETION_DE = {
+  scope: 'Wähle deine bestehende XLSX-Datei. Katalogübungen und Berechnungen werden aktualisiert. Eigene Übungen und Tagebucheinträge bleiben erhalten.',
+  ready: '{exercises} Katalogübungen · {sessions} Einheiten · {calculations} Berechnungen',
+  placeholder: 'Eintrag auswählen …', tooLarge: 'Wähle eine XLSX-Datei unter 16 MB.',
+  failed: 'Die Arbeitsmappe konnte nicht erstellt werden. Prüfe die Datei.',
+  startupFailed: 'Lade die Seite neu und versuche es noch einmal.', interrupted: 'Verarbeitung unterbrochen. Versuche es erneut.',
+  reload: 'Seite neu laden', timeout: 'Die Verarbeitung dauert zu lange. Versuche es mit einer kleineren Datei.',
+  unsupported: 'Verwende einen Browser mit Unterstützung für Web Worker.',
+  warning: 'Bei fehlenden Lastangaben bleibt die geplante Intensität leer.',
+} as const;

@@ -1,92 +1,109 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { DATA_RELEASE } from '../../../../lib/config.ts';
-import { localePaths, type Locale } from '../../lib/i18n.ts';
-import { PLAN_UI, WORKBOOK_FILE_ACCEPT, WORKBOOK_INPUT_ROWS, WORKBOOK_UI, COMPLETION_UI, XLSX_FILE_ACCEPT } from '../../lib/workbook-ui.ts';
+import '../../styles/workbook-export.css';
+import { DATA_RELEASE, SPORTS_SITE_URL } from '../../../../lib/config.ts';
+import { localePaths, path, type Locale } from '../../lib/i18n.ts';
+import { PLAN_UI, WORKBOOK_FILE_ACCEPT, WORKBOOK_INPUT_ROWS, EXPORT_UI, COMPLETION_DE, COMPLETION_UI, XLSX_FILE_ACCEPT } from '../../lib/workbook-ui.ts';
 import { WORKBOOK_REQUEST_VERSION } from '../../../../lib/workbook/request.ts';
 
 export const getStaticPaths = localePaths;
 const locale = Astro.params.lang as Locale;
 const ui = PLAN_UI[locale];
+const copy = EXPORT_UI[locale];
+const completion = locale === 'de' ? COMPLETION_DE : COMPLETION_UI;
+const guide = SPORTS_SITE_URL + (locale === 'de' ? '/de' : '') + '/docs/training-plan/';
 const example = { version: WORKBOOK_REQUEST_VERSION, catalogRelease: DATA_RELEASE, language: locale, exercises: [{ key: 'pull-up', variantId: 'pull-up', setupId: 'straight-bar' }] };
 ---
-<Base locale={locale} title={WORKBOOK_UI.title} section="export">
-  <article class="stack library-export-page" data-library-page lang="en">
-    <h1>{WORKBOOK_UI.title}</h1>
-    <p>{WORKBOOK_UI.intro}</p>
-    <section class="stack" id="plan" lang={locale} aria-labelledby="complete-title">
-      <span id="diary"></span>
-      <h2 id="complete-title">{ui.title}</h2>
-      <div class="actions">
-        <span>{ui.template}</span>
-        {["xlsx", "ods"].map(format => (
-          <a class="button secondary" href={ui.base + "." + format} download>{format.toUpperCase()}</a>
-        ))}
+<Base locale={locale} title={copy.title} section="export">
+  <article class="library-export-page" data-library-page lang={locale}>
+    <h1>{copy.title}</h1>
+    <nav class="modes" aria-label={copy.title}>
+      <a href="#plan" data-mode="training">{copy.training}</a>
+      <a href="#library" data-mode="library">{copy.library}</a>
+    </nav>
+    <section data-training>
+      <nav class="steps" aria-label={ui.label}>
+        <a href="#plan"><span>1</span>{copy.libraryAction}</a>
+        <a href="#diary"><span>2</span>{copy.diaryAction}</a>
+      </nav>
+      <input type="hidden" data-plan-step value="start" />
+      <div class="workspace">
+        <div class="stack">
+          <h2 data-refresh hidden>{copy.refresh}</h2>
+          <p data-plan-hint>{ui.first}</p>
+          <p data-included hidden>{copy.included} <a href="#library">{copy.changeSelection}</a></p>
+          <label class="picker">{ui.file}<input type="file" accept={XLSX_FILE_ACCEPT} data-complete-file /></label>
+          <p class="notice" data-complete-status role="status" hidden></p>
+          <button class="button secondary" type="button" data-complete-reload hidden>{completion.reload}</button>
+          <div class="stack" data-complete-choices hidden></div>
+          <div class="actions">
+            <button class="button" type="button" data-complete-run disabled>{copy.libraryAction}</button>
+            <button class="button" type="button" data-complete-download hidden>{ui.download}</button>
+          </div>
+          <p class="hint">{ui.privacy}</p>
+        </div>
+        <aside>
+          <div data-starter>
+            <h2>{copy.starter}</h2>
+            <div class="actions">
+              {["xlsx", "ods"].map(format => (
+                <a class="button secondary" href={ui.base + "." + format} download>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
+                  {format.toUpperCase()}
+                </a>
+              ))}
+            </div>
+          </div>
+          <a href={guide}>{copy.guide} ↗</a>
+        </aside>
       </div>
-      <label>{ui.label}<select data-plan-step>
-        <option value="start">{ui.start}</option>
-        <option value="plan">{ui.plan}</option>
-        <option value="refresh">{ui.refresh}</option>
-      </select></label>
-      <p data-plan-hint>{ui.first}</p>
-      <label>{ui.file}<input type="file" accept={XLSX_FILE_ACCEPT} data-complete-file /></label>
-
-      <div class="actions"><button class="button" type="button" data-complete-run disabled>{ui.action}</button></div>
-      <p class="notice" data-complete-status role="status" hidden></p>
-      <button class="button secondary" type="button" data-complete-reload hidden>{COMPLETION_UI.reload}</button>
-      <div class="stack" data-complete-choices hidden></div>
-      <div class="actions"><button class="button" type="button" data-complete-download hidden>{ui.download}</button></div>
-      <p class="hint">{ui.privacy}</p>
+      <a class="refresh" href="#refresh">{copy.refresh}</a>
     </section>
-    <h2>{COMPLETION_UI.libraryOnly}</h2>
-    <p class="hint">{COMPLETION_UI.selectionHint}</p>
-    <p class="notice" data-export-status role="status" hidden></p>
-    <section data-export-review hidden>
-      <h2>{WORKBOOK_UI.selection}</h2>
-      <p data-export-summary></p>
-      <div class="table-scroll">
-        <table>
-          <thead><tr><th>{WORKBOOK_UI.exercise}</th><th>{WORKBOOK_UI.setup}</th></tr></thead>
-          <tbody data-export-rows></tbody>
-        </table>
-      </div>
-      <section data-export-errors hidden>
-        <h3>{WORKBOOK_UI.issues}</h3>
-        <ul data-export-error-list></ul>
-      </section>
-      <details data-export-warnings hidden>
-        <summary>{WORKBOOK_UI.warnings}</summary>
-        <ul data-export-warning-list></ul>
-      </details>
-      <div class="actions"><button class="button" type="button" data-export-download disabled>{WORKBOOK_UI.download}</button></div>
-      <p class="hint">{WORKBOOK_UI.offline}</p>
-    </section>
-    <details data-export-import>
-      <summary>{WORKBOOK_UI.importTitle}</summary>
-      <div class="stack">
-        <label>{WORKBOOK_UI.file}<input type="file" accept={WORKBOOK_FILE_ACCEPT} data-export-file /></label>
-        <label for="library-request">{WORKBOOK_UI.paste}</label>
-        <textarea id="library-request" rows={WORKBOOK_INPUT_ROWS} spellcheck="false" aria-label={WORKBOOK_UI.request} data-export-input></textarea>
-        <div class="actions"><button class="button secondary" type="button" data-export-validate>{WORKBOOK_UI.review}</button></div>
-        <p class="hint">{WORKBOOK_UI.importHint}</p>
-        <details>
-          <summary>{WORKBOOK_UI.example}</summary>
-          <pre><code>{JSON.stringify(example, null, 2)}</code></pre>
+    <section class="stack" data-library hidden>
+      <p>{copy.selectionHint}</p>
+      <a class="button secondary" href={path(locale, 'export-list')}>{copy.list}</a>
+      <p class="notice" data-export-status role="status" hidden></p>
+      <section data-export-review hidden>
+        <h2>{copy.selection}</h2>
+        <p data-export-summary></p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>{copy.exercise}</th><th>{copy.setup}</th></tr></thead>
+            <tbody data-export-rows></tbody>
+          </table>
+        </div>
+        <section data-export-errors hidden>
+          <h3>{copy.issues}</h3>
+          <ul data-export-error-list></ul>
+        </section>
+        <details data-export-warnings hidden>
+          <summary>{copy.warnings}</summary>
+          <ul data-export-warning-list></ul>
         </details>
-      </div>
-    </details>
-    <p class="hint">{WORKBOOK_UI.privacy}</p>
+        <div class="actions"><button class="button" type="button" data-export-download disabled>{copy.download}</button><a href="#refresh">{copy.add}</a></div>
+        <p class="hint">{copy.offline}</p>
+      </section>
+      <details data-export-import>
+        <summary>{copy.importTitle}</summary>
+        <div class="stack">
+          <label>{copy.file}<input type="file" accept={WORKBOOK_FILE_ACCEPT} data-export-file /></label>
+          <label for="library-request">{copy.paste}</label>
+          <textarea id="library-request" rows={WORKBOOK_INPUT_ROWS} spellcheck="false" aria-label={copy.request} data-export-input></textarea>
+          <div class="actions"><button class="button secondary" type="button" data-export-validate>{copy.review}</button></div>
+          <p class="hint">{copy.importHint}</p>
+          <details>
+            <summary>{copy.example}</summary>
+            <pre><code>{JSON.stringify(example, null, 2)}</code></pre>
+          </details>
+        </div>
+      </details>
+      <p class="hint">{copy.privacy}</p>
+    </section>
   </article>
 </Base>
 <script>
   import { initLibraryPage } from '../../scripts/workbook-page.ts';
+  import { initExportNavigation } from '../../scripts/export-navigation.ts';
   initLibraryPage();
+  initExportNavigation();
 </script>
-<style>
-  .library-export-page { max-width: var(--content); }
-  .library-export-page textarea { width: 100%; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--space); }
-  .library-export-page label { display: grid; gap: var(--tuner-control-gap); }
-  .library-export-page summary { cursor: pointer; }
-  .library-export-page .actions { margin-top: var(--space); }
-  .library-export-page .table-scroll { overflow-x: auto; }
-</style>
