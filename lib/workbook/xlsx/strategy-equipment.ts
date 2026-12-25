@@ -1,3 +1,4 @@
+import { catalogEquipmentId, equipmentKey } from "./equipment.ts";
 import { ReviewRequired, type Choice } from "./library.ts";
 import { elements, type XlsxPackage } from "./package.ts";
 import { targetsIndex } from "./strategy-phases.ts";
@@ -27,13 +28,13 @@ export function assignEquipment(book: XlsxPackage, plan: DiaryPlan, choices: Rec
     return item ? [{item, ...range}] : [];
   });
   const options = defaults.map(({item, min, max}) => {
-    const index = library.values.findIndex((r,i) => i >= 2 && r[16] === item.id);
+    const index = library.values.findIndex((r,i) => i >= 2 && equipmentKey(String(r[16] ?? "")) === item.id);
     const cells = library.values[index];
     const name = String(cells?.[13] || item.name[lang] || item.name.en);
     const low = cells?.[14] ?? display(min);
     const high = cells?.[15] ?? display(max);
     if (typeof low !== "number" || typeof high !== "number" || low < 0 || high < low ||
-        library.values.some((r,i) => i >= 2 && i !== index && (r[16] === item.id || r[13] === name)))
+        library.values.some((r,i) => i >= 2 && i !== index && (equipmentKey(String(r[16] ?? "")) === item.id || r[13] === name)))
       throw new Error(text.check + " · " + name);
     return { id: item.id, name, low, high, index };
   });
@@ -50,7 +51,7 @@ export function assignEquipment(book: XlsxPackage, plan: DiaryPlan, choices: Rec
     const label = exercise[0] + " · " + target.weight + " " + unit;
     const candidates = options.filter(o => target.weight >= o.low && target.weight <= o.high);
     if (!candidates.length) throw new Error(text.missing + " · " + label);
-    const selected = candidates.find(o => o.id === (choices[key] ?? choices.default));
+    const selected = candidates.find(o => o.id === equipmentKey(choices[key] ?? choices.default ?? ""));
     if (!selected) {
       pending.set(key, {key, label, candidates: candidates.map(o => ({
         id: o.id, name: o.name + " (" + o.low + "–" + o.high + " " + unit + ")",
@@ -65,8 +66,8 @@ export function assignEquipment(book: XlsxPackage, plan: DiaryPlan, choices: Rec
       selected.index = i;
     }
     const n = selected.index + 1;
-    [selected.name, selected.low, selected.high, selected.id].forEach((value,i) => {
-      if (library.values[n - 1]?.[13+i] == null && !library.formulas?.[n - 1]?.[13+i])
+    [selected.name, selected.low, selected.high, catalogEquipmentId(selected.id)].forEach((value,i) => {
+      if ((i === 3 || library.values[n - 1]?.[13+i] == null) && !library.formulas?.[n - 1]?.[13+i])
         book.set(library, n, 13+i, value);
     });
     assigned.set(row, selected.name);

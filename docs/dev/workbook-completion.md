@@ -29,7 +29,9 @@ exact preset use the equipment options of the active configuration.
 In the **Equipment** section, add an **Equipment ID** heading to enable ID
 matching and automatic additions. Completion retains existing names, weights
 and notes, fills missing IDs for unambiguous names, and adds each missing
-device once. English and German workbooks share IDs. Device names use the
+device once. The Equipment ID column uses `catalog:straight-bar` for catalogue
+entries. Completion recognizes legacy bare keys and leaves custom IDs unchanged.
+English and German workbooks share IDs. Device names use the
 catalogue translation where available and otherwise fall back to English.
 
 ## Shared engine and CLI

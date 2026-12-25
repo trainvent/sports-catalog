@@ -637,14 +637,17 @@ it('resolves equipment from the setup, counts duplicate devices and preserves cu
   ['Equipment','Min kg','Max kg','Equipment ID','Notes'].forEach((value,i)=>book.set(sheet, 10, i, value));
   ['Weight vest', 6, 10, null, 'My note'].forEach((value,i)=>book.set(sheet,11,i,value));
   book.set(sheet,12,0,'My own gear');
+  book.set(sheet,12,3,'home-rig');
   for (let pass=0;pass<2;pass++) {
     completeLibrary(book,catalog,undefined,undefined);
     expect(sheet.values[2]![12]).toBe(pass ? 'My bar, Resistance band' : 'Straight bar, Resistance band');
     book.set(sheet,13,0,'My bar');
     expect(sheet.values[3]![12]).toBe('Kettlebell (2×)');
-    expect(sheet.values[10]!.slice(0,5)).toEqual(['Weight vest',6,10,'weighted-vest','My note']);
+    expect(sheet.values[10]!.slice(0,5)).toEqual(['Weight vest',6,10,'catalog:weighted-vest','My note']);
     expect(sheet.values[11]![0]).toBe('My own gear');
-    expect(sheet.values.slice(12).map(row=>row[3])).toEqual(['straight-bar','resistance-band','kettlebell']);
+    expect(sheet.values[11]![3]).toBe('home-rig');
+    expect(sheet.values.slice(12).map(row=>row[3])).toEqual(['catalog:straight-bar','catalog:resistance-band','catalog:kettlebell']);
+    if (!pass) book.set(sheet,13,3,'straight-bar');
   }
 });
 

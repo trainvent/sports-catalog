@@ -1,8 +1,12 @@
+import contract from '../../../contracts/library-v2.json' with { type: 'json' };
 import type { WorkbookCatalog } from '../../audit/workbook-coverage.ts';
 import type { Locale } from '../../config.ts';
 import { workbookText } from '../localization.ts';
 import { canonical } from '../scoring/labels.ts';
 import type { Sheet, XlsxPackage } from './package.ts';
+
+export const equipmentKey = (id: string) => id.startsWith(contract.idPrefix) ? id.slice(contract.idPrefix.length) : id;
+export const catalogEquipmentId = (id: string) => contract.idPrefix + equipmentKey(id);
 
 const normalized = (name: string) => name.trim().toLowerCase();
 const occupied = (value: unknown) => value !== null && value !== undefined && value !== '';
@@ -28,7 +32,7 @@ export function equipmentWriter(book: XlsxPackage, sheet: Sheet, catalog: Workbo
   const labels = new Map<string,string>();
   for (const row of sheet.values.slice(header + 1)) {
     const name = String(row[nameCol] ?? '').trim();
-    const id = String(row[idCol] ?? '').trim() || names.get(normalized(name));
+    const id = equipmentKey(String(row[idCol] ?? '').trim()) || names.get(normalized(name));
     if (!name && !id) break;
     if (id && name) labels.set(id, name);
   }
@@ -58,7 +62,7 @@ export function equipmentWriter(book: XlsxPackage, sheet: Sheet, catalog: Workbo
       const name = String(cells[nameCol] ?? '').trim();
       const existing = String(cells[idCol] ?? '').trim();
       if (!name && !existing) break;
-      const id = existing || names.get(normalized(name));
+      const id = equipmentKey(existing) || names.get(normalized(name));
       if (!id) continue;
       const item = devices.get(id);
       if (!name && item && !sheet.formulas?.[row - 1]?.[nameCol]) {
@@ -66,7 +70,7 @@ export function equipmentWriter(book: XlsxPackage, sheet: Sheet, catalog: Workbo
       }
       if (present.has(id)) throw new Error(`Duplicate equipment ID: ${id}`);
       present.add(id);
-      if (!existing && !sheet.formulas?.[row - 1]?.[idCol]) book.set(sheet, row, idCol, id);
+      if (item && existing !== catalogEquipmentId(id) && !sheet.formulas?.[row - 1]?.[idCol]) book.set(sheet, row, idCol, catalogEquipmentId(id));
     }
     const width = Math.max(columns.indexOf('Notes', nameCol), idCol) + 1;
     for (const id of required) {
@@ -75,7 +79,7 @@ export function equipmentWriter(book: XlsxPackage, sheet: Sheet, catalog: Workbo
         throw new Error('Make room for additional rows in Equipment.');
       }
       book.set(sheet, row, nameCol, workbookText(devices.get(id)!.name, lang));
-      book.set(sheet, row, idCol, id);
+      book.set(sheet, row, idCol, catalogEquipmentId(id));
       row++;
     }
   }
