@@ -37,9 +37,12 @@ export const MIME = {
   table:
     "application/vnd.openxmlformats-officedocument.spreadsheetml.table+xml",
 };
-const CALCULATION_COLORS = {
+export const HEADING_COLORS = {
+  title: "FF6FA8DC",
   section: "FF94BFE8",
   header: "FFC4DCF3",
+};
+const CALCULATION_COLORS = {
   even: "FFFFFFFF",
   odd: "FFF3F4F6",
   evenInput: "FFE6F3EA",
@@ -78,7 +81,7 @@ export function styles(book: XlsxPackage, withCalculationBands = false) {
     "fills",
     `<fill xmlns="${NS.sheet}"><patternFill patternType="solid"><fgColor rgb="${rgb}"/><bgColor indexed="64"/></patternFill></fill>`,
   );
-  const fill = solid(withCalculationBands ? CALCULATION_COLORS.header : "FFE4EAF0");
+  const fill = solid(withCalculationBands ? HEADING_COLORS.header : "FFE4EAF0");
   const xf = (num: number, header = false, background = header ? fill : 0) =>
     append(
       "cellXfs",
@@ -115,7 +118,7 @@ export function styles(book: XlsxPackage, withCalculationBands = false) {
     header: xf(0, true),
     date: xf(dateFormat),
     calculations: withCalculationBands ? {
-      section: xf(0, true, solid(CALCULATION_COLORS.section)),
+      section: xf(0, true, solid(HEADING_COLORS.section)),
       even: band(CALCULATION_COLORS.even, CALCULATION_COLORS.evenInput),
       odd: band(CALCULATION_COLORS.odd, CALCULATION_COLORS.oddInput),
       unused: xf(0, false, solid(CALCULATION_COLORS.unused)),

@@ -1,3 +1,4 @@
+import { HEADING_COLORS } from "./scoring-layout.ts";
 import { normalize, type Cell } from "../scoring/types.ts";
 import { add, elements, XLSX_LIMITS, type Sheet, type XlsxPackage } from "./package.ts";
 
@@ -41,13 +42,17 @@ export function phaseWeeks(weeks: number, count: number) {
 export const INPUT_COLOR = "FFD8EDDF";
 
 export function targetInputStyle(book: XlsxPackage, base: number, shared?: ReturnType<XlsxPackage["read"]>) {
+  return filledStyle(book, base, INPUT_COLOR, shared);
+}
+
+function filledStyle(book: XlsxPackage, base: number, color: string, shared?: ReturnType<XlsxPackage["read"]>) {
   const path = "xl/styles.xml";
   const doc = shared ?? book.read(path);
   const fills = elements(doc, "fills")[0]!;
   const formats = elements(doc, "cellXfs")[0]!;
   const fillId = elements(fills, "fill").length;
   const pattern = add(add(fills, "fill"), "patternFill", { patternType: "solid" });
-  add(pattern, "fgColor", { rgb: INPUT_COLOR });
+  add(pattern, "fgColor", { rgb: color });
   fills.setAttribute("count", String(fillId + 1));
   const index = elements(formats, "xf").length;
   formats.appendChild(elements(formats, "xf")[base]!.cloneNode(true));
@@ -112,6 +117,17 @@ export function writeTargets(book: XlsxPackage, sheet: Sheet, library: Sheet, pa
     }
   }
   const inputStyle = old < 0 ? targetInputStyle(book, style("H3")) : undefined;
+  const headingStyles = book.read("xl/styles.xml");
+  const headingStyle = (base: string, color: string, ref: string) => {
+    const format = elements(elements(headingStyles, "cellXfs")[0]!, "xf")[style(ref)];
+    const fill = elements(elements(headingStyles, "fills")[0]!, "fill")[Number(format?.getAttribute("fillId"))];
+    if (fill && elements(fill, "fgColor")[0]?.getAttribute("rgb") === color) return style(ref);
+    return filledStyle(book, style(base), color, headingStyles);
+  };
+  styles.set("title", headingStyle("A1", HEADING_COLORS.title, "A" + first));
+  styles.set("phase", headingStyle("A1", HEADING_COLORS.section, "A" + (first + 1)));
+  styles.set("columns", headingStyle("A2", HEADING_COLORS.header, "A" + (first + 2)));
+  book.write("xl/styles.xml", headingStyles);
   const unit = sheet.values[2]?.[9] ?? (String(library.values[1]?.[14]).endsWith(" lb") ? "lb" : "kg");
   const weightHeader = text.weight + " (" + unit + ")";
   let row = first;
@@ -138,12 +154,12 @@ export function writeTargets(book: XlsxPackage, sheet: Sheet, library: Sheet, pa
     if (old < 0) add(merges, "mergeCell", { ref: "A" + row + ":H" + row });
     finish(23);
   }
-  heading(text.title, "A1");
+  heading(text.title, "title");
   for (const [i, {start, end}] of weeks.entries()) {
     if (old >= 0) row = headers[i]! - 1;
     const phase = phaseName(sheet.name === "Strategie", count, i);
-    heading(phase + " · " + text.weeks + " " + start + (start === end ? "" : "–" + end), "A2");
-    text.columns.forEach((value, col) => set(col, value, "A2"));
+    heading(phase + " · " + text.weeks + " " + start + (start === end ? "" : "–" + end), "phase");
+    text.columns.forEach((value, col) => set(col, value, "columns"));
     const previousHeader = sheet.values[row - 1]?.[7];
     if (old < 0 || previousHeader != null) {
       if (sheet.formulas?.[row - 1]?.[7]) conflict();
@@ -153,7 +169,7 @@ export function writeTargets(book: XlsxPackage, sheet: Sheet, library: Sheet, pa
         if (sheet.values.slice(row, endRow).some(cells => cells[7] != null && cells[7] !== 0))
           throw new Error(sheet.name + "!J3: " + text.switchUnit);
       }
-      book.set(sheet, row, 7, weightHeader, undefined, style("A2"));
+      book.set(sheet, row, 7, weightHeader, undefined, style("columns"));
     }
     finish(30);
     let stripe = false;
