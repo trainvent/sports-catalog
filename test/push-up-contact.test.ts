@@ -55,10 +55,14 @@ it('keeps feet and floor-or-handle contacts on the same floor without skin penet
       } else {
         hands.arms.forEach((arm, index) => {
           const side = index ? 'R' : 'L';
-          const first = scene.getObjectByName(`finger3-1${side}`)!.getWorldPosition(new THREE.Vector3());
-          const last = scene.getObjectByName(`finger3-3${side}`)!.getWorldPosition(new THREE.Vector3());
-          const grip = arm.handle.localToWorld(new THREE.Vector3(0, PUSH_UP_HANDLES.height, 0));
-          expect(first.add(last).multiplyScalar(0.5).distanceTo(grip)).toBeLessThan(0.003);
+          const thumb = arm.handle.worldToLocal(scene.getObjectByName(`finger1-3${side}`)!.getWorldPosition(new THREE.Vector3()));
+          expect(thumb.z).toBeLessThan(-PUSH_UP_HANDLES.gripRadius);
+          for (const digit of [2, 3, 4, 5]) {
+            const joint = scene.getObjectByName(`finger${digit}-2${side}`)!;
+            const finger = arm.handle.worldToLocal(joint.getWorldPosition(new THREE.Vector3()));
+            expect(finger.z).toBeGreaterThan(PUSH_UP_HANDLES.gripRadius);
+            expect(finger.y).toBeLessThan(PUSH_UP_HANDLES.height);
+          }
         });
       }
     }

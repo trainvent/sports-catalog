@@ -10,6 +10,57 @@ const SAMPLES = 32;
 const ASSET = new URL('../site/public/models/push-up/push-up.glb', import.meta.url);
 const position = (object: THREE.Object3D) => object.getWorldPosition(new THREE.Vector3());
 
+const MAX_GRIP_GAP = 0.001;
+
+function gripCheck(scene: THREE.Object3D, side: string) {
+  const hand = surfaceVertices(scene, name => /^(wrist|finger|metacarpal)/.test(name) && name.endsWith(side));
+  const { mesh } = hand[0]!;
+  const skin = mesh.geometry.getAttribute('skinIndex');
+  const points = new Map<number, THREE.Vector3>();
+  const vertices = hand.map(({ index }) => {
+    const name = mesh.skeleton.bones[skin.getX(index)]!.name;
+    const digit = Number(/^finger(\d)/.exec(name)?.[1] ?? 0);
+    const point = new THREE.Vector3();
+    points.set(index, point);
+    return { point, index, digit };
+  });
+  const faces: THREE.Triangle[] = [];
+  const indices = mesh.geometry.getIndex()!;
+  for (let i = 0; i < indices.count; i += 3) {
+    const a = points.get(indices.getX(i));
+    const b = points.get(indices.getX(i + 1));
+    const c = points.get(indices.getX(i + 2));
+    if (a && b && c) faces.push(new THREE.Triangle(a, b, c));
+  }
+  expect(faces.length).toBeGreaterThan(0);
+  return (handle: THREE.Object3D) => {
+    const { height, gripRadius, gripLength, postRadius } = PUSH_UP_HANDLES;
+    handle.updateWorldMatrix(true, false);
+    const transform = handle.matrixWorld.clone().invert().multiply(mesh.matrixWorld);
+    const contacts = Array<number>(6).fill(Infinity);
+    let extent = 0;
+    for (const { point, index, digit } of vertices) {
+      mesh.getVertexPosition(index, point).applyMatrix4(transform);
+      extent = Math.max(extent, Math.abs(point.x));
+      point.y -= height;
+      point.x = 0;
+      if (digit === 1 ? point.z < 0 : digit === 0 || point.z > 0) {
+        contacts[digit] = Math.min(contacts[digit]!, point.length());
+      }
+    }
+    expect(extent).toBeLessThan(gripLength / 2 - postRadius);
+    expect(Math.max(...contacts)).toBeLessThan(gripRadius + MAX_GRIP_GAP);
+    // Project along the bar so even the interior of a skin triangle must clear the cylinder.
+    const origin = new THREE.Vector3();
+    const nearest = new THREE.Vector3();
+    let minimum = Infinity;
+    for (const face of faces) {
+      minimum = Math.min(minimum, face.closestPointToPoint(origin, nearest).lengthSq());
+    }
+    expect(minimum).toBeGreaterThanOrEqual(gripRadius ** 2);
+  };
+}
+
 it('keeps the supporting hand planted and the free hand behind the back, then restores the two-arm pose', async () => {
   const bytes = await readFile(ASSET);
   const { scene, animations } = await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '');
@@ -25,6 +76,7 @@ it('keeps the supporting hand planted and the free hand behind the back, then re
   const hands = createPushUpHandles(scene, model, floorY, pivot.z);
   model.position.y = -floorY;
   const feet = (['L', 'R'] as const).map(side => footVertices(scene, side));
+  const checkSupport = gripCheck(scene, 'L');
   const palms = ['L', 'R'].map(side => surfaceVertices(scene, name => /^(wrist|finger|metacarpal)/.test(name) && name.endsWith(side)));
   const joint = (name: string) => position(scene.getObjectByName(name)!);
   const spine = scene.getObjectByName(BACK_PLATE.bone)!;
@@ -48,8 +100,7 @@ it('keeps the supporting hand planted and the free hand behind the back, then re
       expect(freeHand.z).toBeLessThan(-0.07);
       expect(Math.abs(freeHand.x)).toBeLessThan(0.1);
       if (withGear) {
-        const grip = hands.arms[0]!.handle.localToWorld(new THREE.Vector3(0, PUSH_UP_HANDLES.height, 0));
-        expect(joint('finger3-1L').lerp(joint('finger3-3L'), 0.5).distanceTo(grip)).toBeLessThan(0.003);
+        checkSupport(hands.arms[0]!.handle);
         const radial = palms[1]!.map(({ mesh, index }) => {
           const point = spine.worldToLocal(mesh.getVertexPosition(index, new THREE.Vector3()).applyMatrix4(mesh.matrixWorld));
           return Math.hypot(point.x, point.y - BACK_PLATE.centerAlongSpine);
@@ -84,6 +135,7 @@ it('keeps both hands on fixed handles through the rep, preserving limb lengths a
   model.rotation.y = Math.PI / 2;
   model.position.y = -floor;
   model.updateMatrixWorld(true);
+  const checkGrips = handles.arms.map(arm => gripCheck(scene, arm.side));
   const supportPositions = handles.arms.map((arm) => position(arm.handle));
   handles.setVisible(true);
   for (let frame = 0; frame <= SAMPLES; frame++) {
@@ -99,10 +151,7 @@ it('keeps both hands on fixed handles through the rep, preserving limb lengths a
       expect(position(arm.wrist).distanceTo(model.localToWorld(arm.target.clone()))).toBeLessThan(0.001);
       expect(position(arm.shoulder).distanceTo(position(arm.elbow))).toBeCloseTo(lengths[index]![0]!, 5);
       expect(position(arm.elbow).distanceTo(position(arm.wrist))).toBeCloseTo(lengths[index]![1]!, 5);
-      const side = index ? 'R' : 'L';
-      const handCenter = position(scene.getObjectByName(`finger3-1${side}`)!).add(position(scene.getObjectByName(`finger3-3${side}`)!)).multiplyScalar(0.5);
-      const grip = arm.handle.localToWorld(new THREE.Vector3(0, PUSH_UP_HANDLES.height, 0));
-      expect(handCenter.distanceTo(grip)).toBeLessThan(0.003);
+      checkGrips[index]!(arm.handle);
       expect(position(arm.handle).distanceTo(supportPositions[index]!)).toBeLessThan(0.00001);
     });
     expect(position(scene.getObjectByName('footL')!).distanceTo(foot)).toBeLessThan(0.00001);

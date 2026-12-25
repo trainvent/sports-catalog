@@ -50,7 +50,9 @@ check body clearance, placement above the torso, motion and visibility. Browser
 checks cover selection, removal, seeking, URL reload and view switching.
 
 `push-up-handles.ts` builds two handles in the source model's coordinate frame.
-It fits a grip target to each curled hand at the reference pose. A two-segment
+The grasp is calibrated to the pinned model and the 32 mm grip. It mirrors
+the wrist offset and individual finger poses across the hands, with the
+thumb opposite the fingers. A two-segment
 arm solver preserves upper/lower arm lengths and follows the original elbow
 bend direction while keeping wrists on those targets. Wrist orientation is held
 relative to the supports and finger curls are applied after source animation.
@@ -58,6 +60,10 @@ Before each animation update or seek, previous corrections are restored, so
 the corrections do not accumulate. Removing handles switches back to flat hands
 fitted to the floor. Contact tests sample a full rep under the renderer's model
 rotation and check grip contact, fixed supports, segment lengths and removal.
+They project the skinned hand triangles along the grip axis to detect cylinder
+penetration and check that all five digits and the palm come within 1 mm.
+Changing the rig or handle diameter requires rechecking the pose. There is
+no runtime collision solver for other objects.
 
 `push-up-contact.ts` places the floor using the skinned foot surfaces, rather
 than the lowest vertex anywhere on the body. The latter was a fingertip in this
