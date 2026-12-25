@@ -7,10 +7,9 @@ only and its caption says so; changing the muscle-map preference does not
 pretend to change that asset.
 
 The movement is a reference animation. Selecting Plate adds a procedural plate
-to the back; Push-up handles adds fixed grips and adapts both arms and hands to
-them. Other equipment, hand spacing, support height, laterality and resistance
-settings do not yet change the movement. Its visible caption states that
-coverage. It does not validate configurations. Source vertex
+to the back. Push-up handles adds a fixed grip for each supporting hand.
+Other equipment, hand spacing, support height and resistance settings do not
+yet change the movement. The preview does not validate configurations. Source vertex
 colours are disabled so upstream muscle painting cannot be confused with our
 catalogue facts.
 
@@ -24,6 +23,13 @@ HTML without JavaScript keeps the original muscle map.
 The scene samples bounds over a full rep
 for camera framing, and offers orbit/zoom, play/pause, seeking and reset view.
 There is no remote runtime asset dependency or Blender requirement.
+
+The existing unilateral preset drives `push-up-one-arm.ts`. The left hand
+supports the body closer to the centre, the feet spread and the torso rolls
+toward the supporting arm. The right hand follows the lower back and moves
+clear of the optional plate. These adjustments are applied to the standard
+clip and restored before each sample. The site hides hand spacing while only
+one hand is in use. The original catalogue selection IDs remain unchanged.
 
 The clip starts at the top and reaches its lowest chest position halfway
 through. The eccentric field sets the lowering time and the concentric field

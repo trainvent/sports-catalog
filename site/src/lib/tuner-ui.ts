@@ -1,4 +1,4 @@
-import type { CompositionCategory } from '../../../lib/model/composition.ts';
+import type { CompositionCategory, Tuner } from '../../../lib/model/composition.ts';
 import type { LocalizedText } from '../../../lib/model/types.ts';
 
 export const TUNER_UI = {
@@ -19,7 +19,7 @@ export const TUNER_UI = {
   weight: { en: 'Weight', de: 'Gewicht' },
   source: { en: 'View source variant', de: 'Übungsvariante ansehen' },
   equipment: { en: 'Equipment', de: 'Ausrüstung' },
-  laterality: { en: 'Laterality', de: 'Beineinsatz' },
+  laterality: { en: 'Laterality', de: 'Seitigkeit' },
   tempo: { en: 'Tempo', de: 'Tempo' },
   concentric: { en: 'Concentric', de: 'Konzentrisch' },
   eccentric: { en: 'Eccentric', de: 'Exzentrisch' },
@@ -32,6 +32,29 @@ export const TUNER_UI = {
   outsideFilter: { en: 'Your selection is outside these filters.', de: 'Deine Auswahl liegt außerhalb dieser Filter.' },
   noMatches: { en: 'No matches for these filters.', de: 'Keine Treffer für diese Filter.' },
 } satisfies Record<string, LocalizedText>;
+
+const limbLabels: Record<string, { heading: LocalizedText; options: Record<string, LocalizedText> }> = {
+  'Arm use': {
+    heading: { en: 'Arms', de: 'Arme' },
+    options: { bilateral: { en: 'Both arms', de: 'Beidarmig' }, unilateral: { en: 'One arm', de: 'Einarmig' } },
+  },
+  'Leg use': {
+    heading: { en: 'Legs', de: 'Beine' },
+    options: { bilateral: { en: 'Both legs', de: 'Beidbeinig' }, unilateral: { en: 'One leg', de: 'Einbeinig' } },
+  },
+  'Hands on bar': {
+    heading: { en: 'Hands on bar', de: 'Hände an der Stange' },
+    options: { two: { en: 'Both hands', de: 'Beidhändig' } },
+  },
+  'Hands on load': {
+    heading: { en: 'Hands on load', de: 'Hände am Gewicht' },
+    options: { two: { en: 'Both hands', de: 'Beidhändig' }, one: { en: 'One hand', de: 'Einhändig' } },
+  },
+};
+
+export function tunerLabels(tuner: Tuner) {
+  return tuner.category === 'laterality' ? limbLabels[tuner.name.en] : undefined;
+}
 
 export const TUNER_ICONS: Record<CompositionCategory, string> = {
   load: '<path d="M5 8h14l2 13H3L5 8Z"/><circle cx="12" cy="5" r="3"/>',

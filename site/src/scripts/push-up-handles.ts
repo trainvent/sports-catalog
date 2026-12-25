@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { surfaceHeight, surfaceVertices } from './push-up-contact.ts';
-import { setWorldQuaternion } from './rig-pose.ts';
+import { bone, setWorldQuaternion } from './rig-pose.ts';
+import { createOneArmPose } from './push-up-one-arm.ts';
 
 export const PUSH_UP_HANDLES = {
   height: 0.1,
@@ -21,12 +22,6 @@ export const PUSH_UP_HANDLES = {
 const X_AXIS = new THREE.Vector3(1, 0, 0);
 const SIDES = ['L', 'R'] as const;
 
-function bone(human: THREE.Object3D, name: string) {
-  const found = human.getObjectByName(name);
-  if (!(found instanceof THREE.Bone)) throw new Error(`Missing push-up bone: ${name}`);
-  return found;
-}
-
 function aim(joint: THREE.Bone, end: THREE.Bone, target: THREE.Vector3) {
   const origin = joint.getWorldPosition(new THREE.Vector3());
   const from = end.getWorldPosition(new THREE.Vector3()).sub(origin).normalize();
@@ -34,7 +29,7 @@ function aim(joint: THREE.Bone, end: THREE.Bone, target: THREE.Vector3) {
   setWorldQuaternion(joint, new THREE.Quaternion().setFromUnitVectors(from, to).multiply(joint.getWorldQuaternion(new THREE.Quaternion())));
 }
 
-function solveArm(shoulder: THREE.Bone, elbow: THREE.Bone, wrist: THREE.Bone, target: THREE.Vector3) {
+function solveArm(shoulder: THREE.Bone, elbow: THREE.Bone, wrist: THREE.Bone, target: THREE.Vector3, elbowGuide?: THREE.Vector3) {
   const start = shoulder.getWorldPosition(new THREE.Vector3());
   const middle = elbow.getWorldPosition(new THREE.Vector3());
   const end = wrist.getWorldPosition(new THREE.Vector3());
@@ -43,7 +38,7 @@ function solveArm(shoulder: THREE.Bone, elbow: THREE.Bone, wrist: THREE.Bone, ta
   const line = target.clone().sub(start);
   const distance = THREE.MathUtils.clamp(line.length(), Math.abs(upper - lower) + PUSH_UP_HANDLES.reachMargin, upper + lower - PUSH_UP_HANDLES.reachMargin);
   line.normalize();
-  const pole = middle.sub(start);
+  const pole = (elbowGuide ?? middle).sub(start);
   pole.addScaledVector(line, -pole.dot(line)).normalize();
   const along = (upper ** 2 - lower ** 2 + distance ** 2) / (2 * distance);
   const away = Math.sqrt(Math.max(0, upper ** 2 - along ** 2));
@@ -120,11 +115,14 @@ export function createPushUpHandles(human: THREE.Object3D, parent: THREE.Object3
     const target = new THREE.Vector3(handle.position.x, floorY + PUSH_UP_HANDLES.height, handle.position.z).sub(gripOffset);
     const floorPitch = -Math.atan2(floorTarget.y - localWrist.y, localWrist.z - footPivotZ);
     const handlePitch = -Math.atan2(target.y - localWrist.y, localWrist.z - footPivotZ);
-    return { shoulder, elbow, wrist, fingers, wristOrientation, target, floorTarget, handle, floorPitch, handlePitch };
+    return { side, shoulder, elbow, wrist, fingers, wristOrientation, target, floorTarget, handle, floorPitch, handlePitch, gripCenter };
   });
-  const modified = arms.flatMap((arm) => [arm.shoulder, arm.elbow, arm.wrist, ...arm.fingers.map((finger) => finger.joint)]);
+  const single = createOneArmPose(human);
+  const modified = [...single.joints, ...arms.flatMap((arm) => [arm.shoulder, arm.elbow, arm.wrist, ...arm.fingers.map((finger) => finger.joint)])];
   let original: THREE.Quaternion[] | undefined;
   let enabled = false;
+  let oneArm = false;
+  let plate = false;
   const restore = () => {
     if (!original) return;
     modified.forEach((joint, index) => joint.quaternion.copy(original![index]!));
@@ -134,11 +132,20 @@ export function createPushUpHandles(human: THREE.Object3D, parent: THREE.Object3
   const update = () => {
     original = modified.map((joint) => joint.quaternion.clone());
     human.updateWorldMatrix(true, true);
+    const pose = oneArm ? single.apply(plate) : undefined;
     const orientation = parent.getWorldQuaternion(new THREE.Quaternion());
     for (const arm of arms) {
-      solveArm(arm.shoulder, arm.elbow, arm.wrist, parent.localToWorld((enabled ? arm.target : arm.floorTarget).clone()));
-      setWorldQuaternion(arm.wrist, orientation.clone().multiply(arm.wristOrientation));
-      for (const finger of arm.fingers) finger.joint.quaternion.copy(enabled ? finger.gripQuaternion : finger.floorQuaternion);
+      const free = arm.side === 'R' ? pose : undefined;
+      if (free) {
+        solveArm(arm.shoulder, arm.elbow, arm.wrist, free.wrist, free.elbow);
+        setWorldQuaternion(arm.wrist, free.orientation);
+      } else {
+        const target = (enabled ? arm.target : arm.floorTarget).clone();
+        if (pose) target.add(single.supportOffset(target));
+        solveArm(arm.shoulder, arm.elbow, arm.wrist, parent.localToWorld(target), pose?.supportElbow);
+        setWorldQuaternion(arm.wrist, orientation.clone().multiply(arm.wristOrientation));
+      }
+      for (const finger of arm.fingers) finger.joint.quaternion.copy(enabled && !free ? finger.gripQuaternion : finger.floorQuaternion);
       human.updateWorldMatrix(true, true);
     }
   };
@@ -146,5 +153,14 @@ export function createPushUpHandles(human: THREE.Object3D, parent: THREE.Object3
     object, arms, restore, update,
     pitch() { return arms.reduce((sum, arm) => sum + (enabled ? arm.handlePitch : arm.floorPitch), 0) / arms.length; },
     setVisible(value: boolean) { enabled = value; object.visible = value; },
+    setOneArm(value: boolean, withPlate = false) {
+      oneArm = value;
+      plate = withPlate;
+      for (const arm of arms) {
+        arm.handle.visible = !oneArm || arm.side === 'L';
+        arm.handle.position.set(arm.gripCenter.x, floorY, arm.gripCenter.z);
+        if (oneArm) arm.handle.position.add(single.supportOffset(arm.target));
+      }
+    },
   };
 }

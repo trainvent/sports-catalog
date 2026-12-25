@@ -5,7 +5,7 @@ import type { ConfigurationDiscovery } from '../../../lib/model/discovery.ts';
 import type { SiteData } from './catalog.ts';
 import { regionStates } from './format.ts';
 import { path, t, type Locale } from './i18n.ts';
-import { TUNER_UI } from './tuner-ui.ts';
+import { TUNER_UI, tunerLabels } from './tuner-ui.ts';
 import { presetChoices, type PresetChoice } from './tuner-presets.ts';
 import { pairDisplayName } from '../../../lib/model/display-names.ts';
 
@@ -44,6 +44,7 @@ export interface TunerPayload {
 export function tunerData(data: SiteData, definition: CompositionDefinition, locale: Locale): TunerPayload {
   const facts: Record<string, TunerFacts> = {};
   const exercise = data.exercises.get(definition.id)!;
+  const limb = definition.tuners.find(tuner => tuner.category === 'laterality');
   const baseMuscles = muscleProfile(data, exercise.primaryMuscles ?? 'unknown', exercise.secondaryMuscles ?? 'unknown');
   for (const preset of definition.presets) {
     const variant = data.variants.get(preset.variantId)!;
@@ -81,7 +82,8 @@ export function tunerData(data: SiteData, definition: CompositionDefinition, loc
     definition, locale, exerciseName: exercise.name, baseMuscles, facts, discovery, presets: presetChoices(definition, facts),
     categories: {
       equipment: translated('filter.equipment'), execution: translated('filter.execution'), range: translated('filter.range'),
-      grip: translated('filter.grip'), resistance: translated('filter.resistance'), load: TUNER_UI.weight, laterality: TUNER_UI.laterality, tempo: TUNER_UI.tempo,
+      grip: translated('filter.grip'), resistance: translated('filter.resistance'), load: TUNER_UI.weight,
+      laterality: limb ? tunerLabels(limb)?.heading ?? limb.name : TUNER_UI.laterality, tempo: TUNER_UI.tempo,
     },
     muscles: Object.fromEntries(data.catalog.vocabulary.muscles.map((muscle) => [muscle.id, muscle.name])),
     labels: { unknownMuscles: t(locale, 'muscles.unknown'), primary: t(locale, 'muscles.primary'), secondary: t(locale, 'muscles.secondary'), unreviewed: t(locale, 'review.draftNote') },

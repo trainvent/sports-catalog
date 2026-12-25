@@ -1,16 +1,21 @@
 export const PUSH_UP_PREVIEW = {
   asset: '/models/push-up/push-up.glb',
   title: 'Standard push-up · male model',
+  oneArmTitle: 'One-arm push-up · male model',
   coverage: {
     en: {
       reference: 'Preview follows your tempo.',
       plate: 'Preview shows your tempo and weight plate.',
+      handle: 'Preview shows your tempo and one handle.',
+      handleAndPlate: 'Preview shows your tempo, one handle and the weight plate.',
       handles: 'Preview shows your tempo and handles.',
       both: 'Preview shows your tempo, handles and weight plate.',
     },
     de: {
       reference: 'Die Vorschau folgt deinem Tempo.',
       plate: 'Die Vorschau zeigt dein Tempo und die Hantelscheibe.',
+      handle: 'Die Vorschau zeigt dein Tempo und einen Griff.',
+      handleAndPlate: 'Die Vorschau zeigt dein Tempo, einen Griff und die Hantelscheibe.',
       handles: 'Die Vorschau zeigt dein Tempo und die Griffe.',
       both: 'Die Vorschau zeigt dein Tempo, die Griffe und die Hantelscheibe.',
     },
@@ -22,7 +27,8 @@ export const PUSH_UP_PREVIEW = {
   reset: 'Reset view',
   timeline: 'Movement position',
   viewLabel: 'Exercise preview',
-  canvasLabel: 'Animated standard push-up. Drag to rotate; scroll to zoom.',
+  canvasLabel: 'Animated push-up. Drag to rotate and scroll to zoom.',
+  oneArmCanvasLabel: 'Animated one-arm push-up. Drag to rotate and scroll to zoom.',
   muscles: 'Muscles',
   threeD: '3D',
   credit: 'Model and motion: OpenGym3D',

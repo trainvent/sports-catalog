@@ -3,10 +3,71 @@ import { expect, it } from 'vitest';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { createPushUpHandles, PUSH_UP_HANDLES } from '../site/src/scripts/push-up-handles.ts';
+import { footVertices, lowestFootPoint, measurePushUpScene, surfaceVertices } from '../site/src/scripts/push-up-contact.ts';
+import { BACK_PLATE } from '../site/src/scripts/push-up-props.ts';
 
 const SAMPLES = 32;
 const ASSET = new URL('../site/public/models/push-up/push-up.glb', import.meta.url);
 const position = (object: THREE.Object3D) => object.getWorldPosition(new THREE.Vector3());
+
+it('keeps the supporting hand planted and the free hand behind the back, then restores the two-arm pose', async () => {
+  const bytes = await readFile(ASSET);
+  const { scene, animations } = await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '');
+  const model = new THREE.Group();
+  model.add(scene);
+  const mixer = new THREE.AnimationMixer(model);
+  for (const clip of animations) mixer.clipAction(clip).play();
+  const duration = Math.max(...animations.map(clip => clip.duration));
+  const { grounding, floorY, pivot } = measurePushUpScene(model, scene, mixer, duration, () => {});
+  mixer.setTime(0);
+  model.rotation.y = Math.PI / 2;
+  model.updateMatrixWorld(true);
+  const hands = createPushUpHandles(scene, model, floorY, pivot.z);
+  model.position.y = -floorY;
+  const feet = (['L', 'R'] as const).map(side => footVertices(scene, side));
+  const palms = ['L', 'R'].map(side => surfaceVertices(scene, name => /^(wrist|finger|metacarpal)/.test(name) && name.endsWith(side)));
+  const joint = (name: string) => position(scene.getObjectByName(name)!);
+  const spine = scene.getObjectByName(BACK_PLATE.bone)!;
+  for (const withGear of [false, true]) {
+    hands.setVisible(withGear);
+    hands.setOneArm(true, withGear);
+    expect(hands.arms.filter(arm => arm.handle.visible)).toHaveLength(1);
+    let support: THREE.Vector3 | undefined;
+    for (let frame = 0; frame < SAMPLES; frame++) {
+      hands.restore();
+      grounding.restore();
+      mixer.setTime(duration * frame / SAMPLES);
+      grounding.update(hands.pitch());
+      hands.update();
+      support ??= joint('wristL');
+      expect(joint('wristL').distanceTo(support)).toBeLessThan(0.001);
+      expect(joint('lowerarm01L').y).toBeGreaterThan(joint('wristL').y);
+      expect(joint('footL').distanceTo(joint('footR'))).toBeGreaterThan(0.5);
+      for (const foot of feet) expect(Math.abs(lowestFootPoint(foot))).toBeLessThan(0.003);
+      const freeHand = spine.worldToLocal(joint('finger3-1R'));
+      expect(freeHand.z).toBeLessThan(-0.07);
+      expect(Math.abs(freeHand.x)).toBeLessThan(0.1);
+      if (withGear) {
+        const grip = hands.arms[0]!.handle.localToWorld(new THREE.Vector3(0, PUSH_UP_HANDLES.height, 0));
+        expect(joint('finger3-1L').lerp(joint('finger3-3L'), 0.5).distanceTo(grip)).toBeLessThan(0.003);
+        const radial = palms[1]!.map(({ mesh, index }) => {
+          const point = spine.worldToLocal(mesh.getVertexPosition(index, new THREE.Vector3()).applyMatrix4(mesh.matrixWorld));
+          return Math.hypot(point.x, point.y - BACK_PLATE.centerAlongSpine);
+        });
+        expect(Math.min(...radial)).toBeGreaterThan(BACK_PLATE.radius);
+      } else expect(Math.abs(lowestFootPoint(palms[0]!))).toBeLessThan(0.003);
+    }
+  }
+  hands.restore();
+  grounding.restore();
+  hands.setOneArm(false);
+  hands.setVisible(false);
+  grounding.update(hands.pitch());
+  hands.update();
+  expect(hands.arms.every(arm => arm.handle.visible)).toBe(true);
+  expect(joint('footL').distanceTo(joint('footR'))).toBeLessThan(0.3);
+  for (const palm of palms) expect(Math.abs(lowestFootPoint(palm))).toBeLessThan(0.003);
+});
 
 it('keeps both hands on fixed handles through the rep, preserving limb lengths and the torso and feet', async () => {
   const bytes = await readFile(ASSET);

@@ -216,8 +216,12 @@ export async function createPushUpScene(root: HTMLElement, autoplay: boolean, in
     return {
       setVisible(value: boolean) { visible = value; updateLoop(); },
       setTempo(value: PushUpTempo) { tempo = value; },
-      setPlateVisible(value: boolean) { plate.setVisible(value); },
-      setHandlesVisible(value: boolean) { handles!.setVisible(value); },
+      setPose(options: { plate: boolean; handles: boolean; oneArm: boolean }) {
+        plate.setVisible(options.plate);
+        handles!.setVisible(options.handles);
+        handles!.setOneArm(options.oneArm, options.plate);
+        renderer.domElement.setAttribute('aria-label', options.oneArm ? ui.oneArmCanvasLabel : ui.canvasLabel);
+      },
       dispose,
     };
   } catch (error) {

@@ -211,8 +211,9 @@ their skin surfaces, toes bend onto the floor, and body tilt follows hand-suppor
 height. The eccentric and concentric fields set the lowering and pressing
 times during playback. The trial uses the
 OpenGym3D CC0 push-up export, with original model/motion license checks and local
-asset notices. The preview shows a standard male push-up with the selected
-tempo, optional plate and optional handles. Muscle-map
+asset notices. The preview shows a two-arm or one-arm push-up with the selected
+tempo, optional plate and optional handles. The laterality heading identifies
+the relevant limbs or hand placement for each exercise. Muscle-map
 preferences remain in the Muscles view. See
 [animation-preview.md](../docs/dev/animation-preview.md) for provenance,
 limitations and implementation. No paid pack is required for this trial.

@@ -52,6 +52,7 @@ function init(root: HTMLElement) {
     const tempo = tempoDefaults(definition.id, selected);
     for (const tuner of definition.tuners) {
       const fieldset = fieldsets.get(tuner.id)!;
+      if (definition.id === 'push-up' && tuner.id === 'hand-spacing') fieldset.hidden = !active.has(tuner.id);
       fieldset.disabled = tuner.type !== 'choice' && !active.has(tuner.id);
       const problem = configuration.problems.find(problem => problem.tunerId === tuner.id);
       const error = fieldset.querySelector<HTMLElement>('[data-tuner-error]')!;
@@ -198,6 +199,9 @@ function init(root: HTMLElement) {
       const tuner = definition.tuners.find(tuner => tuner.id === id)!;
       if (tuner.type !== 'choice') return;
       selected = { ...selected, [id]: selectedTunerOption(tuner, selected[id]!, button.dataset.option) };
+      if (definition.id === 'push-up' && id === 'laterality' && selected.laterality === 'bilateral') {
+        selected['hand-spacing'] ??= definition.tuners.find(field => field.id === 'hand-spacing')!.default;
+      }
     } else return;
     render();
   });

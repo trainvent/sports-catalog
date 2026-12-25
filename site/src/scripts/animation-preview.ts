@@ -15,22 +15,26 @@ export function initAnimationPreview() {
     const eccentric = tuner.querySelector<HTMLInputElement>('[name="tempo-eccentric"]')!;
     const tempo = () => pushUpTempo(concentric.valueAsNumber, eccentric.valueAsNumber);
     const caption = root.querySelector<HTMLElement>('[data-animation-coverage]')!;
+    const title = root.querySelector<HTMLElement>('.animation-caption')!;
     const locale = document.documentElement.lang === 'de' ? 'de' : 'en';
     const coverage = PUSH_UP_PREVIEW.coverage[locale];
     caption.lang = locale;
     let plateSelected = tuner.querySelector<HTMLButtonElement>('[data-tuner="resistance"] [aria-pressed="true"]')?.dataset.option === 'plate';
     let handlesSelected = tuner.querySelector<HTMLButtonElement>('[data-tuner="equipment"] [aria-pressed="true"]')?.dataset.option === 'handles';
+    let oneArm = tuner.querySelector<HTMLButtonElement>('[data-tuner="laterality"] [aria-pressed="true"]')?.dataset.option === 'unilateral';
     const updateProps = () => {
       viewer?.setTempo(tempo());
-      viewer?.setPlateVisible(plateSelected);
-      viewer?.setHandlesVisible(handlesSelected);
-      caption.textContent = handlesSelected
-        ? plateSelected ? coverage.both : coverage.handles
-        : plateSelected ? coverage.plate : coverage.reference;
+      viewer?.setPose({ plate: plateSelected, handles: handlesSelected, oneArm });
+      title.textContent = oneArm ? PUSH_UP_PREVIEW.oneArmTitle : PUSH_UP_PREVIEW.title;
+      if (!handlesSelected) caption.textContent = plateSelected ? coverage.plate : coverage.reference;
+      else if (oneArm) caption.textContent = plateSelected ? coverage.handleAndPlate : coverage.handle;
+      else caption.textContent = plateSelected ? coverage.both : coverage.handles;
     };
     tuner.addEventListener('configurationchange', (event) => {
-      plateSelected = (event as CustomEvent<Selections>).detail.resistance === 'plate';
-      handlesSelected = (event as CustomEvent<Selections>).detail.equipment === 'handles';
+      const { resistance, equipment, laterality } = (event as CustomEvent<Selections>).detail;
+      plateSelected = resistance === 'plate';
+      handlesSelected = equipment === 'handles';
+      oneArm = laterality === 'unilateral';
       updateProps();
     });
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');

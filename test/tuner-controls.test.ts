@@ -3,6 +3,7 @@ import { defaultSelections, resolveConfiguration, type Selections } from '../lib
 import { emptyDiscovery, projectDiscoveryChoices } from '../lib/model/discovery.ts';
 import { siteData } from '../site/src/lib/catalog.ts';
 import { tunerData } from '../site/src/lib/tuner-data.ts';
+import { tunerLabels } from '../site/src/lib/tuner-ui.ts';
 import { availableTunerOptions, tempoDefaults } from '../site/src/lib/tuner-controls.ts';
 import { supplementalTiming } from '../site/src/lib/exercise-timing.ts';
 
@@ -10,6 +11,19 @@ const data = await siteData();
 const definition = data.catalog.compositions.find((definition) => definition.id === 'push-up')!;
 const selected = defaultSelections(definition);
 const choice = (id: string) => definition.tuners.find((tuner) => tuner.id === id && tuner.type === 'choice')! as Extract<(typeof definition.tuners)[number], { type: 'choice' }>;
+
+it('labels limb controls by their actual role and keeps the original one-arm preset', () => {
+  for (const [id, label] of [['push-up', 'Arme'], ['dip', 'Arme'], ['pistol-squat', 'Beine'], ['squat', 'Hände am Gewicht'], ['pull-up', 'Hände an der Stange']]) {
+    const exercise = data.catalog.compositions.find(entry => entry.id === id)!;
+    expect(tunerData(data, exercise, 'de').categories.laterality.de).toBe(label);
+  }
+  const labels = tunerLabels(choice('laterality'))!;
+  expect(labels.options.bilateral?.de).toBe('Beidarmig');
+  expect(labels.options.unilateral?.de).toBe('Einarmig');
+  const oneArm = resolveConfiguration(definition, { ...selected, laterality: 'unilateral' });
+  expect(oneArm.evidence.map(preset => preset.variantId)).toEqual(['push-up-one-arm']);
+  expect(oneArm.selections).not.toHaveProperty('hand-spacing');
+});
 
 it('provides editable timing defaults without changing preset identity or evidence', () => {
   const before = resolveConfiguration(definition, selected);
