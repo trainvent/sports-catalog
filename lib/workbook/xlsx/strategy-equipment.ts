@@ -1,5 +1,6 @@
 import { ReviewRequired, type Choice } from "./library.ts";
 import { elements, type XlsxPackage } from "./package.ts";
+import { targetsIndex } from "./strategy-phases.ts";
 import type { DiaryPlan } from "./strategy-plan.ts";
 
 export const KG_PER_LB = 0.45359237;
@@ -72,9 +73,19 @@ export function assignEquipment(book: XlsxPackage, plan: DiaryPlan, choices: Rec
     put(row, selected.name, "='" + library.name + "'!$N$" + n);
   }
   if (pending.size) throw new ReviewRequired([...pending.values()]);
+  const headingRows = new Set([targetsIndex(strategy) + 1]);
   for (const row of blockByTargetRow.keys()) {
     if (!assigned.has(row)) put(row, null);
-    if (strategy.values[row - 2]?.[3] === (de ? "Sätze" : "Sets")) put(row - 1, text.heading);
+    if (strategy.values[row - 2]?.[3] === (de ? "Sätze" : "Sets")) {
+      put(row - 1, text.heading);
+      headingRows.add(row - 2);
+    }
+  }
+  for (const merge of elements(strategy.doc, "mergeCell")) {
+    const match = /^A(\d+):H\1$/.exec(merge.getAttribute("ref") ?? "");
+    if (match && headingRows.has(Number(match[1]))) {
+      merge.setAttribute("ref", `A${match[1]}:I${match[1]}`);
+    }
   }
   return assigned;
 }
