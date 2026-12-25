@@ -119,7 +119,15 @@ export function generateDiary(bytes: Uint8Array, choices: Record<string, string>
 
 export function createDiary(bytes: Uint8Array, choices: Record<string, string>, devices: LoadEquipment[]) {
   const book = new XlsxPackage(bytes);
-  const plan = planSessions(book);
+  return renderDiary(book, planSessions(book), choices, devices);
+}
+
+export function renderDiary(
+  book: XlsxPackage,
+  plan: ReturnType<typeof planSessions>,
+  choices: Record<string, string>,
+  devices: LoadEquipment[],
+) {
   const weeks = weeklySuggestions(plan.duration);
   const { strategy, library, sessions, de, slots, workoutSlots } = plan;
   addCatalogSource(book, library, de);
