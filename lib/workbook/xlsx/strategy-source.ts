@@ -3,6 +3,8 @@ import { colIndex } from "../scoring/types.ts";
 import { add, elements, type Sheet, type XlsxPackage } from "./package.ts";
 
 const sourceColumn = 32; // AG, one spacer after the workout stations.
+const sourceName = "Trnvnt";
+const sourceFormula = `=HYPERLINK("${SITE_ORIGIN}","${sourceName}")`;
 const widths = [17, 30];
 const labels = {
   de: ["Quellen", "ID-Präfix", "Quellenlink"],
@@ -10,6 +12,11 @@ const labels = {
 } as const;
 
 export function addCatalogSource(book: XlsxPackage, library: Sheet, de: boolean) {
+  if (library.values[2]?.[sourceColumn] === "catalog" &&
+      library.formulas?.[2]?.[sourceColumn + 1] === `=HYPERLINK("${SITE_ORIGIN}","${SITE_ORIGIN}")`) {
+    book.set(library, 3, sourceColumn + 1, sourceName, sourceFormula);
+    return;
+  }
   const merges = elements(library.doc, "mergeCells")[0];
   const cols = elements(library.doc, "cols")[0];
   if (!merges || !cols) return;
@@ -44,5 +51,5 @@ export function addCatalogSource(book: XlsxPackage, library: Sheet, de: boolean)
   book.set(library, 2, sourceColumn, prefix, undefined, style(2));
   book.set(library, 2, sourceColumn + 1, link, undefined, style(2));
   book.set(library, 3, sourceColumn, "catalog", undefined, style(3));
-  book.set(library, 3, sourceColumn + 1, SITE_ORIGIN, `=HYPERLINK("${SITE_ORIGIN}","${SITE_ORIGIN}")`, style(3));
+  book.set(library, 3, sourceColumn + 1, sourceName, sourceFormula, style(3));
 }
