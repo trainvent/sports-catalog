@@ -1,4 +1,4 @@
-import { addCatalogLink } from "./strategy.ts";
+import { addCatalogSource } from "./strategy-source.ts";
 import { weeklySuggestions } from "./weekly-suggestions.ts";
 import { writeWeekly } from "./strategy-weekly.ts";
 import vest from "../../../data/equipment/weighted-vest.json" with { type: "json" };
@@ -122,7 +122,7 @@ export function createDiary(bytes: Uint8Array, choices: Record<string, string>, 
   const plan = planSessions(book);
   const weeks = weeklySuggestions(plan.duration);
   const { strategy, library, sessions, de, slots, workoutSlots } = plan;
-  addCatalogLink(book, library, de);
+  addCatalogSource(book, library, de);
   const text = labels[de ? "de" : "en"];
   const S = formatRef(strategy.name),
     L = formatRef(library.name);

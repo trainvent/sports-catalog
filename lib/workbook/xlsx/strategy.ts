@@ -1,4 +1,4 @@
-import { SITE_ORIGIN } from "../../config.ts";
+import { addCatalogSource } from "./strategy-source.ts";
 import { writeWeekly } from "./strategy-weekly.ts";
 import { applyStrategyUnit } from "./strategy-unit.ts";
 import { targetsIndex, writeTargets } from "./strategy-phases.ts";
@@ -6,8 +6,8 @@ import { readCircuits } from "./strategy-circuit.ts";
 import type { WorkbookCatalog } from "../../audit/workbook-coverage.ts";
 import { idColumn, invalidMetadata, localId, markLibraryInputs, metadata, nextLocalId } from "./strategy-local.ts";
 import { canonical } from "../scoring/labels.ts";
-import { colIndex, column, normalize } from "../scoring/types.ts";
-import { add, elements, XlsxPackage, type Sheet } from "./package.ts";
+import { normalize } from "../scoring/types.ts";
+import { XlsxPackage, type Sheet } from "./package.ts";
 import { completeLibrary } from "./library.ts";
 import { range, resize, available } from "./library-tables.ts";
 import { readStrategy, splitNames, type ExerciseGroup } from "./strategy-groups.ts";
@@ -16,30 +16,6 @@ import { resolveStrategyExercises } from "./strategy-catalog.ts";
 const firstRow = 3;
 const groupColumn = 9;
 const stageColumn = 10;
-
-const sourceColumn = 32; // AG, one spacer after the workout stations.
-const sourceWidth = 5;
-const sourceLabel = { de: "Übungskatalog", en: "Exercise catalog" };
-
-export function addCatalogLink(book: XlsxPackage, library: Sheet, de: boolean) {
-  const occupied = (row: unknown[] | undefined) =>
-    row?.slice(sourceColumn, sourceColumn + sourceWidth).some(value => value != null && value !== "");
-  if (occupied(library.values[0]) || occupied(library.formulas?.[0])) return;
-
-  const merges = elements(library.doc, "mergeCells")[0];
-  if (!merges) return;
-  const last = sourceColumn + sourceWidth - 1;
-  for (const merge of elements(merges, "mergeCell")) {
-    const range = /^([A-Z]+)1:([A-Z]+)\d+$/.exec(merge.getAttribute("ref") ?? "");
-    if (range && colIndex(range[1]!) <= last && colIndex(range[2]!) >= sourceColumn) return;
-  }
-  const cells = elements(library.doc, "c");
-  const heading = cells.find(cell => cell.getAttribute("r") === "Z1");
-  const label = sourceLabel[de ? "de" : "en"] + " · " + new URL(SITE_ORIGIN).hostname + " ↗";
-  book.set(library, 1, sourceColumn, label, `=HYPERLINK("${SITE_ORIGIN}","${label}")`, Number(heading?.getAttribute("s") ?? 0));
-  add(merges, "mergeCell", { ref: column(sourceColumn) + "1:" + column(last) + "1" });
-  merges.setAttribute("count", String(elements(merges, "mergeCell").length));
-}
 
 function existingGroups(library: Sheet) {
   const groups = new Map<string, ExerciseGroup>();
@@ -213,7 +189,7 @@ export function completeStrategy(
       if (invalidMetadata(cells, true).length) unmatched.push({ location: library.name + "!A" + (i + 1), name });
     }
     report = completeLibrary(book, catalog, undefined, undefined);
-    addCatalogLink(book, library, de);
+    addCatalogSource(book, library, de);
     markLibraryInputs(book, library, true);
     writeTargets(book, strategy, library, partGroups);
     if (strategy.values[1]?.[8]) writeWeekly(book, strategy, groups);
