@@ -3,12 +3,14 @@ import Base from '../../layouts/Base.astro';
 import '../../styles/workbook-export.css';
 import { DATA_RELEASE, SPORTS_SITE_URL } from '../../../../lib/config.ts';
 import { localePaths, path, type Locale } from '../../lib/i18n.ts';
+import { EXPORT_LIST_UI } from '../../lib/export-list.ts';
 import { PLAN_UI, WORKBOOK_FILE_ACCEPT, WORKBOOK_INPUT_ROWS, EXPORT_UI, COMPLETION_DE, COMPLETION_UI, XLSX_FILE_ACCEPT } from '../../lib/workbook-ui.ts';
 import { WORKBOOK_REQUEST_VERSION } from '../../../../lib/workbook/request.ts';
 
 export const getStaticPaths = localePaths;
 const locale = Astro.params.lang as Locale;
 const ui = PLAN_UI[locale];
+const list = (key: keyof typeof EXPORT_LIST_UI) => EXPORT_LIST_UI[key][locale];
 const copy = EXPORT_UI[locale];
 const completion = locale === 'de' ? COMPLETION_DE : COMPLETION_UI;
 const guide = SPORTS_SITE_URL + (locale === 'de' ? '/de' : '') + '/docs/training-plan/';
@@ -19,7 +21,7 @@ const example = { version: WORKBOOK_REQUEST_VERSION, catalogRelease: DATA_RELEAS
     <h1>{copy.title}</h1>
     <nav class="modes" aria-label={copy.title}>
       <a href="#plan" data-mode="training">{copy.training}</a>
-      <a href="#library" data-mode="library">{copy.library}</a>
+      <a href="#library" data-mode="library">{list('title')} <span data-export-count hidden></span></a>
     </nav>
     <section data-training>
       <nav class="steps" aria-label={ui.label}>
@@ -60,11 +62,20 @@ const example = { version: WORKBOOK_REQUEST_VERSION, catalogRelease: DATA_RELEAS
       <a class="refresh" href="#refresh">{copy.refresh}</a>
     </section>
     <section class="stack" data-library hidden>
-      <p>{copy.selectionHint}</p>
-      <a class="button secondary" href={path(locale, 'export-list')}>{copy.list}</a>
+      <input type="hidden" data-export-request />
+      <div class="stack" data-export-list-page>
+        <p data-list-empty>{list('empty')}</p>
+        <p data-list-hint hidden>{copy.selectionHint}</p>
+        <ul class="export-list" data-list-entries></ul>
+        <p class="notice" data-list-status role="status" hidden></p>
+        <div class="actions">
+          <button type="button" class="button" data-list-export hidden>{copy.review}</button>
+          <a href={path(locale)}>{list('browse')}</a>
+        </div>
+      </div>
       <p class="notice" data-export-status role="status" hidden></p>
-      <section data-export-review hidden>
-        <h2>{copy.selection}</h2>
+      <section class="stack" data-export-review hidden>
+        <h2 tabindex="-1">{copy.selection}</h2>
         <p data-export-summary></p>
         <div class="table-scroll">
           <table>
@@ -80,7 +91,11 @@ const example = { version: WORKBOOK_REQUEST_VERSION, catalogRelease: DATA_RELEAS
           <summary>{copy.warnings}</summary>
           <ul data-export-warning-list></ul>
         </details>
-        <div class="actions"><button class="button" type="button" data-export-download disabled>{copy.download}</button><a href="#refresh">{copy.add}</a></div>
+        <div class="actions">
+          <button class="button" type="button" data-export-download disabled>{copy.download}</button>
+          <a href="#refresh">{copy.add}</a>
+          <button class="button secondary" type="button" data-list-back>{copy.list}</button>
+        </div>
         <p class="hint">{copy.offline}</p>
       </section>
       <details data-export-import>

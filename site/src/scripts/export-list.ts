@@ -1,6 +1,5 @@
 import { DATA_RELEASE } from '../../../lib/config.ts';
-import { EXPORT_LIST_EVENT, EXPORT_LIST_KEY, EXPORT_LIST_UI, exportListRequest, readExportList } from '../lib/export-list.ts';
-import { WORKBOOK_TRANSFER_KEY } from '../lib/workbook-ui.ts';
+import { EXPORT_LIST_EVENT, EXPORT_LIST_KEY, EXPORT_LIST_UI, readExportList } from '../lib/export-list.ts';
 
 export function initExportList() {
   const locale = document.documentElement.lang === 'de' ? 'de' : 'en';
@@ -11,9 +10,16 @@ export function initExportList() {
   const render = () => {
     try {
       const list = readExportList(sessionStorage, DATA_RELEASE);
-      for (const link of document.querySelectorAll<HTMLElement>('[data-export-list-link]')) link.textContent = `${ui('title')} (${list.entries.length})`;
+      const count = list.entries.length;
+      for (const badge of document.querySelectorAll<HTMLElement>('[data-export-count]')) {
+        badge.hidden = count === 0;
+        badge.textContent = String(count);
+        if (badge instanceof HTMLAnchorElement) badge.setAttribute('aria-label', `${ui('title')} (${count})`);
+      }
       if (!page) return;
       const rows = page.querySelector<HTMLElement>('[data-list-entries]')!;
+      rows.hidden = count === 0;
+      page.querySelector<HTMLElement>('[data-list-hint]')!.hidden = count === 0;
       rows.replaceChildren(...list.entries.map(entry => {
         const row = document.createElement('li');
         const content = document.createElement('div');
@@ -35,18 +41,10 @@ export function initExportList() {
         row.append(content, remove);
         return row;
       }));
-      page.querySelector<HTMLElement>('[data-list-empty]')!.hidden = list.entries.length > 0;
-      page.querySelector<HTMLButtonElement>('[data-list-export]')!.disabled = list.entries.length === 0;
+      page.querySelector<HTMLElement>('[data-list-empty]')!.hidden = count > 0;
+      page.querySelector<HTMLButtonElement>('[data-list-export]')!.hidden = count === 0;
     } catch { showError(); }
   };
-  page?.querySelector('[data-list-export]')?.addEventListener('click', () => {
-    try {
-      const list = readExportList(sessionStorage, DATA_RELEASE);
-      if (!list.entries.length) return;
-      sessionStorage.setItem(WORKBOOK_TRANSFER_KEY, JSON.stringify(exportListRequest(list, locale)));
-      location.assign(page.dataset.exportHref!);
-    } catch { showError(); }
-  });
   document.addEventListener(EXPORT_LIST_EVENT, render);
   window.addEventListener('pageshow', render);
   render();

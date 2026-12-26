@@ -91,7 +91,17 @@
   & .notice { white-space: pre-line; }
   & .table-scroll, & pre { overflow-x: auto; }
   & summary { cursor: pointer; color: var(--accent); }
-  & [data-library] > a { justify-self: start; }
+  & .export-list { list-style: none; padding: 0; }
+  & .export-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space);
+    border-bottom: 1px solid var(--line);
+    padding-block: var(--catalogue-gap);
+  }
+  & .export-list .button { flex: none; font-size: var(--control-text); }
+  & [data-list-hint] { color: var(--muted); }
   & [data-export-import] > div { margin-top: var(--space); }
   @media (max-width: 48rem) {
     & .workspace { grid-template-columns: minmax(0, 1fr); }

@@ -6,7 +6,7 @@ export function initExportNavigation() {
   const get = (selector: string) => page.querySelector<HTMLElement>(selector)!;
   const copy = EXPORT_UI[page.lang === 'de' ? 'de' : 'en'];
   const step = page.querySelector<HTMLInputElement>('[data-plan-step]')!;
-  const request = page.querySelector<HTMLTextAreaElement>('[data-export-input]')!;
+  const request = page.querySelector<HTMLInputElement>('[data-export-request]')!;
   const update = () => {
     const hash = location.hash || '#plan';
     const library = hash === '#library';
@@ -33,6 +33,7 @@ export function initExportNavigation() {
       step.dispatchEvent(new Event('change'));
     }
   };
+  request.addEventListener('input', update);
   window.addEventListener('hashchange', update);
   update();
 }

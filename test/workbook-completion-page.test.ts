@@ -1,5 +1,6 @@
 import { afterEach, expect, it, vi } from "vitest";
 import { initWorkbookCompletion } from "../site/src/scripts/workbook-completion-page.ts";
+import { WORKBOOK_REQUEST_VERSION } from "../lib/workbook/request.ts";
 import { COMPLETION_UI } from "../site/src/lib/workbook-ui.ts";
 vi.mock("../site/src/lib/workbook-catalog.ts", () => ({
   loadWorkbookCatalog: vi.fn(async () => ({ catalog: { release: "0.4.1" } })),
@@ -119,4 +120,28 @@ it("keeps the two planning passes separate from standard refresh", async () => {
       step === "start" ? "Arm swings" : "60",
     );
   }
+});
+
+it("includes the reviewed export list only when updating an existing workbook", async () => {
+  const f = fixture();
+  const request = {
+    version: WORKBOOK_REQUEST_VERSION, catalogRelease: "0.4.1", language: "de",
+    exercises: [{ key: "selection-1", variantId: "pull-up", setupId: "straight-bar" }],
+  };
+  const selection = f.controls.get("[data-export-request]")!;
+  selection.value = JSON.stringify(request);
+  const step = f.controls.get("[data-plan-step]")!;
+  for (const mode of ["start", "plan", "refresh"]) {
+    step.value = mode;
+    step.events.get("change")!();
+    await f.start();
+    const worker = WorkerStub.current;
+    worker.onmessage!({ data: { ready: true } });
+    const sent = worker.postMessage.mock.calls[0]![0];
+    if (mode === "refresh") expect(sent.request).toMatchObject(request);
+    else expect(sent.request).toBeUndefined();
+  }
+  selection.value = "";
+  selection.events.get("input")!();
+  expect(WorkerStub.current.terminate).toHaveBeenCalledOnce();
 });

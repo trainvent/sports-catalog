@@ -1,4 +1,3 @@
-export const WORKBOOK_TRANSFER_KEY = 'sports-catalog:library-export';
 export const WORKBOOK_PAGE = 'export';
 export const WORKBOOK_FILE_ACCEPT = '.json,application/json';
 export const WORKBOOK_INPUT_ROWS = 10;
@@ -95,20 +94,20 @@ export const PLAN_UI = {
 export const EXPORT_UI = {
   en: {
     ...WORKBOOK_UI,
-    title: 'Workbook export', training: 'Training plan', library: 'Exercise selection',
+    title: 'Workbook export', training: 'Training plan',
     guide: 'Planning guide', starter: 'Starter workbook', refresh: 'Update an existing workbook',
     libraryAction: 'Build exercise library', diaryAction: 'Create training log',
     importTitle: 'Import selection', selectionHint: 'Download the exercises as a separate Library sheet or add them when updating a workbook.',
-    list: 'Open export list', add: 'Update workbook with this selection',
-    included: 'Your imported selection will be included.', changeSelection: 'Review selection',
+    list: 'Back to export list', add: 'Update workbook with this selection',
+    included: 'Your selection will be included.', changeSelection: 'Review selection',
   },
   de: {
-    title: 'Arbeitsmappe exportieren', training: 'Trainingsplan', library: 'Übungsauswahl',
+    title: 'Arbeitsmappe exportieren', training: 'Trainingsplan',
     guide: 'Anleitung zum Trainingsplan', starter: 'Startvorlage', refresh: 'Bestehende Arbeitsmappe aktualisieren',
     libraryAction: 'Übungsbibliothek erstellen', diaryAction: 'Trainingstagebuch erstellen',
     importTitle: 'Auswahl importieren', selectionHint: 'Lade die Übungen als eigenes Bibliotheksblatt herunter oder füge sie beim Aktualisieren einer Arbeitsmappe hinzu.',
-    list: 'Zur Exportliste', add: 'Arbeitsmappe mit dieser Auswahl aktualisieren',
-    included: 'Deine importierte Auswahl wird übernommen.', changeSelection: 'Auswahl prüfen',
+    list: 'Zurück zur Exportliste', add: 'Arbeitsmappe mit dieser Auswahl aktualisieren',
+    included: 'Deine Auswahl wird übernommen.', changeSelection: 'Auswahl prüfen',
     file: 'JSON-Datei auswählen', paste: 'Oder Auswahl als JSON einfügen', request: 'Übungen oder Workouts',
     review: 'Auswahl prüfen', reviewing: 'Auswahl wird geprüft …', download: 'XLSX herunterladen',
     selection: 'Ausgewählte Übungen', issues: 'Bitte überprüfen', warnings: 'Fehlende Angaben',

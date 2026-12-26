@@ -7,7 +7,7 @@
 import { spawn } from 'node:child_process';
 import { mkdir, readdir, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { API_BASE, CACHE_CURRENT, CACHE_IMMUTABLE, CACHE_NONE, DEFAULT_LOCALE } from '../lib/config.ts';
+import { API_BASE, CACHE_CURRENT, CACHE_IMMUTABLE, CACHE_NONE, DEFAULT_LOCALE, LOCALES } from '../lib/config.ts';
 
 const portFlag = process.argv.indexOf('--port');
 const port = portFlag > 0 ? Number(process.argv[portFlag + 1]) : 8799;
@@ -27,6 +27,7 @@ interface Case {
     location?: string;
     allow?: string;
     errorCode?: string;
+    contains?: string[];
   };
 }
 
@@ -91,6 +92,18 @@ async function cases(dist: string): Promise<Case[]> {
     // wrangler dev rewrites the host to the route's; host refusal is covered by worker/test/admin.test.ts.
     { name: 'admin without Access assertion', method: 'GET', path: '/api/admin/requests', expect: { status: 403, worker: true, contentType: json, cache: CACHE_NONE } },
   );
+  for (const locale of LOCALES) {
+    const page = `/${locale}/export/`;
+    const staticPage = { status: 200, worker: false, contentType: html };
+    list.push(
+      { name: `${locale} catalogue links to planner`, method: 'GET', path: `/${locale}/`, headers: navigate,
+        expect: { ...staticPage, contains: [`href="${page}#plan"`, `href="${page}#library"`] } },
+      { name: `${locale} planner includes export list`, method: 'GET', path: page, headers: navigate,
+        expect: { ...staticPage, contains: ['data-training', 'data-list-entries', 'data-export-download'] } },
+      { name: `${locale} legacy export list redirect`, method: 'GET', path: `/${locale}/export-list/`, headers: navigate,
+        expect: { ...staticPage, contains: [`url=${page}#library`] } },
+    );
+  }
   return list;
 }
 
@@ -105,6 +118,9 @@ function check(c: Case, res: Response, body: string): string[] {
   if (e.cache && h.get('cache-control') !== e.cache) failures.push(`cache-control "${h.get('cache-control')}" != "${e.cache}"`);
   if (e.cors && h.get('access-control-allow-origin') !== '*') failures.push('missing CORS allow-origin');
   if (e.allow && h.get('allow') !== e.allow) failures.push(`allow "${h.get('allow')}"`);
+  for (const text of e.contains ?? []) {
+    if (!body.includes(text)) failures.push(`missing ${text}`);
+  }
   if (e.location) {
     const loc = h.get('location') ?? '';
     if (new URL(loc, base).pathname !== e.location) failures.push(`location "${loc}"`);

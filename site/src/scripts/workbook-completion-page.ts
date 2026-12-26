@@ -13,7 +13,7 @@ export function initWorkbookCompletion(root: HTMLElement) {
     status = root.querySelector<HTMLElement>("[data-complete-status]")!,
     reload = root.querySelector<HTMLButtonElement>("[data-complete-reload]")!,
     review = root.querySelector<HTMLElement>("[data-complete-choices]")!,
-    request = root.querySelector<HTMLTextAreaElement>("[data-export-input]")!;
+    request = root.querySelector<HTMLInputElement>("[data-export-request]")!;
   const step = root.querySelector<HTMLInputElement>("[data-plan-step]")!;
   const hint = root.querySelector<HTMLElement>("[data-plan-hint]")!;
   const locale = root.lang === "de" ? "de" : "en";
@@ -58,7 +58,6 @@ export function initWorkbookCompletion(root: HTMLElement) {
   file.addEventListener("change", () => invalidate(true));
   reload.addEventListener("click", () => window.location.reload());
   request.addEventListener("input", () => invalidate(true));
-  root.querySelector("[data-export-file]")!.addEventListener("change", () => invalidate(true));
   run.addEventListener("click", async () => {
     invalidate();
     const selected = file.files?.[0],
