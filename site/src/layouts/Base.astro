@@ -21,7 +21,7 @@ const nav = [
   { key: 'catalogue', href: path(locale), label: t(locale, 'nav.catalogue') },
   { key: 'workouts', href: path(locale, 'composites'), label: t(locale, 'browse.workouts') },
   { key: 'equipment', href: path(locale, 'equipment'), label: t(locale, 'nav.equipment') },
-  { key: 'export', href: path(locale, WORKBOOK_PAGE) + '#plan', label: WORKBOOK_UI.nav },
+  { key: 'export', href: path(locale, WORKBOOK_PAGE) + '#library', label: WORKBOOK_UI.nav },
   { key: 'api', href: path(locale, 'api'), label: t(locale, 'nav.api') },
   { key: 'contribute', href: path(locale, 'contribute'), label: t(locale, 'nav.contribute') },
 ] as const;
@@ -65,12 +65,10 @@ const switchable = locale !== 'en' && titleEn !== undefined && titleEn !== title
         <a class="brand" href={path(locale)}>{siteName}</a>
         <nav aria-label={siteName}>
           {nav.map((item) => (
-            item.key === 'export' ? (
-              <span class="export-nav">
-                <a href={item.href} aria-current={section === item.key ? 'page' : undefined}>{item.label}</a>
-                <a href={path(locale, WORKBOOK_PAGE) + '#library'} data-export-count title={EXPORT_LIST_UI.title[locale]} hidden></a>
-              </span>
-            ) : <a href={item.href} aria-current={section === item.key ? 'page' : undefined}>{item.label}</a>
+            <a href={item.href} aria-current={section === item.key ? 'page' : undefined}>
+              {item.label}
+              {item.key === 'export' && <span data-export-count title={EXPORT_LIST_UI.title[locale]} hidden></span>}
+            </a>
           ))}
         </nav>
         <div class="lang segmented" role="group" aria-label={t(locale, 'nav.language')}>

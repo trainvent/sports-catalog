@@ -86,7 +86,6 @@ body:has(.results, .map-prototype, .catalogue-workspace) { --content: 100%; }
 .site-header nav a { color: var(--text); text-decoration: none; }
 .site-header nav a[aria-current='page'] { color: var(--accent); font-weight: 600; }
 .site-header nav a:hover { color: var(--accent); }
-.export-nav { display: inline-flex; align-items: center; gap: var(--control-gap); }
 [data-export-count] {
   display: inline-block;
   min-width: 1.55em;
@@ -97,7 +96,8 @@ body:has(.results, .map-prototype, .catalogue-workspace) { --content: 100%; }
   text-align: center;
   font-weight: 600;
 }
-.site-header nav [data-export-count]:hover { background: var(--accent); color: var(--accent-text); }
+.site-header nav [data-export-count] { margin-inline-start: var(--control-gap); }
+.site-header nav a:hover [data-export-count] { background: var(--accent); color: var(--accent-text); }
 .segmented {
   display: inline-flex;
   width: fit-content;

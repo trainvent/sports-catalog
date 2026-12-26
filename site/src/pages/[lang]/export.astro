@@ -20,10 +20,10 @@ const example = { version: WORKBOOK_REQUEST_VERSION, catalogRelease: DATA_RELEAS
   <article class="library-export-page" data-library-page lang={locale}>
     <h1>{copy.title}</h1>
     <nav class="modes" aria-label={copy.title}>
+      <a href="#library" data-mode="library" aria-current="true">{list('title')} <span data-export-count hidden></span></a>
       <a href="#plan" data-mode="training">{copy.training}</a>
-      <a href="#library" data-mode="library">{list('title')} <span data-export-count hidden></span></a>
     </nav>
-    <section data-training>
+    <section data-training hidden>
       <nav class="steps" aria-label={ui.label}>
         <a href="#plan"><span>1</span>{copy.libraryAction}</a>
         <a href="#diary"><span>2</span>{copy.diaryAction}</a>
@@ -61,7 +61,7 @@ const example = { version: WORKBOOK_REQUEST_VERSION, catalogRelease: DATA_RELEAS
       </div>
       <a class="refresh" href="#refresh">{copy.refresh}</a>
     </section>
-    <section class="stack" data-library hidden>
+    <section class="stack" data-library>
       <input type="hidden" data-export-request />
       <div class="stack" data-export-list-page>
         <p data-list-empty>{list('empty')}</p>

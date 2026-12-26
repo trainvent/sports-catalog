@@ -8,7 +8,7 @@ export function initExportNavigation() {
   const step = page.querySelector<HTMLInputElement>('[data-plan-step]')!;
   const request = page.querySelector<HTMLInputElement>('[data-export-request]')!;
   const update = () => {
-    const hash = location.hash || '#plan';
+    const hash = location.hash || '#library';
     const library = hash === '#library';
     get('[data-training]').hidden = library;
     get('[data-library]').hidden = !library;

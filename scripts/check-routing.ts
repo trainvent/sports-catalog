@@ -96,10 +96,10 @@ async function cases(dist: string): Promise<Case[]> {
     const page = `/${locale}/export/`;
     const staticPage = { status: 200, worker: false, contentType: html };
     list.push(
-      { name: `${locale} catalogue links to planner`, method: 'GET', path: `/${locale}/`, headers: navigate,
-        expect: { ...staticPage, contains: [`href="${page}#plan"`, `href="${page}#library"`] } },
+      { name: `${locale} catalogue links to export list`, method: 'GET', path: `/${locale}/`, headers: navigate,
+        expect: { ...staticPage, contains: [`href="${page}#library"`] } },
       { name: `${locale} planner includes export list`, method: 'GET', path: page, headers: navigate,
-        expect: { ...staticPage, contains: ['data-training', 'data-list-entries', 'data-export-download'] } },
+        expect: { ...staticPage, contains: ['data-mode="library" aria-current="true"', 'data-training hidden', 'data-list-entries', 'data-export-download'] } },
       { name: `${locale} legacy export list redirect`, method: 'GET', path: `/${locale}/export-list/`, headers: navigate,
         expect: { ...staticPage, contains: [`url=${page}#library`] } },
     );

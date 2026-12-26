@@ -14,7 +14,6 @@ export function initExportList() {
       for (const badge of document.querySelectorAll<HTMLElement>('[data-export-count]')) {
         badge.hidden = count === 0;
         badge.textContent = String(count);
-        if (badge instanceof HTMLAnchorElement) badge.setAttribute('aria-label', `${ui('title')} (${count})`);
       }
       if (!page) return;
       const rows = page.querySelector<HTMLElement>('[data-list-entries]')!;
