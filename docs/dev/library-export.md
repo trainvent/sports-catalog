@@ -55,7 +55,7 @@ For current native data, first run
 `node scripts/export-current-catalog.ts --output /new/path/catalog.json`, then
 pass that file with `--catalog` and use its `release` in the request. This validates
 native data and retained IDs, refuses existing files, and does not cut a release
-or deploy anything. The current development data version is `0.4.1`.
+or deploy anything. The current development data version is `0.4.2`.
 
 Add `--require-scoring` to reject any selected definition missing a unit,
 default difficulty or weight factor. This applies to composite stations too.
