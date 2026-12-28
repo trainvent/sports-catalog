@@ -19,4 +19,31 @@ needs a decision or credentials from the maintainer:
    current digest) approved in `data/translations/review.json`.
 7. `npm run release:cut` for `DATA_RELEASE`, committed before deploying.
 
-Deploying (`wrangler deploy`) and DNS changes are done by the maintainer on request.
+## Publish a catalogue release
+
+Publishing a stable GitHub release deploys the tagged commit to `trnvnt.com`.
+Pushes to `main`, pull requests and pre-releases run checks only. Pushing a tag
+alone does not deploy. One release version keeps the site and catalogue together
+without a separate website version.
+
+1. Update `DATA_RELEASE` in `lib/config.ts`, run `npm run release:cut -- X.Y.Z`
+   and commit the snapshot with the site changes on `main`.
+2. Push to `main` and wait for CI. Tag that commit `vX.Y.Z` and publish the
+   matching [GitHub release](https://github.com/trainvent/sports-catalog/releases).
+3. Watch the release run in [Actions](https://github.com/trainvent/sports-catalog/actions/workflows/ci.yml).
+   CI checks the tagged commit against `main`, validates the snapshot and tag,
+   and runs the build, tests, routing and launch checks before Wrangler deploys
+   the site, JSON API and Worker together.
+4. Verify the [live manifest](https://trnvnt.com/api/v1/manifest.json) reports
+   the new version and check the site. If deployment fails, the GitHub release
+   remains published. Fix the deployment configuration and rerun the failed job.
+   Use a new version for changes to published data.
+
+## One-time setup
+
+Set `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` in the repository's
+[Actions secrets](https://github.com/trainvent/sports-catalog/settings/secrets/actions).
+Use a dedicated [Cloudflare token](https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/)
+with the Edit Cloudflare Workers template, scoped to the production account and
+the `trnvnt.com` zone. Only the deployment step receives these credentials.
+The Worker secrets listed above stay in Cloudflare.

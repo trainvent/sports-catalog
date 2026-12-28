@@ -1,3 +1,4 @@
+import { parseArgs } from 'node:util';
 import { readFile } from 'node:fs/promises';
 import {
   DATA_RELEASE,
@@ -27,6 +28,7 @@ const MANUAL = [
   'Email Routing enabled on trnvnt.com and the ALERT_TO address verified as a destination.',
 ];
 
+const { values: { tag } } = parseArgs({ options: { tag: { type: 'string' } } });
 const blockers: string[] = [];
 
 if (PUBLIC_REPOSITORY_URL.includes(PLACEHOLDER_OWNER)) blockers.push(`Public repository URL is a placeholder (${PUBLIC_REPOSITORY_URL}).`);
@@ -58,7 +60,12 @@ if (!ui.some((b) => b.uiDictionarySha256 === digest)) {
   blockers.push(`German interface text is not approved in its current form (digest ${digest.slice(0, 12)}…).`);
 }
 
-if (!(await listReleases()).includes(DATA_RELEASE)) blockers.push(`Release ${DATA_RELEASE} has not been cut (npm run release:cut).`);
+const releases = await listReleases();
+if (!releases.includes(DATA_RELEASE)) blockers.push(`Release ${DATA_RELEASE} has not been cut (npm run release:cut).`);
+if (tag !== undefined) {
+  if (tag !== `v${DATA_RELEASE}`) blockers.push(`Expected GitHub release tag v${DATA_RELEASE}, received ${tag}.`);
+  if (releases.at(-1) !== DATA_RELEASE) blockers.push('Only the newest catalogue snapshot can be deployed.');
+}
 
 console.log(blockers.length ? `Launch blockers (${blockers.length}):` : 'No launch blockers found in the repository.');
 for (const blocker of blockers) console.log(`  ✗ ${blocker}`);
