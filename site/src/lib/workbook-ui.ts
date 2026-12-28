@@ -94,6 +94,7 @@ export const PLAN_UI = {
 export const EXPORT_UI = {
   en: {
     ...WORKBOOK_UI,
+    chooseFile: 'Choose file', noFile: 'No file selected',
     title: 'Workbook export', training: 'Training plan',
     guide: 'Planning guide', starter: 'Starter workbook', refresh: 'Update an existing workbook',
     libraryAction: 'Build exercise library', diaryAction: 'Create training log',
@@ -102,6 +103,7 @@ export const EXPORT_UI = {
     included: 'Your selection will be included.', changeSelection: 'Review selection',
   },
   de: {
+    chooseFile: 'Datei auswählen', noFile: 'Keine Datei ausgewählt',
     title: 'Arbeitsmappe exportieren', training: 'Trainingsplan',
     guide: 'Anleitung zum Trainingsplan', starter: 'Startvorlage', refresh: 'Bestehende Arbeitsmappe aktualisieren',
     libraryAction: 'Übungsbibliothek erstellen', diaryAction: 'Trainingstagebuch erstellen',

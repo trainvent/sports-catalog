@@ -17,6 +17,9 @@ class Control {
   files = [{ name: "input.xlsx", arrayBuffer: async () => new ArrayBuffer(4) }];
   events = new Map<string, () => unknown>();
   replaceChildren = vi.fn();
+  dispatchEvent(event: Event) {
+    this.events.get(event.type)?.();
+  }
   addEventListener(name: string, listener: () => unknown) {
     this.events.set(name, listener);
   }

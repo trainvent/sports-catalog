@@ -1,10 +1,11 @@
 ---
 import Base from '../../layouts/Base.astro';
+import WorkbookFilePicker from '../../components/WorkbookFilePicker.astro';
 import '../../styles/workbook-export.css';
 import { DATA_RELEASE, SPORTS_SITE_URL } from '../../../../lib/config.ts';
 import { localePaths, path, type Locale } from '../../lib/i18n.ts';
 import { EXPORT_LIST_UI } from '../../lib/export-list.ts';
-import { PLAN_UI, WORKBOOK_FILE_ACCEPT, WORKBOOK_INPUT_ROWS, EXPORT_UI, COMPLETION_DE, COMPLETION_UI, XLSX_FILE_ACCEPT } from '../../lib/workbook-ui.ts';
+import { PLAN_UI, WORKBOOK_INPUT_ROWS, EXPORT_UI, COMPLETION_DE, COMPLETION_UI } from '../../lib/workbook-ui.ts';
 import { WORKBOOK_REQUEST_VERSION } from '../../../../lib/workbook/request.ts';
 
 export const getStaticPaths = localePaths;
@@ -34,7 +35,7 @@ const example = { version: WORKBOOK_REQUEST_VERSION, catalogRelease: DATA_RELEAS
           <h2 data-refresh hidden>{copy.refresh}</h2>
           <p data-plan-hint>{ui.first}</p>
           <p data-included hidden>{copy.included} <a href="#library">{copy.changeSelection}</a></p>
-          <label class="picker">{ui.file}<input type="file" accept={XLSX_FILE_ACCEPT} data-complete-file /></label>
+          <WorkbookFilePicker locale={locale} format="xlsx" />
           <p class="notice" data-complete-status role="status" hidden></p>
           <button class="button secondary" type="button" data-complete-reload hidden>{completion.reload}</button>
           <div class="stack" data-complete-choices hidden></div>
@@ -101,7 +102,7 @@ const example = { version: WORKBOOK_REQUEST_VERSION, catalogRelease: DATA_RELEAS
       <details data-export-import>
         <summary>{copy.importTitle}</summary>
         <div class="stack">
-          <label>{copy.file}<input type="file" accept={WORKBOOK_FILE_ACCEPT} data-export-file /></label>
+          <WorkbookFilePicker locale={locale} format="json" />
           <label for="library-request">{copy.paste}</label>
           <textarea id="library-request" rows={WORKBOOK_INPUT_ROWS} spellcheck="false" aria-label={copy.request} data-export-input></textarea>
           <div class="actions"><button class="button secondary" type="button" data-export-validate>{copy.review}</button></div>

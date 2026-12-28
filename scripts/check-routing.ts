@@ -100,6 +100,8 @@ async function cases(dist: string): Promise<Case[]> {
         expect: { ...staticPage, contains: [`href="${page}#library"`] } },
       { name: `${locale} planner includes export list`, method: 'GET', path: page, headers: navigate,
         expect: { ...staticPage, contains: ['data-mode="library" aria-current="true"', 'data-training hidden', 'data-list-entries', 'data-export-download'] } },
+      { name: `${locale} export file picker uses the page language`, method: 'GET', path: page, headers: navigate,
+        expect: { ...staticPage, contains: locale === 'de' ? ['Datei auswählen', 'Keine Datei ausgewählt'] : ['Choose file', 'No file selected'] } },
       { name: `${locale} legacy export list redirect`, method: 'GET', path: `/${locale}/export-list/`, headers: navigate,
         expect: { ...staticPage, contains: [`url=${page}#library`] } },
     );

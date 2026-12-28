@@ -1,0 +1,31 @@
+---
+import type { Locale } from '../lib/i18n.ts';
+import { EXPORT_UI, PLAN_UI, WORKBOOK_FILE_ACCEPT, XLSX_FILE_ACCEPT } from '../lib/workbook-ui.ts';
+
+interface Props {
+  locale: Locale;
+  format: 'xlsx' | 'json';
+}
+const { locale, format } = Astro.props;
+const workbook = format === 'xlsx';
+const copy = EXPORT_UI[locale];
+---
+<label class:list={['file-picker', { picker: workbook }]}>
+  {workbook ? PLAN_UI[locale].file : copy.file}
+  <input class="visually-hidden" type="file" accept={workbook ? XLSX_FILE_ACCEPT : WORKBOOK_FILE_ACCEPT}
+    data-complete-file={workbook || undefined} data-export-file={!workbook || undefined} />
+  <span class="file-choice" aria-hidden="true">
+    <span class="file-button">{copy.chooseFile}</span>
+    <span data-file-name>{copy.noFile}</span>
+  </span>
+</label>
+<script>
+  for (const picker of document.querySelectorAll('.file-picker')) {
+    const input = picker.querySelector('input')!;
+    const name = picker.querySelector('[data-file-name]')!;
+    const empty = name.textContent;
+    const update = () => { name.textContent = input.files?.[0]?.name ?? empty; };
+    input.addEventListener('change', update);
+    update();
+  }
+</script>

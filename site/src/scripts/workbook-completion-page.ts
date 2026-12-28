@@ -47,15 +47,15 @@ export function initWorkbookCompletion(root: HTMLElement) {
       review.hidden = true;
     }
   };
+  file.addEventListener("change", () => invalidate(true));
   const updateStep = () => {
     file.value = "";
     hint.textContent = step.value === "start" ? ui.first : step.value === "plan" ? ui.second : UI.scope;
-    invalidate(true);
+    file.dispatchEvent(new Event("change"));
   };
   if (!step.value) step.value = "refresh";
   updateStep();
   step.addEventListener("change", updateStep);
-  file.addEventListener("change", () => invalidate(true));
   reload.addEventListener("click", () => window.location.reload());
   request.addEventListener("input", () => invalidate(true));
   run.addEventListener("click", async () => {
