@@ -25,7 +25,7 @@ export const ABOUT_UI = {
     source: 'Some exercises were adapted from the',
   },
   de: {
-    title: 'Über uns',
+    title: 'Über',
     heading: 'Über Sports Catalog',
     intro: 'Finde Übungen für deine Ausrüstung, vergleiche Varianten und exportiere deinen Trainingsplan als Arbeitsmappe.',
     contributing: 'Mitwirkende',
