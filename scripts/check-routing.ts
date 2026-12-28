@@ -96,6 +96,10 @@ async function cases(dist: string): Promise<Case[]> {
     const page = `/${locale}/export/`;
     const staticPage = { status: 200, worker: false, contentType: html };
     list.push(
+      { name: `${locale} About page credits and sources`, method: 'GET', path: `/${locale}/about/`, headers: navigate,
+        expect: { ...staticPage, contains: ['Leon Marquardt', 'OpenAI Codex', 'id="sources"', 'Diego Luján García', 'OpenGym3D', 'Free Exercise DB', `href="/${locale}/contribute/"`] } },
+      { name: `${locale} legacy sources redirect`, method: 'GET', path: `/${locale}/sources/`, headers: navigate,
+        expect: { ...staticPage, contains: [`url=/${locale}/about/#sources`] } },
       { name: `${locale} catalogue links to export list`, method: 'GET', path: `/${locale}/`, headers: navigate,
         expect: { ...staticPage, contains: [`href="${page}#library"`] } },
       { name: `${locale} planner includes export list`, method: 'GET', path: page, headers: navigate,

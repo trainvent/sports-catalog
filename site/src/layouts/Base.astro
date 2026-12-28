@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { BODY_SEX_PREFERENCE_KEY, LOCALES, NAME_PREFERENCE_KEY, PUBLIC_REPOSITORY_URL, SPORTS_SITE_URL } from '../../../lib/config.ts';
+import { ABOUT_UI } from '../lib/about-ui.ts';
 import { DEFAULT_BODY_SEX } from '../lib/body-map.ts';
 import { absolute, otherLocalePath, path, t, type Locale } from '../lib/i18n.ts';
 import { WORKBOOK_PAGE, WORKBOOK_UI } from '../lib/workbook-ui.ts';
@@ -85,7 +86,7 @@ const switchable = locale !== 'en' && titleEn !== undefined && titleEn !== title
     <main id="content"><slot /></main>
     <footer class="site-footer">
       <div class="inner">
-        <a href={path(locale, 'sources')}>{t(locale, 'variant.sources')}</a>
+        <a href={path(locale, 'about')}>{ABOUT_UI[locale].title}</a>
         <a href={path(locale, 'imprint')}>{t(locale, 'footer.imprint')}</a>
         <a href={path(locale, 'privacy')}>{t(locale, 'footer.privacy')}</a>
         <a href={SPORTS_SITE_URL}>{t(locale, 'footer.sports')}</a>

@@ -1,0 +1,62 @@
+---
+import Base from '../../layouts/Base.astro';
+import { PUSH_UP_PREVIEW } from '../../lib/animation-preview.ts';
+import { ABOUT_UI, PROJECT_CREDITS } from '../../lib/about-ui.ts';
+import { localePaths, path, t, type Locale } from '../../lib/i18n.ts';
+import exerciseDb from '../../../../data/sources/free-exercise-db/source.json' with { type: 'json' };
+
+export const getStaticPaths = localePaths;
+const locale = Astro.params.lang as Locale;
+const about = ABOUT_UI[locale];
+const skeleton = {
+  author: 'https://awaywardwaffle.gumroad.com/',
+  model: 'https://awaywardwaffle.gumroad.com/l/Male_Skeleton',
+  post: 'https://www.reddit.com/r/blender/comments/1s01sis/anatomically_correct_skeleton_male_fully_rigged/',
+  original: 'https://sketchfab.com/3d-models/skeleton-4de7b96a351a4a35b1b6e5415277ff07',
+  licence: 'https://creativecommons.org/licenses/by/4.0/',
+};
+const animationNotice = '/models/push-up/NOTICE.txt';
+---
+<Base locale={locale} title={about.title} description={about.intro}>
+  <article>
+    <h1>{about.heading}</h1>
+    <p>{about.intro}</p>
+    <section>
+      <h2>{about.contributing}</h2>
+      <dl class="facts">
+        <dt>{about.developer}</dt><dd>{PROJECT_CREDITS.developer}</dd>
+        <dt>{about.agent}</dt><dd>{PROJECT_CREDITS.agent}</dd>
+      </dl>
+      <p><a href={path(locale, 'contribute')}>{about.suggest}</a></p>
+    </section>
+    <section>
+      <h2 id="sources">{t(locale, 'variant.sources')}</h2>
+      <section>
+        <h3>{about.skeleton}</h3>
+        <p>
+          <a href={skeleton.author}>Chris</a> {about.adaptation} <a href={skeleton.original}>Diego Luján García</a> {about.detail}
+        </p>
+        <ul>
+          <li><a href={skeleton.model}>{about.model}</a></li>
+          <li><a href={skeleton.post}>{about.post}</a></li>
+          <li><a href={skeleton.licence}>{about.original} (CC BY 4.0)</a></li>
+        </ul>
+      </section>
+      <section>
+        <h3>{about.animation}</h3>
+        <p>{about.preview} <a href={PUSH_UP_PREVIEW.creditUrl}>{PUSH_UP_PREVIEW.creditName}</a>.</p>
+        <a href={animationNotice}>{about.notice}</a>
+      </section>
+      <section>
+        <h3>{about.data}</h3>
+        <p>{about.source} <a href={exerciseDb.homepage}>{exerciseDb.name}</a>.</p>
+      </section>
+    </section>
+  </article>
+</Base>
+
+<style>
+  article { --reading-width: 68ch; max-width: var(--reading-width); }
+  section > section + section { margin-top: var(--space); }
+  ul { display: flex; flex-wrap: wrap; gap: var(--control-gap) var(--space); list-style: none; padding: 0; }
+</style>
