@@ -36,14 +36,18 @@ without a separate website version.
    the site, JSON API and Worker together.
 4. Verify the [live manifest](https://trnvnt.com/api/v1/manifest.json) reports
    the new version and check the site. If deployment fails, the GitHub release
-   remains published. Fix the deployment configuration and rerun the failed job.
-   Use a new version for changes to published data.
+   remains published. For a transient failure, rerun the failed job. After a
+   workflow fix, choose **Actions → CI → Run workflow** on `main`. This retries
+   the latest stable GitHub release using the current workflow and the tagged
+   code. Use a new version for changes to published data.
 
 ## One-time setup
 
 Set `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` in the repository's
 [Actions secrets](https://github.com/trainvent/sports-catalog/settings/secrets/actions).
 Use a dedicated [Cloudflare token](https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/)
-with the Edit Cloudflare Workers template, scoped to the production account and
-the `trnvnt.com` zone. Only the deployment step receives these credentials.
-The Worker secrets listed above stay in Cloudflare.
+with Individual Workers Editor access to `sports-catalog`. Only the deployment
+step receives these credentials. The Worker secrets listed above stay in
+Cloudflare. Bind `trnvnt.com` once with the regular Wrangler configuration.
+CI omits routes from its temporary configuration so a release leaves the
+existing domain binding intact and needs no zone permissions.

@@ -5,25 +5,40 @@ on:
   pull_request:
   release:
     types: [published]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
   check:
     runs-on: ubuntu-latest
+    env:
+      DEPLOY_RELEASE: >-
+        ${{ (github.event_name == 'release' && !github.event.release.prerelease) ||
+            (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') }}
     concurrency:
-      group: ${{ github.event_name == 'release' && 'catalogue-release' || github.run_id }}
+      group: ${{ (github.event_name == 'release' || github.event_name == 'workflow_dispatch') && 'catalogue-release' || github.run_id }}
     steps:
       - uses: actions/checkout@v5
         with:
           fetch-depth: 0
           persist-credentials: false
+      - name: Verify the release tag and commit on main
+        if: env.DEPLOY_RELEASE == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="$GITHUB_REF_NAME"
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            tag=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName)
+            git checkout --detach "refs/tags/$tag"
+          fi
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          git merge-base --is-ancestor HEAD origin/main
+          echo "RELEASE_TAG=$tag" >> "$GITHUB_ENV"
       - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm
-      - name: Verify the release commit belongs to main
-        if: github.event_name == 'release' && !github.event.release.prerelease
-        run: git merge-base --is-ancestor HEAD origin/main
       - run: npm ci
       - run: npm run typecheck
       - run: npm run validate
@@ -33,20 +48,23 @@ jobs:
           if [ -n "${BASE//0/}" ]; then npm run check:releases -- --base "$BASE"; else npm run check:releases; fi
         env:
           BASE: >-
-            ${{ github.event_name == 'release' && 'origin/main' ||
+            ${{ (github.event_name == 'release' || github.event_name == 'workflow_dispatch') && 'origin/main' ||
                 github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) ||
                 github.event.before }}
       - run: npm run build
       - run: npm run check:routing
       - name: Check catalogue release and launch requirements
-        if: github.event_name == 'release' && !github.event.release.prerelease
-        run: npm run check:launch -- --tag "$GITHUB_REF_NAME"
+        if: env.DEPLOY_RELEASE == 'true'
+        run: |
+          npm run check:launch -- --tag "$RELEASE_TAG"
+          # The domain is already bound. The release token can update only this Worker.
+          sed '/^[[:space:]]*\/\//d' wrangler.jsonc | jq -e 'del(.routes, .route)' > wrangler.ci.json
       - name: Deploy the released site, API and Worker to Cloudflare
-        if: github.event_name == 'release' && !github.event.release.prerelease
+        if: env.DEPLOY_RELEASE == 'true'
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
           : "${CLOUDFLARE_ACCOUNT_ID:?Set the CLOUDFLARE_ACCOUNT_ID Actions secret}"
           : "${CLOUDFLARE_API_TOKEN:?Set the CLOUDFLARE_API_TOKEN Actions secret}"
-          node_modules/.bin/wrangler deploy --env="" --message "Sports Catalog $GITHUB_REF_NAME (${GITHUB_SHA:0:7})"
+          node_modules/.bin/wrangler deploy --config wrangler.ci.json --env="" --message "Sports Catalog $RELEASE_TAG ($(git rev-parse --short=7 HEAD))"
