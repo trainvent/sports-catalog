@@ -159,9 +159,11 @@ handoff and page reloads. Entries from different catalogue releases are not mixe
 ## Squat controls
 
 The [squat controls](../../site/src/components/SquatControls.astro) start with
-both legs and a parallel stance. Split stance offers front and side splits,
-a bench and suspension straps. The existing `rear-foot` key stores the foot
-position. The side split with a barbell keeps the imported variant and setup
+both legs and a parallel stance. The stance row offers Parallel, Side Split
+and Front Split. Front Split has optional bench and suspension strap controls.
+The existing `rear-foot` key stores `side` for Side Split or `floor`, `bench`
+and `strap` for Front Split. The two stances remember their settings separately.
+The side split with a barbell keeps the imported variant and setup
 IDs under `split-squat`. Its former exercise URL opens that preset directly.
 Choosing one leg offers Pistol and Shrimp. The list and movement map link to
 one Squat page. The `legs` and `form` URL parameters select the controls for

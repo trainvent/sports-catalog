@@ -4,7 +4,9 @@ import type { SiteData } from '../lib/catalog.ts';
 import { localized, type Locale } from '../lib/i18n.ts';
 import { tunerData } from '../lib/tuner-data.ts';
 import { presetLabel } from '../lib/tuner-presets.ts';
-import { SQUAT_UI, TEMPO_INPUT, TUNER_ICONS, TUNER_UI, tunerLabels } from '../lib/tuner-ui.ts';
+import { isSquat } from '../lib/squat-family.ts';
+import { SPLIT_SQUAT } from '../lib/split-stance.ts';
+import { SQUAT_ICONS, SQUAT_UI, TEMPO_INPUT, TUNER_ICONS, TUNER_UI, tunerLabels } from '../lib/tuner-ui.ts';
 import { tempoDefaults, tempoLabels, tunerFieldState, visibleTunerOptions } from '../lib/tuner-controls.ts';
 import LibraryExport from './LibraryExport.astro';
 
@@ -12,6 +14,12 @@ interface Props { definition: CompositionDefinition; data: SiteData; locale: Loc
 const { data, locale } = Astro.props;
 const payload = tunerData(data, Astro.props.definition, locale);
 const { definition } = payload;
+const icons = isSquat(definition.id) ? {
+  ...TUNER_ICONS,
+  equipment: definition.id === SPLIT_SQUAT ? SQUAT_ICONS.support : SQUAT_ICONS.equipment,
+  execution: definition.id === 'shrimp-squat' ? SQUAT_ICONS.stage : SQUAT_ICONS.execution,
+  resistance: TUNER_ICONS.equipment,
+} : TUNER_ICONS;
 const defaults = defaultSelections(definition);
 const tempo = tempoDefaults(definition.id, defaults);
 const initial = resolveConfiguration(definition, defaults);
@@ -29,11 +37,10 @@ const serialized = JSON.stringify(payload).replaceAll('<', '\u003c');
       const tuners = definition.tuners.filter((tuner) => tuner.category === category);
       if (!tuners.length) return null;
       const fixedPistol = definition.id === 'pistol-squat' && (category === 'laterality' || category === 'execution');
-      const heading = tuners.length === 1 && tuners[0]!.id === 'rear-foot' ? tuners[0]!.name : undefined;
-      const label = text(definition.id === 'shrimp-squat' && category === 'execution' ? SQUAT_UI.stage : heading ?? payload.categories[category]);
+      const label = text(definition.id === 'shrimp-squat' && category === 'execution' ? SQUAT_UI.stage : payload.categories[category]);
       return <section class="tuner-row" data-tuner-category={category} data-fixed-choice={fixedPistol || undefined} hidden={fixedPistol}>
         <h2 class="tuner-label">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" set:html={TUNER_ICONS[category]} />
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" set:html={icons[category]} />
           <span lang={label.lang}>{label.text}</span>
         </h2>
         <div class:list={['tuner-fields', { 'tuner-tempo': category === 'tempo' }]}>

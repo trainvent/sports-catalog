@@ -1,4 +1,6 @@
 import type { TunerPayload } from '../lib/tuner-data.ts';
+import { SQUAT_UI } from '../lib/tuner-ui.ts';
+import { SPLIT_SQUAT, splitStance } from '../lib/split-stance.ts';
 import { isSquat } from '../lib/squat-family.ts';
 import { readSelections, resolveConfiguration } from '../../../lib/model/composition.ts';
 import { addExportEntry, EXPORT_LIST_EVENT, EXPORT_LIST_KEY, EXPORT_LIST_UI, readExportList, type ExportListEntry } from '../lib/export-list.ts';
@@ -38,6 +40,12 @@ export function initLibraryExports() {
             const value = configuration.selections[tuner.id];
             if (value === null) return [];
             if (tuner.type !== 'choice') return [`${tuner.type === 'seconds' ? text(tuner.name) + ': ' : ''}${value} ${tuner.type === 'kilograms' ? 'kg' : 's'}`];
+            if (definition.id === SPLIT_SQUAT && tuner.id === 'rear-foot') {
+              const stance = text(SQUAT_UI[splitStance(value)]);
+              if (value === 'side' || value === 'floor') return [stance];
+              const support = tuner.options.find(option => option.id === value);
+              return support ? [stance, text(support.name)] : [stance];
+            }
             const showStage = definition.id === 'shrimp-squat' && tuner.id === 'stage';
             const showGrip = definition.id === 'muscle-up' && tuner.category === 'grip';
             if (value === tuner.emptyOption || (!showStage && !showGrip && !['equipment', 'resistance', 'range'].includes(tuner.category))) return [];

@@ -1,6 +1,7 @@
 import { defaultSelections, configurationQuery, optionAvailable, presetSelections, readSelections, resolveConfiguration, type Selections } from '../../../lib/model/composition.ts';
 import { configurationMatchesDiscovery, emptyDiscovery, presetMatchesDiscovery, projectDiscoveryScope, scopedDiscovery, writeDiscovery, writeExerciseFilters } from '../../../lib/model/discovery.ts';
 import { isSquat, SQUAT, squatQuery } from '../lib/squat-family.ts';
+import { SPLIT_SQUAT, splitStanceMemory, type SplitStance } from '../lib/split-stance.ts';
 import { path } from '../lib/i18n.ts';
 import { type bindFilterSidebar, updateDiscoveryLinks } from './filter-sidebar.ts';
 import { bindPlanningSeconds } from './planning-seconds.ts';
@@ -18,6 +19,7 @@ export function bindExerciseTuner(root: HTMLElement, control: ReturnType<typeof 
   const writeTiming = bindPlanningSeconds(root, () => render());
   let selected = defaultSelections(definition);
   const squat = isSquat(definition.id);
+  const split = definition.id === SPLIT_SQUAT ? splitStanceMemory(definition) : undefined;
   const effectiveFilters = () => applyControl.checked ? scopedDiscovery(control.read(), control.scope!) : emptyDiscovery();
   const picker = root.querySelector<HTMLDetailsElement>('[data-preset-picker]')!;
   const presetSearch = root.querySelector<HTMLInputElement>('[data-preset-search]')!;
@@ -34,6 +36,8 @@ export function bindExerciseTuner(root: HTMLElement, control: ReturnType<typeof 
     selected = applyTunerWeightDefaults(definition, selected, previousWeights);
     previousWeights = selected;
     const configuration = resolveConfiguration(definition, selected);
+    if (configuration.permitted) split?.remember(selected);
+    const side = split && selected['rear-foot'] === 'side';
     const effective = effectiveFilters();
     const nextKey = JSON.stringify(effective);
     if (projectionKey !== nextKey) {
@@ -48,6 +52,9 @@ export function bindExerciseTuner(root: HTMLElement, control: ReturnType<typeof 
       const field = tunerFieldState(tuner, selected, active);
       fieldset.disabled = field.disabled;
       const problem = configuration.problems.find(problem => problem.tunerId === tuner.id);
+      if (split && (tuner.id === 'rear-foot' || tuner.id === 'execution')) {
+        fieldset.closest<HTMLElement>('[data-tuner-category]')!.hidden = Boolean(side && !problem);
+      }
       const error = fieldset.querySelector<HTMLElement>('[data-tuner-error]')!;
       error.hidden = !problem;
       fieldset.setAttribute('aria-invalid', String(Boolean(problem)));
@@ -68,6 +75,7 @@ export function bindExerciseTuner(root: HTMLElement, control: ReturnType<typeof 
         for (const button of fieldset.querySelectorAll<HTMLButtonElement>('[data-option]')) {
           const option = tuner.options.find((option) => option.id === button.dataset.option)!;
           const available = optionAvailable(option, configuration.selections);
+          if (split) button.hidden = Boolean(side && !available && field.value !== option.id);
           button.setAttribute('aria-pressed', String(field.value === option.id));
           button.title = !available && option.explanation ? local(option.explanation).text : '';
         }
@@ -219,7 +227,8 @@ export function bindExerciseTuner(root: HTMLElement, control: ReturnType<typeof 
     const fallback = tempoDefaults(definition.id, selected)[input.name];
     if (fallback !== undefined && selected[input.name] === null) input.value = String(fallback);
   });
-  function activate() {
+  function activate(stance?: SplitStance) {
+    if (stance && split) selected = split.switchTo(stance, selected);
     projectionKey = '';
     picker.open = false;
     presetSearch.value = '';

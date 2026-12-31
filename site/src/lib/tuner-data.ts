@@ -6,6 +6,7 @@ import type { ConfigurationDiscovery } from '../../../lib/model/discovery.ts';
 import type { SiteData } from './catalog.ts';
 import { regionStates } from './format.ts';
 import { path, t, type Locale } from './i18n.ts';
+import { SPLIT_SQUAT } from './split-stance.ts';
 import { squatSearchTerms } from './squat-family.ts';
 import { SPLIT_FOOT_POSITION, TUNER_UI, tunerLabels } from './tuner-ui.ts';
 import { presetChoices, type PresetChoice } from './tuner-presets.ts';
@@ -44,11 +45,14 @@ export interface TunerPayload {
 }
 
 function displayDefinition(data: SiteData, definition: CompositionDefinition): CompositionDefinition {
-  if (definition.id !== 'split-squat') return definition;
+  if (definition.id !== SPLIT_SQUAT) return definition;
   const display = structuredClone(definition);
   for (const tuner of display.tuners) {
     if (tuner.type !== 'choice') continue;
-    if (tuner.id === 'rear-foot') tuner.name = SPLIT_FOOT_POSITION.heading;
+    if (tuner.id === 'rear-foot') {
+      tuner.name = SPLIT_FOOT_POSITION.heading;
+      tuner.toggleDefault = true;
+    }
     for (const option of tuner.options) {
       if (tuner.id === 'rear-foot') option.name.de = SPLIT_FOOT_POSITION.options[option.id];
       if (tuner.id === 'execution') option.name = data.terms.get(option.id)?.name ?? option.name;

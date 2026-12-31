@@ -2,6 +2,7 @@ import { configurationQuery, defaultSelections, resolveConfiguration } from '../
 import { configurationMatchesDiscovery, presetMatchesDiscovery, type DiscoveryState } from '../../../lib/model/discovery.ts';
 import { matchesSearch, prepareSearch, searchTokens } from '../../../lib/search.ts';
 import { movementLabels } from '../../../lib/model/movement-labels.ts';
+import { SPLIT_SQUAT } from './split-stance.ts';
 import { LEG_USE, SQUAT_UI } from './tuner-ui.ts';
 import type { SiteData } from './catalog.ts';
 import type { Locale } from './i18n.ts';
@@ -10,7 +11,7 @@ import { matchesExerciseDiscovery, type ExerciseDiscovery } from './discovery-re
 export const SQUAT = 'squat';
 export const squatVariations = [
   { id: SQUAT, legs: 'both', form: 'parallel' },
-  { id: 'split-squat', legs: 'both', form: 'split' },
+  { id: SPLIT_SQUAT, legs: 'both', form: 'split' },
   { id: 'pistol-squat', legs: 'one', form: 'pistol' },
   { id: 'shrimp-squat', legs: 'one', form: 'shrimp' },
 ] as const;

@@ -9,6 +9,10 @@ import { generateWorkbook } from '../lib/workbook/generate.ts';
 import { XlsxPackage } from '../lib/workbook/xlsx/package.ts';
 import { siteData } from '../site/src/lib/catalog.ts';
 import { exerciseDiscovery } from '../site/src/lib/exercise-discovery.ts';
+import { splitStance, splitStanceMemory, splitStances } from '../site/src/lib/split-stance.ts';
+import { selectedTunerOption, visibleTunerOptions } from '../site/src/lib/tuner-controls.ts';
+import { tunerData } from '../site/src/lib/tuner-data.ts';
+import { SQUAT_UI } from '../site/src/lib/tuner-ui.ts';
 import { isCatalogueEntry, matchingSquats, movedSquatPreset, readSquat, squatQuery, squatSearchQuery, squatSummary, squatVariations } from '../site/src/lib/squat-family.ts';
 
 const data = await siteData();
@@ -54,6 +58,42 @@ it('lists one squat and opens the matching configuration from search', () => {
     expect(readSelections(definition(id), query)).toMatchObject(selection);
   }
   expect(matchingSquats(models, { ...emptyDiscovery(), q: 'pistol', facets: { equipment: ['weighted-vest'] } })).toEqual([]);
+});
+
+it('uses one stance choice and only shows equipment in the split support control', () => {
+  for (const locale of ['de', 'en'] as const) {
+    const labels = [SQUAT_UI.parallel[locale], ...splitStances.map(stance => SQUAT_UI[stance][locale])];
+    expect(labels).toEqual(['Parallel', 'Side Split', 'Front Split']);
+    const { definition: split } = tunerData(data, definition('split-squat'), locale);
+    const support = split.tuners.find(tuner => tuner.id === 'rear-foot')!;
+    if (support.type !== 'choice') throw new Error('Expected a choice of supports');
+    expect(visibleTunerOptions(support).map(option => option.id)).toEqual(['bench', 'strap']);
+    for (const value of ['bench', 'strap']) {
+      expect(selectedTunerOption(support, value, value)).toBe('floor');
+    }
+    for (const preset of split.presets) {
+      expect(splitStance(preset.selections['rear-foot'])).toBe(preset.variantId === 'fedb-barbell-side-split-squat' ? 'side' : 'front');
+    }
+  }
+});
+
+it('remembers each split independently and drops incompatible equipment and jumps on first switch', () => {
+  const split = definition('split-squat');
+  const examples: Selections[] = [
+    { 'rear-foot': 'bench', 'load-device': 'barbell' }, { 'rear-foot': 'strap' },
+    { execution: 'jumping' }, { 'load-device': 'smith' },
+  ];
+  for (const changes of examples) {
+    const memory = splitStanceMemory(split);
+    const front = { ...defaultSelections(split), ...changes };
+    memory.remember(front);
+    const side = memory.switchTo('side', front);
+    expect(side).toMatchObject({ 'rear-foot': 'side', execution: 'controlled', 'load-device': changes['load-device'] === 'barbell' ? 'barbell' : 'none' });
+    expect(resolveConfiguration(split, side).permitted).toBe(true);
+    memory.remember(side);
+    expect(memory.switchTo('front', side)).toEqual(front);
+    expect(memory.switchTo('side', front)).toEqual(side);
+  }
 });
 
 it('opens the exact barbell side split from search and old links and exports its original variant', () => {

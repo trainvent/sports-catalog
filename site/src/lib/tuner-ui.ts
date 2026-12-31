@@ -41,14 +41,16 @@ export const LEG_USE = {
 export const SQUAT_UI = {
   stance: { en: 'Stance', de: 'Stand' },
   parallel: { en: 'Parallel', de: 'Parallel' },
-  split: { en: 'Split stance', de: 'Versetzt (Split)' },
+  split: { en: 'Split', de: 'Split' },
+  side: { en: 'Side Split', de: 'Side Split' },
+  front: { en: 'Front Split', de: 'Front Split' },
   pistol: { en: 'Pistol', de: 'Pistol' },
   shrimp: { en: 'Shrimp', de: 'Shrimp' },
   stage: { en: 'Progression', de: 'Stufe' },
 } satisfies Record<string, LocalizedText>;
 
 export const SPLIT_FOOT_POSITION = {
-  heading: { en: 'Foot position', de: 'Fußposition' },
+  heading: { en: 'Rear foot support', de: 'Ablage für den hinteren Fuß' },
   options: { floor: 'Vorne/hinten', side: 'Seitlich', bench: 'Bank (Bulgarian)', strap: 'Schlingentrainer' } as Record<string, string>,
 };
 
@@ -81,6 +83,15 @@ export const TUNER_ICONS: Record<CompositionCategory, string> = {
   resistance: '<path d="M3 12h3l2-6 3 12 3-12 2 6h5M3 9v6M21 9v6"/>',
   laterality: '<path d="M12 3v18" stroke-dasharray="2 3"/><rect x="3" y="6" width="5" height="12" rx="2" fill="currentColor"/><rect x="16" y="6" width="5" height="12" rx="2"/>',
   tempo: '<circle cx="12" cy="14" r="8"/><path d="M9 2h6M12 2v4m6 2 2-2M12 10v4l3 2"/>',
+};
+
+export const SQUAT_ICONS = {
+  legs: '<path d="M5 3h14l1 7-6 1-2-4-2 4-6-1zM6 11l1 8-3 2h5l1-10m4 0 1 10h5l-3-2 1-8"/>',
+  stance: '<path d="M4 13C3 10 2 4 6 3c4-1 5 5 4 8l-1 2H4Zm1 3h4v3a2 2 0 0 1-4 0zM20 13c1-3 2-9-2-10-4-1-5 5-4 8l1 2h5Zm-1 3h-4v3a2 2 0 0 0 4 0z"/>',
+  execution: '<circle cx="13" cy="4" r="2"/><path d="M21 9h-9l-6 6h10l-2 6h5M7 15l-3 5h4"/>',
+  equipment: '<path d="M3 21V4h18v17M1 21h5m12 0h5M3 10h18M7 8v5m10-5v5M9 10v9h6v-9"/>',
+  support: '<rect x="2" y="9" width="20" height="4" rx="1"/><path d="m6 13-2 7m14-7 2 7M3 20h3m12 0h3"/>',
+  stage: '<path d="M3 20h18V5h-6v5H9v5H3z"/>',
 };
 
 export const TEMPO_INPUT = { min: 0, step: 'any', placeholder: '—', holdSeconds: 30 } as const;

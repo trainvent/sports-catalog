@@ -27,7 +27,8 @@ export function canDeselectTunerOption(tuner: ChoiceTuner, selections: Selection
   return selections[tuner.id] === option && selectedTunerOption(tuner, selections[tuner.id]!, option) !== option;
 }
 
-export const visibleTunerOptions = (tuner: ChoiceTuner) => tuner.options.filter(option => option.id !== tuner.emptyOption);
+export const visibleTunerOptions = (tuner: ChoiceTuner) => tuner.options.filter(option =>
+  option.id !== tuner.emptyOption && (tuner.id !== 'rear-foot' || !!option.equipmentIds?.length));
 
 export function tunerFieldState(tuner: Tuner, selections: Selections, active: ReadonlySet<string>) {
   const disabled = !active.has(tuner.id) && (tuner.type !== 'choice' || tuner.id === 'load-hand-use');
