@@ -134,7 +134,7 @@ export function bindExerciseTuner(root: HTMLElement, control: ReturnType<typeof 
       const params = writeExerciseFilters(writeDiscovery(new URLSearchParams(queryString), discovery), applyControl.checked);
       writeTiming(params);
       const query = params.toString();
-      const pathname = squat ? path(locale, 'exercises', SQUAT) : location.pathname;
+      const pathname = path(locale, 'exercises', squat ? SQUAT : definition.id);
       history.replaceState(null, '', pathname + (query ? '?' + query : '') + location.hash);
       updateDiscoveryLinks(discovery, applyControl.checked);
     }

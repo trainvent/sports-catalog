@@ -2,6 +2,7 @@ import type { CompositionCategory, Tuner } from '../../../lib/model/composition.
 import type { LocalizedText } from '../../../lib/model/types.ts';
 
 export const TUNER_UI = {
+  bodyweight: { en: 'Bodyweight', de: 'Körpergewicht' },
   presets: { en: 'Presets', de: 'Vorlagen' },
   applyFilters: { en: 'Apply filters', de: 'Filter anwenden' },
   searchPresets: { en: 'Search presets', de: 'Vorlagen suchen' },

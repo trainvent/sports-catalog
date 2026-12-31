@@ -4,7 +4,7 @@ import { pairDisplayName } from '../../../lib/model/display-names.ts';
 import type { ReviewStatus } from '../../../lib/model/types.ts';
 import { MAP_PROTOTYPE_UI as ui } from './map-ui.ts';
 import { mapCategories, type MapCategory, type MapCategoryLabel } from './map-categories.ts';
-import { isCatalogueEntry, movedSquatPreset, SQUAT, squatQuery, squatSummary, squatVariations } from './squat-family.ts';
+import { isCatalogueEntry, movedSquatPreset, SISSY_SQUAT, SQUAT, squatQuery, squatSummary, squatVariations } from './squat-family.ts';
 import { mapOrder, type MapOrder } from './map-order.ts';
 import type { SiteData } from './catalog.ts';
 import { path, type Locale } from './i18n.ts';
@@ -63,8 +63,8 @@ export function mapPrototype(data: SiteData, locale: Locale): MapPrototype {
         ...(family ? squatPresetLinks(data, locale) : []),
         ...variants.filter(variant => !family || !members.some(member => member.id === variant.id))
           .map(variant => {
-            const moved = family && movedSquatPreset(data, variant.id);
-            const href = moved ? path(locale, 'exercises', SQUAT) + '?' + moved.query : path(locale, 'variants', variant.id);
+            const moved = (family || exercise.id === SISSY_SQUAT) && movedSquatPreset(data, variant.id);
+            const href = moved ? path(locale, 'exercises', exercise.id) + '?' + moved.query : path(locale, 'variants', variant.id);
             return { name: variant.name.en, href };
           }),
       ],

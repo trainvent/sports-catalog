@@ -1,0 +1,46 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "sissy-squat-bodyweight",
+  "exerciseId": "sissy-squat",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Bodyweight sissy squat"
+  },
+  "execution": "controlled",
+  "range": "unknown",
+  "grip": "inapplicable",
+  "unit": "reps",
+  "countBasis": "bilateral",
+  "loadConvention": "inapplicable",
+  "level": "intermediate",
+  "primaryMuscles": [
+    "quadriceps"
+  ],
+  "secondaryMuscles": [
+    "calves",
+    "glutes",
+    "hamstrings"
+  ],
+  "instructions": {
+    "en": [
+      "Use a stable support for balance if needed.",
+      "Bend both knees, letting them move forward as you lean back with your hips extended.",
+      "Straighten your knees to return to standing."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "no-equipment",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "muscle-and-strength-sissy-squat",
+      "sourceId": "3967",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ]
+}

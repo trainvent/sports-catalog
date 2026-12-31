@@ -1,4 +1,5 @@
 import sourceExercises from '../../../data/sources/free-exercise-db/exercises.json' with { type: 'json' };
+import { SISSY_SQUAT } from './squat-family.ts';
 import type { SiteData } from './catalog.ts';
 import type { Locale } from './i18n.ts';
 
@@ -24,6 +25,7 @@ export function mapCategories(data: SiteData, locale: Locale) {
     ...training.map(group => ({ id: group.id, label: group[locale] })),
   ];
   const byExercise = new Map<string, Set<MapCategory>>([
+    [SISSY_SQUAT, new Set(['gym'])],
     ['wrist-shoulder-stretch-routine', new Set(['stretching'])],
   ]);
   for (const { sourceId, targets } of data.catalog.provenance.importMappings) {

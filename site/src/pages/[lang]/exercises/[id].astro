@@ -47,7 +47,7 @@ const related = data.related(heading.id).filter(item => !squat || !isSquat(item.
 const name = localized(locale, heading.name)!.text;
 ---
 <Base locale={locale} title={name} description={localized(locale, exercise.description)?.text} section="catalogue" titleEn={heading.name.en} noindex={requested.status !== 'active'}>
-  <div class="catalogue-workspace" data-exercise-workspace>
+  <div class="catalogue-workspace" data-exercise-workspace data-initial-preset={moved?.query}>
     <FilterSidebar locale={locale} data={data} showMap={false} exerciseId={exercise.id} />
     <div class="detail">
     <article class="stack exercise-overview">

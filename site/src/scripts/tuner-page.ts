@@ -38,8 +38,9 @@ export function initExerciseTuners() {
 
   function restore() {
     const query = new URLSearchParams(location.search);
-    if (selector?.dataset.squatPreset && !query.has('form')) {
-      for (const [key, value] of new URLSearchParams(selector.dataset.squatPreset)) query.set(key, value);
+    const preset = document.querySelector<HTMLElement>('[data-initial-preset]')?.dataset.initialPreset;
+    if (preset && !query.has('form') && !query.has('load-device')) {
+      for (const [key, value] of new URLSearchParams(preset)) query.set(key, value);
     }
     if (selector) show(readSquat(query, selector.dataset.squatControls));
     apply.checked = exerciseFiltersEnabled(query);

@@ -7,7 +7,7 @@ import type { SiteData } from './catalog.ts';
 import { regionStates } from './format.ts';
 import { path, t, type Locale } from './i18n.ts';
 import { SPLIT_SQUAT } from './split-stance.ts';
-import { squatSearchTerms } from './squat-family.ts';
+import { movedSquatPreset, SISSY_SQUAT, squatSearchTerms } from './squat-family.ts';
 import { SPLIT_FOOT_POSITION, TUNER_UI, tunerLabels } from './tuner-ui.ts';
 import { presetChoices, type PresetChoice } from './tuner-presets.ts';
 import { pairDisplayName } from '../../../lib/model/display-names.ts';
@@ -45,7 +45,7 @@ export interface TunerPayload {
 }
 
 function displayDefinition(data: SiteData, definition: CompositionDefinition): CompositionDefinition {
-  if (definition.id !== SPLIT_SQUAT) return definition;
+  if (definition.id !== SPLIT_SQUAT && definition.id !== SISSY_SQUAT) return definition;
   const display = structuredClone(definition);
   for (const tuner of display.tuners) {
     if (tuner.type !== 'choice') continue;
@@ -56,7 +56,8 @@ function displayDefinition(data: SiteData, definition: CompositionDefinition): C
     for (const option of tuner.options) {
       if (tuner.id === 'rear-foot') option.name.de = SPLIT_FOOT_POSITION.options[option.id];
       if (tuner.id === 'execution') option.name = data.terms.get(option.id)?.name ?? option.name;
-      if (tuner.id === 'load-device') option.name = data.equipment.get(option.equipmentIds?.[0] ?? '')?.name ?? option.name;
+      if (tuner.id === 'load-device') option.name = option.id === 'none'
+        ? TUNER_UI.bodyweight : data.equipment.get(option.equipmentIds?.[0] ?? '')?.name ?? option.name;
     }
   }
   return display;
@@ -86,7 +87,7 @@ export function tunerData(data: SiteData, source: CompositionDefinition, locale:
   }
   const translated = (key: Parameters<typeof t>[1]): LocalizedText => ({ en: t('en', key), ...(locale === 'de' ? { de: t('de', key) } : {}) });
   const retiredNames = data.catalog.exercises.filter((entry) => entry.status === 'deprecated' && entry.replacedBy?.includes(exercise.id)
-    && !definition.presets.some(preset => preset.variantId === entry.id)).flatMap((entry) => Object.values(entry.name));
+    && !definition.presets.some(preset => preset.variantId === entry.id) && !movedSquatPreset(data, entry.id)).flatMap((entry) => Object.values(entry.name));
   const discovery: ConfigurationDiscovery = {
     definition,
     base: { pattern: patternFacet(exercise.id), level: ['unknown'], review: [definition.reviewStatus], muscle: Object.keys(baseMuscles.regions) },

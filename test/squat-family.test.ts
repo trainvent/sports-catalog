@@ -8,6 +8,8 @@ import { prepareWorkbook } from '../lib/workbook/prepare.ts';
 import { generateWorkbook } from '../lib/workbook/generate.ts';
 import { XlsxPackage } from '../lib/workbook/xlsx/package.ts';
 import { siteData } from '../site/src/lib/catalog.ts';
+import { matchesExerciseDiscovery } from '../site/src/lib/discovery-results.ts';
+import { mapPrototype } from '../site/src/lib/map-prototype.ts';
 import { exerciseDiscovery } from '../site/src/lib/exercise-discovery.ts';
 import { splitStance, splitStanceMemory, splitStances } from '../site/src/lib/split-stance.ts';
 import { selectedTunerOption, visibleTunerOptions } from '../site/src/lib/tuner-controls.ts';
@@ -155,4 +157,42 @@ it('keeps assistance distinct from band resistance and rejects jumping with an e
   expect(valid('split-squat', { 'rear-foot': 'bench', execution: 'jumping' }).permitted).toBe(false);
   expect(valid('shrimp-squat', { support: 'hand' }).evidence[0]?.setupId).toBe('support-assisted');
   expect(valid('split-squat', { 'load-device': 'dumbbell' }).evidence[0]?.setupId).toBe('source-dumbbell');
+});
+
+it('keeps Sissy squat independent and routes the previous weighted record to a plate', () => {
+  const id = 'sissy-squat';
+  const imported = 'fedb-weighted-sissy-squat';
+  const model = exerciseDiscovery(data, id);
+  const old = movedSquatPreset(data, imported)!;
+  expect(old).toEqual({ exerciseId: id, query: 'load-device=weight-plate' });
+  expect(data.exercises.get(imported)).toMatchObject({ status: 'deprecated', replacedBy: [id] });
+  expect(data.variants.get(imported)).toMatchObject({ status: 'deprecated', replacedBy: ['sissy-squat-weighted'] });
+  const nodes = mapPrototype(data, 'en').nodes.filter(node => node.id.includes('sissy'));
+  expect(nodes.map(node => node.id)).toEqual([id]);
+  expect(nodes[0]?.pattern).toBe('squat');
+  expect(nodes[0]?.variants.find(variant => variant.name.startsWith('Weighted'))?.href).toBe('/en/exercises/sissy-squat/?' + old.query);
+  expect(squatSearchQuery(model, { ...emptyDiscovery(), q: 'sissy squat' })).toBe('');
+  for (const q of ['weighted sissy squat', 'sissy hantelscheibe']) {
+    expect(squatSearchQuery(model, { ...emptyDiscovery(), q })).toBe(old.query);
+    expect(matchesExerciseDiscovery(model, { ...emptyDiscovery(), q, facets: { equipment: ['none'] } })).toBe(false);
+  }
+  expect(squatSearchQuery(model, { ...emptyDiscovery(), facets: { equipment: ['weight-plate'] } })).toBe(old.query);
+  expect(matchesExerciseDiscovery(model, { ...emptyDiscovery(), facets: { equipment: ['barbell'] } })).toBe(false);
+});
+
+it('defaults to an unweighted sissy squat and exports the weighted version separately', () => {
+  const exerciseId = 'sissy-squat';
+  const standard = defaultSelections(definition(exerciseId));
+  expect(standard['load-device']).toBe('none');
+  const result = prepareWorkbook(catalog, { version: 1, catalogRelease: DATA_RELEASE, language: 'en', exercises: [
+    { key: 'plain', exerciseId, selections: standard },
+    { key: 'loaded', exerciseId, selections: { ...standard, 'load-device': 'weight-plate' } },
+  ] });
+  expect(result.ok, JSON.stringify(result.issues)).toBe(true);
+  expect(result.exercises.map(entry => [entry.variantId, entry.setupId, entry.equipmentIds])).toEqual([
+    ['sissy-squat-bodyweight', 'no-equipment', []],
+    ['sissy-squat-weighted', 'weight-plate', ['weight-plate']],
+  ]);
+  const rows = new XlsxPackage(generateWorkbook(result)).sheets[0]!.values.slice(2);
+  expect(rows.map(row => row[0])).toEqual(['Bodyweight sissy squat', 'Weighted sissy squat']);
 });

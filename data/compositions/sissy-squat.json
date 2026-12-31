@@ -1,0 +1,91 @@
+{
+  "$schema": "../../schemas/composition.schema.json",
+  "id": "sissy-squat",
+  "reviewStatus": "unreviewed",
+  "sources": [
+    {
+      "source": "muscle-and-strength-sissy-squat",
+      "sourceId": "3967",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Weighted_Sissy_Squat",
+      "relation": "related"
+    }
+  ],
+  "tuners": [
+    {
+      "id": "load-device",
+      "category": "resistance",
+      "name": {
+        "en": "Load device"
+      },
+      "type": "choice",
+      "default": "none",
+      "options": [
+        {
+          "id": "none",
+          "name": {
+            "en": "Bodyweight"
+          },
+          "equipmentIds": [],
+          "facets": {
+            "resistance": [
+              "none"
+            ]
+          }
+        },
+        {
+          "id": "weight-plate",
+          "name": {
+            "en": "Weight plate"
+          },
+          "equipmentIds": [
+            "weight-plate"
+          ],
+          "facets": {
+            "resistance": [
+              "weight-plate:resisting"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "tempo-concentric",
+      "category": "tempo",
+      "name": {
+        "en": "Concentric"
+      },
+      "type": "seconds",
+      "default": null
+    },
+    {
+      "id": "tempo-eccentric",
+      "category": "tempo",
+      "name": {
+        "en": "Eccentric"
+      },
+      "type": "seconds",
+      "default": null
+    }
+  ],
+  "presets": [
+    {
+      "variantId": "sissy-squat-bodyweight",
+      "setupId": "no-equipment",
+      "selections": {
+        "load-device": "none"
+      }
+    },
+    {
+      "variantId": "sissy-squat-weighted",
+      "setupId": "weight-plate",
+      "selections": {
+        "load-device": "weight-plate"
+      }
+    }
+  ]
+}

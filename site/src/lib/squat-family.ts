@@ -9,6 +9,7 @@ import type { Locale } from './i18n.ts';
 import { matchesExerciseDiscovery, type ExerciseDiscovery } from './discovery-results.ts';
 
 export const SQUAT = 'squat';
+export const SISSY_SQUAT = 'sissy-squat';
 export const squatVariations = [
   { id: SQUAT, legs: 'both', form: 'parallel' },
   { id: SPLIT_SQUAT, legs: 'both', form: 'split' },
@@ -59,11 +60,14 @@ export const isCatalogueEntry = (id: string) => id === SQUAT || !isSquat(id);
 // A retired exercise can retain its original ID as a specific variant of a squat.
 export function movedSquatPreset(data: SiteData, id: string) {
   const old = data.exercises.get(id);
-  const variant = data.variants.get(id);
-  if (old?.status !== 'deprecated' || variant?.status !== 'active'
-    || !old.replacedBy?.includes(variant.exerciseId) || !isSquat(variant.exerciseId)) return;
+  const source = data.variants.get(id);
+  const variant = source?.status === 'deprecated' && source.replacedBy?.length === 1
+    ? data.variants.get(source.replacedBy[0]!) : source;
+  if (variant?.status !== 'active') return;
+  const moved = old?.status === 'deprecated' && old.replacedBy?.includes(variant.exerciseId);
+  if (variant.exerciseId !== SISSY_SQUAT && !(moved && isSquat(variant.exerciseId) && variant === source)) return;
   const definition = data.catalog.compositions.find(entry => entry.id === variant.exerciseId)!;
-  const presets = definition.presets.filter(preset => preset.variantId === id);
+  const presets = definition.presets.filter(preset => preset.variantId === variant.id);
   if (presets.length !== 1 || !resolveConfiguration(definition, presets[0]!.selections).permitted) return;
   const query = configurationQuery(definition, presets[0]!.selections);
   return { exerciseId: definition.id, query: squatQuery(definition.id, query) };
@@ -79,7 +83,7 @@ export function matchingSquats(models: Record<string, ExerciseDiscovery>, state:
 }
 
 export function squatSearchQuery(model: ExerciseDiscovery, state: DiscoveryState) {
-  if (!state.q || !('composition' in model)) return '';
+  if (!('composition' in model) || (!state.q && model.composition.definition.id !== SISSY_SQUAT)) return '';
   const { definition } = model.composition;
   if (configurationMatchesDiscovery(model.composition, state, defaultSelections(definition))) return '';
   const match = definition.presets.find(preset => presetMatchesDiscovery(model.composition, state, preset)

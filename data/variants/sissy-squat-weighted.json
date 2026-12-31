@@ -1,0 +1,52 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "sissy-squat-weighted",
+  "exerciseId": "sissy-squat",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Weighted sissy squat"
+  },
+  "execution": "controlled",
+  "range": "unknown",
+  "grip": "inapplicable",
+  "unit": "reps",
+  "countBasis": "bilateral",
+  "loadConvention": "added",
+  "level": "expert",
+  "primaryMuscles": [
+    "quadriceps"
+  ],
+  "secondaryMuscles": [
+    "calves",
+    "glutes",
+    "hamstrings"
+  ],
+  "instructions": {
+    "en": [
+      "Hold a weight plate against your chest.",
+      "Use a stable support for balance if needed.",
+      "Bend both knees, letting them move forward as you lean back with your hips extended.",
+      "Straighten your knees to return to standing."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "weight-plate",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "muscle-and-strength-sissy-squat",
+      "sourceId": "3967",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Weighted_Sissy_Squat",
+      "relation": "related"
+    }
+  ]
+}

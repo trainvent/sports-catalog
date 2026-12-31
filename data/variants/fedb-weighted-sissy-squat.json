@@ -2,7 +2,7 @@
   "$schema": "../../schemas/variant.schema.json",
   "id": "fedb-weighted-sissy-squat",
   "exerciseId": "fedb-weighted-sissy-squat",
-  "status": "active",
+  "status": "deprecated",
   "reviewStatus": "unreviewed",
   "name": {
     "en": "Weighted Sissy Squat"
@@ -42,5 +42,8 @@
       "sourceId": "Weighted_Sissy_Squat",
       "relation": "exact"
     }
+  ],
+  "replacedBy": [
+    "sissy-squat-weighted"
   ]
 }

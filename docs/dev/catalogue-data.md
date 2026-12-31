@@ -183,3 +183,17 @@ the rendered text with Markdown headings and bullets, retain link labels only,
 trim each line, omit blank lines and join with LF without a trailing newline.
 The pole and weighted vest are local equipment choices. Stage names describe
 this sequence and do not assign scoring coefficients.
+
+## Sissy squat
+
+The Sissy squat has its own catalogue entry under the squat pattern. It defaults
+to bodyweight. The original Weighted Sissy Squat import specified a barbell
+in the equipment field but described a plate held at the chest. The retired
+pair retains that history. Its exercise link selects the weight plate.
+
+The [Muscle & Strength entry](https://www.muscleandstrength.com/node/3967)
+describes the bodyweight movement and optional plate. The registered digest
+uses the rendered Markdown from Exercise Profile through the secondary muscle
+list and from Sissy Squat Instructions through the final tip. Keep headings
+and list markers, replace links with labels, trim lines, omit blank lines and
+join with LF without a trailing newline.

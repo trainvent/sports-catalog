@@ -1,6 +1,6 @@
 import { emptyDiscovery, readDiscovery, writeDiscovery, type DiscoveryState } from '../../../lib/model/discovery.ts';
 import { bindFilterSidebar, updateDiscoveryLinks } from './filter-sidebar.ts';
-import { matchingSquats, SQUAT, squatQuery, squatSearchQuery, squatSummary } from '../lib/squat-family.ts';
+import { matchingSquats, SISSY_SQUAT, SQUAT, squatQuery, squatSearchQuery, squatSummary } from '../lib/squat-family.ts';
 import type { Locale } from '../lib/i18n.ts';
 import { nameMode } from './names.ts';
 import { availableExerciseDiscovery, matchesExerciseDiscovery, mergeDiscoveryScopes, type ExerciseDiscovery } from '../lib/discovery-results.ts';
@@ -56,6 +56,9 @@ export function initBrowse() {
     list.append(...ranked);
     for (const card of ranked) {
       const id = card.dataset.exercise!;
+      if (id === SISSY_SQUAT) {
+        card.querySelector('a')!.dataset.configuration = squatSearchQuery(discovery[id]!, state);
+      }
       const show = id === SQUAT ? matches.length > 0 : matchesExerciseDiscovery(discovery[id]!, state);
       card.hidden = !show || visible >= limit;
       if (show) visible++;

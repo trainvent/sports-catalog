@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/exercise.schema.json",
   "id": "fedb-weighted-sissy-squat",
-  "status": "active",
+  "status": "deprecated",
   "reviewStatus": "unreviewed",
   "familyStatus": "unresolved",
   "name": {
@@ -16,5 +16,8 @@
       "sourceId": "Weighted_Sissy_Squat",
       "relation": "exact"
     }
+  ],
+  "replacedBy": [
+    "sissy-squat"
   ]
 }

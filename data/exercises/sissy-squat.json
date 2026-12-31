@@ -1,0 +1,39 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "sissy-squat",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Sissy squat"
+  },
+  "description": {
+    "en": "A knee-dominant squat in which the knees move forward as the thighs and torso lean back together."
+  },
+  "balance": null,
+  "static": false,
+  "primaryMuscles": [
+    "quadriceps"
+  ],
+  "secondaryMuscles": [
+    "calves",
+    "glutes",
+    "hamstrings"
+  ],
+  "tags": [
+    "calisthenics"
+  ],
+  "sources": [
+    {
+      "source": "muscle-and-strength-sissy-squat",
+      "sourceId": "3967",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Weighted_Sissy_Squat",
+      "relation": "related"
+    }
+  ]
+}

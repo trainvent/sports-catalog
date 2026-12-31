@@ -1,5 +1,5 @@
 ---
-import { movedSquatPreset, SQUAT } from '../../../lib/squat-family.ts';
+import { isSquat, movedSquatPreset, SQUAT } from '../../../lib/squat-family.ts';
 import Base from '../../../layouts/Base.astro';
 import Balance from '../../../components/Balance.astro';
 import MuscleSummary from '../../../components/MuscleSummary.astro';
@@ -23,7 +23,7 @@ const data = await siteData();
 const variant = data.variants.get(Astro.params.id!)!;
 const exercise = data.exercises.get(variant.exerciseId)!;
 const moved = movedSquatPreset(data, variant.id);
-const parentHref = moved ? path(locale, 'exercises', SQUAT) + '?' + moved.query : path(locale, 'exercises', exercise.id);
+const parentHref = moved ? path(locale, 'exercises', isSquat(moved.exerciseId) ? SQUAT : moved.exerciseId) + '?' + moved.query : path(locale, 'exercises', exercise.id);
 const meta = resolveMetadata(exercise, variant);
 const instructions = localizedList(locale, resolveInstructions(exercise, variant).value ?? undefined);
 const primary = meta.primaryMuscles.value;

@@ -14,7 +14,7 @@ const legs = [
   { value: 'one', label: LEG_USE.options.unilateral[locale], forms: ['pistol', 'shrimp'] },
 ] as const;
 ---
-<div class="tuner-controls" data-squat-controls={exerciseId} data-squat-preset={Astro.props.preset}>
+<div class="tuner-controls" data-squat-controls={exerciseId}>
   <section class="tuner-row" role="group" aria-labelledby="squat-legs">
     <h2 class="tuner-label" id="squat-legs">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={SQUAT_ICONS.legs} />
