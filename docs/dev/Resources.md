@@ -12,37 +12,10 @@ Beispiele für Kalender, Auswertungen und Trainingstagebücher in Obsidian finde
 
 ## Bewegungen und Technik
 
-Beginne mit den [Fotos auf Calisthenics.com](https://calisthenics.com/exercises/). Vergleiche Gerät, Griff, Körperhaltung und Kontaktpunkte. Bei Übergängen oder unklarer Bewegungsrichtung hilft eine zweite Perspektive aus der [Calisthenics Library](https://calisthenics-library.com/All-exercises).
+- [Calisthenics.com](https://calisthenics.com/exercises/) – Fotos zum Vergleich von Körperhaltung, Griff und Geräteeinsatz.
+- [Calisthenics Library](https://calisthenics-library.com/All-exercises) – Videos zu Bewegungsabläufen und Übergängen.
 
-### Bereits am Modell geprüft
-
-| Bewegung | Quellen und Beobachtung |
-| --- | --- |
-| Muscle-up an der Stange | [Strikt](https://calisthenics.com/exercise/bar-muscle-up/) und [mit Schwung](https://calisthenics.com/exercise/kip-swing-bar-muscle-up/) unterscheiden sich schon im ersten Zug. Den [Griff im Hang](https://calisthenics-library.com/%C3%BCbung-details/muscle-up) und den [Stütz über der Stange](https://calisthenics.com/exercise/straight-bar-dip/) getrennt prüfen. |
-| Einarmiger Muscle-up | [Remy Mock bei Kensui](https://kensui.com/no/blogs/news/one-arm-muscleup-tutorial) zeigt die Schwungvariante. Auf Hüfte, Handgelenk und freien Arm achten. |
-| Muscle-up an Ringen | [Ring Muscle-Up](https://calisthenics.com/exercise/ring-muscle-up/) zeigt den Griff und den Übergang in den Stütz und beschreibt den L-Sitz als Steigerung. Ringdrehung und Beinposition über die ganze Bewegung verfolgen. |
-| Klimmzug zum Nacken | [JEFIT](https://www.jefit.com/exercises/85/rear-pull-up-wide-grip) zeigt die obere Position. Die [Aufnahmen der ursprünglichen Katalogquelle](https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Wide-Grip_Rear_Pull-Up.json) helfen bei der Griffweite. |
-| Einarmiger Klimmzug | [Calisthenics.com](https://calisthenics.com/exercise/one-arm-pull-up/) und [Beast Skills](https://www.beastskills.com/one-arm-chin-up-pull-up/) zeigen die Drehung beim Zug. [Pullup & Dip](https://www.pullup-dip.de/blogs/training-camp/10-pull-up-variations) ergänzt eine weitere Haltung des freien Arms. |
-| Klimmzug mit Band | [Fuß in der Schlaufe](https://calisthenics.com/exercise/resistance-band-pull-up/), [Bandführung im Video](https://calisthenics-library.com/%C3%BCbung-details/assisted-pull-ups) und [Befestigung mit beiden Füßen, Seite 10](https://library.crossfit.com/free/pdf/24_04_Assist_Bodywt_Exerc.pdf#page=10) unterscheiden. |
-
-Vergleiche Start, Aufstieg, Umkehrpunkt, Abstieg und Ende aus zwei Blickwinkeln. Im Modell gewählte Winkel, Abstände und Zeitanteile gelten nur für die jeweilige Animation.
-
-### Weitere Vorlagen für den Abgleich
-
-Diese Links sind Ausgangspunkte. Der Abgleich mit den einzelnen Animationen steht noch aus.
-
-| Thema | Direkte Einstiege |
-| --- | --- |
-| Klimmzug und Griffweite | [Strikter Klimmzug](https://calisthenics.com/exercise/strict-pull-up/), [Video](https://calisthenics-library.com/%C3%BCbung-details/pull-up), [enger Griff](https://calisthenics-library.com/%C3%BCbung-details/close-grip-pull-up), [Griffpositionen](https://www.pullup-dip.de/blogs/training-camp/pull-up-grip-position) |
-| Klimmzugvarianten | [Untergriff](https://www.strengthlog.com/chin-up/), [Schulterblatt-Klimmzug](https://www.strengthlog.com/scap-pull-up/), [Unterstützung an der Maschine](https://www.strengthlog.com/assisted-pull-up/) |
-| Zughöhe und Tempo | [Brust zur Stange](https://www.crossfit.com/essentials/the-strict-chest-to-bar-pull-up), [explosiver Zug](https://calisthenics-library.com/%C3%BCbung-details/explosive-pull-ups), [hoher Zug](https://calisthenics.com/exercise/high-pull-up/) |
-| Oberkörper und Beine | [Gironda](https://www.muscleandstrength.com/exercises/gironda-sternum-chin-up) mit [Vergleichsbild](https://commons.wikimedia.org/wiki/File:Gironda-sternum-chins-2.png), [Gorilla](https://www.jefit.com/exercises/330/gorilla-chin-up-with-crunch), [L-Sitz](https://calisthenics-library.com/%C3%BCbung-details/l-sit-pull-ups) |
-| Seitlicher Zug | [Archer](https://calisthenics-library.com/%C3%BCbung-details/archer-pull-up) und [Typewriter](https://calisthenics-library.com/%C3%BCbung-details/type-writer-pull-up) zum Vergleich der Armstellung |
-| Liegestütz | [Grundbewegung](https://calisthenics.com/exercise/regular-push-ups/), [Griffe und Varianten](https://www.pullup-dip.de/blogs/training-camp/pushup-bars-benefits-and-exercises), [Zusatzlast](https://calisthenics.com/exercise/weighted-push-up/), [Burpee](https://calisthenics.com/exercise/burpee/) |
-| Pike-Liegestütz | [Am Boden](https://calisthenics.com/exercise/pike-push-up/) und [mit erhöhten Füßen](https://calisthenics-library.com/%C3%BCbung-details/decline-pike-push-ups) |
-| Handstand-Liegestütz | [Rücken zur Wand](https://calisthenics.com/exercise/back-to-wall-handstand-push-up/), [Brust zur Wand](https://calisthenics.com/exercise/wall-facing-handstand-push-up/), [erhöhte Hände](https://calisthenics.com/exercise/deficit-back-to-wall-handstand-push-up/) |
-
-Noch offen sind insbesondere die Gewichtsweste beim Klimmzug, der seitliche Zug mit Zwischenhang, genaue Auflagehöhen sowie plyometrische und schaukelnde Liegestütze.
+Die [Bewegungsreferenzen im Animationsprojekt](../../../sports-animations/docs/dev/movement-references.md) enthalten die Einzelquellen und Prüfschritte.
 
 ## Progressionen und Trainingspläne
 
@@ -87,6 +60,5 @@ Der [Calisthenics-Datensatz auf Hugging Face](https://huggingface.co/datasets/Ma
 
 ## Herkunft der Sammlung
 
-- **Bewegungsreferenzen** aus `sports-animations/docs/dev/movement-references.md`. Dort stehen auch die Prüfschritte für die einzelnen Modelle.
 - **Calisthenics-Recherche vom 6. Dezember 2026** aus `calisthenics-systems-review.md`. Für die Auswahl gelten die späteren Projektentscheidungen.
 - **Lift-Vault-Abgleich vom 31. Dezember 2026** aus `Lift-Vault-Progressionen-2026-12-31.md`. Beide Berichte liegen lokal unter `~/Dokumente/Agenten/sports-catalog/`.
