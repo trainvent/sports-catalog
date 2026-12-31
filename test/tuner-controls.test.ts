@@ -4,7 +4,7 @@ import { emptyDiscovery, projectDiscoveryChoices } from '../lib/model/discovery.
 import { siteData } from '../site/src/lib/catalog.ts';
 import { tunerData } from '../site/src/lib/tuner-data.ts';
 import { tunerLabels } from '../site/src/lib/tuner-ui.ts';
-import { availableTunerOptions, tempoDefaults } from '../site/src/lib/tuner-controls.ts';
+import { availableTunerOptions, tempoDefaults, tunerFieldState } from '../site/src/lib/tuner-controls.ts';
 import { supplementalTiming } from '../site/src/lib/exercise-timing.ts';
 
 const data = await siteData();
@@ -23,6 +23,27 @@ it('labels limb controls by their actual role and keeps the original one-arm pre
   const oneArm = resolveConfiguration(definition, { ...selected, laterality: 'unilateral' });
   expect(oneArm.evidence.map(preset => preset.variantId)).toEqual(['push-up-one-arm']);
   expect(oneArm.selections).not.toHaveProperty('hand-spacing');
+});
+
+it('shows hands on the squat load only while a handheld device is selected', () => {
+  const squat = data.catalog.compositions.find(entry => entry.id === 'squat')!;
+  const hands = squat.tuners.find(tuner => tuner.id === 'load-hand-use')!;
+  const defaults = defaultSelections(squat);
+  const state = (changes: Selections) => {
+    const selections = { ...defaults, ...changes };
+    const { activeTuners } = resolveConfiguration(squat, selections);
+    return tunerFieldState(hands, selections, new Set(activeTuners.map(tuner => tuner.id)));
+  };
+  const inactive = { disabled: true, value: null };
+  expect(state({})).toEqual(inactive);
+  for (const device of ['none', 'band', 'smith', 'belt']) {
+    expect(state({ 'load-device': device, 'load-hand-use': 'one' })).toEqual(inactive);
+  }
+  for (const device of ['barbell', 'dumbbell', 'kettlebell']) {
+    expect(state({ 'load-device': device })).toEqual({ disabled: false, value: 'two' });
+  }
+  expect(state({ 'load-device': 'kettlebell', 'load-position': 'overhead', 'load-hand-use': 'one' }))
+    .toEqual({ disabled: false, value: 'one' });
 });
 
 it('provides editable timing defaults without changing preset identity or evidence', () => {

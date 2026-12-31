@@ -1,4 +1,4 @@
-import { optionAvailable, resolveConfiguration, type CompositionDefinition, type ChoiceTuner, type Selections, type ConfigurationProblem } from '../../../lib/model/composition.ts';
+import { optionAvailable, resolveConfiguration, type CompositionDefinition, type ChoiceTuner, type Selections, type ConfigurationProblem, type Tuner } from '../../../lib/model/composition.ts';
 import type { LocalizedText } from '../../../lib/model/types.ts';
 import { EXPLOSIVE_PULL_UP_TEMPO, STANDARD_TEMPO } from '../../../lib/model/planning-time.ts';
 import { TUNER_UI } from './tuner-ui.ts';
@@ -28,6 +28,11 @@ export function canDeselectTunerOption(tuner: ChoiceTuner, selections: Selection
 }
 
 export const visibleTunerOptions = (tuner: ChoiceTuner) => tuner.options.filter(option => option.id !== tuner.emptyOption);
+
+export function tunerFieldState(tuner: Tuner, selections: Selections, active: ReadonlySet<string>) {
+  const disabled = !active.has(tuner.id) && (tuner.type !== 'choice' || tuner.id === 'load-hand-use');
+  return { disabled, value: disabled ? null : selections[tuner.id] };
+}
 
 const COUNTERWEIGHT_DEFAULT_KG = 5;
 

@@ -8,7 +8,7 @@ import { TUNER_UI } from '../lib/tuner-ui.ts';
 import { nameMode } from './names.ts';
 import { presetLabel } from '../lib/tuner-presets.ts';
 import { matchesSearch, prepareSearch, searchTokens } from '../../../lib/search.ts';
-import { selectedTunerOption, applyTunerWeightDefaults, tempoDefaults, tunerProblemText } from '../lib/tuner-controls.ts';
+import { selectedTunerOption, applyTunerWeightDefaults, tempoDefaults, tunerFieldState, tunerProblemText } from '../lib/tuner-controls.ts';
 
 export function initExerciseTuners() {
   for (const root of document.querySelectorAll<HTMLElement>('[data-exercise-tuner]')) init(root);
@@ -53,7 +53,8 @@ function init(root: HTMLElement) {
     for (const tuner of definition.tuners) {
       const fieldset = fieldsets.get(tuner.id)!;
       if (definition.id === 'push-up' && tuner.id === 'hand-spacing') fieldset.hidden = !active.has(tuner.id);
-      fieldset.disabled = tuner.type !== 'choice' && !active.has(tuner.id);
+      const field = tunerFieldState(tuner, selected, active);
+      fieldset.disabled = field.disabled;
       const problem = configuration.problems.find(problem => problem.tunerId === tuner.id);
       const error = fieldset.querySelector<HTMLElement>('[data-tuner-error]')!;
       error.hidden = !problem;
@@ -68,14 +69,14 @@ function init(root: HTMLElement) {
       } else fieldset.removeAttribute('aria-describedby');
       if (tuner.type !== 'choice') {
         const input = fieldset.querySelector('input')!;
-        const value = tuner.type === 'kilograms' && !active.has(tuner.id) ? 0 : selected[tuner.id] ?? tempo[tuner.id];
+        const value = tuner.type === 'kilograms' && field.disabled ? 0 : field.value ?? tempo[tuner.id];
         if (document.activeElement !== input) input.value = String(value ?? '');
         input.setAttribute('aria-invalid', String(configuration.problems.some((problem) => problem.tunerId === tuner.id)));
       } else {
         for (const button of fieldset.querySelectorAll<HTMLButtonElement>('[data-option]')) {
           const option = tuner.options.find((option) => option.id === button.dataset.option)!;
           const available = optionAvailable(option, configuration.selections);
-          button.setAttribute('aria-pressed', String(selected[tuner.id] === option.id));
+          button.setAttribute('aria-pressed', String(field.value === option.id));
           button.title = !available && option.explanation ? local(option.explanation).text : '';
         }
       }
