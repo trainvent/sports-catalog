@@ -1,4 +1,5 @@
 ---
+import { movedSquatPreset, SQUAT } from '../../../lib/squat-family.ts';
 import Base from '../../../layouts/Base.astro';
 import Balance from '../../../components/Balance.astro';
 import MuscleSummary from '../../../components/MuscleSummary.astro';
@@ -21,6 +22,8 @@ const locale = Astro.params.lang as Locale;
 const data = await siteData();
 const variant = data.variants.get(Astro.params.id!)!;
 const exercise = data.exercises.get(variant.exerciseId)!;
+const moved = movedSquatPreset(data, variant.id);
+const parentHref = moved ? path(locale, 'exercises', SQUAT) + '?' + moved.query : path(locale, 'exercises', exercise.id);
 const meta = resolveMetadata(exercise, variant);
 const instructions = localizedList(locale, resolveInstructions(exercise, variant).value ?? undefined);
 const primary = meta.primaryMuscles.value;
@@ -44,7 +47,7 @@ const variantOf = t(locale, 'variant.of', { exercise: '\u0000' }).split('\u0000'
 <Base locale={locale} title={name} section="catalogue" titleEn={variant.name.en} noindex={variant.status !== 'active'}>
   <div class="detail">
     <article class="stack">
-      <p class="muted"><a href={path(locale, 'exercises', exercise.id)}>{variantOf[0]}<Name locale={locale} value={exercise.name} />{variantOf[1]}</a></p>
+      <p class="muted"><a href={parentHref}>{variantOf[0]}<Name locale={locale} value={exercise.name} />{variantOf[1]}</a></p>
       <Name locale={locale} value={variant.name} as="h1" flag />
       <AltName locale={locale} value={variant.name} />
       {variant.status === 'deprecated' && (

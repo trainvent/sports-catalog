@@ -47,6 +47,11 @@ export const SQUAT_UI = {
   stage: { en: 'Progression', de: 'Stufe' },
 } satisfies Record<string, LocalizedText>;
 
+export const SPLIT_FOOT_POSITION = {
+  heading: { en: 'Foot position', de: 'Fußposition' },
+  options: { floor: 'Vorne/hinten', side: 'Seitlich', bench: 'Bank (Bulgarian)', strap: 'Schlingentrainer' } as Record<string, string>,
+};
+
 const limbLabels: Record<string, { heading: LocalizedText; options: Record<string, LocalizedText> }> = {
   'Arm use': {
     heading: { en: 'Arms', de: 'Arme' },

@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/exercise.schema.json",
   "id": "fedb-barbell-side-split-squat",
-  "status": "active",
+  "status": "deprecated",
   "reviewStatus": "unreviewed",
   "familyStatus": "unresolved",
   "name": {
@@ -16,5 +16,8 @@
       "sourceId": "Barbell_Side_Split_Squat",
       "relation": "exact"
     }
+  ],
+  "replacedBy": [
+    "split-squat"
   ]
 }

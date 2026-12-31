@@ -35,10 +35,10 @@ it('combines pattern choices with equipment and preserves them in links', () => 
   expect(matches('fedb-jefferson-squats')).toBe(true);
   expect(matches('bench-press')).toBe(true);
   expect(matches('shrimp-squat')).toBe(false);
-  expect(matches('fedb-barbell-side-split-squat')).toBe(false);
+  expect(matches('fedb-barbell-step-ups')).toBe(false);
   expect(readDiscovery(writeDiscovery(new URLSearchParams(), state), [])).toEqual(state);
   state.facets.pattern = ['lunge'];
-  expect(matches('fedb-barbell-side-split-squat')).toBe(true);
+  expect(matches('fedb-barbell-step-ups')).toBe(true);
   expect(matches('split-squat')).toBe(false);
 });
 

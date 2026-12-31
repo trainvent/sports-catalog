@@ -105,6 +105,8 @@ it('shows every pattern once and places exercises in their primary direction', a
   const members = [...new Set(links.map(link => readSquat(new URLSearchParams(link.href.split('?')[1])).id))].filter(id => id !== 'squat');
   expect(members).toEqual(['split-squat', 'pistol-squat', 'shrimp-squat']);
   expect(squat.variants.find(v => v.name === 'Bulgarian split squat')?.href).toContain('rear-foot=bench');
+  expect(exercises.some(node => node.id === 'fedb-barbell-side-split-squat')).toBe(false);
+  expect(squat.variants.find(v => v.name === 'Barbell Side Split Squat')?.href).toContain('rear-foot=side');
   expect([...exercises.map(node => node.id), ...members].sort()).toEqual(base.exercises.filter(e => e.status === 'active').map(e => e.id).sort());
   for (const node of exercises) {
     expect(node.pattern, node.id).toBe(movementProfile(node.id)?.primary);

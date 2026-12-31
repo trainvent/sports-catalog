@@ -3,6 +3,7 @@ import { configurationMatchesDiscovery, presetMatchesDiscovery, type DiscoverySt
 import { matchesSearch, prepareSearch, searchTokens } from '../../../lib/search.ts';
 import { movementLabels } from '../../../lib/model/movement-labels.ts';
 import { LEG_USE, SQUAT_UI } from './tuner-ui.ts';
+import type { SiteData } from './catalog.ts';
 import type { Locale } from './i18n.ts';
 import { matchesExerciseDiscovery, type ExerciseDiscovery } from './discovery-results.ts';
 
@@ -53,6 +54,19 @@ export function squatQuery(id: string, configuration = '') {
 
 export const isSquat = (id: string) => squatVariations.some(member => member.id === id);
 export const isCatalogueEntry = (id: string) => id === SQUAT || !isSquat(id);
+
+// A retired exercise can retain its original ID as a specific variant of a squat.
+export function movedSquatPreset(data: SiteData, id: string) {
+  const old = data.exercises.get(id);
+  const variant = data.variants.get(id);
+  if (old?.status !== 'deprecated' || variant?.status !== 'active'
+    || !old.replacedBy?.includes(variant.exerciseId) || !isSquat(variant.exerciseId)) return;
+  const definition = data.catalog.compositions.find(entry => entry.id === variant.exerciseId)!;
+  const presets = definition.presets.filter(preset => preset.variantId === id);
+  if (presets.length !== 1 || !resolveConfiguration(definition, presets[0]!.selections).permitted) return;
+  const query = configurationQuery(definition, presets[0]!.selections);
+  return { exerciseId: definition.id, query: squatQuery(definition.id, query) };
+}
 
 export function matchingSquats(models: Record<string, ExerciseDiscovery>, state: DiscoveryState) {
   const matches = squatVariations.filter(({ id }) => matchesExerciseDiscovery(models[id]!, state));

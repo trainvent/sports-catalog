@@ -40,7 +40,6 @@
   "fedb-band-good-morning-pull-through": {"primary": "hinge", "secondary": [], "mode": "dynamic"},
   "fedb-band-pull-apart": {"primary": "pull", "secondary": [], "mode": "dynamic"},
   "fedb-barbell-hack-squat": {"primary": "squat", "secondary": [], "mode": "dynamic"},
-  "fedb-barbell-side-split-squat": {"primary": "lunge", "secondary": ["balance"], "mode": "dynamic"},
   "fedb-barbell-step-ups": {"primary": "lunge", "secondary": ["balance"], "mode": "dynamic"},
   "fedb-battling-ropes": {"primary": "core", "secondary": ["push"], "mode": "dynamic"},
   "fedb-bear-crawl-sled-drags": {"primary": "locomotion", "secondary": ["core"], "mode": "dynamic"},

@@ -3,7 +3,7 @@ import { t, type Locale } from '../lib/i18n.ts';
 import { readSquat, squatVariations } from '../lib/squat-family.ts';
 import { LEG_USE, SQUAT_UI, TUNER_ICONS } from '../lib/tuner-ui.ts';
 
-interface Props { locale: Locale; exerciseId: string }
+interface Props { locale: Locale; exerciseId: string; preset?: string }
 const { locale, exerciseId } = Astro.props;
 const initial = readSquat(new URLSearchParams(), exerciseId);
 const legs = [
@@ -11,7 +11,7 @@ const legs = [
   { value: 'one', label: LEG_USE.options.unilateral[locale] },
 ];
 ---
-<div class="tuner-controls" data-squat-controls={exerciseId}>
+<div class="tuner-controls" data-squat-controls={exerciseId} data-squat-preset={Astro.props.preset}>
   <section class="tuner-row" role="group" aria-labelledby="squat-legs">
     <h2 class="tuner-label" id="squat-legs">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" set:html={TUNER_ICONS.laterality} />

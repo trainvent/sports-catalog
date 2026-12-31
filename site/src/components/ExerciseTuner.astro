@@ -9,8 +9,9 @@ import { tempoDefaults, tempoLabels, tunerFieldState, visibleTunerOptions } from
 import LibraryExport from './LibraryExport.astro';
 
 interface Props { definition: CompositionDefinition; data: SiteData; locale: Locale; hidden?: boolean }
-const { definition, data, locale } = Astro.props;
-const payload = tunerData(data, definition, locale);
+const { data, locale } = Astro.props;
+const payload = tunerData(data, Astro.props.definition, locale);
+const { definition } = payload;
 const defaults = defaultSelections(definition);
 const tempo = tempoDefaults(definition.id, defaults);
 const initial = resolveConfiguration(definition, defaults);
@@ -28,7 +29,8 @@ const serialized = JSON.stringify(payload).replaceAll('<', '\u003c');
       const tuners = definition.tuners.filter((tuner) => tuner.category === category);
       if (!tuners.length) return null;
       const fixedPistol = definition.id === 'pistol-squat' && (category === 'laterality' || category === 'execution');
-      const label = text(definition.id === 'shrimp-squat' && category === 'execution' ? SQUAT_UI.stage : payload.categories[category]);
+      const heading = tuners.length === 1 && tuners[0]!.id === 'rear-foot' ? tuners[0]!.name : undefined;
+      const label = text(definition.id === 'shrimp-squat' && category === 'execution' ? SQUAT_UI.stage : heading ?? payload.categories[category]);
       return <section class="tuner-row" data-tuner-category={category} data-fixed-choice={fixedPistol || undefined} hidden={fixedPistol}>
         <h2 class="tuner-label">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" set:html={TUNER_ICONS[category]} />

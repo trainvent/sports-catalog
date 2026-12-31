@@ -8,7 +8,7 @@
     "en": "Split squat"
   },
   "description": {
-    "en": "Squat in a staggered stance with the rear foot on the floor or elevated."
+    "en": "Lower and rise with your feet in a fixed split stance, either front to back or side to side."
   },
   "balance": null,
   "static": false,
@@ -18,6 +18,11 @@
       "sourceId": "Split Squat",
       "relation": "related",
       "revision": "recommended-progression-2026-12-31"
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Barbell_Side_Split_Squat",
+      "relation": "related"
     }
   ],
   "primaryMuscles": [

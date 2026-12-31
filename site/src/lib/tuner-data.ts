@@ -7,7 +7,7 @@ import type { SiteData } from './catalog.ts';
 import { regionStates } from './format.ts';
 import { path, t, type Locale } from './i18n.ts';
 import { squatSearchTerms } from './squat-family.ts';
-import { TUNER_UI, tunerLabels } from './tuner-ui.ts';
+import { SPLIT_FOOT_POSITION, TUNER_UI, tunerLabels } from './tuner-ui.ts';
 import { presetChoices, type PresetChoice } from './tuner-presets.ts';
 import { pairDisplayName } from '../../../lib/model/display-names.ts';
 
@@ -43,7 +43,23 @@ export interface TunerPayload {
   presets: PresetChoice[];
 }
 
-export function tunerData(data: SiteData, definition: CompositionDefinition, locale: Locale): TunerPayload {
+function displayDefinition(data: SiteData, definition: CompositionDefinition): CompositionDefinition {
+  if (definition.id !== 'split-squat') return definition;
+  const display = structuredClone(definition);
+  for (const tuner of display.tuners) {
+    if (tuner.type !== 'choice') continue;
+    if (tuner.id === 'rear-foot') tuner.name = SPLIT_FOOT_POSITION.heading;
+    for (const option of tuner.options) {
+      if (tuner.id === 'rear-foot') option.name.de = SPLIT_FOOT_POSITION.options[option.id];
+      if (tuner.id === 'execution') option.name = data.terms.get(option.id)?.name ?? option.name;
+      if (tuner.id === 'load-device') option.name = data.equipment.get(option.equipmentIds?.[0] ?? '')?.name ?? option.name;
+    }
+  }
+  return display;
+}
+
+export function tunerData(data: SiteData, source: CompositionDefinition, locale: Locale): TunerPayload {
+  const definition = displayDefinition(data, source);
   const facts: Record<string, TunerFacts> = {};
   const exercise = data.exercises.get(definition.id)!;
   const limb = definition.tuners.find(tuner => tuner.category === 'laterality');
@@ -65,7 +81,8 @@ export function tunerData(data: SiteData, definition: CompositionDefinition, loc
     };
   }
   const translated = (key: Parameters<typeof t>[1]): LocalizedText => ({ en: t('en', key), ...(locale === 'de' ? { de: t('de', key) } : {}) });
-  const retiredNames = data.catalog.exercises.filter((entry) => entry.status === 'deprecated' && entry.replacedBy?.includes(exercise.id)).flatMap((entry) => Object.values(entry.name));
+  const retiredNames = data.catalog.exercises.filter((entry) => entry.status === 'deprecated' && entry.replacedBy?.includes(exercise.id)
+    && !definition.presets.some(preset => preset.variantId === entry.id)).flatMap((entry) => Object.values(entry.name));
   const discovery: ConfigurationDiscovery = {
     definition,
     base: { pattern: patternFacet(exercise.id), level: ['unknown'], review: [definition.reviewStatus], muscle: Object.keys(baseMuscles.regions) },

@@ -8,6 +8,11 @@
       "sourceId": "Split Squat",
       "relation": "related",
       "revision": "recommended-progression-2026-12-31"
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Barbell_Side_Split_Squat",
+      "relation": "exact"
     }
   ],
   "tuners": [
@@ -15,7 +20,7 @@
       "id": "rear-foot",
       "category": "equipment",
       "name": {
-        "en": "Rear foot"
+        "en": "Foot position"
       },
       "type": "choice",
       "default": "floor",
@@ -23,7 +28,14 @@
         {
           "id": "floor",
           "name": {
-            "en": "Rear foot on floor"
+            "en": "Front split"
+          },
+          "equipmentIds": []
+        },
+        {
+          "id": "side",
+          "name": {
+            "en": "Side split"
           },
           "equipmentIds": []
         },
@@ -141,7 +153,8 @@
               "tunerId": "rear-foot",
               "values": [
                 "floor",
-                "bench"
+                "bench",
+                "side"
               ]
             }
           ]
@@ -247,6 +260,15 @@
         "rear-foot": "floor",
         "load-device": "none",
         "execution": "jumping"
+      }
+    },
+    {
+      "variantId": "fedb-barbell-side-split-squat",
+      "setupId": "source-barbell",
+      "selections": {
+        "rear-foot": "side",
+        "load-device": "barbell",
+        "execution": "controlled"
       }
     }
   ]

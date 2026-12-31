@@ -9,7 +9,7 @@ import { generateWorkbook } from '../lib/workbook/generate.ts';
 import { XlsxPackage } from '../lib/workbook/xlsx/package.ts';
 import { siteData } from '../site/src/lib/catalog.ts';
 import { exerciseDiscovery } from '../site/src/lib/exercise-discovery.ts';
-import { isCatalogueEntry, matchingSquats, readSquat, squatQuery, squatSearchQuery, squatSummary, squatVariations } from '../site/src/lib/squat-family.ts';
+import { isCatalogueEntry, matchingSquats, movedSquatPreset, readSquat, squatQuery, squatSearchQuery, squatSummary, squatVariations } from '../site/src/lib/squat-family.ts';
 
 const data = await siteData();
 const catalog = JSON.parse(buildExport(data.catalog, DATA_RELEASE).catalog) as WorkbookCatalog;
@@ -42,6 +42,8 @@ it('lists one squat and opens the matching configuration from search', () => {
   for (const [q, id, selection] of [
     ['assisted squat', 'squat', { surface: 'supported-floor' }],
     ['pistol squat', 'pistol-squat', { range: 'full-depth' }],
+    ['front split squat', 'split-squat', { 'rear-foot': 'floor' }],
+    ['vorne/hinten', 'split-squat', { 'rear-foot': 'floor' }],
     ['bulgarian', 'split-squat', { 'rear-foot': 'bench' }],
     ['shrimp intermediate', 'shrimp-squat', { stage: 'intermediate' }],
     ['advanced shrimp', 'shrimp-squat', { stage: 'advanced', 'load-device': 'none' }],
@@ -52,6 +54,31 @@ it('lists one squat and opens the matching configuration from search', () => {
     expect(readSelections(definition(id), query)).toMatchObject(selection);
   }
   expect(matchingSquats(models, { ...emptyDiscovery(), q: 'pistol', facets: { equipment: ['weighted-vest'] } })).toEqual([]);
+});
+
+it('opens the exact barbell side split from search and old links and exports its original variant', () => {
+  const id = 'fedb-barbell-side-split-squat';
+  const split = 'split-squat';
+  const selections = configure(split, { 'rear-foot': 'side', 'load-device': 'barbell' });
+  expect(data.exercises.get(id)).toMatchObject({ status: 'deprecated', replacedBy: [split] });
+  expect(data.variants.get(id)).toMatchObject({ status: 'active', exerciseId: split });
+  const moved = movedSquatPreset(data, id)!;
+  const query = new URLSearchParams(moved.query);
+  expect(readSquat(query).id).toBe(split);
+  expect(readSelections(definition(split), query)).toEqual(selections);
+  for (const q of ['barbell side split squat', 'side split', 'seitlich']) {
+    const state = { ...emptyDiscovery(), q, facets: { pattern: ['squat'] } };
+    expect(matchingSquats(models, state).map(item => item.id)).toEqual([split]);
+    expect(squatQuery(split, squatSearchQuery(models[split]!, state))).toBe(moved.query);
+    expect(matchingSquats(models, { ...state, facets: { pattern: ['lunge'] } })).toEqual([]);
+  }
+  expect(matchingSquats(models, { ...emptyDiscovery(), q: 'barbell side split', facets: { equipment: ['weight-bench'] } })).toEqual([]);
+  const result = prepareWorkbook(catalog, { version: 1, catalogRelease: DATA_RELEASE, language: 'en',
+    exercises: [{ key: 'side', exerciseId: split, selections }] });
+  expect(result.ok, JSON.stringify(result.issues)).toBe(true);
+  expect(result.exercises[0]).toMatchObject({ exerciseId: split, variantId: id, setupId: 'source-barbell', name: 'Barbell Side Split Squat' });
+  expect(resolveConfiguration(definition(split), { ...selections, 'load-device': 'none' }).evidence).toEqual([]);
+  expect(resolveConfiguration(definition(split), { ...selections, 'load-device': 'none', execution: 'jumping' }).permitted).toBe(false);
 });
 
 it('prepares all eight progression steps and the original pistol without merging their workbook identities', () => {

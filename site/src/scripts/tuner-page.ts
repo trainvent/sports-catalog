@@ -28,6 +28,9 @@ export function initExerciseTuners() {
 
   function restore() {
     const query = new URLSearchParams(location.search);
+    if (selector?.dataset.squatPreset && !query.has('form')) {
+      for (const [key, value] of new URLSearchParams(selector.dataset.squatPreset)) query.set(key, value);
+    }
     if (selector) show(readSquat(query, selector.dataset.squatControls));
     apply.checked = exerciseFiltersEnabled(query);
     control.set(readDiscovery(query, control.customIds));
