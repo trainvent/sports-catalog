@@ -1,0 +1,77 @@
+{
+  "$schema": "../../schemas/composition.schema.json",
+  "id": "fedb-single-leg-high-box-squat",
+  "reviewStatus": "unreviewed",
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Single-Leg_High_Box_Squat",
+      "relation": "exact"
+    }
+  ],
+  "tuners": [
+    {
+      "id": "platform",
+      "category": "equipment",
+      "name": {
+        "en": "Platform"
+      },
+      "type": "choice",
+      "default": "high-box",
+      "options": [
+        {
+          "id": "high-box",
+          "name": {
+            "en": "High Box"
+          },
+          "equipmentIds": [
+            "high-box"
+          ]
+        },
+        {
+          "id": "box",
+          "name": {
+            "en": "Box"
+          },
+          "equipmentIds": [
+            "box"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tempo-concentric",
+      "category": "tempo",
+      "name": {
+        "en": "Concentric"
+      },
+      "type": "seconds",
+      "default": null
+    },
+    {
+      "id": "tempo-eccentric",
+      "category": "tempo",
+      "name": {
+        "en": "Eccentric"
+      },
+      "type": "seconds",
+      "default": null
+    }
+  ],
+  "presets": [
+    {
+      "variantId": "fedb-single-leg-high-box-squat",
+      "setupId": "high-box",
+      "selections": {
+        "platform": "high-box"
+      }
+    },
+    {
+      "variantId": "fedb-single-leg-high-box-squat",
+      "setupId": "box",
+      "selections": {
+        "platform": "box"
+      }
+    }
+  ]
+}

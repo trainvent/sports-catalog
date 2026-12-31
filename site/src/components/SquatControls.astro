@@ -1,6 +1,6 @@
 ---
 import { t, type Locale } from '../lib/i18n.ts';
-import { readSquat } from '../lib/squat-family.ts';
+import { readSquat, squatVariations } from '../lib/squat-family.ts';
 import { splitStance, splitStances } from '../lib/split-stance.ts';
 import { LEG_USE, SQUAT_UI, SQUAT_ICONS } from '../lib/tuner-ui.ts';
 
@@ -11,7 +11,7 @@ const initial = readSquat(query, exerciseId);
 const initialForm = initial.form === 'split' ? splitStance(query.get('rear-foot')) : initial.form;
 const legs = [
   { value: 'both', label: LEG_USE.options.bilateral[locale], forms: ['parallel', ...splitStances] },
-  { value: 'one', label: LEG_USE.options.unilateral[locale], forms: ['pistol', 'shrimp'] },
+  { value: 'one', label: LEG_USE.options.unilateral[locale], forms: squatVariations.filter(option => option.legs === 'one').map(option => option.form) },
 ] as const;
 ---
 <div class="tuner-controls" data-squat-controls={exerciseId}>

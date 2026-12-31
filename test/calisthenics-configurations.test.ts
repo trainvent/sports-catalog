@@ -14,7 +14,7 @@ const configured = (id: string, values: Record<string, string | number>) => reso
 
 it('covers every active Calisthenics, Yoga and Streetlifting exercise and every active preset pair', () => {
   const exercises = catalog.exercises.filter((exercise) => exercise.status === 'active' && exercise.tags?.some((tag) => tag === 'calisthenics' || tag === 'streetlifting' || tag === 'yoga'));
-  expect(exercises).toHaveLength(20);
+  expect(exercises).toHaveLength(21);
   expect(exercises.map(exercise => exercise.id)).toContain('sissy-squat');
   for (const exercise of exercises) {
     const composition = definition(exercise.id);

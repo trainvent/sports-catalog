@@ -3,13 +3,26 @@
   "id": "fedb-single-leg-high-box-squat",
   "status": "active",
   "reviewStatus": "unreviewed",
-  "familyStatus": "unresolved",
+  "familyStatus": "resolved",
   "name": {
-    "en": "Single-Leg High Box Squat"
+    "en": "Single-leg step-up"
   },
   "balance": null,
-  "static": "unknown",
+  "static": false,
   "sourceForce": "push",
+  "description": {
+    "en": "Step onto the box with one leg, keeping the other foot off the box. Step back down on the same side."
+  },
+  "primaryMuscles": [
+    "quadriceps"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "hamstrings"
+  ],
+  "tags": [
+    "calisthenics"
+  ],
   "sources": [
     {
       "source": "free-exercise-db",

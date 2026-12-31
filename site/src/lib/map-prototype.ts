@@ -59,7 +59,10 @@ export function mapPrototype(data: SiteData, locale: Locale): MapPrototype {
       pattern: movementProfile(exercise.id)?.primary, order: mapOrder(exercise.id, variants),
       href: path(locale, 'exercises', exercise.id),
       variants: [
-        ...(family ? members.slice(1).map(member => ({ name: member.name.en, href: path(locale, 'exercises', SQUAT) + '?' + squatQuery(member.id) })) : []),
+        ...(family ? members.slice(1).map(member => ({
+          name: data.variants.get(member.id)?.name.en ?? member.name.en,
+          href: path(locale, 'exercises', SQUAT) + '?' + squatQuery(member.id),
+        })) : []),
         ...(family ? squatPresetLinks(data, locale) : []),
         ...variants.filter(variant => !family || !members.some(member => member.id === variant.id))
           .map(variant => {

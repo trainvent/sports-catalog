@@ -103,7 +103,9 @@ it('shows every pattern once and places exercises in their primary direction', a
   const links = squat.variants.filter(v => v.href.startsWith('/en/exercises/'));
   expect(links.every(link => link.href.startsWith('/en/exercises/squat/?'))).toBe(true);
   const members = [...new Set(links.map(link => readSquat(new URLSearchParams(link.href.split('?')[1])).id))].filter(id => id !== 'squat');
-  expect(members).toEqual(['split-squat', 'pistol-squat', 'shrimp-squat']);
+  expect(members).toEqual(['split-squat', 'pistol-squat', 'shrimp-squat', 'fedb-single-leg-high-box-squat']);
+  expect(squat.variants.find(v => v.name === 'Single-Leg High Box Squat')?.href).toContain('form=step-up');
+  expect(squat.variants.find(v => v.name === 'Single-leg box step-up')?.href).toContain('platform=box');
   expect(squat.variants.find(v => v.name === 'Bulgarian split squat')?.href).toContain('rear-foot=bench');
   expect(exercises.some(node => node.id === 'fedb-barbell-side-split-squat')).toBe(false);
   expect(squat.variants.find(v => v.name === 'Barbell Side Split Squat')?.href).toContain('rear-foot=side');

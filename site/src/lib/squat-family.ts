@@ -9,6 +9,7 @@ import type { Locale } from './i18n.ts';
 import { matchesExerciseDiscovery, type ExerciseDiscovery } from './discovery-results.ts';
 
 export const SQUAT = 'squat';
+export const STEP_UP = 'fedb-single-leg-high-box-squat';
 export const SIT_SQUAT = 'squat-sit';
 export const SISSY_SQUAT = 'sissy-squat';
 export const squatVariations = [
@@ -16,6 +17,7 @@ export const squatVariations = [
   { id: SPLIT_SQUAT, legs: 'both', form: 'split' },
   { id: 'pistol-squat', legs: 'one', form: 'pistol' },
   { id: 'shrimp-squat', legs: 'one', form: 'shrimp' },
+  { id: STEP_UP, legs: 'one', form: 'step-up' },
 ] as const;
 export type SquatOption = (typeof squatVariations)[number];
 
@@ -85,8 +87,9 @@ export function matchingSquats(models: Record<string, ExerciseDiscovery>, state:
 }
 
 export function squatSearchQuery(model: ExerciseDiscovery, state: DiscoveryState) {
-  if (!('composition' in model) || (!state.q && model.composition.definition.id !== SISSY_SQUAT)) return '';
+  if (!('composition' in model)) return '';
   const { definition } = model.composition;
+  if (!state.q && definition.id !== SISSY_SQUAT && definition.id !== STEP_UP) return '';
   if (configurationMatchesDiscovery(model.composition, state, defaultSelections(definition))) return '';
   const match = definition.presets.find(preset => presetMatchesDiscovery(model.composition, state, preset)
     && resolveConfiguration(definition, preset.selections).permitted);

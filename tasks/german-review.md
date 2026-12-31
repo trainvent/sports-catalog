@@ -88,6 +88,11 @@ English for that entry. Keep `{placeholders}` in interface text as they are.
 | fedb-bench-dips/laterality/bilateral | Bilateral |  |
 | fedb-bench-dips/tempo-concentric | Concentric |  |
 | fedb-bench-dips/tempo-eccentric | Eccentric |  |
+| fedb-single-leg-high-box-squat/platform | Platform |  |
+| fedb-single-leg-high-box-squat/platform/high-box | High Box |  |
+| fedb-single-leg-high-box-squat/platform/box | Box |  |
+| fedb-single-leg-high-box-squat/tempo-concentric | Concentric |  |
+| fedb-single-leg-high-box-squat/tempo-eccentric | Eccentric |  |
 | handstand-push-up/hand-support | Hand support |  |
 | handstand-push-up/hand-support/floor | Floor |  |
 | handstand-push-up/hand-support/blocks | Raised blocks |  |

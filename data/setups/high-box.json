@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "high-box",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "equipment": [
+    "high-box"
+  ],
+  "resistance": {
+    "device": null,
+    "effect": "none"
+  },
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Single-Leg_High_Box_Squat",
+      "relation": "related"
+    }
+  ]
+}

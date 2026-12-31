@@ -17,6 +17,7 @@ import { tunerData } from '../site/src/lib/tuner-data.ts';
 import { SQUAT_UI } from '../site/src/lib/tuner-ui.ts';
 import { isCatalogueEntry, matchingSquats, movedSquatPreset, readSquat, squatQuery, squatSearchQuery, squatSummary, squatVariations } from '../site/src/lib/squat-family.ts';
 
+const stepUp = 'fedb-single-leg-high-box-squat';
 const data = await siteData();
 const catalog = JSON.parse(buildExport(data.catalog, DATA_RELEASE).catalog) as WorkbookCatalog;
 const definition = (id: string) => data.catalog.compositions.find(entry => entry.id === id)!;
@@ -26,7 +27,7 @@ const configure = (id: string, values: Selections = {}) => ({ ...defaultSelectio
 it('distinguishes stance from single-leg technique without changing export IDs', () => {
   const choices = [
     ['both', 'parallel', 'squat'], ['both', 'split', 'split-squat'],
-    ['one', 'pistol', 'pistol-squat'], ['one', 'shrimp', 'shrimp-squat'],
+    ['one', 'pistol', 'pistol-squat'], ['one', 'shrimp', 'shrimp-squat'], ['one', 'step-up', stepUp],
   ] as const;
   for (const [legs, form, id] of choices) {
     const query = new URLSearchParams(squatQuery(id, 'filter-q=test'));
@@ -39,7 +40,7 @@ it('distinguishes stance from single-leg technique without changing export IDs',
   expect(readSquat(new URLSearchParams('legs=both&form=shrimp')).id).toBe('squat');
   expect(squatSummary(squatVariations, 'de')).toBe('Beidbeinig · Einbeinig');
   for (const q of ['single leg squat', 'einbeinig knieBeuge']) {
-    expect(matchingSquats(models, { ...emptyDiscovery(), q }).map(option => option.id)).toEqual(['pistol-squat', 'shrimp-squat']);
+    expect(matchingSquats(models, { ...emptyDiscovery(), q }).map(option => option.id)).toEqual(['pistol-squat', 'shrimp-squat', stepUp]);
   }
 });
 
@@ -47,6 +48,8 @@ it('lists one squat and opens the matching configuration from search', () => {
   expect(Object.keys(models).filter(isCatalogueEntry)).toEqual(['squat']);
   for (const [q, id, selection] of [
     ['assisted squat', 'squat', { surface: 'supported-floor' }],
+    ['single-leg high box squat', stepUp, { platform: 'high-box' }],
+    ['step-up', stepUp, { platform: 'high-box' }],
     ['pistol squat', 'pistol-squat', { range: 'full-depth' }],
     ['front split squat', 'split-squat', { 'rear-foot': 'floor' }],
     ['vorne/hinten', 'split-squat', { 'rear-foot': 'floor' }],
@@ -123,7 +126,18 @@ it('opens the exact barbell side split from search and old links and exports its
   expect(resolveConfiguration(definition(split), { ...selections, 'load-device': 'none', execution: 'jumping' }).permitted).toBe(false);
 });
 
-it('prepares all eight progression steps and the original pistol without merging their workbook identities', () => {
+it('distinguishes a high step-up platform from a pistol depth target', () => {
+  const high = { ...emptyDiscovery(), facets: { equipment: ['high-box'], pattern: ['squat'] } };
+  expect(matchingSquats(models, high).map(option => option.id)).toEqual([stepUp]);
+  expect(matchingSquats(models, { ...high, q: 'pistol' })).toEqual([]);
+  const standard = { ...emptyDiscovery(), facets: { equipment: ['box'] } };
+  expect(squatSearchQuery(models[stepUp]!, standard)).toBe('platform=box');
+  expect(matchingSquats(models, { ...standard, q: 'high box' })).toEqual([]);
+  expect(data.setups.get('high-box')?.equipment).toEqual(['high-box']);
+  expect(data.setups.get('box')?.equipment).toEqual(['box']);
+});
+
+it('keeps separate workbook identities for the squat progressions, pistols and step-ups', () => {
   const cases: [string, Selections, string, string][] = [
     ['squat', { surface: 'supported-floor' }, 'squat-bodyweight', 'support-assisted'],
     ['squat', {}, 'squat-bodyweight', 'source-body-only'],
@@ -134,6 +148,9 @@ it('prepares all eight progression steps and the original pistol without merging
     ['shrimp-squat', { stage: 'advanced' }, 'shrimp-squat-advanced', 'no-equipment'],
     ['shrimp-squat', { stage: 'advanced', 'load-device': 'vest' }, 'shrimp-squat-advanced', 'weighted-vest'],
     ['pistol-squat', {}, 'pistol-squat', 'no-equipment'],
+    ['pistol-squat', { range: 'box' }, 'pistol-squat-to-box', 'box'],
+    [stepUp, {}, stepUp, 'high-box'],
+    [stepUp, { platform: 'box' }, stepUp, 'box'],
   ];
   const exercises = cases.map(([exerciseId, overrides], i) => ({
     key: 'step-' + i, exerciseId, selections: configure(exerciseId, overrides),
@@ -147,7 +164,8 @@ it('prepares all eight progression steps and the original pistol without merging
   expect(rows.map(row => row[0])).toEqual([
     'Assisted squat', 'Bodyweight squat', 'Split squat', 'Bulgarian split squat',
     'Beginner shrimp squat', 'Intermediate shrimp squat', 'Advanced shrimp squat',
-    'Advanced shrimp squat with weighted vest', 'Pistol squat',
+    'Advanced shrimp squat with weighted vest', 'Pistol squat', 'Pistol squat to a box',
+    'Single-Leg High Box Squat', 'Single-leg box step-up',
   ]);
 });
 

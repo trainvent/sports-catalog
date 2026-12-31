@@ -47,6 +47,7 @@ export const SQUAT_UI = {
   front: { en: 'Front Split', de: 'Front Split' },
   pistol: { en: 'Pistol', de: 'Pistol' },
   shrimp: { en: 'Shrimp', de: 'Shrimp' },
+  'step-up': { en: 'Step-up', de: 'Step-up' },
   stage: { en: 'Progression', de: 'Stufe' },
 } satisfies Record<string, LocalizedText>;
 

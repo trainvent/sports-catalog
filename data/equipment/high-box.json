@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/equipment.schema.json",
+  "id": "high-box",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "High Box"
+  },
+  "description": {
+    "en": "A raised platform tall enough for a high step-up."
+  },
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Single-Leg_High_Box_Squat",
+      "relation": "related"
+    }
+  ]
+}
