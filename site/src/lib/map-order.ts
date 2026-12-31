@@ -9,7 +9,7 @@ const anchors = new Set([
 const familiar = new Set([
   'bench-press', 'overhead-press', 'dip', 'chest-press', 'lat-pulldown',
   'bent-over-row', 'seated-row', 'inverted-row', 'leg-press', 'box-jump',
-  'split-squat', 'fedb-dumbbell-step-ups', 'glute-bridge', 'back-extension',
+  'fedb-dumbbell-step-ups', 'glute-bridge', 'back-extension',
   'crunch', 'sit-up', 'leg-raise', 'fedb-mountain-climbers', 'fedb-dead-bug',
   'fedb-side-bridge', 'calf-raise', 'lateral-raise', 'hammer-curl', 'chest-fly',
   'hamstring-curl', 'leg-extension', 'triceps-pushdown', 'shrug', 'bear-crawl',
@@ -24,7 +24,7 @@ const familiar = new Set([
 ]);
 const specialised = new Set([
   'scapular-pull-up', 'handstand-push-up', 'handstand-walk', 'inverted-ring-pike',
-  'pistol-squat', 'depth-jump', 'kettlebell-jerk', 'jm-press', 'zottman-curl',
+  'depth-jump', 'kettlebell-jerk', 'jm-press', 'zottman-curl',
   'fedb-gironda-sternum-chins', 'fedb-gorilla-chin-crunch', 'fedb-london-bridges',
   'fedb-circus-bell', 'fedb-clock-push-up', 'fedb-keg-load', 'fedb-atlas-stones',
   'fedb-conans-wheel', 'fedb-bear-crawl-sled-drags', 'fedb-linear-3-part-start-technique',

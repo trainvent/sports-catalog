@@ -98,7 +98,11 @@ it('shows every pattern once and places exercises in their primary direction', a
   const vector = ({ x, y }: typeof MAP_CENTER) => [(x - MAP_CENTER.x) / 3, (y - MAP_CENTER.y) / 2] as const;
   const exercises = nodes.filter(n => n.kind === 'Exercise');
   expect(new Set(exercises.map(node => node.pattern))).toEqual(new Set(Object.keys(movementLabels)));
-  expect(exercises.map(node => node.id).sort()).toEqual(base.exercises.filter(e => e.status === 'active').map(e => e.id).sort());
+  const squat = exercises.find(node => node.id === 'squat')!;
+  const members = squat.variants.flatMap(v => v.href.match(/^\/en\/exercises\/([^/]+)\/$/)?.[1] ?? []);
+  expect(members).toEqual(['split-squat', 'pistol-squat', 'shrimp-squat']);
+  expect(squat.variants.find(v => v.name === 'Bulgarian split squat')?.href).toContain('rear-foot=bench');
+  expect([...exercises.map(node => node.id), ...members].sort()).toEqual(base.exercises.filter(e => e.status === 'active').map(e => e.id).sort());
   for (const node of exercises) {
     expect(node.pattern, node.id).toBe(movementProfile(node.id)?.primary);
     const [x, y] = vector(points.get(node.id)!);
@@ -162,7 +166,7 @@ it('places familiar movements closer to the centre than specialised exercises', 
     ['pike-push-up', 'handstand-push-up'],
     ['handstand-push-up', 'mike-tyson-push-up'],
     ['dip', 'fedb-bench-dips'],
-    ['squat', 'pistol-squat'],
+    ['squat', 'fedb-circus-bell'],
     ['bear-crawl', 'handstand-walk'],
   ] as const) {
     expect(distance(standard), `${standard} before ${specialised}`).toBeLessThan(distance(specialised));

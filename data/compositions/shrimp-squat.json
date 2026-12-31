@@ -1,0 +1,198 @@
+{
+  "$schema": "../../schemas/composition.schema.json",
+  "id": "shrimp-squat",
+  "reviewStatus": "unreviewed",
+  "sources": [
+    {
+      "source": "bwf-squat-progression",
+      "sourceId": "Recommended Progression",
+      "relation": "related",
+      "revision": "recommended-progression-2026-12-31"
+    }
+  ],
+  "tuners": [
+    {
+      "id": "support",
+      "category": "equipment",
+      "name": {
+        "en": "Support"
+      },
+      "type": "choice",
+      "default": "none",
+      "emptyOption": "none",
+      "options": [
+        {
+          "id": "none",
+          "name": {
+            "en": "No support"
+          },
+          "equipmentIds": []
+        },
+        {
+          "id": "hand",
+          "name": {
+            "en": "Hand support"
+          },
+          "equipmentIds": [
+            "pole"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stage",
+      "category": "execution",
+      "name": {
+        "en": "Progression"
+      },
+      "type": "choice",
+      "default": "beginner",
+      "options": [
+        {
+          "id": "beginner",
+          "name": {
+            "en": "Beginner"
+          },
+          "facets": {
+            "execution": [
+              "composition:shrimp-squat/stage/beginner"
+            ]
+          }
+        },
+        {
+          "id": "intermediate",
+          "name": {
+            "en": "Intermediate"
+          },
+          "facets": {
+            "execution": [
+              "composition:shrimp-squat/stage/intermediate"
+            ]
+          }
+        },
+        {
+          "id": "advanced",
+          "name": {
+            "en": "Advanced"
+          },
+          "facets": {
+            "execution": [
+              "composition:shrimp-squat/stage/advanced"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "load-device",
+      "category": "resistance",
+      "name": {
+        "en": "Load device"
+      },
+      "type": "choice",
+      "default": "none",
+      "options": [
+        {
+          "id": "none",
+          "name": {
+            "en": "Bodyweight"
+          },
+          "equipmentIds": []
+        },
+        {
+          "id": "vest",
+          "name": {
+            "en": "Weighted vest"
+          },
+          "equipmentIds": [
+            "weighted-vest"
+          ]
+        }
+      ],
+      "emptyOption": "none"
+    },
+    {
+      "id": "tempo-concentric",
+      "category": "tempo",
+      "name": {
+        "en": "Concentric"
+      },
+      "type": "seconds",
+      "default": null
+    },
+    {
+      "id": "tempo-eccentric",
+      "category": "tempo",
+      "name": {
+        "en": "Eccentric"
+      },
+      "type": "seconds",
+      "default": null
+    }
+  ],
+  "presets": [
+    {
+      "variantId": "shrimp-squat-beginner",
+      "setupId": "no-equipment",
+      "selections": {
+        "stage": "beginner",
+        "load-device": "none",
+        "support": "none"
+      }
+    },
+    {
+      "variantId": "shrimp-squat-intermediate",
+      "setupId": "no-equipment",
+      "selections": {
+        "stage": "intermediate",
+        "load-device": "none",
+        "support": "none"
+      }
+    },
+    {
+      "variantId": "shrimp-squat-advanced",
+      "setupId": "no-equipment",
+      "selections": {
+        "stage": "advanced",
+        "load-device": "none",
+        "support": "none"
+      }
+    },
+    {
+      "variantId": "shrimp-squat-advanced",
+      "setupId": "weighted-vest",
+      "selections": {
+        "stage": "advanced",
+        "load-device": "vest",
+        "support": "none"
+      }
+    },
+    {
+      "variantId": "shrimp-squat-beginner",
+      "setupId": "support-assisted",
+      "selections": {
+        "stage": "beginner",
+        "load-device": "none",
+        "support": "hand"
+      }
+    },
+    {
+      "variantId": "shrimp-squat-intermediate",
+      "setupId": "support-assisted",
+      "selections": {
+        "stage": "intermediate",
+        "load-device": "none",
+        "support": "hand"
+      }
+    },
+    {
+      "variantId": "shrimp-squat-advanced",
+      "setupId": "support-assisted",
+      "selections": {
+        "stage": "advanced",
+        "load-device": "none",
+        "support": "hand"
+      }
+    }
+  ]
+}

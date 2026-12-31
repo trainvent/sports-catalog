@@ -377,7 +377,8 @@
         "laterality": "unilateral",
         "support": "none",
         "resistance": "none",
-        "range": "full-depth"
+        "range": "full-depth",
+        "execution": "controlled"
       }
     },
     {
@@ -387,7 +388,8 @@
         "laterality": "unilateral",
         "support": "hand",
         "resistance": "none",
-        "range": "full-depth"
+        "range": "full-depth",
+        "execution": "controlled"
       }
     },
     {
@@ -397,7 +399,8 @@
         "laterality": "unilateral",
         "support": "none",
         "resistance": "counterweight",
-        "range": "full-depth"
+        "range": "full-depth",
+        "execution": "controlled"
       }
     },
     {
@@ -407,7 +410,8 @@
         "laterality": "unilateral",
         "support": "smith",
         "resistance": "smith-bar",
-        "range": "full-depth"
+        "range": "full-depth",
+        "execution": "controlled"
       }
     },
     {
@@ -417,7 +421,8 @@
         "laterality": "unilateral",
         "support": "none",
         "resistance": "none",
-        "range": "box"
+        "range": "box",
+        "execution": "controlled"
       }
     },
     {
@@ -427,7 +432,8 @@
         "laterality": "unilateral",
         "support": "none",
         "resistance": "counterweight",
-        "range": "box"
+        "range": "box",
+        "execution": "controlled"
       }
     }
   ]

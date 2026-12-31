@@ -34,8 +34,9 @@ export function initLibraryExports() {
             const value = configuration.selections[tuner.id];
             if (value === null) return [];
             if (tuner.type !== 'choice') return [`${tuner.type === 'seconds' ? text(tuner.name) + ': ' : ''}${value} ${tuner.type === 'kilograms' ? 'kg' : 's'}`];
+            const showStage = definition.id === 'shrimp-squat' && tuner.id === 'stage';
             const showGrip = definition.id === 'muscle-up' && tuner.category === 'grip';
-            if (value === tuner.emptyOption || (!showGrip && !['equipment', 'resistance', 'range'].includes(tuner.category))) return [];
+            if (value === tuner.emptyOption || (!showStage && !showGrip && !['equipment', 'resistance', 'range'].includes(tuner.category))) return [];
             const option = tuner.options.find(option => option.id === value);
             return option ? [text(option.name)] : [];
           }).join(' · ');

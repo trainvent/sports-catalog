@@ -1,0 +1,53 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "shrimp-squat-advanced",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "exerciseId": "shrimp-squat",
+  "name": {
+    "en": "Advanced shrimp squat"
+  },
+  "execution": "controlled",
+  "range": "unknown",
+  "grip": "inapplicable",
+  "unit": "reps",
+  "countBasis": "per-side",
+  "loadConvention": "added",
+  "level": "unknown",
+  "primaryMuscles": [
+    "quadriceps"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "hamstrings"
+  ],
+  "instructions": {
+    "en": [
+      "Stand on one leg with the other knee bent behind you.",
+      "Hold the raised heel behind you. Lower until the rear knee touches the floor, then rise while keeping the foot raised.",
+      "Repeat on the other side."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "no-equipment",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "setupId": "weighted-vest",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "setupId": "support-assisted",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "bwf-squat-progression",
+      "sourceId": "Advanced Shrimp Squat",
+      "relation": "exact",
+      "revision": "recommended-progression-2026-12-31"
+    }
+  ]
+}

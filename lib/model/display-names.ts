@@ -1,6 +1,9 @@
 import type { LocalizedText } from './types.ts';
 
 const PAIR_NAMES: Record<string, LocalizedText> = {
+  'squat-bodyweight|support-assisted': { en: 'Assisted squat' },
+  'split-squat-rear-foot-elevated|weight-bench': { en: 'Bulgarian split squat' },
+  'shrimp-squat-advanced|weighted-vest': { en: 'Advanced shrimp squat with weighted vest' },
   'glute-ham-raise-natural|ground-level-bar-band-assisted': { en: 'Glute-ham raise (band-assisted)', de: 'Glute-ham raise (Band)' },
   'pistol-squat|no-equipment': { en: 'Pistol squat', de: 'Pistol Squat' },
   'pistol-squat|support-assisted': { en: 'Pistol squat with support', de: 'Pistol Squat mit Halt' },

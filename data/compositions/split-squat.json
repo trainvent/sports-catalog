@@ -1,0 +1,253 @@
+{
+  "$schema": "../../schemas/composition.schema.json",
+  "id": "split-squat",
+  "reviewStatus": "unreviewed",
+  "sources": [
+    {
+      "source": "bwf-squat-progression",
+      "sourceId": "Split Squat",
+      "relation": "related",
+      "revision": "recommended-progression-2026-12-31"
+    }
+  ],
+  "tuners": [
+    {
+      "id": "rear-foot",
+      "category": "equipment",
+      "name": {
+        "en": "Rear foot"
+      },
+      "type": "choice",
+      "default": "floor",
+      "options": [
+        {
+          "id": "floor",
+          "name": {
+            "en": "Rear foot on floor"
+          },
+          "equipmentIds": []
+        },
+        {
+          "id": "bench",
+          "name": {
+            "en": "Bench (Bulgarian)"
+          },
+          "equipmentIds": [
+            "weight-bench"
+          ]
+        },
+        {
+          "id": "strap",
+          "name": {
+            "en": "Suspension strap"
+          },
+          "equipmentIds": [
+            "suspension-trainer"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "execution",
+      "category": "execution",
+      "name": {
+        "en": "Technique"
+      },
+      "type": "choice",
+      "default": "controlled",
+      "options": [
+        {
+          "id": "controlled",
+          "name": {
+            "en": "Controlled"
+          },
+          "facets": {
+            "execution": [
+              "controlled"
+            ]
+          }
+        },
+        {
+          "id": "jumping",
+          "name": {
+            "en": "Jumping"
+          },
+          "requires": [
+            {
+              "tunerId": "rear-foot",
+              "values": [
+                "floor"
+              ]
+            },
+            {
+              "tunerId": "load-device",
+              "values": [
+                "none"
+              ]
+            }
+          ],
+          "facets": {
+            "execution": [
+              "jumping"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "load-device",
+      "category": "resistance",
+      "name": {
+        "en": "Load device"
+      },
+      "type": "choice",
+      "default": "none",
+      "options": [
+        {
+          "id": "none",
+          "name": {
+            "en": "Bodyweight"
+          },
+          "equipmentIds": []
+        },
+        {
+          "id": "dumbbell",
+          "name": {
+            "en": "Dumbbell"
+          },
+          "equipmentIds": [
+            "dumbbell"
+          ],
+          "requires": [
+            {
+              "tunerId": "rear-foot",
+              "values": [
+                "floor",
+                "bench"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "barbell",
+          "name": {
+            "en": "Barbell"
+          },
+          "equipmentIds": [
+            "barbell"
+          ],
+          "requires": [
+            {
+              "tunerId": "rear-foot",
+              "values": [
+                "floor",
+                "bench"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "smith",
+          "name": {
+            "en": "Smith machine"
+          },
+          "equipmentIds": [
+            "smith-machine"
+          ],
+          "requires": [
+            {
+              "tunerId": "rear-foot",
+              "values": [
+                "floor"
+              ]
+            }
+          ]
+        }
+      ],
+      "emptyOption": "none"
+    },
+    {
+      "id": "tempo-concentric",
+      "category": "tempo",
+      "name": {
+        "en": "Concentric"
+      },
+      "type": "seconds",
+      "default": null
+    },
+    {
+      "id": "tempo-eccentric",
+      "category": "tempo",
+      "name": {
+        "en": "Eccentric"
+      },
+      "type": "seconds",
+      "default": null
+    }
+  ],
+  "presets": [
+    {
+      "variantId": "split-squat",
+      "setupId": "no-equipment",
+      "selections": {
+        "rear-foot": "floor",
+        "load-device": "none",
+        "execution": "controlled"
+      }
+    },
+    {
+      "variantId": "split-squat-rear-foot-elevated",
+      "setupId": "weight-bench",
+      "selections": {
+        "rear-foot": "bench",
+        "load-device": "none",
+        "execution": "controlled"
+      }
+    },
+    {
+      "variantId": "split-squat",
+      "setupId": "source-dumbbell",
+      "selections": {
+        "rear-foot": "floor",
+        "load-device": "dumbbell",
+        "execution": "controlled"
+      }
+    },
+    {
+      "variantId": "split-squat",
+      "setupId": "smith-machine",
+      "selections": {
+        "rear-foot": "floor",
+        "load-device": "smith",
+        "execution": "controlled"
+      }
+    },
+    {
+      "variantId": "split-squat-rear-foot-elevated",
+      "setupId": "source-barbell",
+      "selections": {
+        "rear-foot": "bench",
+        "load-device": "barbell",
+        "execution": "controlled"
+      }
+    },
+    {
+      "variantId": "split-squat-rear-foot-elevated",
+      "setupId": "suspension-trainer",
+      "selections": {
+        "rear-foot": "strap",
+        "load-device": "none",
+        "execution": "controlled"
+      }
+    },
+    {
+      "variantId": "split-squat-jump",
+      "setupId": "source-body-only",
+      "selections": {
+        "rear-foot": "floor",
+        "load-device": "none",
+        "execution": "jumping"
+      }
+    }
+  ]
+}

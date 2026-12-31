@@ -148,12 +148,15 @@ export function initMapPrototype() {
     inspector.querySelector('[data-map-description]')!.textContent = node.description;
     const open = inspector.querySelector<HTMLAnchorElement>('[data-map-open]')!;
     open.hidden = !node.href;
-    if (node.href) open.href = node.href;
+    const query = search.value.toLowerCase().trim();
+    const matchingMember = query && !node.name.toLowerCase().includes(query)
+      ? node.variants.find(variant => variant.href.includes('/exercises/') && variant.name.toLowerCase().includes(query))
+      : undefined;
+    if (node.href) open.href = matchingMember?.href ?? node.href;
     else open.removeAttribute('href');
     open.textContent = ui.open;
     const variants = inspector.querySelector<HTMLDetailsElement>('[data-map-variants]')!;
     variants.hidden = node.variants.length < 2;
-    const query = search.value.toLowerCase().trim();
     if (query && !node.name.toLowerCase().includes(query) && node.variants.some((variant) => variant.name.toLowerCase().includes(query))) variants.open = true;
     variants.querySelector('[data-map-variant-count]')!.textContent = String(node.variants.length);
     const variantList = variants.querySelector('[data-map-variant-list]')!;

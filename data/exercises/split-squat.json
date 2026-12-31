@@ -8,9 +8,26 @@
     "en": "Split squat"
   },
   "description": {
-    "en": "One foot forward and one back, lowering the back knee towards the floor."
+    "en": "Squat in a staggered stance with the rear foot on the floor or elevated."
   },
   "balance": null,
   "static": false,
-  "sources": []
+  "sources": [
+    {
+      "source": "bwf-squat-progression",
+      "sourceId": "Split Squat",
+      "relation": "related",
+      "revision": "recommended-progression-2026-12-31"
+    }
+  ],
+  "primaryMuscles": [
+    "quadriceps"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "hamstrings"
+  ],
+  "tags": [
+    "calisthenics"
+  ]
 }

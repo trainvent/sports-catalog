@@ -155,3 +155,22 @@ The navigation shows the number of selected entries. Exporting the list creates
 one existing-format workbook request with unique per-entry keys and hands it to
 the established export page for review and download. The list survives that
 handoff and page reloads. Entries from different catalogue releases are not mixed.
+
+## Squat family
+
+The [family selector](../../site/src/lib/squat-family.ts) groups Standard, Split,
+Pistol and Shrimp under one list entry and one map node. Each member keeps its
+own configuration, direct URL and export ID. Search and filters run on each
+member separately so a match never combines equipment from one member with a
+technique from another. Switching members clears the name search and keeps the
+facet filters. The old “Split Squats” import describes alternating jumps and
+remains accessible under its original ID.
+
+The [squat progression](https://www.reddit.com/r/bodyweightfitness/wiki/exercises/squat/)
+defines the supported squat, split stance, elevated rear foot and three shrimp
+stages. Its registered checksum covers the Recommended Progression section
+through Weighted Shrimp Squats, including both headings. For the digest, use
+the rendered text with Markdown headings and bullets, retain link labels only,
+trim each line, omit blank lines and join with LF without a trailing newline.
+The pole and weighted vest are local equipment choices. Stage names describe
+this sequence and do not assign scoring coefficients.

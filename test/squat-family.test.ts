@@ -1,0 +1,71 @@
+import { expect, it } from 'vitest';
+import { DATA_RELEASE } from '../lib/config.ts';
+import type { WorkbookCatalog } from '../lib/audit/workbook-coverage.ts';
+import { buildExport } from '../lib/export/build.ts';
+import { defaultSelections, readSelections, resolveConfiguration, type Selections } from '../lib/model/composition.ts';
+import { emptyDiscovery } from '../lib/model/discovery.ts';
+import { prepareWorkbook } from '../lib/workbook/prepare.ts';
+import { generateWorkbook } from '../lib/workbook/generate.ts';
+import { XlsxPackage } from '../lib/workbook/xlsx/package.ts';
+import { siteData } from '../site/src/lib/catalog.ts';
+import { exerciseDiscovery } from '../site/src/lib/exercise-discovery.ts';
+import { isCatalogueEntry, matchingSquats, squatSearchQuery, squatVariations } from '../site/src/lib/squat-family.ts';
+
+const data = await siteData();
+const catalog = JSON.parse(buildExport(data.catalog, DATA_RELEASE).catalog) as WorkbookCatalog;
+const definition = (id: string) => data.catalog.compositions.find(entry => entry.id === id)!;
+const models = Object.fromEntries(squatVariations.map(({ id }) => [id, exerciseDiscovery(data, id)]));
+const configure = (id: string, values: Selections = {}) => ({ ...defaultSelections(definition(id)), ...values });
+
+it('lists one squat family and opens the matching configuration from search', () => {
+  expect(Object.keys(models).filter(isCatalogueEntry)).toEqual(['squat']);
+  for (const [q, id, selection] of [
+    ['assisted squat', 'squat', { surface: 'supported-floor' }],
+    ['pistol squat', 'pistol-squat', { range: 'full-depth' }],
+    ['bulgarian', 'split-squat', { 'rear-foot': 'bench' }],
+    ['shrimp intermediate', 'shrimp-squat', { stage: 'intermediate' }],
+    ['advanced shrimp', 'shrimp-squat', { stage: 'advanced', 'load-device': 'none' }],
+  ] as const) {
+    const state = { ...emptyDiscovery(), q };
+    expect(matchingSquats(models, state).map(member => member.id)).toEqual([id]);
+    const query = new URLSearchParams(squatSearchQuery(models[id]!, state));
+    expect(readSelections(definition(id), query)).toMatchObject(selection);
+  }
+  expect(matchingSquats(models, { ...emptyDiscovery(), q: 'pistol', facets: { equipment: ['weighted-vest'] } })).toEqual([]);
+});
+
+it('prepares all eight progression steps and the original pistol without merging their workbook identities', () => {
+  const cases: [string, Selections, string, string][] = [
+    ['squat', { surface: 'supported-floor' }, 'squat-bodyweight', 'support-assisted'],
+    ['squat', {}, 'squat-bodyweight', 'source-body-only'],
+    ['split-squat', {}, 'split-squat', 'no-equipment'],
+    ['split-squat', { 'rear-foot': 'bench' }, 'split-squat-rear-foot-elevated', 'weight-bench'],
+    ['shrimp-squat', {}, 'shrimp-squat-beginner', 'no-equipment'],
+    ['shrimp-squat', { stage: 'intermediate' }, 'shrimp-squat-intermediate', 'no-equipment'],
+    ['shrimp-squat', { stage: 'advanced' }, 'shrimp-squat-advanced', 'no-equipment'],
+    ['shrimp-squat', { stage: 'advanced', 'load-device': 'vest' }, 'shrimp-squat-advanced', 'weighted-vest'],
+    ['pistol-squat', {}, 'pistol-squat', 'no-equipment'],
+  ];
+  const exercises = cases.map(([exerciseId, overrides], i) => ({
+    key: 'step-' + i, exerciseId, selections: configure(exerciseId, overrides),
+  }));
+  const result = prepareWorkbook(catalog, { version: 1, catalogRelease: DATA_RELEASE, language: 'en', exercises });
+  expect(result.ok, JSON.stringify(result.issues)).toBe(true);
+  expect(result.exercises.map(entry => [entry.exerciseId, entry.variantId, entry.setupId]))
+    .toEqual(cases.map(([id, , variant, setup]) => [id, variant, setup]));
+  expect(new Set(result.exercises.map(entry => entry.key)).size).toBe(cases.length);
+  const rows = new XlsxPackage(generateWorkbook(result)).sheets[0]!.values.slice(2);
+  expect(rows.map(row => row[0])).toEqual([
+    'Assisted squat', 'Bodyweight squat', 'Split squat', 'Bulgarian split squat',
+    'Beginner shrimp squat', 'Intermediate shrimp squat', 'Advanced shrimp squat',
+    'Advanced shrimp squat with weighted vest', 'Pistol squat',
+  ]);
+});
+
+it('keeps assistance distinct from band resistance and rejects jumping with an elevated foot', () => {
+  const valid = (id: string, choices: Selections) => resolveConfiguration(definition(id), configure(id, choices));
+  expect(valid('squat', { surface: 'supported-floor', 'load-device': 'band' }).permitted).toBe(false);
+  expect(valid('split-squat', { 'rear-foot': 'bench', execution: 'jumping' }).permitted).toBe(false);
+  expect(valid('shrimp-squat', { support: 'hand' }).evidence[0]?.setupId).toBe('support-assisted');
+  expect(valid('split-squat', { 'load-device': 'dumbbell' }).evidence[0]?.setupId).toBe('source-dumbbell');
+});

@@ -11,6 +11,7 @@ import { cardAttributes, compositionFilterGroups, listRank, filterGroups, search
 import { equipmentLabel, regionNames } from '../../lib/format.ts';
 import { BROWSE_PAGE_SIZE } from '../../../../lib/config.ts';
 import { localePaths, localized, path, t, type Locale } from '../../lib/i18n.ts';
+import { isCatalogueEntry, SQUAT, squatVariations } from '../../lib/squat-family.ts';
 import { exerciseDiscovery } from '../../lib/exercise-discovery.ts';
 
 export const getStaticPaths = localePaths;
@@ -22,13 +23,14 @@ const names = regionNames(locale, data);
 const regionOptions = data.catalog.vocabulary.regions
   .map((r) => ({ value: r.id, label: names.get(r.id)! }))
   .sort((a, b) => a.label.localeCompare(b.label, locale));
-const entries = data.index
-  .filter((e) => e.status === 'active')
+const active = data.index.filter(entry => entry.status === 'active');
+const entries = active
+  .filter(entry => isCatalogueEntry(entry.id))
   .sort((a, b) =>
     listRank(a) - listRank(b) ||
     (a.name[locale] ?? a.name.en).localeCompare(b.name[locale] ?? b.name.en, locale),
   );
-const discovery = Object.fromEntries(entries.map((entry) => [entry.id, exerciseDiscovery(data, entry.id)]));
+const discovery = Object.fromEntries(active.map((entry) => [entry.id, exerciseDiscovery(data, entry.id)]));
 const labels = Object.fromEntries([
   ...configurationFilters.flatMap((filter) => filter.options.map((option) => [`config:${filter.id}:${option.id}`, `${localized(locale, filter.name)!.text}: ${localized(locale, option.name)!.text}`])),
   ...groups.flatMap((g) => g.options.map((o) => [`${g.key}:${o.value}`, `${g.label}: ${o.label}`])),
@@ -66,8 +68,10 @@ const labels = Object.fromEntries([
                 <Name locale={locale} value={entry.name} as="h3" />
                 {entry.reviewStatus === 'unreviewed' && <UnreviewedMark locale={locale} />}
                 <div class="meta">
+                  {entry.id === SQUAT ? <span data-squat-matches>{squatVariations.map(member => member.label).join(' · ')}</span> : <>
                   {variants === 1 ? t(locale, 'browse.variant') : t(locale, 'browse.variants', { count: variants })}
                   {equipment.length > 0 && ` · ${equipment.join(', ')}`}
+                  </>}
                   <span class="match-note" hidden></span>
                 </div>
               </a>

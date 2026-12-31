@@ -5,7 +5,8 @@ export function updateDiscoveryLinks(state: DiscoveryState, applyFilters?: boole
   for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-discovery-link], .brand, .site-header nav a')) {
     const url = new URL(link.href);
     if (!link.hasAttribute('data-discovery-link') && !/^\/(en|de)\/$/.test(url.pathname)) continue;
-    const query = writeDiscovery(new URLSearchParams(), state);
+    const discovery = link.hasAttribute('data-family-switch') ? { ...state, q: '' } : state;
+    const query = writeDiscovery(new URLSearchParams(link.dataset.configuration), discovery);
     url.search = (applyFilters !== undefined && /^\/(en|de)\/exercises\//.test(url.pathname) ? writeExerciseFilters(query, applyFilters) : query).toString();
     link.href = url.href;
   }

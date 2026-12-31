@@ -21,6 +21,7 @@ import { forceFrom, resolveMetadata } from '../../../../../lib/model/resolve.ts'
 import { siteData } from '../../../lib/catalog.ts';
 import { equipmentLabel, forceLabel, gripFacetLabel, levelLabel, muscleNames, termLabel } from '../../../lib/format.ts';
 import { localized, localizedList, path, t, type Locale } from '../../../lib/i18n.ts';
+import { isSquat, squatVariations } from '../../../lib/squat-family.ts';
 import { exerciseDiscovery } from '../../../lib/exercise-discovery.ts';
 import '../../../styles/exercise.css';
 
@@ -44,7 +45,8 @@ const force = forceFrom(exercise.balance, exercise.static);
 const forces = [...(force.dynamic ? [force.dynamic] : []), ...(force.static === true ? ['static'] : [])];
 const forceText = forces.map((f) => forceLabel(locale, f)).join(', ');
 const hasTags = (exercise.tags?.length ?? 0) > 0;
-const related = data.related(exercise.id);
+const family = isSquat(exercise.id);
+const related = data.related(exercise.id).filter(item => !family || !isSquat(item.exercise.id));
 const name = localized(locale, exercise.name)!.text;
 ---
 <Base locale={locale} title={name} description={localized(locale, exercise.description)?.text} section="catalogue" titleEn={exercise.name.en} noindex={exercise.status !== 'active'}>
@@ -53,7 +55,13 @@ const name = localized(locale, exercise.name)!.text;
     <div class="detail">
     <article class="stack exercise-overview">
       <Name locale={locale} value={exercise.name} as="h1" flag />
-      <AltName locale={locale} value={exercise.name} />
+      {family ? (
+        <nav class="tuner-options squat-variations" aria-label={t(locale, 'exercise.variants')}>
+          {squatVariations.map(({ id, label }) => id === exercise.id
+            ? <span class="tuner-option" aria-current="page">{label}</span>
+            : <a class="tuner-option" data-family-switch data-discovery-link href={path(locale, 'exercises', id)}>{label}</a>)}
+        </nav>
+      ) : <AltName locale={locale} value={exercise.name} />}
       {exercise.status === 'deprecated' && (
         <p class="notice">{t(locale, 'status.deprecated')}{(exercise.replacedBy?.length ?? 0) > 0 && <>. {t(locale, 'status.replacedBy')}:{' '}</>}
           {exercise.replacedBy?.map((id, i) => <>{i > 0 && ', '}<a href={path(locale, 'exercises', id)}><Name locale={locale} value={data.exercises.get(id)!.name} /></a></>)}

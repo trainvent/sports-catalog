@@ -38,5 +38,13 @@
     "url": "https://yogainternational.com/article/view/plank-pose/",
     "sha256": "fcec0898d4c6ad0623b7c1639c6b954534c0b8c577bc767511d13e42f8eeaab2",
     "checkedOn": "2026-12-06"
+  },
+  {
+    "id": "bwf-squat-progression",
+    "name": "r/bodyweightfitness — Squat progression",
+    "revision": "recommended-progression-2026-12-31",
+    "url": "https://www.reddit.com/r/bodyweightfitness/wiki/exercises/squat/",
+    "sha256": "be873962aac276d0383c66609fc0fa6ca169654bba954becbec53387d344c791",
+    "checkedOn": "2026-12-31"
   }
 ]

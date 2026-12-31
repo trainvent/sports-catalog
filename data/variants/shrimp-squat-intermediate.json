@@ -1,0 +1,49 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "shrimp-squat-intermediate",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "exerciseId": "shrimp-squat",
+  "name": {
+    "en": "Intermediate shrimp squat"
+  },
+  "execution": "controlled",
+  "range": "unknown",
+  "grip": "inapplicable",
+  "unit": "reps",
+  "countBasis": "per-side",
+  "loadConvention": "added",
+  "level": "unknown",
+  "primaryMuscles": [
+    "quadriceps"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "hamstrings"
+  ],
+  "instructions": {
+    "en": [
+      "Stand on one leg with the other knee bent behind you.",
+      "Touch the rear knee to the floor while keeping the toes lifted, then rise.",
+      "Repeat on the other side."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "no-equipment",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "setupId": "support-assisted",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "bwf-squat-progression",
+      "sourceId": "Intermediate Shrimp Squat",
+      "relation": "exact",
+      "revision": "recommended-progression-2026-12-31"
+    }
+  ]
+}

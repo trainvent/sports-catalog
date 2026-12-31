@@ -1,5 +1,7 @@
 import { emptyDiscovery, readDiscovery, writeDiscovery, type DiscoveryState } from '../../../lib/model/discovery.ts';
 import { bindFilterSidebar, updateDiscoveryLinks } from './filter-sidebar.ts';
+import { matchingSquats, SQUAT, squatSearchQuery } from '../lib/squat-family.ts';
+import { path, type Locale } from '../lib/i18n.ts';
 import { nameMode } from './names.ts';
 import { availableExerciseDiscovery, matchesExerciseDiscovery, mergeDiscoveryScopes, type ExerciseDiscovery } from '../lib/discovery-results.ts';
 
@@ -41,11 +43,21 @@ export function initBrowse() {
     if (!keepLimit) limit = pageSize;
     control.setAvailable(mergeDiscoveryScopes(Object.values(discovery).map((model) => availableExerciseDiscovery(model, state))));
     let visible = 0;
+    const matches = matchingSquats(discovery, state);
+    const family = list.querySelector<HTMLElement>('[data-squat-matches]')!;
+    family.textContent = matches.map(member => member.label).join(' · ');
+    const target = matches[0];
+    if (target) {
+      const link = family.closest('a')!;
+      link.href = path(document.documentElement.lang as Locale, 'exercises', target.id);
+      link.dataset.configuration = squatSearchQuery(discovery[target.id]!, state);
+    }
     const secondary = new Map(ordered.map((card) => [card, state.facets.muscle?.length ? secondaryOnly(card, state) : []]));
     const ranked = ordered.slice().sort((a, b) => Number(secondary.get(a)!.length > 0) - Number(secondary.get(b)!.length > 0));
     list.append(...ranked);
     for (const card of ranked) {
-      const show = matchesExerciseDiscovery(discovery[card.dataset.exercise!]!, state);
+      const id = card.dataset.exercise!;
+      const show = id === SQUAT ? matches.length > 0 : matchesExerciseDiscovery(discovery[id]!, state);
       card.hidden = !show || visible >= limit;
       if (show) visible++;
       const note = card.querySelector<HTMLElement>('.match-note')!;

@@ -14,7 +14,7 @@ const configured = (id: string, values: Record<string, string | number>) => reso
 
 it('covers every active Calisthenics, Yoga and Streetlifting exercise and every active preset pair', () => {
   const exercises = catalog.exercises.filter((exercise) => exercise.status === 'active' && exercise.tags?.some((tag) => tag === 'calisthenics' || tag === 'streetlifting' || tag === 'yoga'));
-  expect(exercises).toHaveLength(17);
+  expect(exercises).toHaveLength(19);
   for (const exercise of exercises) {
     const composition = definition(exercise.id);
     expect(composition, exercise.id).toBeDefined();
@@ -22,7 +22,7 @@ it('covers every active Calisthenics, Yoga and Streetlifting exercise and every 
     expect(composition.presets.map((preset) => `${preset.variantId}|${preset.setupId}`).sort(), exercise.id).toEqual(pairs);
     for (const preset of composition.presets) expect(resolveConfiguration(composition, presetSelections(composition, preset)).problems.every((problem) => problem.kind === 'missing'), `${preset.variantId}|${preset.setupId}`).toBe(true);
   }
-  expect(JSON.parse(buildExport(catalog, '0.4.0').catalog).compositions).toHaveLength(17);
+  expect(JSON.parse(buildExport(catalog, '0.4.0').catalog).compositions).toHaveLength(exercises.length);
 });
 
 it('keeps new combinations selectable without borrowing neighbouring instructions or metadata', () => {

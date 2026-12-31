@@ -1,0 +1,14 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "weighted-vest",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "equipment": [
+    "weighted-vest"
+  ],
+  "resistance": {
+    "device": "weighted-vest",
+    "effect": "resisting"
+  },
+  "sources": []
+}

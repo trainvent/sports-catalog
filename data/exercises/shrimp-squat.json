@@ -1,0 +1,33 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "shrimp-squat",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Shrimp squat"
+  },
+  "description": {
+    "en": "A single-leg squat with the free knee bending behind the standing leg."
+  },
+  "balance": null,
+  "static": false,
+  "primaryMuscles": [
+    "quadriceps"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "hamstrings"
+  ],
+  "tags": [
+    "calisthenics"
+  ],
+  "sources": [
+    {
+      "source": "bwf-squat-progression",
+      "sourceId": "Recommended Progression",
+      "relation": "related",
+      "revision": "recommended-progression-2026-12-31"
+    }
+  ]
+}

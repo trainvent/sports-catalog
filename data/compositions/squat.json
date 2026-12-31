@@ -238,6 +238,29 @@
             "en": "Floor"
           },
           "equipmentIds": []
+        },
+        {
+          "id": "supported-floor",
+          "name": {
+            "en": "Floor with hand support"
+          },
+          "equipmentIds": [
+            "pole"
+          ],
+          "requires": [
+            {
+              "tunerId": "load-device",
+              "values": [
+                "none"
+              ]
+            },
+            {
+              "tunerId": "execution",
+              "values": [
+                "controlled"
+              ]
+            }
+          ]
         }
       ]
     },
@@ -823,6 +846,19 @@
     },
     {
       "variantId": "squat-bodyweight",
+      "setupId": "support-assisted",
+      "selections": {
+        "surface": "supported-floor",
+        "load-device": "none",
+        "target": "none",
+        "load-position": "none",
+        "stance": "shoulder-width",
+        "execution": "controlled",
+        "range": "comfortable"
+      }
+    },
+    {
+      "variantId": "squat-bodyweight",
       "setupId": "source-body-only",
       "selections": {
         "surface": "floor",
@@ -830,7 +866,8 @@
         "target": "none",
         "load-position": "none",
         "stance": "shoulder-width",
-        "range": "comfortable"
+        "range": "comfortable",
+        "execution": "controlled"
       }
     },
     {
