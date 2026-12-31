@@ -4,9 +4,11 @@
 | --- | --- |
 | Wie wird eine Variante ausgeführt? | [Bewegungen und Technik](#bewegungen-und-technik) |
 | Welche Übung könnte die nächste Stufe sein? | [Progressionen und Trainingspläne](#progressionen-und-trainingspläne) |
-| Wie planen und dokumentieren andere Apps das Training? | [Trainingssoftware](#trainingssoftware) |
+| Wie erstellen andere Apps Trainingspläne? | [Software für Calisthenics und Krafttraining](#software-für-calisthenics-und-krafttraining) |
 | Wie wird ein turnerisches Element eingeordnet? | [Klassifikation](#klassifikation) |
 | Wie lassen sich Übungen und ihre Beziehungen beschreiben? | [Daten und Begriffe](#daten-und-begriffe) |
+
+Beispiele für Kalender, Auswertungen und Trainingstagebücher in Obsidian findest du in den [Ressourcen für das Obsidian-Plugin Sports](../../../obsidian-sports-plugin/docs/dev/Resources.md).
 
 ## Bewegungen und Technik
 
@@ -55,9 +57,7 @@ Noch offen sind insbesondere die Gewichtsweste beim Klimmzug, der seitliche Zug 
 
 **Für die Planung** kann eine Variante mehrere mögliche Nachfolger haben. Halte pro Übungsreihe das Ziel und die Quelle fest. Eine Übung mit Zusatzlast kann dieselbe Grundbewegung bleiben. Ob sie im Plan als nächste Stufe gilt, hängt vom jeweiligen Programm ab. Für einen konkreten Plan wähle nur die benötigten Stufen aus der vollständigen Reihe.
 
-## Trainingssoftware
-
-### Calisthenics und Krafttraining
+## Software für Calisthenics und Krafttraining
 
 | Software | Was lohnt sich anzusehen? |
 | --- | --- |
@@ -66,21 +66,6 @@ Noch offen sind insbesondere die Gewichtsweste beim Klimmzug, der seitliche Zug 
 | [Liftosaur](https://www.liftosaur.com/) | Wie eigene Regeln für Gewicht und Wiederholungen die nächste Einheit bestimmen. |
 | [StrengthLog](https://www.strengthlog.com/) | Wie die [Trainingspläne](https://www.strengthlog.com/training-programs/) nach Ziel und Erfahrungsstand gegliedert sind. |
 | [Hevy](https://www.hevyapp.com/) | Wie [Hevy Trainer](https://help.hevyapp.com/hc/en-us/articles/38385724273047-Hevy-Trainer-Explained-How-It-Builds-Your-Workout-Program) aus persönlichen Angaben ein Programm erstellt und Gewichte anpasst. |
-
-### Kalender und Auswertung
-
-| Software | Was lohnt sich anzusehen? |
-| --- | --- |
-| [TrainingPeaks](https://www.trainingpeaks.com/) | Wie sich [Trainingspläne](https://www.trainingpeaks.com/training-plans/) im Kalender mit den absolvierten Einheiten vergleichen lassen. |
-| [Intervals.icu](https://intervals.icu/) | Wie sich [Pläne erstellen](https://forum.intervals.icu/t/training-plans-now-supported/1599) und verschiedene Zeiträume in [eigenen Diagrammen](https://forum.intervals.icu/t/custom-charts-on-compare-page/1834) vergleichen lassen. |
-| [Garmin Coach](https://support.garmin.com/de-DE/?faq=o21H5a4cSU52FwFAy0R6Z5) | Wie geplante Einheiten aus Garmin Connect auf die Uhr gelangen. |
-
-### Obsidian
-
-| Plugin | Was lohnt sich anzusehen? |
-| --- | --- |
-| [Workout Block](https://community.obsidian.md/plugins/workout-block) | Wie sich Sätze und eigene Datenfelder je nach Trainingsart erfassen und auswerten lassen. |
-| [Better Form](https://community.obsidian.md/plugins/better-form) | Wie Wochenplan, Trainingstagebuch, Diagramme und persönliche Bestleistungen zusammenspielen. |
 
 ## Klassifikation
 
