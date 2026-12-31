@@ -15,7 +15,7 @@ snapshot does not generate records during builds.
 
 The optional [Sports Plan CLI](docs/dev/sports-plan-cli.md) uses the current online catalogue and processes workbooks locally.
 
-The [resource guide](docs/dev/Resources.md) collects movement demonstrations, calisthenics progressions, training plans and classification references in German.
+The [resource guide](docs/dev/Resources.md) covers movement demonstrations, calisthenics progressions, training plans, training software and classification references in German.
 
 The [spec](tasks/spec.md) defines the agreed behaviour and the
 [glossary](GLOSSARY.md) defines the shared terms. [Tasks](tasks/README.md) tracks

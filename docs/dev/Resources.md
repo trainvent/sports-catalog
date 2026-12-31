@@ -4,6 +4,7 @@
 | --- | --- |
 | Wie wird eine Variante ausgeführt? | [Bewegungen und Technik](#bewegungen-und-technik) |
 | Welche Übung könnte die nächste Stufe sein? | [Progressionen und Trainingspläne](#progressionen-und-trainingspläne) |
+| Wie planen und dokumentieren andere Apps das Training? | [Trainingssoftware](#trainingssoftware) |
 | Wie wird ein turnerisches Element eingeordnet? | [Klassifikation](#klassifikation) |
 | Wie lassen sich Übungen und ihre Beziehungen beschreiben? | [Daten und Begriffe](#daten-und-begriffe) |
 
@@ -31,7 +32,7 @@ Diese Links sind Ausgangspunkte. Der Abgleich mit den einzelnen Animationen steh
 | Thema | Direkte Einstiege |
 | --- | --- |
 | Klimmzug und Griffweite | [Strikter Klimmzug](https://calisthenics.com/exercise/strict-pull-up/), [Video](https://calisthenics-library.com/%C3%BCbung-details/pull-up), [enger Griff](https://calisthenics-library.com/%C3%BCbung-details/close-grip-pull-up), [Griffpositionen](https://www.pullup-dip.de/blogs/training-camp/pull-up-grip-position) |
-| StrengthLog | [Untergriff](https://www.strengthlog.com/chin-up/), [Schulterblatt-Klimmzug](https://www.strengthlog.com/scap-pull-up/), [Unterstützung an der Maschine](https://www.strengthlog.com/assisted-pull-up/) |
+| Klimmzugvarianten | [Untergriff](https://www.strengthlog.com/chin-up/), [Schulterblatt-Klimmzug](https://www.strengthlog.com/scap-pull-up/), [Unterstützung an der Maschine](https://www.strengthlog.com/assisted-pull-up/) |
 | Zughöhe und Tempo | [Brust zur Stange](https://www.crossfit.com/essentials/the-strict-chest-to-bar-pull-up), [explosiver Zug](https://calisthenics-library.com/%C3%BCbung-details/explosive-pull-ups), [hoher Zug](https://calisthenics.com/exercise/high-pull-up/) |
 | Oberkörper und Beine | [Gironda](https://www.muscleandstrength.com/exercises/gironda-sternum-chin-up) mit [Vergleichsbild](https://commons.wikimedia.org/wiki/File:Gironda-sternum-chins-2.png), [Gorilla](https://www.jefit.com/exercises/330/gorilla-chin-up-with-crunch), [L-Sitz](https://calisthenics-library.com/%C3%BCbung-details/l-sit-pull-ups) |
 | Seitlicher Zug | [Archer](https://calisthenics-library.com/%C3%BCbung-details/archer-pull-up) und [Typewriter](https://calisthenics-library.com/%C3%BCbung-details/type-writer-pull-up) zum Vergleich der Armstellung |
@@ -46,12 +47,40 @@ Noch offen sind insbesondere die Gewichtsweste beim Klimmzug, der seitliche Zug 
 | Quelle | Wofür sie sich eignet |
 | --- | --- |
 | [Overcoming Gravity](https://stevenlow.org/overcoming-gravity/) und [Stufentabellen](https://stevenlow.org/wp-content/uploads/2017/02/OG2ChartsPrint.pdf) | Übungsfolgen für Handstand, Handstand-Liegestütz, Lever und Planche nach Trainingsziel betrachten. |
+| [Kinestet · Skill Tree](https://kinestet.pro/skill-tree) | Auf der interaktiven Karte verfolgen, welche Zwischenstufen vom Klimmzug zum Muscle-up führen und wo sich die Übungsfolgen verzweigen. |
 | [r/bodyweightfitness](https://www.reddit.com/r/bodyweightfitness/wiki/exercises/pushup/) | Verzweigungen am Beispiel Liegestütz untersuchen. Nach der engen Variante führen unterschiedliche Wege etwa zu Ringen oder zur Pseudo Planche. |
 | [Hybrid Calisthenics](https://www.hybridcalisthenics.com/pushups) | Einsteigerstufen und messbare Ziele für den Wechsel zur nächsten Variante vergleichen. |
 | [GMB](https://gmb.io/progressions/) | Prüfen, wie sich Bewegungsumfang, Tempo, Handposition und Auflage innerhalb einer Übung verändern lassen. |
 | [Lift Vault](https://liftvault.com/programs/bodyweight/reddit-recommended-bodyweight-workout-routine-spreadsheet/) · [Trainingsblatt 2018](https://docs.google.com/spreadsheets/d/1DzsqNZSO90rYpT7jCje2c92t-KZMbXC7MwPgg44tFUI/edit?gid=0#gid=0) | Tabellenbeispiel zur Recommended Routine von r/bodyweightfitness. In C23–T31 stehen 36 Stufen in neun Reihen. Übungsauswahl und Tagesprotokoll lassen sich auf demselben Blatt überblicken. |
 
 **Für die Planung** kann eine Variante mehrere mögliche Nachfolger haben. Halte pro Übungsreihe das Ziel und die Quelle fest. Eine Übung mit Zusatzlast kann dieselbe Grundbewegung bleiben. Ob sie im Plan als nächste Stufe gilt, hängt vom jeweiligen Programm ab. Für einen konkreten Plan wähle nur die benötigten Stufen aus der vollständigen Reihe.
+
+## Trainingssoftware
+
+### Calisthenics und Krafttraining
+
+| Software | Was lohnt sich anzusehen? |
+| --- | --- |
+| [Caliverse](https://www.caliverse.app/) | Wie der achtwöchige Plan [Road to Ring Muscle Up](https://www.caliverse.app/training-plans/view/road-to-ring-muscle-up-236) die Übungen auf dem Weg zum Ring-Muscle-up verteilt. |
+| [Boostcamp](https://www.boostcamp.app/) | Wie sich im [Plan-Editor](https://www.boostcamp.app/features/program-builder) eine Trainingswoche wiederholen oder einzelne Wochen unterschiedlich gestalten lassen. |
+| [Liftosaur](https://www.liftosaur.com/) | Wie eigene Regeln für Gewicht und Wiederholungen die nächste Einheit bestimmen. |
+| [StrengthLog](https://www.strengthlog.com/) | Wie die [Trainingspläne](https://www.strengthlog.com/training-programs/) nach Ziel und Erfahrungsstand gegliedert sind. |
+| [Hevy](https://www.hevyapp.com/) | Wie [Hevy Trainer](https://help.hevyapp.com/hc/en-us/articles/38385724273047-Hevy-Trainer-Explained-How-It-Builds-Your-Workout-Program) aus persönlichen Angaben ein Programm erstellt und Gewichte anpasst. |
+
+### Kalender und Auswertung
+
+| Software | Was lohnt sich anzusehen? |
+| --- | --- |
+| [TrainingPeaks](https://www.trainingpeaks.com/) | Wie sich [Trainingspläne](https://www.trainingpeaks.com/training-plans/) im Kalender mit den absolvierten Einheiten vergleichen lassen. |
+| [Intervals.icu](https://intervals.icu/) | Wie sich [Pläne erstellen](https://forum.intervals.icu/t/training-plans-now-supported/1599) und verschiedene Zeiträume in [eigenen Diagrammen](https://forum.intervals.icu/t/custom-charts-on-compare-page/1834) vergleichen lassen. |
+| [Garmin Coach](https://support.garmin.com/de-DE/?faq=o21H5a4cSU52FwFAy0R6Z5) | Wie geplante Einheiten aus Garmin Connect auf die Uhr gelangen. |
+
+### Obsidian
+
+| Plugin | Was lohnt sich anzusehen? |
+| --- | --- |
+| [Workout Block](https://community.obsidian.md/plugins/workout-block) | Wie sich Sätze und eigene Datenfelder je nach Trainingsart erfassen und auswerten lassen. |
+| [Better Form](https://community.obsidian.md/plugins/better-form) | Wie Wochenplan, Trainingstagebuch, Diagramme und persönliche Bestleistungen zusammenspielen. |
 
 ## Klassifikation
 
