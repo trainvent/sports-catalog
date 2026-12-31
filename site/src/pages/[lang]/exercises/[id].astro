@@ -50,13 +50,14 @@ const name = localized(locale, heading.name)!.text;
     <div class="detail">
     <article class="stack exercise-overview">
       <Name locale={locale} value={heading.name} as="h1" flag />
-      {squat ? <SquatControls locale={locale} exerciseId={exercise.id} /> : <AltName locale={locale} value={exercise.name} />}
+      {!squat && <AltName locale={locale} value={exercise.name} />}
       {profiles.map(profile => (
         <div class="stack exercise-facts" data-squat-info={squat ? profile.id : undefined} hidden={profile.id !== exercise.id}>
           <ExerciseFacts exercise={profile} data={data} locale={locale} />
         </div>
       ))}
       <ExerciseFilterToggle locale={locale} />
+      {squat && <SquatControls locale={locale} exerciseId={exercise.id} />}
       {composition ? profiles.map(profile => (
         <ExerciseTuner definition={data.catalog.compositions.find(item => item.id === profile.id)!} data={data} locale={locale} hidden={profile.id !== exercise.id}>
           {timing && <ExerciseTiming mode={timing} locale={locale} exerciseId={exercise.id} />}

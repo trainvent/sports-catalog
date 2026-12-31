@@ -16,6 +16,8 @@
   row-gap: var(--item-gap);
 }
 .exercise-overview > .exercise-filter-switch { margin-top: var(--space); }
+[data-squat-controls] ~ .exercise-tuner { margin-top: 0; }
+[data-squat-controls] ~ .exercise-tuner > .tuner-filter-notice[hidden] + .tuner-controls { border-top: 0; }
 .tuner-row .tuner-label { gap: var(--item-gap); }
 .tuner-option:not(:disabled):hover, .preset-picker > summary:hover { border-color: var(--accent); }
 .tuner-preview [data-preview-muscles] > .facts {
