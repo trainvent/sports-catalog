@@ -33,15 +33,26 @@ export const TUNER_UI = {
   noMatches: { en: 'No matches for these filters.', de: 'Keine Treffer für diese Filter.' },
 } satisfies Record<string, LocalizedText>;
 
+export const LEG_USE = {
+  heading: { en: 'Legs', de: 'Beine' },
+  options: { bilateral: { en: 'Both legs', de: 'Beidbeinig' }, unilateral: { en: 'One leg', de: 'Einbeinig' } },
+};
+
+export const SQUAT_UI = {
+  stance: { en: 'Stance', de: 'Stand' },
+  parallel: { en: 'Parallel', de: 'Parallel' },
+  split: { en: 'Split stance', de: 'Versetzt (Split)' },
+  pistol: { en: 'Pistol', de: 'Pistol' },
+  shrimp: { en: 'Shrimp', de: 'Shrimp' },
+  stage: { en: 'Progression', de: 'Stufe' },
+} satisfies Record<string, LocalizedText>;
+
 const limbLabels: Record<string, { heading: LocalizedText; options: Record<string, LocalizedText> }> = {
   'Arm use': {
     heading: { en: 'Arms', de: 'Arme' },
     options: { bilateral: { en: 'Both arms', de: 'Beidarmig' }, unilateral: { en: 'One arm', de: 'Einarmig' } },
   },
-  'Leg use': {
-    heading: { en: 'Legs', de: 'Beine' },
-    options: { bilateral: { en: 'Both legs', de: 'Beidbeinig' }, unilateral: { en: 'One leg', de: 'Einbeinig' } },
-  },
+  'Leg use': LEG_USE,
   'Hands on bar': {
     heading: { en: 'Hands on bar', de: 'Hände an der Stange' },
     options: { two: { en: 'Both hands', de: 'Beidhändig' } },

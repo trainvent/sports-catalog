@@ -156,15 +156,19 @@ one existing-format workbook request with unique per-entry keys and hands it to
 the established export page for review and download. The list survives that
 handoff and page reloads. Entries from different catalogue releases are not mixed.
 
-## Squat family
+## Squat controls
 
-The [family selector](../../site/src/lib/squat-family.ts) groups Standard, Split,
-Pistol and Shrimp under one list entry and one map node. Each member keeps its
-own configuration, direct URL and export ID. Search and filters run on each
-member separately so a match never combines equipment from one member with a
-technique from another. Switching members clears the name search and keeps the
-facet filters. The old “Split Squats” import describes alternating jumps and
-remains accessible under its original ID.
+The [squat controls](../../site/src/components/SquatControls.astro) start with
+both legs and a parallel stance. A split stance enables the rear-foot options.
+Choosing one leg offers Pistol and Shrimp. The list and movement map link to
+one Squat page. The `legs` and `form` URL parameters select the controls for
+the current configuration. Existing direct links also open the matching controls.
+
+The [selection mapping](../../site/src/lib/squat-family.ts) keeps catalogue and
+workbook IDs stable. Each configuration retains its own settings while the
+page stays open. Search and filters run on each configuration separately.
+Switching clears the name search and keeps the facet filters. The old
+“Split Squats” import describes alternating jumps and retains its original ID.
 
 The [squat progression](https://www.reddit.com/r/bodyweightfitness/wiki/exercises/squat/)
 defines the supported squat, split stance, elevated rear foot and three shrimp

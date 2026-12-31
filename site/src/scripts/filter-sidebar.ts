@@ -1,17 +1,18 @@
 import { DISCOVERY_GROUPS, emptyDiscovery, writeDiscovery, writeExerciseFilters, type DiscoveryScope, type DiscoveryState } from '../../../lib/model/discovery.ts';
+import { otherLocalePath, type Locale } from '../lib/i18n.ts';
 import { exerciseFilterScope } from '../lib/filter-options.ts';
 
 export function updateDiscoveryLinks(state: DiscoveryState, applyFilters?: boolean) {
   for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-discovery-link], .brand, .site-header nav a')) {
     const url = new URL(link.href);
     if (!link.hasAttribute('data-discovery-link') && !/^\/(en|de)\/$/.test(url.pathname)) continue;
-    const discovery = link.hasAttribute('data-family-switch') ? { ...state, q: '' } : state;
-    const query = writeDiscovery(new URLSearchParams(link.dataset.configuration), discovery);
+    const query = writeDiscovery(new URLSearchParams(link.dataset.configuration), state);
     url.search = (applyFilters !== undefined && /^\/(en|de)\/exercises\//.test(url.pathname) ? writeExerciseFilters(query, applyFilters) : query).toString();
     link.href = url.href;
   }
   for (const link of document.querySelectorAll<HTMLAnchorElement>('.lang a')) {
     const url = new URL(link.href);
+    url.pathname = otherLocalePath(location.pathname, link.hreflang as Locale);
     url.search = location.search;
     link.href = url.href;
   }

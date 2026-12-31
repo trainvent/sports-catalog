@@ -4,7 +4,7 @@ import { pairDisplayName } from '../../../lib/model/display-names.ts';
 import type { ReviewStatus } from '../../../lib/model/types.ts';
 import { MAP_PROTOTYPE_UI as ui } from './map-ui.ts';
 import { mapCategories, type MapCategory, type MapCategoryLabel } from './map-categories.ts';
-import { isCatalogueEntry, SQUAT, squatVariations } from './squat-family.ts';
+import { isCatalogueEntry, SQUAT, squatQuery, squatSummary, squatVariations } from './squat-family.ts';
 import { mapOrder, type MapOrder } from './map-order.ts';
 import type { SiteData } from './catalog.ts';
 import { path, type Locale } from './i18n.ts';
@@ -37,7 +37,7 @@ function squatPresetLinks(data: SiteData, locale: Locale) {
       const name = pairDisplayName(`${variant.id}|${preset.setupId}`, variant.name).en;
       if (name === variant.name.en || !resolveConfiguration(definition, preset.selections).permitted) return [];
       const query = configurationQuery(definition, preset.selections);
-      return [{ name, href: path(locale, 'exercises', id) + '?' + query }];
+      return [{ name, href: path(locale, 'exercises', SQUAT) + '?' + squatQuery(id, query) }];
     });
   });
 }
@@ -53,13 +53,13 @@ export function mapPrototype(data: SiteData, locale: Locale): MapPrototype {
       variant.reviewStatus === 'reviewed' && variant.setups.length > 0 && variant.setups.every(pair =>
         pair.reviewStatus === 'reviewed' && data.setups.get(pair.setupId)?.reviewStatus === 'reviewed'));
     return {
-      id: exercise.id, name: exercise.name.en, description: family ? members.map(member => member.name.en).join(' · ') : exercise.description?.en ?? '',
+      id: exercise.id, name: exercise.name.en, description: family ? squatSummary(squatVariations, locale) : exercise.description?.en ?? '',
       categories: [...new Set(members.flatMap(member => membership(member.id, member.tags)))], kind: 'Exercise',
       reviewStatus: fullyReviewed ? 'reviewed' : 'unreviewed',
       pattern: movementProfile(exercise.id)?.primary, order: mapOrder(exercise.id, variants),
       href: path(locale, 'exercises', exercise.id),
       variants: [
-        ...(family ? members.slice(1).map(member => ({ name: member.name.en, href: path(locale, 'exercises', member.id) })) : []),
+        ...(family ? members.slice(1).map(member => ({ name: member.name.en, href: path(locale, 'exercises', SQUAT) + '?' + squatQuery(member.id) })) : []),
         ...(family ? squatPresetLinks(data, locale) : []),
         ...variants.filter(variant => !family || !members.some(member => member.id === variant.id))
           .map(variant => ({ name: variant.name.en, href: path(locale, 'variants', variant.id) })),

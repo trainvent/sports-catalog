@@ -11,7 +11,7 @@ import { cardAttributes, compositionFilterGroups, listRank, filterGroups, search
 import { equipmentLabel, regionNames } from '../../lib/format.ts';
 import { BROWSE_PAGE_SIZE } from '../../../../lib/config.ts';
 import { localePaths, localized, path, t, type Locale } from '../../lib/i18n.ts';
-import { isCatalogueEntry, SQUAT, squatVariations } from '../../lib/squat-family.ts';
+import { isCatalogueEntry, SQUAT, squatSummary, squatVariations } from '../../lib/squat-family.ts';
 import { exerciseDiscovery } from '../../lib/exercise-discovery.ts';
 
 export const getStaticPaths = localePaths;
@@ -68,7 +68,7 @@ const labels = Object.fromEntries([
                 <Name locale={locale} value={entry.name} as="h3" />
                 {entry.reviewStatus === 'unreviewed' && <UnreviewedMark locale={locale} />}
                 <div class="meta">
-                  {entry.id === SQUAT ? <span data-squat-matches>{squatVariations.map(member => member.label).join(' · ')}</span> : <>
+                  {entry.id === SQUAT ? <span data-squat-matches>{squatSummary(squatVariations, locale)}</span> : <>
                   {variants === 1 ? t(locale, 'browse.variant') : t(locale, 'browse.variants', { count: variants })}
                   {equipment.length > 0 && ` · ${equipment.join(', ')}`}
                   </>}

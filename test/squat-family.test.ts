@@ -9,7 +9,7 @@ import { generateWorkbook } from '../lib/workbook/generate.ts';
 import { XlsxPackage } from '../lib/workbook/xlsx/package.ts';
 import { siteData } from '../site/src/lib/catalog.ts';
 import { exerciseDiscovery } from '../site/src/lib/exercise-discovery.ts';
-import { isCatalogueEntry, matchingSquats, squatSearchQuery, squatVariations } from '../site/src/lib/squat-family.ts';
+import { isCatalogueEntry, matchingSquats, readSquat, squatQuery, squatSearchQuery, squatSummary, squatVariations } from '../site/src/lib/squat-family.ts';
 
 const data = await siteData();
 const catalog = JSON.parse(buildExport(data.catalog, DATA_RELEASE).catalog) as WorkbookCatalog;
@@ -17,7 +17,27 @@ const definition = (id: string) => data.catalog.compositions.find(entry => entry
 const models = Object.fromEntries(squatVariations.map(({ id }) => [id, exerciseDiscovery(data, id)]));
 const configure = (id: string, values: Selections = {}) => ({ ...defaultSelections(definition(id)), ...values });
 
-it('lists one squat family and opens the matching configuration from search', () => {
+it('distinguishes stance from single-leg technique without changing export IDs', () => {
+  const choices = [
+    ['both', 'parallel', 'squat'], ['both', 'split', 'split-squat'],
+    ['one', 'pistol', 'pistol-squat'], ['one', 'shrimp', 'shrimp-squat'],
+  ] as const;
+  for (const [legs, form, id] of choices) {
+    const query = new URLSearchParams(squatQuery(id, 'filter-q=test'));
+    expect(query.get('filter-q')).toBe('test');
+    expect(readSquat(query)).toEqual({ id, legs, form });
+    expect(readSquat(new URLSearchParams(), id)).toEqual({ id, legs, form });
+    expect(readSelections(definition(id), query)).toEqual(defaultSelections(definition(id)));
+  }
+  expect(readSquat(new URLSearchParams('legs=one&form=split')).id).toBe('pistol-squat');
+  expect(readSquat(new URLSearchParams('legs=both&form=shrimp')).id).toBe('squat');
+  expect(squatSummary(squatVariations, 'de')).toBe('Beidbeinig · Einbeinig');
+  for (const q of ['single leg squat', 'einbeinig knieBeuge']) {
+    expect(matchingSquats(models, { ...emptyDiscovery(), q }).map(option => option.id)).toEqual(['pistol-squat', 'shrimp-squat']);
+  }
+});
+
+it('lists one squat and opens the matching configuration from search', () => {
   expect(Object.keys(models).filter(isCatalogueEntry)).toEqual(['squat']);
   for (const [q, id, selection] of [
     ['assisted squat', 'squat', { surface: 'supported-floor' }],

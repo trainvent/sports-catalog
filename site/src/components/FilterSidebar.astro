@@ -6,12 +6,16 @@ import { compositionFilterGroups, filterGroups } from '../lib/browse.ts';
 import { regionNames } from '../lib/format.ts';
 import { t, type Locale } from '../lib/i18n.ts';
 import CompositionFilters from './CompositionFilters.astro';
+import { isSquat, squatVariations } from '../lib/squat-family.ts';
+import { mergeDiscoveryScopes } from '../lib/discovery-results.ts';
 import { exerciseDiscoveryScope } from '../lib/exercise-discovery.ts';
 import type { DiscoveryFacet } from '../../../lib/model/discovery.ts';
 
 interface Props { locale: Locale; data: SiteData; showMap?: boolean; exerciseId?: string }
 const { locale, data, showMap = true, exerciseId } = Astro.props;
-const scope = exerciseId ? exerciseDiscoveryScope(data, exerciseId) : undefined;
+const scope = exerciseId && isSquat(exerciseId)
+  ? mergeDiscoveryScopes(squatVariations.map(({ id }) => exerciseDiscoveryScope(data, id)))
+  : exerciseId ? exerciseDiscoveryScope(data, exerciseId) : undefined;
 const groups = filterGroups(locale, data).map((group) => {
   if (!scope) return group;
   const options = group.options.filter((option) => scope.facets[group.key as DiscoveryFacet]?.includes(option.value));

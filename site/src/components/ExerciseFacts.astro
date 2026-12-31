@@ -1,0 +1,40 @@
+---
+import { movementProfile, movementLabels, patternHeader, secondaryHeader, modeHeader, modeLabels } from '../../../lib/model/movement.ts';
+import { forceFrom } from '../../../lib/model/resolve.ts';
+import type { Exercise } from '../../../lib/model/types.ts';
+import type { SiteData } from '../lib/catalog.ts';
+import { forceLabel, termLabel } from '../lib/format.ts';
+import { localizedList, path, t, type Locale } from '../lib/i18n.ts';
+import Balance from './Balance.astro';
+import Name from './Name.astro';
+import Text from './Text.astro';
+
+interface Props { exercise: Exercise; data: SiteData; locale: Locale }
+const { exercise, data, locale } = Astro.props;
+const movement = movementProfile(exercise.id);
+const aliases = localizedList(locale, exercise.aliases);
+const force = forceFrom(exercise.balance, exercise.static);
+const forces = [...(force.dynamic ? [force.dynamic] : []), ...(force.static === true ? ['static'] : [])];
+const forceText = forces.map((f) => forceLabel(locale, f)).join(', ');
+const hasTags = (exercise.tags?.length ?? 0) > 0;
+---
+{exercise.status === 'deprecated' && (
+  <p class="notice">{t(locale, 'status.deprecated')}{(exercise.replacedBy?.length ?? 0) > 0 && <>. {t(locale, 'status.replacedBy')}:{' '}</>}
+    {exercise.replacedBy?.map((id, i) => <>{i > 0 && ', '}<a href={path(locale, 'exercises', id)}><Name locale={locale} value={data.exercises.get(id)!.name} /></a></>)}
+  </p>
+)}
+{exercise.status === 'active' && exercise.reviewStatus === 'unreviewed' && <p class="notice">{t(locale, exercise.familyStatus === 'resolved' ? 'review.draftNote' : 'review.unreviewedNote')}</p>}
+{aliases && aliases.items.length > 0 && <p class="muted">{t(locale, 'exercise.aliases')}: <span lang={aliases.lang}>{aliases.items.join(', ')}</span></p>}
+<Text locale={locale} value={exercise.description} as="p" />
+{(movement || forces.length > 0 || exercise.balance !== null || hasTags) && (
+  <dl class="facts">
+    {movement && <>
+      <dt>{patternHeader[locale]}</dt><dd>{movementLabels[movement.primary][locale]}</dd>
+      {movement.secondary.length > 0 && <><dt>{secondaryHeader[locale]}</dt><dd>{movement.secondary.map(id => movementLabels[id][locale]).join(', ')}</dd></>}
+      <dt>{modeHeader[locale]}</dt><dd>{modeLabels[movement.mode][locale]}</dd>
+    </>}
+    {!movement && forces.length > 0 && <><dt>{t(locale, 'filter.force')}</dt><dd>{forceText}</dd></>}
+    {exercise.balance !== null && <><dt>{t(locale, 'exercise.balance')}</dt><dd><Balance locale={locale} balance={exercise.balance} /></dd></>}
+    {hasTags && <><dt>{t(locale, 'exercise.tags')}</dt><dd>{exercise.tags!.map((tag) => termLabel(locale, data, tag)).join(', ')}</dd></>}
+  </dl>
+)}

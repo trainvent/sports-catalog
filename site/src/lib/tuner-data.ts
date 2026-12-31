@@ -5,6 +5,7 @@ import type { ConfigurationDiscovery } from '../../../lib/model/discovery.ts';
 import type { SiteData } from './catalog.ts';
 import { regionStates } from './format.ts';
 import { path, t, type Locale } from './i18n.ts';
+import { squatSearchTerms } from './squat-family.ts';
 import { TUNER_UI, tunerLabels } from './tuner-ui.ts';
 import { presetChoices, type PresetChoice } from './tuner-presets.ts';
 import { pairDisplayName } from '../../../lib/model/display-names.ts';
@@ -68,7 +69,7 @@ export function tunerData(data: SiteData, definition: CompositionDefinition, loc
   const discovery: ConfigurationDiscovery = {
     definition,
     base: { force: force.filters.length ? force.filters : ['unknown'], level: ['unknown'], review: [definition.reviewStatus], muscle: Object.keys(baseMuscles.regions) },
-    text: [...Object.values(exercise.name), ...Object.values(exercise.aliases ?? {}).flat(), ...retiredNames].join(' '),
+    text: [...Object.values(exercise.name), ...Object.values(exercise.aliases ?? {}).flat(), ...retiredNames, ...squatSearchTerms(exercise.id)].join(' '),
     evidence: Object.fromEntries(definition.presets.map((preset) => {
       const key = `${preset.variantId}|${preset.setupId}`;
       const value = facts[key]!;

@@ -1,6 +1,8 @@
-import { configurationQuery, optionAvailable, presetSelections, readSelections, resolveConfiguration, type Selections } from '../../../lib/model/composition.ts';
-import { configurationMatchesDiscovery, emptyDiscovery, exerciseFiltersEnabled, presetMatchesDiscovery, projectDiscoveryScope, readDiscovery, scopedDiscovery, writeDiscovery, writeExerciseFilters } from '../../../lib/model/discovery.ts';
-import { bindFilterSidebar, updateDiscoveryLinks } from './filter-sidebar.ts';
+import { defaultSelections, configurationQuery, optionAvailable, presetSelections, readSelections, resolveConfiguration, type Selections } from '../../../lib/model/composition.ts';
+import { configurationMatchesDiscovery, emptyDiscovery, presetMatchesDiscovery, projectDiscoveryScope, scopedDiscovery, writeDiscovery, writeExerciseFilters } from '../../../lib/model/discovery.ts';
+import { isSquat, SQUAT, squatQuery } from '../lib/squat-family.ts';
+import { path } from '../lib/i18n.ts';
+import { type bindFilterSidebar, updateDiscoveryLinks } from './filter-sidebar.ts';
 import { bindPlanningSeconds } from './planning-seconds.ts';
 import type { LocalizedText } from '../../../lib/model/types.ts';
 import type { TunerPayload } from '../lib/tuner-data.ts';
@@ -10,27 +12,17 @@ import { presetLabel } from '../lib/tuner-presets.ts';
 import { matchesSearch, prepareSearch, searchTokens } from '../../../lib/search.ts';
 import { selectedTunerOption, applyTunerWeightDefaults, tempoDefaults, tunerFieldState, tunerProblemText } from '../lib/tuner-controls.ts';
 
-export function initExerciseTuners() {
-  for (const root of document.querySelectorAll<HTMLElement>('[data-exercise-tuner]')) init(root);
-}
-
-function init(root: HTMLElement) {
+export function bindExerciseTuner(root: HTMLElement, control: ReturnType<typeof bindFilterSidebar>, applyControl: HTMLInputElement) {
   const payload = JSON.parse(root.querySelector('[data-tuner-data]')!.textContent!) as TunerPayload;
   const { definition, locale } = payload;
   const writeTiming = bindPlanningSeconds(root, () => render());
-  let selected = readSelections(definition, new URLSearchParams(location.search));
-  const sidebar = document.querySelector<HTMLElement>('[data-filter-sidebar]')!;
-  const control = bindFilterSidebar(sidebar, (updated) => { discovery = updated; render(); });
-  let discovery = readDiscovery(new URLSearchParams(location.search), control.customIds);
-  const applyControl = document.querySelector<HTMLInputElement>('[data-apply-exercise-filters]')!;
-  let applyFilters = exerciseFiltersEnabled(new URLSearchParams(location.search));
-  applyControl.checked = applyFilters;
-  applyControl.addEventListener('change', () => { applyFilters = applyControl.checked; render(); });
+  let selected = defaultSelections(definition);
+  const squat = isSquat(definition.id);
+  const effectiveFilters = () => applyControl.checked ? scopedDiscovery(control.read(), control.scope!) : emptyDiscovery();
   const picker = root.querySelector<HTMLDetailsElement>('[data-preset-picker]')!;
   const presetSearch = root.querySelector<HTMLInputElement>('[data-preset-search]')!;
   presetSearch.addEventListener('input', () => renderPresets());
   let projectionKey = '';
-  control.set(discovery);
   const fieldsets = new Map([...root.querySelectorAll<HTMLFieldSetElement>('[data-tuner]')].map((fieldset) => [fieldset.dataset.tuner!, fieldset]));
   const preview = document.querySelector<HTMLElement>('[data-tuner-preview]')!;
   const local = (value: LocalizedText) => ({ text: value[locale] ?? value.en, lang: value[locale] ? locale : 'en' });
@@ -42,7 +34,7 @@ function init(root: HTMLElement) {
     selected = applyTunerWeightDefaults(definition, selected, previousWeights);
     previousWeights = selected;
     const configuration = resolveConfiguration(definition, selected);
-    const effective = applyFilters ? scopedDiscovery(discovery, control.scope!) : emptyDiscovery();
+    const effective = effectiveFilters();
     const nextKey = JSON.stringify(effective);
     if (projectionKey !== nextKey) {
       control.setAvailable(projectDiscoveryScope(payload.discovery, effective));
@@ -80,6 +72,9 @@ function init(root: HTMLElement) {
           button.title = !available && option.explanation ? local(option.explanation).text : '';
         }
       }
+    }
+    for (const row of root.querySelectorAll<HTMLElement>('[data-fixed-choice]')) {
+      row.hidden = !row.querySelector('[aria-invalid="true"]');
     }
     renderPresets();
     const filterNotice = root.querySelector<HTMLElement>('[data-filter-notice]')!;
@@ -125,17 +120,21 @@ function init(root: HTMLElement) {
     secondaryText.hidden = !secondaryText.textContent;
     preview.querySelector<HTMLElement>('[data-tuner-secondary-label]')!.hidden = secondaryText.hidden;
     if (writeUrl) {
-      const params = writeExerciseFilters(writeDiscovery(new URLSearchParams(configurationQuery(definition, selected)), discovery), applyFilters);
+      const discovery = control.read();
+      const config = configurationQuery(definition, selected);
+      const queryString = squat ? squatQuery(definition.id, config) : config;
+      const params = writeExerciseFilters(writeDiscovery(new URLSearchParams(queryString), discovery), applyControl.checked);
       writeTiming(params);
       const query = params.toString();
-      history.replaceState(null, '', query ? `${location.pathname}?${query}${location.hash}` : `${location.pathname}${location.hash}`);
-      updateDiscoveryLinks(discovery, applyFilters);
+      const pathname = squat ? path(locale, 'exercises', SQUAT) : location.pathname;
+      history.replaceState(null, '', pathname + (query ? '?' + query : '') + location.hash);
+      updateDiscoveryLinks(discovery, applyControl.checked);
     }
     root.dispatchEvent(new CustomEvent('configurationchange', { detail: configuration.selections }));
   }
 
   function renderPresets() {
-    const effective = applyFilters ? scopedDiscovery(discovery, control.scope!) : emptyDiscovery();
+    const effective = effectiveFilters();
     const configuration = resolveConfiguration(definition, selected);
     const terms = searchTokens(presetSearch.value);
     let visible = 0;
@@ -220,16 +219,19 @@ function init(root: HTMLElement) {
     const fallback = tempoDefaults(definition.id, selected)[input.name];
     if (fallback !== undefined && selected[input.name] === null) input.value = String(fallback);
   });
-  window.addEventListener('popstate', () => {
-    const query = new URLSearchParams(location.search);
-    selected = readSelections(definition, query);
-    discovery = readDiscovery(query, control.customIds);
-    applyFilters = exerciseFiltersEnabled(query);
-    applyControl.checked = applyFilters;
-    control.set(discovery);
+  function activate() {
+    projectionKey = '';
+    picker.open = false;
+    presetSearch.value = '';
     render();
-  });
-  document.addEventListener('namechange', () => render(false));
-  render();
-  root.dataset.ready = 'true';
+    root.dataset.ready = 'true';
+  }
+
+  function restore(query: URLSearchParams) {
+    selected = readSelections(definition, query);
+    previousWeights = undefined;
+    activate();
+  }
+
+  return { root, render, activate, restore };
 }

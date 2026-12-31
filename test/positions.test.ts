@@ -10,6 +10,7 @@ import { siteData } from '../site/src/lib/catalog.ts';
 import { movementLabels, movementProfile } from '../lib/model/movement.ts';
 import { directionLabel, directions, MAP_CENTER, mapPoints, mapViewBox, MAP_GRID } from '../site/src/lib/map-grid.ts';
 import { mapOrder } from '../site/src/lib/map-order.ts';
+import { readSquat } from '../site/src/lib/squat-family.ts';
 import { mapPrototype } from '../site/src/lib/map-prototype.ts';
 
 const base = await loadCatalog();
@@ -99,7 +100,9 @@ it('shows every pattern once and places exercises in their primary direction', a
   const exercises = nodes.filter(n => n.kind === 'Exercise');
   expect(new Set(exercises.map(node => node.pattern))).toEqual(new Set(Object.keys(movementLabels)));
   const squat = exercises.find(node => node.id === 'squat')!;
-  const members = squat.variants.flatMap(v => v.href.match(/^\/en\/exercises\/([^/]+)\/$/)?.[1] ?? []);
+  const links = squat.variants.filter(v => v.href.startsWith('/en/exercises/'));
+  expect(links.every(link => link.href.startsWith('/en/exercises/squat/?'))).toBe(true);
+  const members = [...new Set(links.map(link => readSquat(new URLSearchParams(link.href.split('?')[1])).id))].filter(id => id !== 'squat');
   expect(members).toEqual(['split-squat', 'pistol-squat', 'shrimp-squat']);
   expect(squat.variants.find(v => v.name === 'Bulgarian split squat')?.href).toContain('rear-foot=bench');
   expect([...exercises.map(node => node.id), ...members].sort()).toEqual(base.exercises.filter(e => e.status === 'active').map(e => e.id).sort());

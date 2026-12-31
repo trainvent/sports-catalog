@@ -1,0 +1,39 @@
+---
+import { t, type Locale } from '../lib/i18n.ts';
+import { readSquat, squatVariations } from '../lib/squat-family.ts';
+import { LEG_USE, SQUAT_UI, TUNER_ICONS } from '../lib/tuner-ui.ts';
+
+interface Props { locale: Locale; exerciseId: string }
+const { locale, exerciseId } = Astro.props;
+const initial = readSquat(new URLSearchParams(), exerciseId);
+const legs = [
+  { value: 'both', label: LEG_USE.options.bilateral[locale] },
+  { value: 'one', label: LEG_USE.options.unilateral[locale] },
+];
+---
+<div class="tuner-controls" data-squat-controls={exerciseId}>
+  <section class="tuner-row" role="group" aria-labelledby="squat-legs">
+    <h2 class="tuner-label" id="squat-legs">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" set:html={TUNER_ICONS.laterality} />
+      {LEG_USE.heading[locale]}
+    </h2>
+    <div class="tuner-options">
+      {legs.map(({ value, label }) => (
+        <button type="button" class="tuner-option" data-legs={value} aria-pressed={String(initial.legs === value)}>{label}</button>
+      ))}
+    </div>
+  </section>
+  {legs.map(({ value }) => (
+    <section class="tuner-row" role="group" data-leg-options={value} hidden={initial.legs !== value} aria-labelledby={`squat-${value}`}>
+      <h2 class="tuner-label" id={`squat-${value}`}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" set:html={TUNER_ICONS.execution} />
+        {value === 'both' ? SQUAT_UI.stance[locale] : t(locale, 'filter.execution')}
+      </h2>
+      <div class="tuner-options">
+        {squatVariations.filter(option => option.legs === value).map(({ form }) => (
+          <button type="button" class="tuner-option" data-form={form} aria-pressed={String(initial.form === form)}>{SQUAT_UI[form][locale]}</button>
+        ))}
+      </div>
+    </section>
+  ))}
+</div>

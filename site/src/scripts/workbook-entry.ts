@@ -1,4 +1,6 @@
-import { readSelections, resolveConfiguration, type CompositionDefinition } from '../../../lib/model/composition.ts';
+import type { TunerPayload } from '../lib/tuner-data.ts';
+import { isSquat } from '../lib/squat-family.ts';
+import { readSelections, resolveConfiguration } from '../../../lib/model/composition.ts';
 import { addExportEntry, EXPORT_LIST_EVENT, EXPORT_LIST_KEY, EXPORT_LIST_UI, readExportList, type ExportListEntry } from '../lib/export-list.ts';
 
 export function initLibraryExports() {
@@ -18,7 +20,9 @@ export function initLibraryExports() {
           entry.exercise = { key: reference.variantId, variantId: reference.variantId, setupId: reference.setupId };
           entry.detail = root.dataset.setupName ?? reference.setupId;
         } else {
-          const definition = (JSON.parse(document.querySelector('[data-tuner-data]')!.textContent!) as { definition: CompositionDefinition }).definition;
+          const panel = root.closest<HTMLElement>('[data-exercise-tuner]')!;
+          const { definition, exerciseName } = JSON.parse(panel.querySelector('[data-tuner-data]')!.textContent!) as TunerPayload;
+          if (isSquat(definition.id)) entry.name = text(exerciseName);
           const selected = readSelections(definition, new URLSearchParams(location.search));
           const configuration = resolveConfiguration(definition, selected);
           if (!configuration.permitted) throw new Error('invalid');
