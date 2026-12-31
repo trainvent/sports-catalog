@@ -10,7 +10,7 @@ const data = await siteData();
 it('offers actual exercise choices rather than unknown classification buckets', () => {
   const scope = exerciseDiscoveryScope(data, 'pull-up');
   expect(scope.facets.execution).not.toContain('unknown');
-  expect(scope.facets.force).not.toContain('unknown');
+  expect(scope.facets.pattern).not.toContain('unknown');
   expect(scope.facets.grip).not.toContain('described');
   expect(scope.facets.grip).toContain('composition:pull-up/grip/mixed');
 });
@@ -26,7 +26,7 @@ it('removes withdrawn towel assistance from Pull-up filters and ignores a saved 
 
 it('hides fixed filter groups after removing classification states', () => {
   const scope = exerciseDiscoveryScope(data, 'pull-up');
-  expect(scope.facets.force).toEqual([]);
+  expect(scope.facets.pattern).toEqual([]);
   expect(scope.facets.execution).toEqual(['strict', 'explosive']);
   expect(exerciseFilterScope({ facets: { equipment: ['straight-bar'], level: ['unknown'], grip: ['overhand', 'underhand', 'described'] }, composition: { angle: ['level'] } })).toEqual({ facets: { equipment: [], level: [], grip: ['overhand', 'underhand'] }, composition: { angle: [] } });
 });

@@ -1,7 +1,7 @@
 import { matchesSearch, prepareSearch, searchTokens } from '../search.ts';
 import { matchesCompositionFilters, presetMatchesFilters, resolveConfiguration, type CompositionDefinition, type CompositionPreset, type FilterSelections, type Selections } from './composition.ts';
 
-export const DISCOVERY_GROUPS = ['equipment', 'force', 'level', 'execution', 'range', 'grip', 'resistance', 'review', 'muscle'] as const;
+export const DISCOVERY_GROUPS = ['equipment', 'pattern', 'level', 'execution', 'range', 'grip', 'resistance', 'review', 'muscle'] as const;
 export type DiscoveryFacet = (typeof DISCOVERY_GROUPS)[number];
 export type DiscoveryFacets = Partial<Record<DiscoveryFacet, string[]>>;
 export interface DiscoveryState {
@@ -26,7 +26,7 @@ export function readDiscovery(query: URLSearchParams, customIds: string[], catal
 export function writeDiscovery(query: URLSearchParams, state: DiscoveryState, catalogue = false): URLSearchParams {
   const result = new URLSearchParams(query);
   for (const key of [...result.keys()]) if (key.startsWith('filter-')) result.delete(key);
-  if (catalogue) for (const key of ['q', ...DISCOVERY_GROUPS]) result.delete(key);
+  if (catalogue) for (const key of ['q', 'force', ...DISCOVERY_GROUPS]) result.delete(key);
   if (state.q) result.set(parameter('q'), state.q);
   for (const key of DISCOVERY_GROUPS) if (state.facets[key]?.length) result.set(parameter(key), state.facets[key]!.join(','));
   for (const [id, value] of Object.entries(state.composition)) if (value) result.set(parameter(id), value);

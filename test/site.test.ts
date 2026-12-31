@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { movementLabels, patternHeader } from '../lib/model/movement.ts';
 import de from '../site/src/i18n/de.json' with { type: 'json' };
 import en from '../site/src/i18n/en.json' with { type: 'json' };
 import { cardAttributes, filterGroups } from '../site/src/lib/browse.ts';
@@ -24,18 +25,29 @@ describe('interface text', () => {
 });
 
 describe('browse', () => {
+  it('offers the same movement patterns as the exercise details in each language', () => {
+    for (const locale of ['de', 'en'] as const) {
+      const group = filterGroups(locale, data).find(g => g.key === 'pattern')!;
+      expect(group.label).toBe(patternHeader[locale]);
+      expect(group.options).toHaveLength(Object.keys(movementLabels).length);
+      for (const [value, name] of Object.entries(movementLabels)) {
+        expect(group.options).toContainEqual({ value, label: name[locale] });
+      }
+    }
+  });
+
   it('offers every filter group with labelled options', () => {
     const groups = filterGroups('en', data);
-    expect(groups.map((g) => g.key)).toEqual(['equipment', 'force', 'level', 'execution', 'range', 'grip', 'resistance', 'review']);
+    expect(groups.map((g) => g.key)).toEqual(['equipment', 'pattern', 'level', 'execution', 'range', 'grip', 'resistance', 'review']);
     for (const group of groups) {
       expect(group.options.length, group.key).toBeGreaterThan(0);
       for (const option of group.options) expect(option.label, `${group.key}:${option.value}`).not.toBe('');
     }
   });
 
-  it('marks a mixed movement under pull and push and maps muscles to regions', () => {
+  it('uses the primary pattern for a mixed movement and maps muscles to regions', () => {
     const attributes = cardAttributes(data, data.index.find((e) => e.id === 'muscle-up')!);
-    expect(attributes['data-force']!.split(' ')).toEqual(expect.arrayContaining(['pull', 'push', 'mixed']));
+    expect(attributes['data-pattern']).toBe('pull');
     expect(attributes['data-primary']).toBe('lats');
     expect(attributes['data-secondary']!.split(' ')).not.toContain('lats');
   });

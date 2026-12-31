@@ -18,3 +18,8 @@ for (const [id, profile] of Object.entries(profiles)) {
 export function movementProfile(id: string) {
   return byExercise.get(id);
 }
+
+export function patternFacet(id: string): Pattern[] {
+  const profile = movementProfile(id);
+  return profile ? [profile.primary] : [];
+}

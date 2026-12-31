@@ -1,6 +1,7 @@
 import type { CompositionCategory, CompositionDefinition } from '../../../lib/model/composition.ts';
 import type { LocalizedList, LocalizedText, Muscles, ReviewStatus } from '../../../lib/model/types.ts';
-import { forceFrom, resolveInstructions, resolveMetadata } from '../../../lib/model/resolve.ts';
+import { patternFacet } from '../../../lib/model/movement.ts';
+import { resolveInstructions, resolveMetadata } from '../../../lib/model/resolve.ts';
 import type { ConfigurationDiscovery } from '../../../lib/model/discovery.ts';
 import type { SiteData } from './catalog.ts';
 import { regionStates } from './format.ts';
@@ -64,11 +65,10 @@ export function tunerData(data: SiteData, definition: CompositionDefinition, loc
     };
   }
   const translated = (key: Parameters<typeof t>[1]): LocalizedText => ({ en: t('en', key), ...(locale === 'de' ? { de: t('de', key) } : {}) });
-  const force = forceFrom(exercise.balance, exercise.static);
   const retiredNames = data.catalog.exercises.filter((entry) => entry.status === 'deprecated' && entry.replacedBy?.includes(exercise.id)).flatMap((entry) => Object.values(entry.name));
   const discovery: ConfigurationDiscovery = {
     definition,
-    base: { force: force.filters.length ? force.filters : ['unknown'], level: ['unknown'], review: [definition.reviewStatus], muscle: Object.keys(baseMuscles.regions) },
+    base: { pattern: patternFacet(exercise.id), level: ['unknown'], review: [definition.reviewStatus], muscle: Object.keys(baseMuscles.regions) },
     text: [...Object.values(exercise.name), ...Object.values(exercise.aliases ?? {}).flat(), ...retiredNames, ...squatSearchTerms(exercise.id)].join(' '),
     evidence: Object.fromEntries(definition.presets.map((preset) => {
       const key = `${preset.variantId}|${preset.setupId}`;
@@ -76,7 +76,7 @@ export function tunerData(data: SiteData, definition: CompositionDefinition, loc
       const variant = data.variants.get(preset.variantId)!;
       const pair = variant.setups.find((pair) => pair.setupId === preset.setupId)!;
       const metadata = resolveMetadata(exercise, variant, pair);
-      return [key, { facets: { force: metadata.force.filters.length ? metadata.force.filters : ['unknown'], level: [metadata.level.value], review: [value.reviewStatus], muscle: Object.keys(value.regions) }, text: [...Object.values(value.name), ...Object.values(value.setup)].join(' ') }];
+      return [key, { facets: { level: [metadata.level.value], review: [value.reviewStatus], muscle: Object.keys(value.regions) }, text: [...Object.values(value.name), ...Object.values(value.setup)].join(' ') }];
     })),
   };
   return {

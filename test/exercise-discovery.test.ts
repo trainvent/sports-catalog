@@ -1,14 +1,46 @@
 import { expect, it } from 'vitest';
-import { emptyDiscovery, exerciseFiltersEnabled, projectDiscoveryScope, scopedDiscovery, writeExerciseFilters } from '../lib/model/discovery.ts';
+import { emptyDiscovery, exerciseFiltersEnabled, projectDiscoveryScope, readDiscovery, scopedDiscovery, writeDiscovery, writeExerciseFilters } from '../lib/model/discovery.ts';
+import { movementProfile } from '../lib/model/movement.ts';
 import { defaultSelections, resolveConfiguration } from '../lib/model/composition.ts';
 import { siteData } from '../site/src/lib/catalog.ts';
-import { exerciseDiscoveryScope } from '../site/src/lib/exercise-discovery.ts';
+import { exerciseDiscovery, exerciseDiscoveryScope } from '../site/src/lib/exercise-discovery.ts';
+import { matchesExerciseDiscovery } from '../site/src/lib/discovery-results.ts';
 import { presetChoices, presetLabel } from '../site/src/lib/tuner-presets.ts';
 import { tunerData } from '../site/src/lib/tuner-data.ts';
 
 const data = await siteData();
 const definition = data.catalog.compositions.find((definition) => definition.id === 'push-up')!;
 const payload = tunerData(data, definition, 'en');
+
+it('assigns every active configuration and imported setup to its primary movement pattern', () => {
+  for (const { id, status } of data.index) {
+    if (status !== 'active') continue;
+    const model = exerciseDiscovery(data, id);
+    const expected = [movementProfile(id)!.primary];
+    if ('composition' in model) {
+      expect(model.composition.base.pattern, id).toEqual(expected);
+      for (const evidence of Object.values(model.composition.evidence)) expect(evidence.facets.pattern).toBeUndefined();
+    } else {
+      expect(model.candidates.length, id).toBeGreaterThan(0);
+      for (const candidate of model.candidates) expect(candidate.facets.pattern, id).toEqual(expected);
+    }
+  }
+});
+
+it('combines pattern choices with equipment and preserves them in links', () => {
+  const query = new URLSearchParams('filter-pattern=squat,push&filter-equipment=barbell');
+  const state = readDiscovery(query, []);
+  const matches = (id: string) => matchesExerciseDiscovery(exerciseDiscovery(data, id), state);
+  expect(matches('squat')).toBe(true);
+  expect(matches('fedb-jefferson-squats')).toBe(true);
+  expect(matches('bench-press')).toBe(true);
+  expect(matches('shrimp-squat')).toBe(false);
+  expect(matches('fedb-barbell-side-split-squat')).toBe(false);
+  expect(readDiscovery(writeDiscovery(new URLSearchParams(), state), [])).toEqual(state);
+  state.facets.pattern = ['lunge'];
+  expect(matches('fedb-barbell-side-split-squat')).toBe(true);
+  expect(matches('split-squat')).toBe(false);
+});
 
 it('hides sidebar facts unavailable under other filters while retaining alternatives in the same group', () => {
   const state = emptyDiscovery();
@@ -39,7 +71,7 @@ it('derives exercise discovery from its configurations and facts', () => {
   expect(scope.facets.equipment).not.toContain('barbell');
   expect(scope.facets.muscle).toContain('chest');
   expect(scope.facets.muscle).not.toContain('quads');
-  expect(scope.facets.force).toEqual([]);
+  expect(scope.facets.pattern).toEqual([]);
   expect(scope.facets.execution).toEqual(expect.arrayContaining(['controlled', 'explosive']));
   expect(scope.facets.execution).not.toContain('kipping');
   expect(scope.facets.level).not.toContain('unknown');
@@ -51,12 +83,12 @@ it('ignores out-of-scope filters without mutating saved catalogue state', () => 
   const saved = emptyDiscovery();
   saved.facets.equipment = ['barbell', 'push-up-handles'];
   saved.facets.muscle = ['quads', 'chest'];
-  saved.facets.force = ['pull'];
+  saved.facets.pattern = ['pull'];
   const before = structuredClone(saved);
   const scoped = scopedDiscovery(saved, exerciseDiscoveryScope(data, 'push-up'));
   expect(scoped.facets.equipment).toEqual(['push-up-handles']);
   expect(scoped.facets.muscle).toEqual(['chest']);
-  expect(scoped.facets.force).toEqual([]);
+  expect(scoped.facets.pattern).toEqual([]);
   expect(saved).toEqual(before);
 });
 

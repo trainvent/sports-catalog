@@ -1,5 +1,6 @@
 import { configurationDiscoveryScope, emptyDiscovery, type DiscoveryScope } from '../../../lib/model/discovery.ts';
 import type { SiteData } from './catalog.ts';
+import { patternFacet } from '../../../lib/model/movement.ts';
 import { regionOf } from './format.ts';
 import { tunerData } from './tuner-data.ts';
 import { indexEntry } from '../../../lib/export/build.ts';
@@ -23,7 +24,7 @@ export function exerciseDiscovery(data: SiteData, id: string): ExerciseDiscovery
         variantId: variant.id,
         text: searchText(data, entry),
         facets: {
-          equipment: facets.equipment, force: facets.force, level: facets.levels, execution: facets.executions,
+          equipment: facets.equipment, pattern: patternFacet(id), level: facets.levels, execution: facets.executions,
           range: facets.ranges, grip: facets.grips, resistance: facets.resistance,
           muscle: [...new Set([...facets.primaryMuscles, ...facets.secondaryMuscles].map((id) => regionOf(data, id)).filter((id): id is string => id !== null))],
           review: [exercise.reviewStatus === 'reviewed' && variant.reviewStatus === 'reviewed' && pair.reviewStatus === 'reviewed' ? 'reviewed' : 'unreviewed'],
