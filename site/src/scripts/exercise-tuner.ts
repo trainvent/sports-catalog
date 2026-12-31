@@ -1,3 +1,4 @@
+import { configurationMotion } from '../lib/exercise-motion.ts';
 import { defaultSelections, configurationQuery, optionAvailable, presetSelections, readSelections, resolveConfiguration, type Selections } from '../../../lib/model/composition.ts';
 import { configurationMatchesDiscovery, emptyDiscovery, presetMatchesDiscovery, projectDiscoveryScope, scopedDiscovery, writeDiscovery, writeExerciseFilters } from '../../../lib/model/discovery.ts';
 import { isSquat, SQUAT, squatQuery } from '../lib/squat-family.ts';
@@ -138,6 +139,7 @@ export function bindExerciseTuner(root: HTMLElement, control: ReturnType<typeof 
       history.replaceState(null, '', pathname + (query ? '?' + query : '') + location.hash);
       updateDiscoveryLinks(discovery, applyControl.checked);
     }
+    root.dataset.motion = configurationMotion(definition, configuration) ?? '';
     root.dispatchEvent(new CustomEvent('configurationchange', { detail: configuration.selections }));
   }
 

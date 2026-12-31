@@ -23,12 +23,11 @@ https://creativecommons.org/publicdomain/zero/1.0/
 OpenGym3D code: MIT, copyright (c) 2026 SylvesterAssiamahGK.
 See LICENSE-OpenGym3D.txt for the license text.
 
-This website renders the asset in a uniform material. Source muscle colouring
+The fallback for combined push-up accessories renders this asset in a uniform material. Source muscle colouring
 is suppressed. The source movement is a reference; the locally generated plate
 prop can follow the selected Plate resistance option. Locally generated handles
 can also be selected, with procedural arm and hand pose corrections. Feet/toes
-are fitted to the floor and body tilt accounts for the supported hand height. Other configuration
-settings do not yet change the animation. The downloaded GLB is unchanged.
+are fitted to the floor and body tilt accounts for the supported hand height. The downloaded GLB is unchanged.
 
 Viewer dependency: Three.js, MIT.
 https://github.com/mrdoob/three.js

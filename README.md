@@ -79,8 +79,15 @@ say so—we can work it out together.
 
 ## License
 
-The squat family and its progression options, the bodyweight and weighted sissy squat records, movement pattern assignments, catalogue planning-time defaults, exercise naming and the English name toggle, catalogue layout, movement map grid, pattern directions, exercise ordering and category filters, muscle defaults for configurable exercises, configuration controls and consolidation, exercise detail layouts, tempo and hold duration controls, push-up animation timing, one-arm adaptation and grip posing, session export lists, the workbook export interface, the website’s About page and source credits, online CLI, workbook integration shared by the CLI and website, the local preview, parallel builds, the release deployment workflow, tests and documentation including the resource guide were created or revised with AI assistance from OpenAI.
+The squat family and its progression options, the bodyweight and weighted sissy squat records, movement pattern assignments, catalogue planning-time defaults, exercise naming and the English name toggle, catalogue layout, movement map grid, pattern directions, exercise ordering and category filters, muscle defaults for configurable exercises, configuration controls and consolidation, exercise detail layouts, tempo and hold duration controls, interactive exercise previews, athlete asset packaging and motion selection, push-up animation timing, one-arm adaptation and grip posing, session export lists, the workbook export interface, the website’s About page and source credits, online CLI, workbook integration shared by the CLI and website, the local preview, parallel builds, the release deployment workflow, tests and documentation including the resource guide were created or revised with AI assistance from OpenAI.
 
 Original project code, documentation and catalogue contributions are available
 under the [MIT License](LICENSE). Imported material keeps its original licence
 notices and source attribution. We do not import upstream exercise photographs.
+
+
+### Exercise animations
+
+The exercise tuner loads a shared athlete and a separate movement for each selected setup. A preset can demonstrate a movement while some settings remain open. The preview does not certify training technique or simulate the entered mass. Unsupported combinations retain the muscle map.
+
+To refresh the web assets, build the athletes in the adjacent `sports-animations` checkout, then run `node scripts/import-animations.mjs` here. Run `npx vitest run --project node test/exercise-motion.test.ts` to verify the presets and clip bindings. The adapted armature credits [Chris (A Wayward Waffle)](https://awaywardwaffle.gumroad.com/l/Male_Skeleton) and [Diego Luján García](https://sketchfab.com/3d-models/skeleton-4de7b96a351a4a35b1b6e5415277ff07) under CC BY. The original OpenGym3D reference remains available for combined push-up accessories.

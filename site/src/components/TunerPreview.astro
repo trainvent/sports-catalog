@@ -3,22 +3,20 @@ import MuscleMap from './MuscleMap.astro';
 import { muscleNames, regionNames, regionStates } from '../lib/format.ts';
 import { t, type Locale } from '../lib/i18n.ts';
 import type { SiteData } from '../lib/catalog.ts';
-import PushUpAnimation from './PushUpAnimation.astro';
+import ExerciseAnimation from './ExerciseAnimation.astro';
 import { PUSH_UP_PREVIEW as ui } from '../lib/animation-preview.ts';
 interface Props { locale: Locale; data: SiteData; exerciseId: string }
 const { locale, data, exerciseId } = Astro.props;
-const animated = exerciseId === 'push-up';
+
 const { primaryMuscles: primary = 'unknown', secondaryMuscles: secondary = 'unknown' } = data.exercises.get(exerciseId)!;
 const hasSecondary = Array.isArray(secondary) && secondary.length > 0;
 ---
 <div data-tuner-preview>
-  {animated && <>
-    <div class="segmented animation-view-switch" data-preview-views role="group" aria-label={ui.viewLabel} lang="en" hidden>
-      <button type="button" data-preview-view="animation" aria-pressed="false">{ui.threeD}</button>
-      <button type="button" data-preview-view="muscles" aria-pressed="true">{ui.muscles}</button>
-    </div>
-    <PushUpAnimation />
-  </>}
+  <div class="segmented animation-view-switch" data-preview-views role="group" aria-label={ui.viewLabel} lang="en" hidden>
+    <button type="button" data-preview-view="animation" aria-pressed="false">{ui.threeD}</button>
+    <button type="button" data-preview-view="muscles" aria-pressed="true">{ui.muscles}</button>
+  </div>
+  <ExerciseAnimation />
   <div data-preview-muscles>
   <MuscleMap locale={locale} states={regionStates(data, primary, secondary)} regionNames={regionNames(locale, data)} />
   <p class="muted" data-tuner-muscles-unknown hidden={primary !== 'unknown'}>{t(locale, 'muscles.unknown')}</p>
