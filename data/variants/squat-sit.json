@@ -1,0 +1,48 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "squat-sit",
+  "exerciseId": "squat",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "name": {
+    "en": "Sit Squat"
+  },
+  "execution": "controlled",
+  "range": "unknown",
+  "grip": "inapplicable",
+  "unit": "reps",
+  "countBasis": "bilateral",
+  "loadConvention": "inapplicable",
+  "level": "unknown",
+  "description": {
+    "en": "A bodyweight squat to a seated position on a box."
+  },
+  "primaryMuscles": [
+    "quadriceps"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "hamstrings"
+  ],
+  "instructions": {
+    "en": [
+      "Stand in front of a box with your feet parallel and shoulder-width apart.",
+      "Lower under control until you are seated on the box.",
+      "Stand up again without using your hands."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "box",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Box_Squat",
+      "relation": "related",
+      "note": "The box is the seat. The local Sit Squat preset uses bodyweight only."
+    }
+  ]
+}

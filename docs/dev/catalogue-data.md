@@ -184,6 +184,11 @@ trim each line, omit blank lines and join with LF without a trailing newline.
 The pole and weighted vest are local equipment choices. Stage names describe
 this sequence and do not assign scoring coefficients.
 
+The Sit Squat preset uses a box, no external load, shoulder-width parallel
+feet, controlled execution and target depth. The old Free Exercise DB entry
+named “Sit Squats” reverses above parallel without a box. Its original variant
+ID and setup now open the Partial Squat preset. Both live under Squat.
+
 ## Sissy squat
 
 The Sissy squat has its own catalogue entry under the squat pattern. It defaults

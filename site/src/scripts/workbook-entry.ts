@@ -1,7 +1,7 @@
 import type { TunerPayload } from '../lib/tuner-data.ts';
 import { SQUAT_UI } from '../lib/tuner-ui.ts';
 import { SPLIT_SQUAT, splitStance } from '../lib/split-stance.ts';
-import { isSquat, SISSY_SQUAT } from '../lib/squat-family.ts';
+import { isSquat, SISSY_SQUAT, SQUAT } from '../lib/squat-family.ts';
 import { readSelections, resolveConfiguration } from '../../../lib/model/composition.ts';
 import { addExportEntry, EXPORT_LIST_EVENT, EXPORT_LIST_KEY, EXPORT_LIST_UI, readExportList, type ExportListEntry } from '../lib/export-list.ts';
 
@@ -23,11 +23,13 @@ export function initLibraryExports() {
           entry.detail = root.dataset.setupName ?? reference.setupId;
         } else {
           const panel = root.closest<HTMLElement>('[data-exercise-tuner]')!;
-          const { definition, exerciseName } = JSON.parse(panel.querySelector('[data-tuner-data]')!.textContent!) as TunerPayload;
+          const { definition, exerciseName, facts } = JSON.parse(panel.querySelector('[data-tuner-data]')!.textContent!) as TunerPayload;
           if (isSquat(definition.id) || definition.id === SISSY_SQUAT) entry.name = text(exerciseName);
           const selected = readSelections(definition, new URLSearchParams(location.search));
           const configuration = resolveConfiguration(definition, selected);
           if (!configuration.permitted) throw new Error('invalid');
+          const preset = configuration.evidence[0];
+          if (definition.id === SQUAT && preset) entry.name = text(facts[`${preset.variantId}|${preset.setupId}`]!.name);
           entry.id = configuration.key;
           entry.exercise = { key: definition.id, exerciseId: definition.id, selections: configuration.selections };
           if (definition.id === 'muscle-up') {

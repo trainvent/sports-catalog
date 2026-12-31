@@ -288,7 +288,6 @@
   "fedb-single-leg-lateral-hop": {"primary": "locomotion", "secondary": ["balance"], "mode": "dynamic"},
   "fedb-single-leg-push-off": {"primary": "lunge", "secondary": ["balance"], "mode": "dynamic"},
   "fedb-single-leg-stride-jump": {"primary": "locomotion", "secondary": ["balance"], "mode": "dynamic"},
-  "fedb-sit-squats": {"primary": "squat", "secondary": [], "mode": "dynamic"},
   "fedb-skating": {"primary": "locomotion", "secondary": [], "mode": "dynamic"},
   "fedb-sled-drag-harness": {"primary": "locomotion", "secondary": [], "mode": "dynamic"},
   "fedb-sled-overhead-backward-walk": {"primary": "locomotion", "secondary": ["core"], "mode": "dynamic"},

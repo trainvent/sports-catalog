@@ -220,6 +220,11 @@
       "sourceId": "Zercher_Squats",
       "relation": "exact",
       "note": "Merged 2026-12-04 into squat-zercher (user-approved family plan); awaiting review."
+    },
+    {
+      "source": "free-exercise-db",
+      "sourceId": "Sit_Squats",
+      "relation": "exact"
     }
   ],
   "tuners": [
@@ -694,6 +699,25 @@
           }
         },
         {
+          "id": "above-parallel",
+          "name": {
+            "en": "Above parallel"
+          },
+          "requires": [
+            {
+              "tunerId": "target",
+              "values": [
+                "none"
+              ]
+            }
+          ],
+          "facets": {
+            "range": [
+              "composition:squat/range/above-parallel"
+            ]
+          }
+        },
+        {
           "id": "full-depth",
           "name": {
             "en": "Full depth"
@@ -867,6 +891,32 @@
         "load-position": "none",
         "stance": "shoulder-width",
         "range": "comfortable",
+        "execution": "controlled"
+      }
+    },
+    {
+      "variantId": "squat-sit",
+      "setupId": "box",
+      "selections": {
+        "surface": "floor",
+        "load-device": "none",
+        "target": "box",
+        "load-position": "none",
+        "stance": "shoulder-width",
+        "range": "to-target",
+        "execution": "controlled"
+      }
+    },
+    {
+      "variantId": "fedb-sit-squats",
+      "setupId": "no-equipment",
+      "selections": {
+        "surface": "floor",
+        "load-device": "none",
+        "target": "none",
+        "load-position": "none",
+        "stance": "shoulder-width",
+        "range": "above-parallel",
         "execution": "controlled"
       }
     },

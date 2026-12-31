@@ -7,7 +7,7 @@ import type { SiteData } from './catalog.ts';
 import { regionStates } from './format.ts';
 import { path, t, type Locale } from './i18n.ts';
 import { SPLIT_SQUAT } from './split-stance.ts';
-import { movedSquatPreset, SISSY_SQUAT, squatSearchTerms } from './squat-family.ts';
+import { movedSquatPreset, SISSY_SQUAT, SIT_SQUAT, squatSearchTerms } from './squat-family.ts';
 import { SPLIT_FOOT_POSITION, TUNER_UI, tunerLabels } from './tuner-ui.ts';
 import { presetChoices, type PresetChoice } from './tuner-presets.ts';
 import { pairDisplayName } from '../../../lib/model/display-names.ts';
@@ -98,7 +98,12 @@ export function tunerData(data: SiteData, source: CompositionDefinition, locale:
       const variant = data.variants.get(preset.variantId)!;
       const pair = variant.setups.find((pair) => pair.setupId === preset.setupId)!;
       const metadata = resolveMetadata(exercise, variant, pair);
-      return [key, { facets: { level: [metadata.level.value], review: [value.reviewStatus], muscle: Object.keys(value.regions) }, text: [...Object.values(value.name), ...Object.values(value.setup)].join(' ') }];
+      const names = Object.values(value.name);
+      if (variant.id === SIT_SQUAT) names.push(value.name.en + 's');
+      return [key, {
+        facets: { level: [metadata.level.value], review: [value.reviewStatus], muscle: Object.keys(value.regions) },
+        text: [...names, ...Object.values(value.setup)].join(' '),
+      }];
     })),
   };
   return {

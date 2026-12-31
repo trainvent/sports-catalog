@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/exercise.schema.json",
   "id": "fedb-sit-squats",
-  "status": "active",
+  "status": "deprecated",
   "reviewStatus": "unreviewed",
   "familyStatus": "unresolved",
   "name": {
@@ -16,5 +16,8 @@
       "sourceId": "Sit_Squats",
       "relation": "exact"
     }
+  ],
+  "replacedBy": [
+    "squat"
   ]
 }

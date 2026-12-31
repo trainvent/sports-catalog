@@ -196,3 +196,52 @@ it('defaults to an unweighted sissy squat and exports the weighted version separ
   const rows = new XlsxPackage(generateWorkbook(result)).sheets[0]!.values.slice(2);
   expect(rows.map(row => row[0])).toEqual(['Bodyweight sissy squat', 'Weighted sissy squat']);
 });
+
+it('names only the controlled, shoulder-width bodyweight box configuration Sit Squat', () => {
+  const squat = definition('squat');
+  const sit = configure('squat', { target: 'box', range: 'to-target' });
+  const result = resolveConfiguration(squat, sit);
+  expect(result.permitted).toBe(true);
+  expect(result.evidence).toMatchObject([{ variantId: 'squat-sit', setupId: 'box' }]);
+  const alternatives: Selections[] = [
+    { target: 'bench' }, { stance: 'wide' }, { execution: 'explosive' },
+    { 'load-device': 'barbell', 'load-position': 'back' },
+  ];
+  for (const change of alternatives) {
+    const other = resolveConfiguration(squat, { ...sit, ...change });
+    expect(other.evidence.map(item => item.variantId)).not.toContain('squat-sit');
+  }
+  expect(resolveConfiguration(squat, { ...sit, range: 'above-parallel' }).permitted).toBe(false);
+  for (const q of ['Sit Squat', 'Sit Squats']) {
+    const state = { ...emptyDiscovery(), q };
+    expect(matchingSquats(models, state).map(option => option.id)).toEqual(['squat']);
+    const query = new URLSearchParams(squatSearchQuery(models.squat!, state));
+    expect(resolveConfiguration(squat, readSelections(squat, query)).key).toBe(result.key);
+    expect(matchingSquats(models, { ...state, facets: { equipment: ['none'] } })).toEqual([]);
+  }
+});
+
+it('preserves the original partial squat without a box separately in links and workbooks', () => {
+  const original = 'fedb-sit-squats';
+  const squat = definition('squat');
+  const partial = configure('squat', { range: 'above-parallel' });
+  const sit = configure('squat', { target: 'box', range: 'to-target' });
+  expect(data.exercises.get(original)).toMatchObject({ status: 'deprecated', replacedBy: ['squat'] });
+  const graph = mapPrototype(data, 'de');
+  expect(graph.nodes.some(node => node.id === original)).toBe(false);
+  const links = graph.nodes.find(node => node.id === 'squat')!.variants;
+  for (const [id, name, selections] of [[original, 'Partial Squat', partial], ['squat-sit', 'Sit Squat', sit]] as const) {
+    const link = movedSquatPreset(data, id)!;
+    expect(links.find(item => item.name === name)?.href).toBe('/de/exercises/squat/?' + link.query);
+    const query = new URLSearchParams(link.query);
+    expect(resolveConfiguration(squat, readSelections(squat, query)).key).toBe(resolveConfiguration(squat, selections).key);
+  }
+  const result = prepareWorkbook(catalog, { version: 1, catalogRelease: DATA_RELEASE, language: 'en', exercises: [
+    { key: 'sit', exerciseId: 'squat', selections: sit },
+    { key: 'partial', exerciseId: 'squat', selections: partial },
+  ] });
+  expect(result.ok, JSON.stringify(result.issues)).toBe(true);
+  expect(result.exercises.map(entry => [entry.name, entry.variantId, entry.setupId])).toEqual([
+    ['Sit Squat', 'squat-sit', 'box'], ['Partial Squat', original, 'no-equipment'],
+  ]);
+});

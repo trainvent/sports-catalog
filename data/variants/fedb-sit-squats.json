@@ -1,11 +1,11 @@
 {
   "$schema": "../../schemas/variant.schema.json",
   "id": "fedb-sit-squats",
-  "exerciseId": "fedb-sit-squats",
+  "exerciseId": "squat",
   "status": "active",
   "reviewStatus": "unreviewed",
   "name": {
-    "en": "Sit Squats"
+    "en": "Partial Squat"
   },
   "execution": "unknown",
   "range": "unknown",
