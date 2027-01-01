@@ -144,7 +144,6 @@ Rows starting with `shared/` apply to all matching exercise controls.
 | push-up/hand-direction/underhand | Underhand on bar |  |
 | push-up/hand-direction/turned-out | Rings turned out |  |
 | push-up/resistance/plate | Plate |  |
-| push-up/laterality/unilateral | Unilateral |  |
 | push-up/body-angle/level | Level |  |
 | push-up/body-angle/hands-elevated | Hands elevated |  |
 | push-up/body-angle/feet-elevated | Feet elevated |  |

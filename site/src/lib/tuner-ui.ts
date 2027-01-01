@@ -56,32 +56,15 @@ export const SPLIT_FOOT_POSITION = {
   options: { floor: 'Vorne/hinten', side: 'Seitlich', bench: 'Bank (Bulgarian)', strap: 'Schlingentrainer' } as Record<string, string>,
 };
 
-const limbLabels: Record<string, { heading: LocalizedText; options: Record<string, LocalizedText> }> = {
-  'Arm use': {
-    heading: { en: 'Arms' },
-    options: { bilateral: { en: 'Both arms' }, unilateral: { en: 'One arm', de: 'Einarmig' } },
-  },
-  'Leg use': LEG_USE,
-  'Hands on bar': {
-    heading: { en: 'Hands on bar', de: 'Hände an der Stange' },
-    options: {},
-  },
-  'Hands on load': {
-    heading: { en: 'Hands on load', de: 'Hände am Gewicht' },
-    options: {},
-  },
+const limbHeadings: Record<string, LocalizedText> = {
+  'Arm use': { en: 'Arms' },
+  'Leg use': LEG_USE.heading,
+  'Hands on bar': { en: 'Hands on bar', de: 'Hände an der Stange' },
+  'Hands on load': { en: 'Hands on load', de: 'Hände am Gewicht' },
 };
 
-export function tunerLabels(tuner: Tuner) {
-  if (tuner.category !== 'laterality' || tuner.type !== 'choice') return;
-  const labels = limbLabels[tuner.name.en];
-  if (!labels) return;
-  const heading = { ...tuner.name, ...labels.heading };
-  const options = Object.fromEntries(tuner.options.map(option => {
-    const label = labels.options[option.id];
-    return [option.id, label ? { ...label, ...option.name, en: label.en } : option.name];
-  }));
-  return { heading, options };
+export function tunerHeading(tuner: Tuner) {
+  return tuner.category === 'laterality' ? { ...tuner.name, ...limbHeadings[tuner.name.en] } : tuner.name;
 }
 
 export const TUNER_ICONS: Record<CompositionCategory, string> = {

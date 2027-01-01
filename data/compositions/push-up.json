@@ -574,13 +574,13 @@
         {
           "id": "bilateral",
           "name": {
-            "en": "Bilateral"
+            "en": "Both arms"
           }
         },
         {
           "id": "unilateral",
           "name": {
-            "en": "Unilateral"
+            "en": "One arm"
           }
         }
       ]

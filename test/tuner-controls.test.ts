@@ -3,7 +3,6 @@ import { defaultSelections, resolveConfiguration, type Selections } from '../lib
 import { emptyDiscovery, projectDiscoveryChoices } from '../lib/model/discovery.ts';
 import { siteData } from '../site/src/lib/catalog.ts';
 import { tunerData } from '../site/src/lib/tuner-data.ts';
-import { tunerLabels } from '../site/src/lib/tuner-ui.ts';
 import { availableTunerOptions, tempoDefaults, tunerFieldState } from '../site/src/lib/tuner-controls.ts';
 import { supplementalTiming } from '../site/src/lib/exercise-timing.ts';
 
@@ -17,15 +16,27 @@ it('labels limb controls by their actual role and keeps the original one-arm pre
     const exercise = data.catalog.compositions.find(entry => entry.id === id)!;
     expect(tunerData(data, exercise, 'de').categories.laterality.de).toBe(label);
   }
-  const labels = tunerLabels(choice('laterality'))!;
-  expect(labels.options.bilateral).toEqual({ en: 'Both arms', de: 'Beidseitig' });
-  const rollout = data.catalog.compositions.find(entry => entry.id === 'ab-rollout')!;
-  const arms = tunerLabels(rollout.tuners.find(t => t.id === 'laterality')!)!;
-  expect(arms.options.bilateral?.de).toBe('Beidarmig');
-  expect(labels.options.unilateral?.de).toBe('Einarmig');
   const oneArm = resolveConfiguration(definition, { ...selected, laterality: 'unilateral' });
   expect(oneArm.evidence.map(preset => preset.variantId)).toEqual(['push-up-one-arm']);
   expect(oneArm.selections).not.toHaveProperty('hand-spacing');
+});
+
+it('names the limb in both languages for every one-sided or two-sided choice', () => {
+  const arms = { bilateral: ['Both arms', 'Beidarmig'], unilateral: ['One arm', 'Einarmig'] };
+  const legs = { bilateral: ['Both legs', 'Beidbeinig'], unilateral: ['One leg', 'Einbeinig'] };
+  const hands = { two: ['Both hands', 'Beidhändig'], one: ['One hand', 'Einhändig'] };
+  const contexts: Record<string, Record<string, string[]>> = {
+    'Arm use': arms, 'Leg use': legs, 'Hands on bar': hands, 'Hands on load': hands,
+  };
+  for (const exercise of data.catalog.compositions) {
+    for (const tuner of exercise.tuners) {
+      if (tuner.type !== 'choice' || tuner.category !== 'laterality') continue;
+      for (const option of tuner.options) {
+        if (option.id === 'archer') continue;
+        expect([option.name.en, option.name.de], exercise.id + '/' + option.id).toEqual(contexts[tuner.name.en]?.[option.id]);
+      }
+    }
+  }
 });
 
 it('shows hands on the squat load only while a handheld device is selected', () => {

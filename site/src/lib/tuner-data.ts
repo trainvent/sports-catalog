@@ -8,7 +8,7 @@ import { regionStates } from './format.ts';
 import { path, t, type Locale } from './i18n.ts';
 import { SPLIT_SQUAT } from './split-stance.ts';
 import { movedSquatPreset, SISSY_SQUAT, SIT_SQUAT, squatSearchTerms } from './squat-family.ts';
-import { SPLIT_FOOT_POSITION, TUNER_UI, tunerLabels } from './tuner-ui.ts';
+import { SPLIT_FOOT_POSITION, TUNER_UI, tunerHeading } from './tuner-ui.ts';
 import { presetChoices, type PresetChoice } from './tuner-presets.ts';
 import { pairDisplayName } from '../../../lib/model/display-names.ts';
 
@@ -110,7 +110,7 @@ export function tunerData(data: SiteData, source: CompositionDefinition, locale:
     categories: {
       equipment: translated('filter.equipment'), execution: translated('filter.execution'), range: translated('filter.range'),
       grip: translated('filter.grip'), resistance: translated('filter.resistance'), load: TUNER_UI.weight,
-      laterality: limb ? tunerLabels(limb)?.heading ?? limb.name : TUNER_UI.laterality, tempo: TUNER_UI.tempo,
+      laterality: limb ? tunerHeading(limb) : TUNER_UI.laterality, tempo: TUNER_UI.tempo,
     },
     muscles: Object.fromEntries(data.catalog.vocabulary.muscles.map((muscle) => [muscle.id, muscle.name])),
     labels: { unknownMuscles: t(locale, 'muscles.unknown'), primary: t(locale, 'muscles.primary'), secondary: t(locale, 'muscles.secondary'), unreviewed: t(locale, 'review.draftNote') },
