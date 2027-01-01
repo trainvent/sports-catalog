@@ -6,6 +6,7 @@ export const PROJECT_CREDITS = {
 export const ABOUT_UI = {
   en: {
     title: 'About',
+    support: 'Support',
     heading: 'About Sports Catalog',
     intro: 'Find exercises for the equipment you have, compare variations and export a training plan as a workbook.',
     contributing: 'Contributing',
@@ -26,6 +27,7 @@ export const ABOUT_UI = {
   },
   de: {
     title: 'Über',
+    support: 'Unterstützen',
     heading: 'Über Sports Catalog',
     intro: 'Finde Übungen für deine Ausrüstung, vergleiche Varianten und exportiere deinen Trainingsplan als Arbeitsmappe.',
     contributing: 'Mitwirkende',

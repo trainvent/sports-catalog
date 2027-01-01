@@ -1,0 +1,122 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SPONSOR_CONTACT, SPONSOR_URL } from '../../../../lib/config.ts';
+import { ABOUT_UI, PROJECT_CREDITS } from '../../lib/about-ui.ts';
+import { localePaths, type Locale } from '../../lib/i18n.ts';
+
+export const getStaticPaths = localePaths;
+const locale = Astro.params.lang as Locale;
+const avatar = '/leonmarq.jpg';
+const copy = {
+  de: {
+    heading: 'Sports Catalog unterstützen',
+    intro: 'Deine Unterstützung hilft, den Katalog frei zugänglich zu halten, neue Übungen aufzunehmen und weitere Bewegungen in 3D zu zeigen.',
+    institutions: 'Institutionen',
+    invitation: 'Ihr möchtet den Katalog als Verein, Hochschule oder Unternehmen fördern? Schreibt uns, welche Übungen oder Funktionen euch besonders wichtig sind.',
+    contact: 'Kontakt aufnehmen',
+    people: 'Mitwirkende',
+    personal: 'Du kannst Leon für seine Arbeit am Katalog direkt über GitHub unterstützen.',
+  },
+  en: {
+    heading: 'Support Sports Catalog',
+    intro: 'Your support helps keep the catalogue free to use, add exercises and show more movements in 3D.',
+    institutions: 'Institutions',
+    invitation: 'Would your club, university or company like to sponsor the catalogue? Tell us which exercises or features matter most to you.',
+    contact: 'Get in touch',
+    people: 'Contributors',
+    personal: 'You can support Leon’s work on the catalogue directly through GitHub.',
+  },
+}[locale];
+---
+<Base locale={locale} title={ABOUT_UI[locale].support} description={copy.intro}>
+  <article class="sponsors">
+    <header>
+      <h1>{copy.heading}</h1>
+      <p class="muted">{copy.intro}</p>
+    </header>
+    <div class="groups">
+      <section class="card">
+        <h2>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 9h18l-9-6-9 6Zm3 3v6m4-6v6m4-6v6m4-6v6M3 21h18" />
+          </svg>
+          {copy.institutions}
+        </h2>
+        <p>{copy.invitation}</p>
+        <a class="button secondary" href={`mailto:${SPONSOR_CONTACT}`}>{copy.contact}</a>
+      </section>
+      <section class="card">
+        <h2>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="7" r="4" />
+            <path d="M4 21a8 8 0 0 1 16 0" />
+          </svg>
+          {copy.people}
+        </h2>
+        <p>{copy.personal}</p>
+        <a class="profile" href={SPONSOR_URL} rel="noreferrer">
+          <img src={avatar} alt="" />
+          <span><strong>{PROJECT_CREDITS.developer}</strong><br />GitHub Sponsors</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 17 18 6M7 6h11v11" />
+          </svg>
+        </a>
+      </section>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .sponsors {
+    --panel-space: clamp(var(--space), 3vw, 2rem);
+    --portrait-size: 3rem;
+    --icon-size: 1.4rem;
+    --reading-width: 62ch;
+  }
+  header, .groups {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: var(--space);
+  }
+  header {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: center;
+    border-bottom: 1px solid var(--line);
+    padding-block: var(--space) var(--panel-space);
+    margin-bottom: var(--panel-space);
+  }
+  h1, h2, p { margin: 0; }
+  p { max-width: var(--reading-width); }
+  section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space);
+    padding: var(--panel-space);
+  }
+  h2, .profile { display: flex; align-items: center; gap: var(--space); }
+  svg {
+    width: var(--icon-size);
+    height: var(--icon-size);
+    stroke: var(--accent);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+  }
+  a { margin-top: auto; }
+  .profile {
+    width: 100%;
+    border-top: 1px solid var(--line);
+    padding-top: var(--space);
+    text-decoration: none;
+    font-size: var(--control-text);
+  }
+  .profile:hover span { text-decoration: underline; }
+  strong { font-size: 1rem; color: var(--text); }
+  img { width: var(--portrait-size); height: var(--portrait-size); border-radius: 50%; }
+  .profile svg { margin-left: auto; }
+  @media (max-width: 48rem) {
+    header, .groups { grid-template-columns: 1fr; }
+  }
+</style>

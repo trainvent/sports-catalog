@@ -87,6 +87,7 @@ const switchable = locale !== 'en' && titleEn !== undefined && titleEn !== title
     <footer class="site-footer">
       <div class="inner">
         <a href={path(locale, 'about')}>{ABOUT_UI[locale].title}</a>
+        <a href={path(locale, 'sponsors')}>{ABOUT_UI[locale].support}</a>
         <a href={path(locale, 'imprint')}>{t(locale, 'footer.imprint')}</a>
         <a href={path(locale, 'privacy')}>{t(locale, 'footer.privacy')}</a>
         <a href={SPORTS_SITE_URL}>{t(locale, 'footer.sports')}</a>

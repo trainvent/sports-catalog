@@ -16,6 +16,8 @@ export const LEVEL_DIFFICULTY_MAPPING_VERSION = '1';
 // Real repository URLs are a launch blocker; scripts/check-launch.ts reports them.
 export const PUBLIC_REPOSITORY_URL = 'https://github.com/trainvent/sports-catalog';
 export const PUBLIC_ISSUES_URL = `${PUBLIC_REPOSITORY_URL}/issues`;
+export const SPONSOR_CONTACT = 'finance@trainvent.com';
+export const SPONSOR_URL = 'https://github.com/sponsors/leonmarq';
 export const SPORTS_SITE_URL = 'https://sports.trainvent.com';
 
 export const CACHE_IMMUTABLE = 'public, max-age=31536000, immutable';

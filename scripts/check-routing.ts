@@ -7,7 +7,7 @@
 import { spawn } from 'node:child_process';
 import { mkdir, readdir, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { API_BASE, CACHE_CURRENT, CACHE_IMMUTABLE, CACHE_NONE, DEFAULT_LOCALE, LOCALES } from '../lib/config.ts';
+import { API_BASE, CACHE_CURRENT, CACHE_IMMUTABLE, CACHE_NONE, DEFAULT_LOCALE, LOCALES, SPONSOR_CONTACT, SPONSOR_URL } from '../lib/config.ts';
 
 const portFlag = process.argv.indexOf('--port');
 const port = portFlag > 0 ? Number(process.argv[portFlag + 1]) : 8799;
@@ -100,8 +100,10 @@ async function cases(dist: string): Promise<Case[]> {
         expect: { ...staticPage, contains: ['Leon Marquardt', 'OpenAI Codex', 'id="sources"', 'Diego Luján García', 'OpenGym3D', 'Free Exercise DB', `href="/${locale}/contribute/"`] } },
       { name: `${locale} legacy sources redirect`, method: 'GET', path: `/${locale}/sources/`, headers: navigate,
         expect: { ...staticPage, contains: [`url=/${locale}/about/#sources`] } },
-      { name: `${locale} catalogue links to export list`, method: 'GET', path: `/${locale}/`, headers: navigate,
-        expect: { ...staticPage, contains: [`href="${page}#library"`] } },
+      { name: `${locale} catalogue links to export list and support page`, method: 'GET', path: `/${locale}/`, headers: navigate,
+        expect: { ...staticPage, contains: [`href="${page}#library"`, `href="/${locale}/sponsors/"`] } },
+      { name: `${locale} support page links to institutional contact and GitHub Sponsors`, method: 'GET', path: `/${locale}/sponsors/`, headers: navigate,
+        expect: { ...staticPage, contains: [`href="mailto:${SPONSOR_CONTACT}"`, `href="${SPONSOR_URL}"`] } },
       { name: `${locale} planner includes export list`, method: 'GET', path: page, headers: navigate,
         expect: { ...staticPage, contains: ['data-mode="library" aria-current="true"', 'data-training hidden', 'data-list-entries', 'data-export-download'] } },
       { name: `${locale} export file picker uses the page language`, method: 'GET', path: page, headers: navigate,
