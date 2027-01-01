@@ -2444,6 +2444,76 @@
           "de": "Handabstand"
         }
       ]
+    },
+    {
+      "id": "shared-position-2027-01-01",
+      "kind": "entries",
+      "status": "approved",
+      "requestedOn": "2027-01-01",
+      "approvedOn": "2027-01-01",
+      "approval": "Codex chat, round 2 (11–20). Asked what to change in the proposed list, the user replied “Ja, also angehockt. Hört sich gut an” for Tuck.",
+      "entries": [
+        {
+          "target": "composition:shared/narrow",
+          "field": "name",
+          "en": "Narrow",
+          "de": "Eng"
+        },
+        {
+          "target": "composition:shared/shoulder-width",
+          "field": "name",
+          "en": "Shoulder width",
+          "de": "Schulterbreit"
+        },
+        {
+          "target": "composition:shared/wide",
+          "field": "name",
+          "en": "Wide",
+          "de": "Breit"
+        },
+        {
+          "target": "composition:shared/body-angle",
+          "field": "name",
+          "en": "Body angle",
+          "de": "Körperwinkel"
+        },
+        {
+          "target": "composition:shared/leg-position",
+          "field": "name",
+          "en": "Leg position",
+          "de": "Beinposition"
+        },
+        {
+          "target": "composition:shared/back-to-wall",
+          "field": "name",
+          "en": "Back to wall",
+          "de": "Rücken zur Wand"
+        },
+        {
+          "target": "composition:shared/chest-to-wall",
+          "field": "name",
+          "en": "Chest to wall",
+          "de": "Brust zur Wand"
+        },
+        {
+          "target": "composition:shared/below-hands",
+          "field": "name",
+          "en": "Head below hands",
+          "de": "Kopf unter Handhöhe"
+        },
+        {
+          "target": "composition:shared/standard",
+          "field": "name",
+          "en": "Standard",
+          "de": "Standard"
+        },
+        {
+          "target": "composition:shared/tuck",
+          "field": "name",
+          "en": "Tuck",
+          "de": "Angehockt"
+        }
+      ]
     }
   ]
 }
