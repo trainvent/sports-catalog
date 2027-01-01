@@ -1,6 +1,6 @@
 # Sports planning defaults
 
-Profile `1.2.0`, development data `0.4.2`, completes the 37 active exact definitions
+Profile `1.2.0`, development data `0.4.3`, completes the 37 active exact definitions
 selected by the Sports example inventory, including all four Cal-Intervals
 stations. This is coverage of that explicit inventory, not the whole catalogue.
 
