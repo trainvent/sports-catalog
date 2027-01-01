@@ -2514,6 +2514,34 @@
           "de": "Angehockt"
         }
       ]
+    },
+    {
+      "id": "shared-archer-l-sit-2027-01-01",
+      "kind": "entries",
+      "status": "approved",
+      "requestedOn": "2027-01-01",
+      "approvedOn": "2027-01-01",
+      "approval": "User chose the German wording Bogenschütze and L-Sitz in round 3 of the Codex chat, “Also mach ruhig die Übersetzungen für 29 und 30”.",
+      "entries": [
+        {
+          "target": "composition:shared/archer",
+          "field": "name",
+          "en": "Archer",
+          "de": "Bogenschütze"
+        },
+        {
+          "target": "composition:shared/l-sit",
+          "field": "name",
+          "en": "L-sit",
+          "de": "L-Sitz"
+        },
+        {
+          "target": "variant:l-sit",
+          "field": "name",
+          "en": "L-sit",
+          "de": "L-Sitz"
+        }
+      ]
     }
   ]
 }

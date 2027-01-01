@@ -49,12 +49,10 @@ Rows starting with `shared/` apply to all matching exercise controls.
 
 | ID | English | Deutsch |
 |---|---|---|
-| shared/archer | Archer | Archer |
 | shared/band-assistance | Band assistance | Mit Bandunterstützung |
 | shared/bar | Bar | Stange |
 | shared/bench | Bench | Bank |
 | shared/bodyweight | Bodyweight | Körpergewicht |
-| shared/l-sit | L-sit | L-Sit |
 | shared/load-device | Load device | Widerstandsmittel |
 | shared/no-resistance | None | Ohne |
 | shared/raised-blocks | Raised blocks | Stützblöcke |

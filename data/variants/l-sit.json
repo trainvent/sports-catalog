@@ -5,7 +5,8 @@
   "reviewStatus": "unreviewed",
   "exerciseId": "l-sit",
   "name": {
-    "en": "L-sit"
+    "en": "L-sit",
+    "de": "L-Sitz"
   },
   "execution": "inapplicable",
   "range": "inapplicable",
