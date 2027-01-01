@@ -29,7 +29,7 @@ export function bindPlanningSeconds(root: HTMLElement, onChange: () => void) {
   return (query: URLSearchParams) => {
     for (const input of inputs) {
       const seconds = input.valueAsNumber;
-      if (valid(seconds) && seconds !== Number(input.defaultValue)) query.set(input.name, String(seconds));
+      if (!input.closest('[hidden]') && valid(seconds) && seconds !== Number(input.defaultValue)) query.set(input.name, String(seconds));
       else query.delete(input.name);
     }
   };

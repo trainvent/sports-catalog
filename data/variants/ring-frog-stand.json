@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "ring-frog-stand",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "exerciseId": "frog-stand",
+  "name": {
+    "en": "Ring frog stand"
+  },
+  "execution": "inapplicable",
+  "range": "inapplicable",
+  "grip": "unknown",
+  "unit": "seconds",
+  "countBasis": "inapplicable",
+  "loadConvention": "inapplicable",
+  "level": "unknown",
+  "instructions": {
+    "en": [
+      "Grip two low rings and bring the knees against the upper arms.",
+      "Shift your weight onto the rings and hold the tucked balance with the feet lifted."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "gymnastic-rings",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "ring-frog-stand",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ]
+}

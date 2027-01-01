@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "muscle-up-l-sit",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "exerciseId": "muscle-up",
+  "name": {
+    "en": "L-sit muscle-up"
+  },
+  "execution": "strict",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "reps",
+  "countBasis": "bilateral",
+  "loadConvention": "inapplicable",
+  "level": "unknown",
+  "instructions": {
+    "en": [
+      "Start in a bar hang with the straight legs horizontal.",
+      "Pull high and turn over the bar into support while keeping the legs raised. Reverse the transition."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "straight-bar",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "l-sit-muscle-up",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ]
+}

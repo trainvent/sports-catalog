@@ -1,0 +1,38 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "tuck-planche-push-up",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "exerciseId": "planche",
+  "name": {
+    "en": "Tuck planche push-up"
+  },
+  "execution": "controlled",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "reps",
+  "countBasis": "bilateral",
+  "loadConvention": "inapplicable",
+  "level": "unknown",
+  "instructions": {
+    "en": [
+      "Press into the floor and shift the shoulders forward over the hands.",
+      "Lift both feet and draw the knees towards the chest with the hips at shoulder height.",
+      "Bend the elbows to lower the torso and press back to straight arms without changing the leg position."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "no-equipment",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "tuck-planche-push-up",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "push-up-wall-maltese",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "exerciseId": "push-up",
+  "name": {
+    "en": "Ring wall Maltese push-up"
+  },
+  "execution": "controlled",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "reps",
+  "countBasis": "bilateral",
+  "loadConvention": "inapplicable",
+  "level": "unknown",
+  "instructions": {
+    "en": [
+      "Support the feet against the wall and take a wide position on the rings.",
+      "Lower between the widely spaced hands, then press back up with the torso braced."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "wall-rings",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "ring-wall-maltese-push-ups",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ]
+}

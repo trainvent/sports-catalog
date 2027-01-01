@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "push-up-rings-turned-out",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "exerciseId": "push-up",
+  "name": {
+    "en": "Rings turned out push-up"
+  },
+  "execution": "controlled",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "reps",
+  "countBasis": "bilateral",
+  "loadConvention": "inapplicable",
+  "level": "unknown",
+  "instructions": {
+    "en": [
+      "Start in a straight support on low rings. Turn the hands out as you lower.",
+      "Keep the rings close and press back to straight arms."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "gymnastic-rings",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "rings-turned-out-push-up",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ]
+}

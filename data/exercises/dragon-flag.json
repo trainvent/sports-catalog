@@ -1,0 +1,33 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "dragon-flag",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Dragon flag"
+  },
+  "description": {
+    "en": "Pivot on the upper back while holding a fixed support behind the head."
+  },
+  "balance": null,
+  "static": false,
+  "primaryMuscles": [
+    "abdominals"
+  ],
+  "secondaryMuscles": [
+    "lats",
+    "glutes"
+  ],
+  "tags": [
+    "calisthenics"
+  ],
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "skill-tree",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ]
+}

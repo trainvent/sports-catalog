@@ -1,0 +1,34 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "ring-iron-cross",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Iron cross on rings"
+  },
+  "description": {
+    "en": "Hold the body upright between two rings with both arms extended sideways."
+  },
+  "balance": null,
+  "static": true,
+  "primaryMuscles": [
+    "chest",
+    "lats"
+  ],
+  "secondaryMuscles": [
+    "shoulders",
+    "biceps"
+  ],
+  "tags": [
+    "calisthenics"
+  ],
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "skill-tree",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ]
+}

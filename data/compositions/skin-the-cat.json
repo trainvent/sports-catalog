@@ -1,0 +1,101 @@
+{
+  "$schema": "../../schemas/composition.schema.json",
+  "id": "skin-the-cat",
+  "reviewStatus": "unreviewed",
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "skill-tree",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ],
+  "tuners": [
+    {
+      "id": "equipment",
+      "category": "equipment",
+      "name": {
+        "en": "Equipment"
+      },
+      "type": "choice",
+      "default": "rings",
+      "options": [
+        {
+          "id": "rings",
+          "name": {
+            "en": "Rings"
+          },
+          "equipmentIds": [
+            "gymnastic-rings"
+          ]
+        },
+        {
+          "id": "bar",
+          "name": {
+            "en": "Bar"
+          },
+          "equipmentIds": [
+            "straight-bar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "technique",
+      "category": "execution",
+      "name": {
+        "en": "Technique"
+      },
+      "type": "choice",
+      "default": "pike",
+      "options": [
+        {
+          "id": "pike",
+          "name": {
+            "en": "Pike"
+          }
+        },
+        {
+          "id": "straight",
+          "name": {
+            "en": "360° pull"
+          },
+          "requires": [
+            {
+              "tunerId": "equipment",
+              "values": [
+                "rings"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "variantId": "pike-skin-the-cat",
+      "setupId": "gymnastic-rings",
+      "selections": {
+        "equipment": "rings",
+        "technique": "pike"
+      }
+    },
+    {
+      "variantId": "pike-skin-the-cat",
+      "setupId": "straight-bar",
+      "selections": {
+        "equipment": "bar",
+        "technique": "pike"
+      }
+    },
+    {
+      "variantId": "ring-360-pull",
+      "setupId": "gymnastic-rings",
+      "selections": {
+        "equipment": "rings",
+        "technique": "straight"
+      }
+    }
+  ]
+}

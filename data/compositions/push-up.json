@@ -98,6 +98,12 @@
       "sourceId": "Suspended_Push-Up",
       "relation": "exact",
       "note": "Merged 2026-12-04 into push-up (family plan drafted while the user was away); awaiting review."
+    },
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "skill-tree",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
     }
   ],
   "tuners": [
@@ -161,6 +167,15 @@
           "equipmentIds": [
             "kettlebell"
           ]
+        },
+        {
+          "id": "rings",
+          "name": {
+            "en": "Rings"
+          },
+          "equipmentIds": [
+            "gymnastic-rings"
+          ]
         }
       ]
     },
@@ -197,6 +212,30 @@
           "equipmentIds": [
             "exercise-ball"
           ]
+        },
+        {
+          "id": "wall",
+          "name": {
+            "en": "Wall"
+          },
+          "equipmentIds": [
+            "wall"
+          ],
+          "requires": [
+            {
+              "tunerId": "equipment",
+              "values": [
+                "rings"
+              ]
+            },
+            {
+              "tunerId": "execution",
+              "values": [
+                "pseudo-planche",
+                "maltese"
+              ]
+            }
+          ]
         }
       ]
     },
@@ -228,6 +267,113 @@
           "facets": {
             "execution": [
               "explosive"
+            ]
+          }
+        },
+        {
+          "id": "archer",
+          "name": {
+            "en": "Archer"
+          },
+          "requires": [
+            {
+              "tunerId": "equipment",
+              "values": [
+                "floor"
+              ]
+            },
+            {
+              "tunerId": "laterality",
+              "values": [
+                "bilateral"
+              ]
+            },
+            {
+              "tunerId": "foot-support",
+              "values": [
+                "floor"
+              ]
+            },
+            {
+              "tunerId": "hand-spacing",
+              "values": [
+                "wide"
+              ]
+            }
+          ],
+          "facets": {
+            "execution": [
+              "composition:calisthenics/execution/archer"
+            ]
+          }
+        },
+        {
+          "id": "pseudo-planche",
+          "name": {
+            "en": "Pseudo planche"
+          },
+          "requires": [
+            {
+              "tunerId": "equipment",
+              "values": [
+                "floor",
+                "rings"
+              ]
+            },
+            {
+              "tunerId": "laterality",
+              "values": [
+                "bilateral"
+              ]
+            },
+            {
+              "tunerId": "foot-support",
+              "values": [
+                "floor",
+                "wall"
+              ]
+            }
+          ],
+          "facets": {
+            "execution": [
+              "composition:calisthenics/execution/pseudo-planche"
+            ]
+          }
+        },
+        {
+          "id": "maltese",
+          "name": {
+            "en": "Maltese"
+          },
+          "requires": [
+            {
+              "tunerId": "equipment",
+              "values": [
+                "rings"
+              ]
+            },
+            {
+              "tunerId": "foot-support",
+              "values": [
+                "wall"
+              ]
+            },
+            {
+              "tunerId": "laterality",
+              "values": [
+                "bilateral"
+              ]
+            },
+            {
+              "tunerId": "hand-spacing",
+              "values": [
+                "wide"
+              ]
+            }
+          ],
+          "facets": {
+            "execution": [
+              "composition:calisthenics/execution/maltese"
             ]
           }
         }
@@ -322,6 +468,31 @@
           ],
           "explanation": {
             "en": "The underhand grip requires a straight bar."
+          }
+        },
+        {
+          "id": "turned-out",
+          "name": {
+            "en": "Rings turned out"
+          },
+          "requires": [
+            {
+              "tunerId": "equipment",
+              "values": [
+                "rings"
+              ]
+            },
+            {
+              "tunerId": "laterality",
+              "values": [
+                "bilateral"
+              ]
+            }
+          ],
+          "facets": {
+            "grip": [
+              "composition:push-up/hand-direction/turned-out"
+            ]
           }
         }
       ]
@@ -666,6 +837,103 @@
       "filterValues": {
         "body-angle": "level"
       }
+    },
+    {
+      "variantId": "push-up-archer",
+      "setupId": "no-equipment",
+      "selections": {
+        "equipment": "floor",
+        "foot-support": "floor",
+        "execution": "archer",
+        "range": "standard",
+        "hand-spacing": "wide",
+        "hand-direction": "forward",
+        "resistance": "none",
+        "laterality": "bilateral"
+      }
+    },
+    {
+      "variantId": "push-up-pseudo-planche",
+      "setupId": "no-equipment",
+      "selections": {
+        "equipment": "floor",
+        "foot-support": "floor",
+        "execution": "pseudo-planche",
+        "range": "standard",
+        "hand-spacing": "shoulder-width",
+        "hand-direction": "forward",
+        "resistance": "none",
+        "laterality": "bilateral"
+      }
+    },
+    {
+      "variantId": "push-up-rings",
+      "setupId": "gymnastic-rings",
+      "selections": {
+        "equipment": "rings",
+        "foot-support": "floor",
+        "execution": "controlled",
+        "range": "standard",
+        "hand-spacing": "shoulder-width",
+        "hand-direction": "forward",
+        "resistance": "none",
+        "laterality": "bilateral"
+      }
+    },
+    {
+      "variantId": "push-up-rings-one-arm",
+      "setupId": "gymnastic-rings",
+      "selections": {
+        "equipment": "rings",
+        "foot-support": "floor",
+        "execution": "controlled",
+        "range": "standard",
+        "hand-direction": "forward",
+        "resistance": "none",
+        "laterality": "unilateral"
+      }
+    },
+    {
+      "variantId": "push-up-rings-turned-out",
+      "setupId": "gymnastic-rings",
+      "selections": {
+        "equipment": "rings",
+        "foot-support": "floor",
+        "execution": "controlled",
+        "range": "standard",
+        "hand-spacing": "shoulder-width",
+        "hand-direction": "turned-out",
+        "resistance": "none",
+        "laterality": "bilateral"
+      }
+    },
+    {
+      "variantId": "push-up-wall-pseudo-planche",
+      "setupId": "wall-rings",
+      "selections": {
+        "equipment": "rings",
+        "foot-support": "wall",
+        "execution": "pseudo-planche",
+        "range": "standard",
+        "hand-spacing": "shoulder-width",
+        "hand-direction": "forward",
+        "resistance": "none",
+        "laterality": "bilateral"
+      }
+    },
+    {
+      "variantId": "push-up-wall-maltese",
+      "setupId": "wall-rings",
+      "selections": {
+        "equipment": "rings",
+        "foot-support": "wall",
+        "execution": "maltese",
+        "range": "standard",
+        "hand-spacing": "wide",
+        "hand-direction": "forward",
+        "resistance": "none",
+        "laterality": "bilateral"
+      }
     }
   ],
   "filters": [
@@ -688,7 +956,8 @@
                   "floor",
                   "handles",
                   "suspension",
-                  "kettlebells"
+                  "kettlebells",
+                  "rings"
                 ]
               },
               {
@@ -713,7 +982,8 @@
                   "bench",
                   "bar",
                   "handles",
-                  "suspension"
+                  "suspension",
+                  "rings"
                 ]
               },
               {
@@ -736,7 +1006,8 @@
                 "tunerId": "foot-support",
                 "values": [
                   "bench",
-                  "ball"
+                  "ball",
+                  "wall"
                 ]
               }
             ]

@@ -31,7 +31,7 @@ const hasTags = (exercise.tags?.length ?? 0) > 0;
     {movement && <>
       <dt>{patternHeader[locale]}</dt><dd>{movementLabels[movement.primary][locale]}</dd>
       {movement.secondary.length > 0 && <><dt>{secondaryHeader[locale]}</dt><dd>{movement.secondary.map(id => movementLabels[id][locale]).join(', ')}</dd></>}
-      <dt>{modeHeader[locale]}</dt><dd>{modeLabels[movement.mode][locale]}</dd>
+      <dt>{modeHeader[locale]}</dt><dd data-movement-mode={exercise.id}>{modeLabels[movement.mode][locale]}</dd>
     </>}
     {!movement && forces.length > 0 && <><dt>{t(locale, 'filter.force')}</dt><dd>{forceText}</dd></>}
     {exercise.balance !== null && <><dt>{t(locale, 'exercise.balance')}</dt><dd><Balance locale={locale} balance={exercise.balance} /></dd></>}

@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "wall-rings",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "equipment": [
+    "wall",
+    "gymnastic-rings"
+  ],
+  "resistance": {
+    "device": null,
+    "effect": "none"
+  },
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "skill-tree",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "ab-rollout-one-arm",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "exerciseId": "ab-rollout",
+  "name": {
+    "en": "One-arm ab wheel rollout"
+  },
+  "execution": "controlled",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "reps",
+  "countBasis": "per-side",
+  "loadConvention": "inapplicable",
+  "level": "unknown",
+  "instructions": {
+    "en": [
+      "From kneeling, grip the wheel with one hand and keep the shoulders square.",
+      "Roll forward and draw the wheel back without turning the trunk."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "ab-wheel",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "one-arm-ab-wheel",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ]
+}

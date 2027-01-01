@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "push-up-archer",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "exerciseId": "push-up",
+  "name": {
+    "en": "Archer push-up"
+  },
+  "execution": "controlled",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "reps",
+  "countBasis": "per-side",
+  "loadConvention": "inapplicable",
+  "level": "unknown",
+  "instructions": {
+    "en": [
+      "Start with a wide hand position. Shift the chest towards one hand as that elbow bends, keeping the other arm straight.",
+      "Press back to centre and repeat on the opposite side."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "no-equipment",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "archer-push-up",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "l-sit",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "exerciseId": "l-sit",
+  "name": {
+    "en": "L-sit"
+  },
+  "execution": "inapplicable",
+  "range": "inapplicable",
+  "grip": "unknown",
+  "unit": "seconds",
+  "countBasis": "inapplicable",
+  "loadConvention": "inapplicable",
+  "level": "unknown",
+  "instructions": {
+    "en": [
+      "Press the palms into the floor beside the hips and lift the seat with straight elbows.",
+      "Lift the legs together and hold them parallel to the floor."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "no-equipment",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "l-sit",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ]
+}

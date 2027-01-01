@@ -55,7 +55,7 @@ export function resolveMetadata(exercise: Exercise, variant: Variant, pair?: Com
   const balance = inherit<Balance>(pair?.balance, variant.balance, exercise.balance, null);
   return {
     balance,
-    force: forceFrom(balance.value, exercise.static),
+    force: forceFrom(balance.value, exercise.static === true && variant.unit === 'reps' ? false : exercise.static),
     level: inherit<Level>(pair?.level, variant.level, undefined, 'unknown'),
     primaryMuscles: inherit<Muscles>(pair?.primaryMuscles, variant.primaryMuscles, exercise.primaryMuscles, 'unknown'),
     secondaryMuscles: inherit<Muscles>(pair?.secondaryMuscles, variant.secondaryMuscles, exercise.secondaryMuscles, 'unknown'),

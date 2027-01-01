@@ -1,0 +1,72 @@
+{
+  "$schema": "../../schemas/composition.schema.json",
+  "id": "fedb-plank",
+  "reviewStatus": "unreviewed",
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "skill-tree",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ],
+  "tuners": [
+    {
+      "id": "support",
+      "category": "execution",
+      "name": {
+        "en": "Support"
+      },
+      "type": "choice",
+      "default": "forearms",
+      "options": [
+        {
+          "id": "forearms",
+          "name": {
+            "en": "Forearms"
+          },
+          "equipmentIds": []
+        },
+        {
+          "id": "one-hand",
+          "name": {
+            "en": "One hand"
+          },
+          "equipmentIds": []
+        },
+        {
+          "id": "wall",
+          "name": {
+            "en": "Hands with feet on wall"
+          },
+          "equipmentIds": [
+            "wall"
+          ]
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "variantId": "fedb-plank",
+      "setupId": "source-body-only",
+      "selections": {
+        "support": "forearms"
+      }
+    },
+    {
+      "variantId": "plank-wall",
+      "setupId": "wall",
+      "selections": {
+        "support": "wall"
+      }
+    },
+    {
+      "variantId": "plank-one-arm",
+      "setupId": "no-equipment",
+      "selections": {
+        "support": "one-hand"
+      }
+    }
+  ]
+}

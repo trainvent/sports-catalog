@@ -18,6 +18,12 @@
       "revision": "V7-2026-02-10",
       "path": "4.3",
       "note": "Belt resistance is a configuration option. A named weighted preset does not validate all other combinations or establish competition legality."
+    },
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "skill-tree",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
     }
   ],
   "tuners": [
@@ -273,6 +279,49 @@
       ]
     },
     {
+      "id": "leg-position",
+      "category": "execution",
+      "name": {
+        "en": "Leg position"
+      },
+      "type": "choice",
+      "default": "standard",
+      "options": [
+        {
+          "id": "standard",
+          "name": {
+            "en": "Standard"
+          }
+        },
+        {
+          "id": "l-sit",
+          "name": {
+            "en": "L-sit"
+          },
+          "requires": [
+            {
+              "tunerId": "execution",
+              "values": [
+                "strict",
+                "kipping"
+              ]
+            },
+            {
+              "tunerId": "equipment",
+              "values": [
+                "bar"
+              ]
+            }
+          ],
+          "facets": {
+            "execution": [
+              "composition:calisthenics/execution/l-sit"
+            ]
+          }
+        }
+      ]
+    },
+    {
       "id": "tempo-concentric",
       "category": "tempo",
       "name": {
@@ -302,7 +351,8 @@
         "grip": "regular",
         "hand-direction": "overhand",
         "resistance": "none",
-        "laterality": "bilateral"
+        "laterality": "bilateral",
+        "leg-position": "standard"
       }
     },
     {
@@ -315,7 +365,8 @@
         "grip": "regular",
         "hand-direction": "overhand",
         "resistance": "band-assisted",
-        "laterality": "bilateral"
+        "laterality": "bilateral",
+        "leg-position": "standard"
       }
     },
     {
@@ -328,7 +379,8 @@
         "grip": "false-grip",
         "hand-direction": "neutral",
         "resistance": "none",
-        "laterality": "bilateral"
+        "laterality": "bilateral",
+        "leg-position": "standard"
       }
     },
     {
@@ -341,7 +393,8 @@
         "grip": "false-grip",
         "hand-direction": "neutral",
         "resistance": "none",
-        "laterality": "bilateral"
+        "laterality": "bilateral",
+        "leg-position": "standard"
       }
     },
     {
@@ -352,7 +405,8 @@
         "execution": "jumping",
         "range": "full",
         "resistance": "none",
-        "laterality": "bilateral"
+        "laterality": "bilateral",
+        "leg-position": "standard"
       }
     },
     {
@@ -365,7 +419,8 @@
         "grip": "regular",
         "hand-direction": "overhand",
         "resistance": "dip-belt",
-        "laterality": "bilateral"
+        "laterality": "bilateral",
+        "leg-position": "standard"
       }
     },
     {
@@ -378,7 +433,36 @@
         "grip": "false-grip",
         "hand-direction": "neutral",
         "resistance": "dip-belt",
-        "laterality": "bilateral"
+        "laterality": "bilateral",
+        "leg-position": "standard"
+      }
+    },
+    {
+      "variantId": "muscle-up-l-sit",
+      "setupId": "straight-bar",
+      "selections": {
+        "equipment": "bar",
+        "execution": "strict",
+        "range": "full",
+        "grip": "regular",
+        "hand-direction": "overhand",
+        "resistance": "none",
+        "laterality": "bilateral",
+        "leg-position": "l-sit"
+      }
+    },
+    {
+      "variantId": "muscle-up-l-sit-kipping",
+      "setupId": "straight-bar",
+      "selections": {
+        "equipment": "bar",
+        "execution": "kipping",
+        "range": "full",
+        "grip": "regular",
+        "hand-direction": "overhand",
+        "resistance": "none",
+        "laterality": "bilateral",
+        "leg-position": "l-sit"
       }
     }
   ]

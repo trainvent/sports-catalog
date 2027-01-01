@@ -1,0 +1,38 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "straddle-planche-push-up",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "exerciseId": "planche",
+  "name": {
+    "en": "Straddle planche push-up"
+  },
+  "execution": "controlled",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "reps",
+  "countBasis": "bilateral",
+  "loadConvention": "inapplicable",
+  "level": "unknown",
+  "instructions": {
+    "en": [
+      "Press into the floor and shift the shoulders forward over the hands.",
+      "Lift and spread the straight legs with the hips level with the shoulders.",
+      "Bend the elbows to lower the torso and press back to straight arms without changing the leg position."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "no-equipment",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "straddle-planche-push-ups",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ]
+}

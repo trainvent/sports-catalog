@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "human-flag-full",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "exerciseId": "human-flag",
+  "name": {
+    "en": "Human flag"
+  },
+  "execution": "inapplicable",
+  "range": "inapplicable",
+  "grip": "unknown",
+  "unit": "seconds",
+  "countBasis": "per-side",
+  "loadConvention": "inapplicable",
+  "level": "unknown",
+  "instructions": {
+    "en": [
+      "Place one hand high and one low on the pole. Pull with the upper hand and push with the lower hand.",
+      "Extend both legs away from the pole and hold the body sideways in a horizontal line."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "vertical-pole",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "human-flag",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ]
+}

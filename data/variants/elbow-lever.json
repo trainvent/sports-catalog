@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "elbow-lever",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "exerciseId": "elbow-lever",
+  "name": {
+    "en": "Elbow lever"
+  },
+  "execution": "inapplicable",
+  "range": "inapplicable",
+  "grip": "unknown",
+  "unit": "seconds",
+  "countBasis": "inapplicable",
+  "loadConvention": "inapplicable",
+  "level": "unknown",
+  "instructions": {
+    "en": [
+      "Set the hands close together and bend the elbows into the abdomen.",
+      "Move the chest forward and lift the legs behind you until the body balances horizontally."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "no-equipment",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "elbow-lever",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ]
+}

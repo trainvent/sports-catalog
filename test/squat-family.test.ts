@@ -8,14 +8,14 @@ import { prepareWorkbook } from '../lib/workbook/prepare.ts';
 import { generateWorkbook } from '../lib/workbook/generate.ts';
 import { XlsxPackage } from '../lib/workbook/xlsx/package.ts';
 import { siteData } from '../site/src/lib/catalog.ts';
-import { matchesExerciseDiscovery } from '../site/src/lib/discovery-results.ts';
+import { matchingPresetQuery, matchesExerciseDiscovery } from '../site/src/lib/discovery-results.ts';
 import { mapPrototype } from '../site/src/lib/map-prototype.ts';
 import { exerciseDiscovery } from '../site/src/lib/exercise-discovery.ts';
 import { splitStance, splitStanceMemory, splitStances } from '../site/src/lib/split-stance.ts';
 import { selectedTunerOption, visibleTunerOptions } from '../site/src/lib/tuner-controls.ts';
 import { tunerData } from '../site/src/lib/tuner-data.ts';
 import { SQUAT_UI } from '../site/src/lib/tuner-ui.ts';
-import { isCatalogueEntry, matchingSquats, movedSquatPreset, readSquat, squatQuery, squatSearchQuery, squatSummary, squatVariations } from '../site/src/lib/squat-family.ts';
+import { isCatalogueEntry, matchingSquats, movedSquatPreset, readSquat, squatQuery, squatSummary, squatVariations } from '../site/src/lib/squat-family.ts';
 
 const stepUp = 'fedb-single-leg-high-box-squat';
 const data = await siteData();
@@ -59,7 +59,7 @@ it('lists one squat and opens the matching configuration from search', () => {
   ] as const) {
     const state = { ...emptyDiscovery(), q };
     expect(matchingSquats(models, state).map(member => member.id)).toEqual([id]);
-    const query = new URLSearchParams(squatSearchQuery(models[id]!, state));
+    const query = new URLSearchParams(matchingPresetQuery(models[id]!, state));
     expect(readSelections(definition(id), query)).toMatchObject(selection);
   }
   expect(matchingSquats(models, { ...emptyDiscovery(), q: 'pistol', facets: { equipment: ['weighted-vest'] } })).toEqual([]);
@@ -114,7 +114,7 @@ it('opens the exact barbell side split from search and old links and exports its
   for (const q of ['barbell side split squat', 'side split', 'seitlich']) {
     const state = { ...emptyDiscovery(), q, facets: { pattern: ['squat'] } };
     expect(matchingSquats(models, state).map(item => item.id)).toEqual([split]);
-    expect(squatQuery(split, squatSearchQuery(models[split]!, state))).toBe(moved.query);
+    expect(squatQuery(split, matchingPresetQuery(models[split]!, state))).toBe(moved.query);
     expect(matchingSquats(models, { ...state, facets: { pattern: ['lunge'] } })).toEqual([]);
   }
   expect(matchingSquats(models, { ...emptyDiscovery(), q: 'barbell side split', facets: { equipment: ['weight-bench'] } })).toEqual([]);
@@ -131,7 +131,7 @@ it('distinguishes a high step-up platform from a pistol depth target', () => {
   expect(matchingSquats(models, high).map(option => option.id)).toEqual([stepUp]);
   expect(matchingSquats(models, { ...high, q: 'pistol' })).toEqual([]);
   const standard = { ...emptyDiscovery(), facets: { equipment: ['box'] } };
-  expect(squatSearchQuery(models[stepUp]!, standard)).toBe('platform=box');
+  expect(matchingPresetQuery(models[stepUp]!, standard)).toBe('platform=box');
   expect(matchingSquats(models, { ...standard, q: 'high box' })).toEqual([]);
   expect(data.setups.get('high-box')?.equipment).toEqual(['high-box']);
   expect(data.setups.get('box')?.equipment).toEqual(['box']);
@@ -189,12 +189,12 @@ it('keeps Sissy squat independent and routes the previous weighted record to a p
   expect(nodes.map(node => node.id)).toEqual([id]);
   expect(nodes[0]?.pattern).toBe('squat');
   expect(nodes[0]?.variants.find(variant => variant.name.startsWith('Weighted'))?.href).toBe('/en/exercises/sissy-squat/?' + old.query);
-  expect(squatSearchQuery(model, { ...emptyDiscovery(), q: 'sissy squat' })).toBe('');
+  expect(matchingPresetQuery(model, { ...emptyDiscovery(), q: 'sissy squat' })).toBe('');
   for (const q of ['weighted sissy squat', 'sissy hantelscheibe']) {
-    expect(squatSearchQuery(model, { ...emptyDiscovery(), q })).toBe(old.query);
+    expect(matchingPresetQuery(model, { ...emptyDiscovery(), q })).toBe(old.query);
     expect(matchesExerciseDiscovery(model, { ...emptyDiscovery(), q, facets: { equipment: ['none'] } })).toBe(false);
   }
-  expect(squatSearchQuery(model, { ...emptyDiscovery(), facets: { equipment: ['weight-plate'] } })).toBe(old.query);
+  expect(matchingPresetQuery(model, { ...emptyDiscovery(), facets: { equipment: ['weight-plate'] } })).toBe(old.query);
   expect(matchesExerciseDiscovery(model, { ...emptyDiscovery(), facets: { equipment: ['barbell'] } })).toBe(false);
 });
 
@@ -233,7 +233,7 @@ it('names only the controlled, shoulder-width bodyweight box configuration Sit S
   for (const q of ['Sit Squat', 'Sit Squats']) {
     const state = { ...emptyDiscovery(), q };
     expect(matchingSquats(models, state).map(option => option.id)).toEqual(['squat']);
-    const query = new URLSearchParams(squatSearchQuery(models.squat!, state));
+    const query = new URLSearchParams(matchingPresetQuery(models.squat!, state));
     expect(resolveConfiguration(squat, readSelections(squat, query)).key).toBe(result.key);
     expect(matchingSquats(models, { ...state, facets: { equipment: ['none'] } })).toEqual([]);
   }

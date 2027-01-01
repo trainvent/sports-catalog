@@ -1,5 +1,5 @@
-import { configurationQuery, defaultSelections, resolveConfiguration } from '../../../lib/model/composition.ts';
-import { configurationMatchesDiscovery, presetMatchesDiscovery, type DiscoveryState } from '../../../lib/model/discovery.ts';
+import { configurationQuery, resolveConfiguration } from '../../../lib/model/composition.ts';
+import { type DiscoveryState } from '../../../lib/model/discovery.ts';
 import { matchesSearch, prepareSearch, searchTokens } from '../../../lib/search.ts';
 import { movementLabels } from '../../../lib/model/movement-labels.ts';
 import { SPLIT_SQUAT } from './split-stance.ts';
@@ -84,14 +84,4 @@ export function matchingSquats(models: Record<string, ExerciseDiscovery>, state:
   const terms = searchTokens(state.q);
   const direct = matches.filter(({ id }) => matchesSearch(prepareSearch(squatSearchTerms(id).join(' ')), terms));
   return direct.length ? direct : matches;
-}
-
-export function squatSearchQuery(model: ExerciseDiscovery, state: DiscoveryState) {
-  if (!('composition' in model)) return '';
-  const { definition } = model.composition;
-  if (!state.q && definition.id !== SISSY_SQUAT && definition.id !== STEP_UP) return '';
-  if (configurationMatchesDiscovery(model.composition, state, defaultSelections(definition))) return '';
-  const match = definition.presets.find(preset => presetMatchesDiscovery(model.composition, state, preset)
-    && resolveConfiguration(definition, preset.selections).permitted);
-  return match ? configurationQuery(definition, match.selections) : '';
 }

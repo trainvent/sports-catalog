@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "dip-l-sit",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "exerciseId": "dip",
+  "name": {
+    "en": "L-sit dip"
+  },
+  "execution": "controlled",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "reps",
+  "countBasis": "bilateral",
+  "loadConvention": "inapplicable",
+  "level": "unknown",
+  "instructions": {
+    "en": [
+      "Hold the legs forward in an L-sit above parallel bars.",
+      "Bend the elbows to lower the body, then press up while keeping the legs horizontal."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "parallel-bars",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "l-sit-dip",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ]
+}

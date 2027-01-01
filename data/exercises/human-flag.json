@@ -1,0 +1,34 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "human-flag",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Human flag"
+  },
+  "description": {
+    "en": "Hold the body to the side of a vertical pole by pulling with the upper arm and pushing with the lower arm."
+  },
+  "balance": null,
+  "static": true,
+  "primaryMuscles": [
+    "abdominals",
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "lats",
+    "triceps"
+  ],
+  "tags": [
+    "calisthenics"
+  ],
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "skill-tree",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ]
+}

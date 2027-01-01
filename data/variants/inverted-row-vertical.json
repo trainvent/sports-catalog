@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "inverted-row-vertical",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "exerciseId": "inverted-row",
+  "name": {
+    "en": "Vertical row"
+  },
+  "execution": "controlled",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "reps",
+  "countBasis": "bilateral",
+  "loadConvention": "inapplicable",
+  "level": "unknown",
+  "instructions": {
+    "en": [
+      "Take a high bar with both hands and lean back slightly, keeping the feet planted.",
+      "Draw the chest towards the bar and return to the near-upright lean."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "straight-bar",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "vertical-row",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ]
+}

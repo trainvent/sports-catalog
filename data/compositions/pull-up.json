@@ -102,6 +102,12 @@
       "sourceId": "Rocky_Pull-Ups_Pulldowns",
       "relation": "exact",
       "note": "User decision 2026-12-06: a Pull-up variation alternating chest-to-bar and behind-the-neck repetitions. Original source title: Rocky Pull-Ups/Pulldowns. Instructions and unknown classifications retained."
+    },
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "skill-tree",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
     }
   ],
   "tuners": [
@@ -141,6 +147,15 @@
           "equipmentIds": [
             "assisted-pull-up-machine"
           ]
+        },
+        {
+          "id": "rings",
+          "name": {
+            "en": "Rings"
+          },
+          "equipmentIds": [
+            "gymnastic-rings"
+          ]
         }
       ]
     },
@@ -158,6 +173,44 @@
           "name": {
             "en": "Both hands"
           }
+        },
+        {
+          "id": "one",
+          "name": {
+            "en": "One hand"
+          },
+          "requires": [
+            {
+              "tunerId": "equipment",
+              "values": [
+                "bar"
+              ]
+            },
+            {
+              "tunerId": "grip",
+              "values": [
+                "overhand"
+              ]
+            },
+            {
+              "tunerId": "pull-target",
+              "values": [
+                "chin-over-bar"
+              ]
+            },
+            {
+              "tunerId": "execution",
+              "values": [
+                "strict"
+              ]
+            },
+            {
+              "tunerId": "resistance",
+              "values": [
+                "none"
+              ]
+            }
+          ]
         }
       ]
     },
@@ -180,13 +233,15 @@
               "tunerId": "equipment",
               "values": [
                 "bar",
-                "machine"
+                "machine",
+                "rings"
               ]
             },
             {
               "tunerId": "bar-hands",
               "values": [
-                "two"
+                "two",
+                "one"
               ]
             }
           ],
@@ -356,6 +411,68 @@
               "explosive"
             ]
           }
+        },
+        {
+          "id": "archer",
+          "name": {
+            "en": "Archer"
+          },
+          "requires": [
+            {
+              "tunerId": "equipment",
+              "values": [
+                "rings"
+              ]
+            },
+            {
+              "tunerId": "bar-hands",
+              "values": [
+                "two"
+              ]
+            },
+            {
+              "tunerId": "pull-target",
+              "values": [
+                "chin-over-bar"
+              ]
+            }
+          ],
+          "facets": {
+            "execution": [
+              "composition:calisthenics/execution/archer"
+            ]
+          }
+        },
+        {
+          "id": "l-sit",
+          "name": {
+            "en": "L-sit"
+          },
+          "requires": [
+            {
+              "tunerId": "equipment",
+              "values": [
+                "bar"
+              ]
+            },
+            {
+              "tunerId": "bar-hands",
+              "values": [
+                "two"
+              ]
+            },
+            {
+              "tunerId": "pull-target",
+              "values": [
+                "chin-over-bar"
+              ]
+            }
+          ],
+          "facets": {
+            "execution": [
+              "composition:calisthenics/execution/l-sit"
+            ]
+          }
         }
       ]
     },
@@ -378,7 +495,8 @@
               "tunerId": "equipment",
               "values": [
                 "bar",
-                "machine"
+                "machine",
+                "rings"
               ]
             }
           ],
@@ -528,13 +646,15 @@
               "tunerId": "equipment",
               "values": [
                 "bar",
-                "neutral-handles"
+                "neutral-handles",
+                "rings"
               ]
             },
             {
               "tunerId": "bar-hands",
               "values": [
-                "two"
+                "two",
+                "one"
               ]
             }
           ],
@@ -875,6 +995,44 @@
         "grip": "overhand",
         "hand-spacing": "wide",
         "pull-target": "alternating-front-back",
+        "resistance": "none"
+      }
+    },
+    {
+      "variantId": "pull-up-archer",
+      "setupId": "gymnastic-rings",
+      "selections": {
+        "equipment": "rings",
+        "bar-hands": "two",
+        "grip": "overhand",
+        "hand-spacing": "shoulder-width",
+        "execution": "archer",
+        "pull-target": "chin-over-bar",
+        "resistance": "none"
+      }
+    },
+    {
+      "variantId": "pull-up-one-arm",
+      "setupId": "straight-bar",
+      "selections": {
+        "equipment": "bar",
+        "bar-hands": "one",
+        "grip": "overhand",
+        "execution": "strict",
+        "pull-target": "chin-over-bar",
+        "resistance": "none"
+      }
+    },
+    {
+      "variantId": "pull-up-l-sit",
+      "setupId": "straight-bar",
+      "selections": {
+        "equipment": "bar",
+        "bar-hands": "two",
+        "grip": "overhand",
+        "hand-spacing": "shoulder-width",
+        "execution": "l-sit",
+        "pull-target": "chin-over-bar",
         "resistance": "none"
       }
     }

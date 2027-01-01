@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "maltese",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "exerciseId": "maltese",
+  "name": {
+    "en": "Maltese"
+  },
+  "execution": "inapplicable",
+  "range": "inapplicable",
+  "grip": "unknown",
+  "unit": "seconds",
+  "countBasis": "inapplicable",
+  "loadConvention": "inapplicable",
+  "level": "unknown",
+  "instructions": {
+    "en": [
+      "From ring support, move the rings apart and lean forward with straight arms.",
+      "Hold the torso and legs horizontal with the hands wide at torso height."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "gymnastic-rings",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "maltese",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ]
+}

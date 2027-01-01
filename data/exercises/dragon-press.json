@@ -1,0 +1,34 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "dragon-press",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Dragon press"
+  },
+  "description": {
+    "en": "Hold the straight body above the floor on the upper back by pressing the hands down beside the hips."
+  },
+  "balance": null,
+  "static": true,
+  "primaryMuscles": [
+    "abdominals",
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "triceps",
+    "glutes"
+  ],
+  "tags": [
+    "calisthenics"
+  ],
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "skill-tree",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ]
+}

@@ -143,6 +143,8 @@ function exerciseMotion(
   s: Selections,
   preset?: { variantId: string; setupId: string },
 ): string | undefined {
+  if (s['leg-position'] === 'l-sit' || s['ring-turn'] === 'out-90' || s['bar-hands'] === 'one') return;
+  if (s.range === 'elevated-partial') return;
   const form = forms[id];
   if (form) return squatMotion(form, s, preset?.variantId === 'squat-to-target');
   if (preset) {

@@ -1,0 +1,47 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "leg-raise-toes-to-bar",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "exerciseId": "leg-raise",
+  "name": {
+    "en": "Hanging leg raise to toes-to-bar"
+  },
+  "execution": "controlled",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "reps",
+  "countBasis": "bilateral",
+  "loadConvention": "inapplicable",
+  "level": "unknown",
+  "primaryMuscles": [
+    "abdominals"
+  ],
+  "secondaryMuscles": [
+    "forearms",
+    "lats"
+  ],
+  "instructions": {
+    "en": [
+      "Hang from a fixed bar with legs together.",
+      "Raise the legs and curl the pelvis until the toes reach the bar. Lower to a still hang."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "straight-bar",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "hanging-leg-raise-toes-to-bar",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ],
+  "tags": [
+    "calisthenics"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "pull-up-l-sit",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "exerciseId": "pull-up",
+  "name": {
+    "en": "L-sit pull-up"
+  },
+  "execution": "strict",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "reps",
+  "countBasis": "bilateral",
+  "loadConvention": "inapplicable",
+  "level": "unknown",
+  "instructions": {
+    "en": [
+      "Lift the straight legs to horizontal from a bar hang.",
+      "Keep the legs level while pulling the chin above the bar and returning to the hang."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "straight-bar",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "l-sit-pull-up",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ]
+}

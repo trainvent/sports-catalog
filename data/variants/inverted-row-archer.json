@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "inverted-row-archer",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "exerciseId": "inverted-row",
+  "name": {
+    "en": "Archer row"
+  },
+  "execution": "controlled",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "reps",
+  "countBasis": "per-side",
+  "loadConvention": "inapplicable",
+  "level": "unknown",
+  "instructions": {
+    "en": [
+      "Lean back on the rings with the heels grounded.",
+      "Pull towards one hand and open the opposite arm to the side. Return to centre and change sides."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "gymnastic-rings",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "archer-row",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ]
+}

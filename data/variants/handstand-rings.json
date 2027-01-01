@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "handstand-rings",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "exerciseId": "wall-handstand",
+  "name": {
+    "en": "Ring handstand"
+  },
+  "execution": "inapplicable",
+  "range": "inapplicable",
+  "grip": "unknown",
+  "unit": "seconds",
+  "countBasis": "inapplicable",
+  "loadConvention": "inapplicable",
+  "level": "unknown",
+  "instructions": {
+    "en": [
+      "Balance upside down on two rings with the elbows extended.",
+      "Keep the rings steady beneath the shoulders and the legs together overhead."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "gymnastic-rings",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "ring-hand-stand",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ]
+}

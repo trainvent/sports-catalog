@@ -1,0 +1,47 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "deadlift-one-leg-bodyweight",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "exerciseId": "deadlift",
+  "name": {
+    "en": "Bodyweight one-leg deadlift"
+  },
+  "execution": "controlled",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "reps",
+  "countBasis": "per-side",
+  "loadConvention": "inapplicable",
+  "level": "unknown",
+  "primaryMuscles": [
+    "hamstrings",
+    "glutes"
+  ],
+  "secondaryMuscles": [
+    "lower-back"
+  ],
+  "instructions": {
+    "en": [
+      "Stand on one leg with a soft knee and no external load.",
+      "Hinge forward at the hip while reaching the free leg back. Extend the hip to stand tall again."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "no-equipment",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "one-leg-deadlift",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ],
+  "tags": [
+    "calisthenics"
+  ]
+}

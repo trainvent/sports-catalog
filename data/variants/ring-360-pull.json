@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "ring-360-pull",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "exerciseId": "skin-the-cat",
+  "name": {
+    "en": "360° pull"
+  },
+  "execution": "controlled",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "reps",
+  "countBasis": "bilateral",
+  "loadConvention": "inapplicable",
+  "level": "unknown",
+  "instructions": {
+    "en": [
+      "From a still ring hang, pull the straight body through a front lever into an inverted hang.",
+      "Continue through the back lever to a German hang and reverse the full path to the start."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "gymnastic-rings",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "360-pull",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ]
+}

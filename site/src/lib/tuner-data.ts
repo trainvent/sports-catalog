@@ -102,6 +102,7 @@ export function tunerData(data: SiteData, source: CompositionDefinition, locale:
       if (variant.id === SIT_SQUAT) names.push(value.name.en + 's');
       return [key, {
         facets: { level: [metadata.level.value], review: [value.reviewStatus], muscle: Object.keys(value.regions) },
+        names,
         text: [...names, ...Object.values(value.setup)].join(' '),
       }];
     })),

@@ -49,12 +49,13 @@ export function mapPrototype(data: SiteData, locale: Locale): MapPrototype {
     const family = exercise.id === SQUAT;
     const members = family ? squatVariations.flatMap(({ id }) => active.get(id) ?? []) : [exercise];
     const variants = members.flatMap(member => data.variantsByExercise.get(member.id) ?? []).filter(v => v.status === 'active');
+    const variantTags = variants.flatMap(variant => variant.tags ?? []);
     const fullyReviewed = members.every(member => member.reviewStatus === 'reviewed') && variants.length > 0 && variants.every(variant =>
       variant.reviewStatus === 'reviewed' && variant.setups.length > 0 && variant.setups.every(pair =>
         pair.reviewStatus === 'reviewed' && data.setups.get(pair.setupId)?.reviewStatus === 'reviewed'));
     return {
       id: exercise.id, name: exercise.name.en, description: family ? squatSummary(squatVariations, locale) : exercise.description?.en ?? '',
-      categories: [...new Set(members.flatMap(member => membership(member.id, member.tags)))], kind: 'Exercise',
+      categories: [...new Set(members.flatMap(member => membership(member.id, [...(member.tags ?? []), ...variantTags])))], kind: 'Exercise',
       reviewStatus: fullyReviewed ? 'reviewed' : 'unreviewed',
       pattern: movementProfile(exercise.id)?.primary, order: mapOrder(exercise.id, variants),
       href: path(locale, 'exercises', exercise.id),
@@ -67,6 +68,13 @@ export function mapPrototype(data: SiteData, locale: Locale): MapPrototype {
         ...variants.filter(variant => !family || !members.some(member => member.id === variant.id))
           .map(variant => {
             const moved = (family || exercise.id === SISSY_SQUAT) && movedSquatPreset(data, variant.id);
+            const definition = data.catalog.compositions.find(entry => entry.id === variant.exerciseId);
+            const preset = definition?.presets.find(entry => entry.variantId === variant.id && resolveConfiguration(definition, entry.selections).permitted);
+            if (definition && preset && !moved) {
+              const config = configurationQuery(definition, preset.selections);
+              const query = family ? squatQuery(definition.id, config) : config;
+              return { name: variant.name.en, href: path(locale, 'exercises', exercise.id) + '?' + query };
+            }
             const href = moved ? path(locale, 'exercises', exercise.id) + '?' + moved.query : path(locale, 'variants', variant.id);
             return { name: variant.name.en, href };
           }),
@@ -85,6 +93,15 @@ export function mapPrototype(data: SiteData, locale: Locale): MapPrototype {
     });
   }
   const edges: MapEdge[] = [
+    { from: 'frog-stand', to: 'planche', label: 'Related movement' },
+    { from: 'planche', to: 'push-up', label: 'Related movement' },
+    { from: 'front-lever', to: 'inverted-row', label: 'Related movement' },
+    { from: 'back-lever', to: 'skin-the-cat', label: 'Related movement' },
+    { from: 'skin-the-cat', to: 'inverted-ring-pike', label: 'Includes a phase of' },
+    { from: 'dragon-flag', to: 'dragon-press', label: 'Related movement' },
+    { from: 'l-sit', to: 'dip', label: 'Related movement' },
+    { from: 'l-sit', to: 'pull-up', label: 'Related movement' },
+    { from: 'l-sit', to: 'muscle-up', label: 'Related movement' },
     { from: 'mike-tyson-push-up', to: 'push-up', label: 'Includes a phase of' },
     { from: 'mike-tyson-push-up', to: 'position:downward-dog', label: 'Moves toward' },
     { from: 'fedb-bench-dips', to: 'dip', label: 'Related movement' },

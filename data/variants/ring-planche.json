@@ -1,0 +1,38 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "ring-planche",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "exerciseId": "planche",
+  "name": {
+    "en": "Ring planche"
+  },
+  "execution": "inapplicable",
+  "range": "inapplicable",
+  "grip": "unknown",
+  "unit": "seconds",
+  "countBasis": "inapplicable",
+  "loadConvention": "inapplicable",
+  "level": "unknown",
+  "instructions": {
+    "en": [
+      "Press down into the rings and keep them close to the body.",
+      "Extend both legs together behind you, keeping the body horizontal.",
+      "Hold the position with straight arms and the feet clear."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "gymnastic-rings",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "ring-planche",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ]
+}

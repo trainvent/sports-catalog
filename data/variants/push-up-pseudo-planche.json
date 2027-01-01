@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "push-up-pseudo-planche",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "exerciseId": "push-up",
+  "name": {
+    "en": "Pseudo planche push-up"
+  },
+  "execution": "controlled",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "reps",
+  "countBasis": "bilateral",
+  "loadConvention": "inapplicable",
+  "level": "unknown",
+  "instructions": {
+    "en": [
+      "Place the hands nearer the hips than in a standard push-up. Lean forward with the toes on the floor.",
+      "Keep the shoulders ahead of the wrists while lowering and pressing back up."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "no-equipment",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "pseudo-planche-push-up",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ]
+}

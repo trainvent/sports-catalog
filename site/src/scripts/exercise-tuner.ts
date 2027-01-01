@@ -1,3 +1,4 @@
+import { modeLabels } from '../../../lib/model/movement-labels.ts';
 import { configurationMotion } from '../lib/exercise-motion.ts';
 import { defaultSelections, configurationQuery, optionAvailable, presetSelections, readSelections, resolveConfiguration, type Selections } from '../../../lib/model/composition.ts';
 import { configurationMatchesDiscovery, emptyDiscovery, presetMatchesDiscovery, projectDiscoveryScope, scopedDiscovery, writeDiscovery, writeExerciseFilters } from '../../../lib/model/discovery.ts';
@@ -47,9 +48,20 @@ export function bindExerciseTuner(root: HTMLElement, control: ReturnType<typeof 
     }
     const active = new Set(configuration.activeTuners.map((tuner) => tuner.id));
     const tempo = tempoDefaults(definition.id, selected);
+    const hold = root.querySelector<HTMLElement>('[data-tuner-category="hold"]');
+    if (hold) {
+      const dynamic = selected.action === 'push-up' || selected['arm-position'] === 'tuck-press';
+      hold.hidden = dynamic;
+      const mode = document.querySelector<HTMLElement>(`[data-movement-mode="${definition.id}"]`);
+      if (mode) mode.textContent = modeLabels[dynamic ? 'dynamic' : 'static'][locale];
+    }
     for (const tuner of definition.tuners) {
       const fieldset = fieldsets.get(tuner.id)!;
-      if (definition.id === 'push-up' && tuner.id === 'hand-spacing') fieldset.hidden = !active.has(tuner.id);
+      if (tuner.id === 'hand-spacing' || tuner.id === 'ring-turn' || tuner.type === 'seconds') {
+        fieldset.hidden = !active.has(tuner.id);
+        const row = fieldset.closest<HTMLElement>('[data-tuner-category]')!;
+        row.hidden = !row.querySelector('fieldset:not([hidden])');
+      }
       const field = tunerFieldState(tuner, selected, active);
       fieldset.disabled = field.disabled;
       const problem = configuration.problems.find(problem => problem.tunerId === tuner.id);
@@ -208,9 +220,10 @@ export function bindExerciseTuner(root: HTMLElement, control: ReturnType<typeof 
       const id = button.closest<HTMLFieldSetElement>('[data-tuner]')!.dataset.tuner!;
       const tuner = definition.tuners.find(tuner => tuner.id === id)!;
       if (tuner.type !== 'choice') return;
+      const before = new Set(resolveConfiguration(definition, selected).activeTuners.map(field => field.id));
       selected = { ...selected, [id]: selectedTunerOption(tuner, selected[id]!, button.dataset.option) };
-      if (definition.id === 'push-up' && id === 'laterality' && selected.laterality === 'bilateral') {
-        selected['hand-spacing'] ??= definition.tuners.find(field => field.id === 'hand-spacing')!.default;
+      for (const field of resolveConfiguration(definition, selected).activeTuners) {
+        if (!before.has(field.id) && field.type === 'choice') selected[field.id] ??= field.default;
       }
     } else return;
     render();

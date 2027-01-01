@@ -1,0 +1,47 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "nordic-curl-one-leg",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "exerciseId": "glute-ham-raise",
+  "name": {
+    "en": "One-leg Nordic curl"
+  },
+  "execution": "controlled",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "reps",
+  "countBasis": "per-side",
+  "loadConvention": "inapplicable",
+  "level": "unknown",
+  "primaryMuscles": [
+    "hamstrings"
+  ],
+  "secondaryMuscles": [
+    "glutes",
+    "calves"
+  ],
+  "instructions": {
+    "en": [
+      "Kneel with one ankle secured under a low bar and the opposite foot free.",
+      "Lower the trunk and thighs together from the knee, then return using the anchored leg."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "ground-level-bar",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "one-leg-nordic-curl",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ],
+  "tags": [
+    "calisthenics"
+  ]
+}

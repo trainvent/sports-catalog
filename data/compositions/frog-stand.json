@@ -1,0 +1,58 @@
+{
+  "$schema": "../../schemas/composition.schema.json",
+  "id": "frog-stand",
+  "reviewStatus": "unreviewed",
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "skill-tree",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ],
+  "tuners": [
+    {
+      "id": "equipment",
+      "category": "equipment",
+      "name": {
+        "en": "Equipment"
+      },
+      "type": "choice",
+      "default": "floor",
+      "options": [
+        {
+          "id": "floor",
+          "name": {
+            "en": "Floor"
+          },
+          "equipmentIds": []
+        },
+        {
+          "id": "rings",
+          "name": {
+            "en": "Rings"
+          },
+          "equipmentIds": [
+            "gymnastic-rings"
+          ]
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "variantId": "frog-stand",
+      "setupId": "no-equipment",
+      "selections": {
+        "equipment": "floor"
+      }
+    },
+    {
+      "variantId": "ring-frog-stand",
+      "setupId": "gymnastic-rings",
+      "selections": {
+        "equipment": "rings"
+      }
+    }
+  ]
+}

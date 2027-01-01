@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "bar-pullover",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "exerciseId": "bar-pullover",
+  "name": {
+    "en": "Bar pullover"
+  },
+  "execution": "controlled",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "reps",
+  "countBasis": "bilateral",
+  "loadConvention": "inapplicable",
+  "level": "unknown",
+  "instructions": {
+    "en": [
+      "Pull up from a hang and bring the hips close to the bar.",
+      "Lift the legs over the bar, roll around it and finish above the bar with straight arms."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "straight-bar",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "pullover",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ]
+}

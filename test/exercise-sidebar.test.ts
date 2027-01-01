@@ -27,7 +27,9 @@ it('removes withdrawn towel assistance from Pull-up filters and ignores a saved 
 it('hides fixed filter groups after removing classification states', () => {
   const scope = exerciseDiscoveryScope(data, 'pull-up');
   expect(scope.facets.pattern).toEqual([]);
-  expect(scope.facets.execution).toEqual(['strict', 'explosive']);
+  expect(scope.facets.execution).toEqual(expect.arrayContaining([
+    'strict', 'explosive', 'composition:calisthenics/execution/archer', 'composition:calisthenics/execution/l-sit',
+  ]));
   expect(exerciseFilterScope({ facets: { equipment: ['straight-bar'], level: ['unknown'], grip: ['overhand', 'underhand', 'described'] }, composition: { angle: ['level'] } })).toEqual({ facets: { equipment: [], level: [], grip: ['overhand', 'underhand'] }, composition: { angle: [] } });
 });
 

@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "ab-rollout-rings",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "exerciseId": "ab-rollout",
+  "name": {
+    "en": "Ring ab rollout"
+  },
+  "execution": "controlled",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "reps",
+  "countBasis": "bilateral",
+  "loadConvention": "inapplicable",
+  "level": "unknown",
+  "instructions": {
+    "en": [
+      "Kneel with the hands on low rings and arms extended.",
+      "Reach both rings forward as the hips extend, then draw the hands back under the shoulders."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "gymnastic-rings",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "ring-ab-rollout",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schemas/composition.schema.json",
+  "id": "dragon-press",
+  "reviewStatus": "unreviewed",
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "skill-tree",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ],
+  "tuners": [
+    {
+      "id": "laterality",
+      "category": "laterality",
+      "name": {
+        "en": "Arm use"
+      },
+      "type": "choice",
+      "default": "bilateral",
+      "options": [
+        {
+          "id": "bilateral",
+          "name": {
+            "en": "Both arms"
+          }
+        },
+        {
+          "id": "unilateral",
+          "name": {
+            "en": "One arm"
+          }
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "variantId": "dragon-press",
+      "setupId": "no-equipment",
+      "selections": {
+        "laterality": "bilateral"
+      }
+    },
+    {
+      "variantId": "dragon-press-one-arm",
+      "setupId": "no-equipment",
+      "selections": {
+        "laterality": "unilateral"
+      }
+    }
+  ]
+}

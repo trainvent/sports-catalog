@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "dragon-press",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "exerciseId": "dragon-press",
+  "name": {
+    "en": "Dragon press"
+  },
+  "execution": "inapplicable",
+  "range": "inapplicable",
+  "grip": "unknown",
+  "unit": "seconds",
+  "countBasis": "inapplicable",
+  "loadConvention": "inapplicable",
+  "level": "unknown",
+  "instructions": {
+    "en": [
+      "Lie face up with hands beside the hips. Press down through the palms.",
+      "Lift the hips and legs together and hold a straight line from the upper back to the feet."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "no-equipment",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "dragon-press",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ]
+}

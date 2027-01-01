@@ -1,0 +1,34 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "skin-the-cat",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Skin the cat"
+  },
+  "description": {
+    "en": "Rotate through an inverted hang into a hang with the arms behind the body, then reverse the path."
+  },
+  "balance": null,
+  "static": false,
+  "primaryMuscles": [
+    "lats",
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "abdominals",
+    "biceps"
+  ],
+  "tags": [
+    "calisthenics"
+  ],
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "skill-tree",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ]
+}

@@ -3,12 +3,12 @@
   "id": "fedb-plank",
   "status": "active",
   "reviewStatus": "unreviewed",
-  "familyStatus": "unresolved",
+  "familyStatus": "resolved",
   "name": {
     "en": "Plank"
   },
   "balance": null,
-  "static": "unknown",
+  "static": true,
   "sourceForce": "static",
   "sources": [
     {
@@ -16,5 +16,18 @@
       "sourceId": "Plank",
       "relation": "exact"
     }
+  ],
+  "description": {
+    "en": "Hold the trunk still in a straight line between the shoulders and the feet."
+  },
+  "tags": [
+    "calisthenics"
+  ],
+  "primaryMuscles": [
+    "abdominals"
+  ],
+  "secondaryMuscles": [
+    "shoulders",
+    "glutes"
   ]
 }

@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "inverted-row-one-arm",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "exerciseId": "inverted-row",
+  "name": {
+    "en": "One-arm ring row"
+  },
+  "execution": "controlled",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "reps",
+  "countBasis": "per-side",
+  "loadConvention": "inapplicable",
+  "level": "unknown",
+  "instructions": {
+    "en": [
+      "Hold a ring in one hand and lean back with both feet together on the floor.",
+      "Pull the chest towards the ring without turning the hips, then straighten the arm."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "gymnastic-rings",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "one-arm-row",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ]
+}

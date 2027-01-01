@@ -26,6 +26,12 @@
       "sourceId": "Suspended_Row",
       "relation": "exact",
       "note": "User-approved family plan 2026-12-04: the bar row on the suspension trainer."
+    },
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "skill-tree",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
     }
   ],
   "tuners": [
@@ -55,6 +61,15 @@
           "equipmentIds": [
             "suspension-trainer"
           ]
+        },
+        {
+          "id": "rings",
+          "name": {
+            "en": "Rings"
+          },
+          "equipmentIds": [
+            "gymnastic-rings"
+          ]
         }
       ]
     },
@@ -80,7 +95,7 @@
       "id": "body-line",
       "category": "execution",
       "name": {
-        "en": "Body line"
+        "en": "Body angle"
       },
       "type": "choice",
       "default": "straight",
@@ -88,11 +103,22 @@
         {
           "id": "straight",
           "name": {
-            "en": "Straight body"
+            "en": "Horizontal"
           },
           "facets": {
             "execution": [
               "composition:inverted-row/body-line/straight"
+            ]
+          }
+        },
+        {
+          "id": "vertical",
+          "name": {
+            "en": "Nearly upright"
+          },
+          "facets": {
+            "execution": [
+              "composition:inverted-row/body-line/vertical"
             ]
           }
         }
@@ -124,6 +150,12 @@
           "tunerId": "equipment",
           "values": [
             "bar"
+          ]
+        },
+        {
+          "tunerId": "laterality",
+          "values": [
+            "bilateral"
           ]
         }
       ]
@@ -164,6 +196,52 @@
           "name": {
             "en": "Bilateral"
           }
+        },
+        {
+          "id": "archer",
+          "name": {
+            "en": "Archer"
+          },
+          "requires": [
+            {
+              "tunerId": "equipment",
+              "values": [
+                "rings"
+              ]
+            },
+            {
+              "tunerId": "body-line",
+              "values": [
+                "straight"
+              ]
+            }
+          ],
+          "facets": {
+            "execution": [
+              "composition:calisthenics/execution/archer"
+            ]
+          }
+        },
+        {
+          "id": "unilateral",
+          "name": {
+            "en": "One arm"
+          },
+          "requires": [
+            {
+              "tunerId": "equipment",
+              "values": [
+                "rings",
+                "bar"
+              ]
+            },
+            {
+              "tunerId": "body-line",
+              "values": [
+                "straight"
+              ]
+            }
+          ]
         }
       ]
     },
@@ -206,6 +284,40 @@
         "equipment": "suspension",
         "body-line": "straight",
         "laterality": "bilateral"
+      }
+    },
+    {
+      "variantId": "inverted-row-vertical",
+      "setupId": "straight-bar",
+      "selections": {
+        "equipment": "bar",
+        "foot-support": "floor",
+        "body-line": "vertical",
+        "hand-spacing": "wide",
+        "range": "chest-to-support",
+        "laterality": "bilateral"
+      }
+    },
+    {
+      "variantId": "inverted-row-archer",
+      "setupId": "gymnastic-rings",
+      "selections": {
+        "equipment": "rings",
+        "foot-support": "floor",
+        "body-line": "straight",
+        "range": "chest-to-support",
+        "laterality": "archer"
+      }
+    },
+    {
+      "variantId": "inverted-row-one-arm",
+      "setupId": "gymnastic-rings",
+      "selections": {
+        "equipment": "rings",
+        "foot-support": "floor",
+        "body-line": "straight",
+        "range": "chest-to-support",
+        "laterality": "unilateral"
       }
     }
   ]

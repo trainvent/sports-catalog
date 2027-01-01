@@ -1,0 +1,100 @@
+{
+  "$schema": "../../schemas/composition.schema.json",
+  "id": "human-flag",
+  "reviewStatus": "unreviewed",
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "skill-tree",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ],
+  "tuners": [
+    {
+      "id": "equipment",
+      "category": "equipment",
+      "name": {
+        "en": "Equipment"
+      },
+      "type": "choice",
+      "default": "pole",
+      "options": [
+        {
+          "id": "pole",
+          "name": {
+            "en": "Vertical pole"
+          },
+          "equipmentIds": [
+            "pole"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stage",
+      "category": "execution",
+      "name": {
+        "en": "Progression"
+      },
+      "type": "choice",
+      "default": "vertical",
+      "options": [
+        {
+          "id": "vertical",
+          "name": {
+            "en": "Vertical"
+          },
+          "facets": {
+            "execution": [
+              "composition:calisthenics/execution/vertical"
+            ]
+          }
+        },
+        {
+          "id": "tuck",
+          "name": {
+            "en": "Tuck"
+          },
+          "facets": {
+            "execution": [
+              "composition:calisthenics/execution/tuck"
+            ]
+          }
+        },
+        {
+          "id": "full",
+          "name": {
+            "en": "Full"
+          }
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "variantId": "human-flag-vertical",
+      "setupId": "vertical-pole",
+      "selections": {
+        "equipment": "pole",
+        "stage": "vertical"
+      }
+    },
+    {
+      "variantId": "human-flag-tuck",
+      "setupId": "vertical-pole",
+      "selections": {
+        "equipment": "pole",
+        "stage": "tuck"
+      }
+    },
+    {
+      "variantId": "human-flag-full",
+      "setupId": "vertical-pole",
+      "selections": {
+        "equipment": "pole",
+        "stage": "full"
+      }
+    }
+  ]
+}

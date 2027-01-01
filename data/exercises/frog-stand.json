@@ -1,0 +1,34 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "frog-stand",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Frog stand"
+  },
+  "description": {
+    "en": "Balance on the hands with the knees braced against the upper arms."
+  },
+  "balance": null,
+  "static": true,
+  "primaryMuscles": [
+    "shoulders"
+  ],
+  "secondaryMuscles": [
+    "forearms",
+    "triceps",
+    "abdominals"
+  ],
+  "tags": [
+    "calisthenics"
+  ],
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "skill-tree",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ]
+}

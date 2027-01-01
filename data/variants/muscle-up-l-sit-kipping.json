@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "muscle-up-l-sit-kipping",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "exerciseId": "muscle-up",
+  "name": {
+    "en": "Kipping L-sit muscle-up"
+  },
+  "execution": "kipping",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "reps",
+  "countBasis": "bilateral",
+  "loadConvention": "inapplicable",
+  "level": "unknown",
+  "instructions": {
+    "en": [
+      "Lift the legs into an L-sit in a bar hang. Use a controlled kip to start the pull.",
+      "Turn the chest over the bar and press to support with the legs forward. Return to the hang."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "straight-bar",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "l-sit-kipping-muscle-up",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ]
+}

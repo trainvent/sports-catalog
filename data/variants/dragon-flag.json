@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "dragon-flag",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "exerciseId": "dragon-flag",
+  "name": {
+    "en": "Dragon flag"
+  },
+  "execution": "controlled",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "reps",
+  "countBasis": "bilateral",
+  "loadConvention": "inapplicable",
+  "level": "unknown",
+  "instructions": {
+    "en": [
+      "Grip the fixed bar behind your head and raise the straight body onto the upper back.",
+      "Lower the legs and hips as one unit, then lift them again without bending at the hips."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "ground-level-bar",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "dragon-flag",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ]
+}

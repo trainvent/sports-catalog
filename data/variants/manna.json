@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "manna",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "exerciseId": "l-sit",
+  "name": {
+    "en": "Manna"
+  },
+  "execution": "inapplicable",
+  "range": "inapplicable",
+  "grip": "unknown",
+  "unit": "seconds",
+  "countBasis": "inapplicable",
+  "loadConvention": "inapplicable",
+  "level": "unknown",
+  "instructions": {
+    "en": [
+      "Press the palms into the floor beside the hips and lift the seat with straight elbows.",
+      "Press the hips up and forward until the folded torso and legs approach horizontal, feet extending beyond the head."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "no-equipment",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "manna",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ]
+}

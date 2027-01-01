@@ -54,5 +54,13 @@
     "url": "https://www.muscleandstrength.com/node/3967",
     "sha256": "f2385504fa701e086f03357de2bd315fab2e632bc4658a64f3a9470d38e92db9",
     "checkedOn": "2026-12-31"
+  },
+  {
+    "id": "kinestet-skill-tree",
+    "name": "Kinestet Skill Tree",
+    "revision": "retrieved-2026-12-31",
+    "url": "https://kinestet.pro/skill-tree",
+    "sha256": "094344a602bff78179c6714098f8957884a242e94af4d98d3234f971842e07af",
+    "checkedOn": "2026-12-31"
   }
 ]

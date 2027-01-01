@@ -1,0 +1,98 @@
+{
+  "$schema": "../../schemas/composition.schema.json",
+  "id": "l-sit",
+  "reviewStatus": "unreviewed",
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "skill-tree",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ],
+  "tuners": [
+    {
+      "id": "stage",
+      "category": "execution",
+      "name": {
+        "en": "Progression"
+      },
+      "type": "choice",
+      "default": "l-sit",
+      "options": [
+        {
+          "id": "l-sit",
+          "name": {
+            "en": "L-sit"
+          },
+          "facets": {
+            "execution": [
+              "composition:calisthenics/execution/l-sit"
+            ]
+          }
+        },
+        {
+          "id": "v-45",
+          "name": {
+            "en": "45° V-sit"
+          }
+        },
+        {
+          "id": "v-90",
+          "name": {
+            "en": "90° V-sit"
+          }
+        },
+        {
+          "id": "v-140",
+          "name": {
+            "en": "140° V-sit"
+          }
+        },
+        {
+          "id": "manna",
+          "name": {
+            "en": "Manna"
+          }
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "variantId": "l-sit",
+      "setupId": "no-equipment",
+      "selections": {
+        "stage": "l-sit"
+      }
+    },
+    {
+      "variantId": "v-45",
+      "setupId": "no-equipment",
+      "selections": {
+        "stage": "v-45"
+      }
+    },
+    {
+      "variantId": "v-90",
+      "setupId": "no-equipment",
+      "selections": {
+        "stage": "v-90"
+      }
+    },
+    {
+      "variantId": "v-140",
+      "setupId": "no-equipment",
+      "selections": {
+        "stage": "v-140"
+      }
+    },
+    {
+      "variantId": "manna",
+      "setupId": "no-equipment",
+      "selections": {
+        "stage": "manna"
+      }
+    }
+  ]
+}

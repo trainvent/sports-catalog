@@ -23,6 +23,12 @@
       "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
       "path": "templates/exercise-references.json",
       "note": "Floor or raised handles not confirmed."
+    },
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "skill-tree",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
     }
   ],
   "tuners": [
@@ -49,6 +55,23 @@
           },
           "equipmentIds": [
             "hand-support-blocks"
+          ]
+        },
+        {
+          "id": "rings",
+          "name": {
+            "en": "Rings"
+          },
+          "equipmentIds": [
+            "gymnastic-rings"
+          ],
+          "requires": [
+            {
+              "tunerId": "foot-support",
+              "values": [
+                "none"
+              ]
+            }
           ]
         }
       ]
@@ -155,7 +178,8 @@
             {
               "tunerId": "hand-support",
               "values": [
-                "blocks"
+                "blocks",
+                "rings"
               ]
             }
           ],
@@ -235,6 +259,16 @@
         "range": "head-to-floor",
         "laterality": "bilateral",
         "foot-support": "wall"
+      }
+    },
+    {
+      "variantId": "handstand-push-up-rings",
+      "setupId": "gymnastic-rings",
+      "selections": {
+        "hand-support": "rings",
+        "foot-support": "none",
+        "range": "below-hands",
+        "laterality": "bilateral"
       }
     }
   ]

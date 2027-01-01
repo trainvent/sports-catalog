@@ -38,6 +38,7 @@ export function facetsMatch(facets: DiscoveryFacets, selected: DiscoveryState['f
 }
 
 export interface DiscoveryEvidence {
+  names?: string[];
   facets: DiscoveryFacets;
   text: string;
 }
@@ -127,6 +128,33 @@ function visitConfigurations(data: ConfigurationDiscovery, consume: (selections:
   walk(0);
 }
 
+interface DiscoveryRow {
+  selections: Selections;
+  facets: DiscoveryFacets;
+  text: string;
+}
+
+const rowsByDefinition = new WeakMap<ConfigurationDiscovery, DiscoveryRow[]>();
+
+// The same immutable catalogue payload serves every keystroke and filter change.
+function configurationRows(data: ConfigurationDiscovery): DiscoveryRow[] {
+  const cached = rowsByDefinition.get(data);
+  if (cached) return cached;
+  const rows: DiscoveryRow[] = [];
+  visitConfigurations(data, input => {
+    const { permitted, selections, evidence: [preset] } = resolveConfiguration(data.definition, input);
+    if (!permitted) return;
+    const evidence = preset && data.evidence[presetDiscoveryKey(preset)];
+    rows.push({
+      selections,
+      facets: { ...selectedFacets(data, selections), ...evidence?.facets },
+      text: prepareSearch(`${configuredText(data, selections)} ${evidence?.text ?? ''}`),
+    });
+  });
+  rowsByDefinition.set(data, rows);
+  return rows;
+}
+
 export interface DiscoveryScope {
   facets: DiscoveryFacets;
   composition: Record<string, string[]>;
@@ -143,9 +171,10 @@ export function projectDiscoveryScope(data: ConfigurationDiscovery, state: Disco
   const composition: DiscoveryScope['composition'] = Object.fromEntries(filters.map((filter) => [filter.id, []]));
   if (Object.entries(state.composition).some(([id, value]) => value && !filters.some((filter) => filter.id === id))) return { facets, composition };
   const terms = searchTokens(state.q);
-  const add = (selections: Selections, values: DiscoveryFacets, evidence: DiscoveryEvidence | undefined, preset?: CompositionPreset) => {
-    if (!matchesSearch(prepareSearch(`${configuredText(data, selections)} ${evidence?.text ?? ''}`), terms)) return;
-    const failedFacets = DISCOVERY_GROUPS.filter((key) => !facetsMatch(values, { [key]: state.facets[key] }));
+  const active = DISCOVERY_GROUPS.filter(key => state.facets[key]?.length);
+  const add = (selections: Selections, values: DiscoveryFacets, text: string, preset?: CompositionPreset) => {
+    if (!matchesSearch(text, terms)) return;
+    const failedFacets = active.filter(key => !state.facets[key]!.some(value => values[key]?.includes(value)));
     const matchesFilter = (id: string, value: string) => preset
       ? presetMatchesFilters(data.definition, { [id]: value }, preset)
       : matchesCompositionFilters(data.definition, { [id]: value }, selections);
@@ -159,17 +188,12 @@ export function projectDiscoveryScope(data: ConfigurationDiscovery, state: Disco
       for (const option of filter.options) if (!composition[filter.id]!.includes(option.id) && matchesFilter(filter.id, option.id)) composition[filter.id]!.push(option.id);
     }
   };
-  visitConfigurations(data, (input) => {
-    const result = resolveConfiguration(data.definition, input);
-    if (!result.permitted) return;
-    const exact = result.evidence[0];
-    const evidence = exact ? data.evidence[presetDiscoveryKey(exact)] : undefined;
-    add(result.selections, { ...selectedFacets(data, result.selections), ...evidence?.facets }, evidence);
-  });
+  for (const row of configurationRows(data)) add(row.selections, row.facets, row.text);
   for (const preset of data.definition.presets) {
     const selections = resolveConfiguration(data.definition, preset.selections).selections;
     const evidence = data.evidence[presetDiscoveryKey(preset)];
-    add(selections, { ...selectedFacets(data, selections), ...evidence?.facets }, evidence, preset);
+    const text = prepareSearch(`${configuredText(data, selections)} ${evidence?.text ?? ''}`);
+    add(selections, { ...selectedFacets(data, selections), ...evidence?.facets }, text, preset);
   }
   return { facets, composition };
 }
@@ -195,13 +219,15 @@ export function writeExerciseFilters(query: URLSearchParams, enabled: boolean) {
 /** Search finite declared choices in memory; never create or persist variant records. */
 export function projectDiscoveryChoices(data: ConfigurationDiscovery, state: DiscoveryState): Map<string, Set<string>> {
   const found = new Map<string, Set<string>>();
-  visitConfigurations(data, (selected) => {
-    if (!configurationMatchesDiscovery(data, state, selected)) return;
-    const result = resolveConfiguration(data.definition, selected);
-    for (const [id, value] of Object.entries(result.selections)) if (typeof value === 'string') {
+  if (Object.entries(state.composition).some(([id, value]) => value && !data.definition.filters?.some(filter => filter.id === id))) return found;
+  const terms = searchTokens(state.q);
+  for (const row of configurationRows(data)) {
+    if (!matchesSearch(row.text, terms) || !facetsMatch(row.facets, state.facets)
+      || !matchesCompositionFilters(data.definition, state.composition, row.selections)) continue;
+    for (const [id, value] of Object.entries(row.selections)) if (typeof value === 'string') {
       if (!found.has(id)) found.set(id, new Set());
       found.get(id)!.add(value);
     }
-  });
+  }
   return found;
 }

@@ -1,0 +1,307 @@
+{
+  "$schema": "../../schemas/composition.schema.json",
+  "id": "planche",
+  "reviewStatus": "unreviewed",
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "skill-tree",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ],
+  "tuners": [
+    {
+      "id": "equipment",
+      "category": "equipment",
+      "name": {
+        "en": "Equipment"
+      },
+      "type": "choice",
+      "default": "floor",
+      "options": [
+        {
+          "id": "floor",
+          "name": {
+            "en": "Floor"
+          },
+          "equipmentIds": []
+        },
+        {
+          "id": "rings",
+          "name": {
+            "en": "Rings"
+          },
+          "equipmentIds": [
+            "gymnastic-rings"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "action",
+      "category": "execution",
+      "name": {
+        "en": "Movement"
+      },
+      "type": "choice",
+      "default": "hold",
+      "options": [
+        {
+          "id": "hold",
+          "name": {
+            "en": "Hold"
+          }
+        },
+        {
+          "id": "push-up",
+          "name": {
+            "en": "Push-up"
+          }
+        }
+      ]
+    },
+    {
+      "id": "stage",
+      "category": "execution",
+      "name": {
+        "en": "Progression"
+      },
+      "type": "choice",
+      "default": "tuck",
+      "options": [
+        {
+          "id": "tuck",
+          "name": {
+            "en": "Tuck"
+          },
+          "facets": {
+            "execution": [
+              "composition:calisthenics/execution/tuck"
+            ]
+          }
+        },
+        {
+          "id": "lean",
+          "name": {
+            "en": "Lean"
+          },
+          "requires": [
+            {
+              "tunerId": "equipment",
+              "values": [
+                "floor"
+              ]
+            },
+            {
+              "tunerId": "action",
+              "values": [
+                "hold"
+              ]
+            }
+          ],
+          "facets": {
+            "execution": [
+              "composition:calisthenics/execution/lean"
+            ]
+          }
+        },
+        {
+          "id": "tuck-straddle",
+          "name": {
+            "en": "Tuck straddle"
+          },
+          "requires": [
+            {
+              "tunerId": "equipment",
+              "values": [
+                "rings"
+              ]
+            },
+            {
+              "tunerId": "action",
+              "values": [
+                "push-up"
+              ]
+            }
+          ],
+          "facets": {
+            "execution": [
+              "composition:calisthenics/execution/tuck-straddle"
+            ]
+          }
+        },
+        {
+          "id": "straddle",
+          "name": {
+            "en": "Straddle"
+          },
+          "facets": {
+            "execution": [
+              "composition:calisthenics/execution/straddle"
+            ]
+          }
+        },
+        {
+          "id": "full",
+          "name": {
+            "en": "Full"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tempo-concentric",
+      "category": "tempo",
+      "name": {
+        "en": "Concentric"
+      },
+      "type": "seconds",
+      "default": null,
+      "when": [
+        {
+          "tunerId": "action",
+          "values": [
+            "push-up"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tempo-eccentric",
+      "category": "tempo",
+      "name": {
+        "en": "Eccentric"
+      },
+      "type": "seconds",
+      "default": null,
+      "when": [
+        {
+          "tunerId": "action",
+          "values": [
+            "push-up"
+          ]
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "variantId": "planche-lean",
+      "setupId": "no-equipment",
+      "selections": {
+        "equipment": "floor",
+        "action": "hold",
+        "stage": "lean"
+      }
+    },
+    {
+      "variantId": "tuck-planche",
+      "setupId": "no-equipment",
+      "selections": {
+        "equipment": "floor",
+        "action": "hold",
+        "stage": "tuck"
+      }
+    },
+    {
+      "variantId": "straddle-planche",
+      "setupId": "no-equipment",
+      "selections": {
+        "equipment": "floor",
+        "action": "hold",
+        "stage": "straddle"
+      }
+    },
+    {
+      "variantId": "planche",
+      "setupId": "no-equipment",
+      "selections": {
+        "equipment": "floor",
+        "action": "hold",
+        "stage": "full"
+      }
+    },
+    {
+      "variantId": "ring-tuck-planche",
+      "setupId": "gymnastic-rings",
+      "selections": {
+        "equipment": "rings",
+        "action": "hold",
+        "stage": "tuck"
+      }
+    },
+    {
+      "variantId": "ring-straddle-planche",
+      "setupId": "gymnastic-rings",
+      "selections": {
+        "equipment": "rings",
+        "action": "hold",
+        "stage": "straddle"
+      }
+    },
+    {
+      "variantId": "ring-planche",
+      "setupId": "gymnastic-rings",
+      "selections": {
+        "equipment": "rings",
+        "action": "hold",
+        "stage": "full"
+      }
+    },
+    {
+      "variantId": "tuck-planche-push-up",
+      "setupId": "no-equipment",
+      "selections": {
+        "equipment": "floor",
+        "action": "push-up",
+        "stage": "tuck"
+      }
+    },
+    {
+      "variantId": "straddle-planche-push-up",
+      "setupId": "no-equipment",
+      "selections": {
+        "equipment": "floor",
+        "action": "push-up",
+        "stage": "straddle"
+      }
+    },
+    {
+      "variantId": "planche-push-up",
+      "setupId": "no-equipment",
+      "selections": {
+        "equipment": "floor",
+        "action": "push-up",
+        "stage": "full"
+      }
+    },
+    {
+      "variantId": "ring-tuck-planche-push-up",
+      "setupId": "gymnastic-rings",
+      "selections": {
+        "equipment": "rings",
+        "action": "push-up",
+        "stage": "tuck"
+      }
+    },
+    {
+      "variantId": "ring-tuck-straddle-planche-push-up",
+      "setupId": "gymnastic-rings",
+      "selections": {
+        "equipment": "rings",
+        "action": "push-up",
+        "stage": "tuck-straddle"
+      }
+    },
+    {
+      "variantId": "ring-planche-push-up",
+      "setupId": "gymnastic-rings",
+      "selections": {
+        "equipment": "rings",
+        "action": "push-up",
+        "stage": "full"
+      }
+    }
+  ]
+}

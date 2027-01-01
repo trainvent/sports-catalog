@@ -1,0 +1,34 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "elbow-lever",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Elbow lever"
+  },
+  "description": {
+    "en": "Balance the torso horizontally with the abdomen supported on the elbows."
+  },
+  "balance": null,
+  "static": true,
+  "primaryMuscles": [
+    "shoulders",
+    "triceps"
+  ],
+  "secondaryMuscles": [
+    "forearms",
+    "abdominals"
+  ],
+  "tags": [
+    "calisthenics"
+  ],
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "skill-tree",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "dragon-press-one-arm",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "exerciseId": "dragon-press",
+  "name": {
+    "en": "One-arm dragon press"
+  },
+  "execution": "inapplicable",
+  "range": "inapplicable",
+  "grip": "unknown",
+  "unit": "seconds",
+  "countBasis": "per-side",
+  "loadConvention": "inapplicable",
+  "level": "unknown",
+  "instructions": {
+    "en": [
+      "Press one palm into the floor beside the hip with the upper back grounded.",
+      "Lift the legs and hips together and keep the torso level without using the other hand."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "no-equipment",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "one-arm-dragon-press",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ]
+}

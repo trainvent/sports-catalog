@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "v-140",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "exerciseId": "l-sit",
+  "name": {
+    "en": "140° V-sit"
+  },
+  "execution": "inapplicable",
+  "range": "inapplicable",
+  "grip": "unknown",
+  "unit": "seconds",
+  "countBasis": "inapplicable",
+  "loadConvention": "inapplicable",
+  "level": "unknown",
+  "instructions": {
+    "en": [
+      "Press the palms into the floor beside the hips and lift the seat with straight elbows.",
+      "Press the hips forward and lift the legs past vertical towards the head."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "no-equipment",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "140-v-sit-rn7-c5",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ]
+}

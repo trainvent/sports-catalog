@@ -23,6 +23,12 @@
       "sourceId": "local:freestanding_handstand",
       "relation": "local-definition",
       "note": "User requested a timed handstand without wall support on 2026-12-23. Muscle groups follow the existing handstand family."
+    },
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "skill-tree",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
     }
   ],
   "tuners": [
@@ -41,6 +47,29 @@
             "en": "Floor"
           },
           "equipmentIds": []
+        },
+        {
+          "id": "rings",
+          "name": {
+            "en": "Rings"
+          },
+          "equipmentIds": [
+            "gymnastic-rings"
+          ],
+          "requires": [
+            {
+              "tunerId": "wall-orientation",
+              "values": [
+                "none"
+              ]
+            },
+            {
+              "tunerId": "arm-position",
+              "values": [
+                "straight"
+              ]
+            }
+          ]
         }
       ]
     },
@@ -84,7 +113,7 @@
       "id": "arm-position",
       "category": "execution",
       "name": {
-        "en": "Arms"
+        "en": "Technique"
       },
       "type": "choice",
       "default": "straight",
@@ -97,6 +126,81 @@
           "facets": {
             "execution": [
               "composition:wall-handstand/arm-position/straight"
+            ]
+          }
+        },
+        {
+          "id": "tuck-press",
+          "name": {
+            "en": "Tuck press"
+          },
+          "requires": [
+            {
+              "tunerId": "surface",
+              "values": [
+                "floor"
+              ]
+            },
+            {
+              "tunerId": "wall-orientation",
+              "values": [
+                "none"
+              ]
+            }
+          ],
+          "facets": {
+            "execution": [
+              "composition:calisthenics/execution/tuck-press"
+            ]
+          }
+        },
+        {
+          "id": "one-arm-straddle",
+          "name": {
+            "en": "One arm · straddle"
+          },
+          "requires": [
+            {
+              "tunerId": "surface",
+              "values": [
+                "floor"
+              ]
+            },
+            {
+              "tunerId": "wall-orientation",
+              "values": [
+                "none"
+              ]
+            }
+          ],
+          "facets": {
+            "execution": [
+              "composition:calisthenics/execution/one-arm-straddle"
+            ]
+          }
+        },
+        {
+          "id": "one-arm",
+          "name": {
+            "en": "One arm · straight"
+          },
+          "requires": [
+            {
+              "tunerId": "surface",
+              "values": [
+                "floor"
+              ]
+            },
+            {
+              "tunerId": "wall-orientation",
+              "values": [
+                "none"
+              ]
+            }
+          ],
+          "facets": {
+            "execution": [
+              "composition:calisthenics/execution/one-arm"
             ]
           }
         }
@@ -128,6 +232,42 @@
       "selections": {
         "surface": "floor",
         "wall-orientation": "chest-to-wall",
+        "arm-position": "straight"
+      }
+    },
+    {
+      "variantId": "handstand-tuck-press",
+      "setupId": "no-equipment",
+      "selections": {
+        "surface": "floor",
+        "wall-orientation": "none",
+        "arm-position": "tuck-press"
+      }
+    },
+    {
+      "variantId": "handstand-one-arm-straddle",
+      "setupId": "no-equipment",
+      "selections": {
+        "surface": "floor",
+        "wall-orientation": "none",
+        "arm-position": "one-arm-straddle"
+      }
+    },
+    {
+      "variantId": "handstand-one-arm-straight",
+      "setupId": "no-equipment",
+      "selections": {
+        "surface": "floor",
+        "wall-orientation": "none",
+        "arm-position": "one-arm"
+      }
+    },
+    {
+      "variantId": "handstand-rings",
+      "setupId": "gymnastic-rings",
+      "selections": {
+        "surface": "rings",
+        "wall-orientation": "none",
         "arm-position": "straight"
       }
     }

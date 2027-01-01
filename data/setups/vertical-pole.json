@@ -1,0 +1,21 @@
+{
+  "$schema": "../../schemas/setup.schema.json",
+  "id": "vertical-pole",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "equipment": [
+    "pole"
+  ],
+  "resistance": {
+    "device": null,
+    "effect": "none"
+  },
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "skill-tree",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ]
+}

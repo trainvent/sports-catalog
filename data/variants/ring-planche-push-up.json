@@ -1,0 +1,38 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "ring-planche-push-up",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "exerciseId": "planche",
+  "name": {
+    "en": "Ring planche push-up"
+  },
+  "execution": "controlled",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "reps",
+  "countBasis": "bilateral",
+  "loadConvention": "inapplicable",
+  "level": "unknown",
+  "instructions": {
+    "en": [
+      "Press down into the rings and keep them close to the body.",
+      "Extend both legs together behind you, keeping the body horizontal.",
+      "Bend the elbows to lower the torso and press back to straight arms without changing the leg position."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "gymnastic-rings",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "ring-planche-push-ups",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ]
+}

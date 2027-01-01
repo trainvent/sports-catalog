@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "one-arm-elbow-lever",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "exerciseId": "elbow-lever",
+  "name": {
+    "en": "One-arm elbow lever"
+  },
+  "execution": "inapplicable",
+  "range": "inapplicable",
+  "grip": "unknown",
+  "unit": "seconds",
+  "countBasis": "per-side",
+  "loadConvention": "inapplicable",
+  "level": "unknown",
+  "instructions": {
+    "en": [
+      "Place one elbow beneath the abdomen and use the free hand to find balance.",
+      "Extend the legs and lift the free hand, balancing over the supporting wrist."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "no-equipment",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "one-arm-elbow-lever",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ]
+}

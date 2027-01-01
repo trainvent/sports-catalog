@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "ring-iron-cross",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "exerciseId": "ring-iron-cross",
+  "name": {
+    "en": "Iron cross on rings"
+  },
+  "execution": "inapplicable",
+  "range": "inapplicable",
+  "grip": "unknown",
+  "unit": "seconds",
+  "countBasis": "inapplicable",
+  "loadConvention": "inapplicable",
+  "level": "unknown",
+  "instructions": {
+    "en": [
+      "From a ring support, open the straight arms to the sides.",
+      "Hold with hands and shoulders at the same height and legs together below the hips."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "gymnastic-rings",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "iron-cross",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ]
+}

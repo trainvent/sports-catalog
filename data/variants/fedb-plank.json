@@ -10,9 +10,9 @@
   "execution": "unknown",
   "range": "unknown",
   "grip": "unknown",
-  "unit": "unknown",
-  "countBasis": "unknown",
-  "loadConvention": "unknown",
+  "unit": "seconds",
+  "countBasis": "inapplicable",
+  "loadConvention": "inapplicable",
   "level": "beginner",
   "primaryMuscles": [
     "abdominals"

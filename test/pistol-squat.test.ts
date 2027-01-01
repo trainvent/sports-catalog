@@ -29,7 +29,7 @@ it('retires redundant pistol names without removing their identities or planning
  expect(composition.tuners.some(t=>t.id==='depth-target')).toBe(false);
  expect(resolveConfiguration(composition,{...defaultSelections(composition),range:'box',support:'smith'}).permitted).toBe(false);
  expect(resolveConfiguration(composition,{...defaultSelections(composition),range:'box'})).toMatchObject({permitted:true});
- expect(composition.tuners.find(t=>t.id==='range')).toMatchObject({default:'full-depth',options:[expect.objectContaining({id:'full-depth'}),expect.objectContaining({id:'box'})]});
+ expect(composition.tuners.find(t=>t.id==='range')).toMatchObject({default:'full-depth',options:[expect.objectContaining({id:'full-depth'}),expect.objectContaining({id:'box'}),expect.objectContaining({id:'elevated-partial'})]});
  expect(catalog.variants.find(v=>v.id==='pistol-squat')?.range).toBe('pistol-full-depth');
 });
 

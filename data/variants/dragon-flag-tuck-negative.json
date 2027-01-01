@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "dragon-flag-tuck-negative",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "exerciseId": "dragon-flag",
+  "name": {
+    "en": "Negative tuck dragon flag"
+  },
+  "execution": "controlled",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "reps",
+  "countBasis": "bilateral",
+  "loadConvention": "inapplicable",
+  "level": "unknown",
+  "instructions": {
+    "en": [
+      "Lie face up and grip the fixed bar behind your head. Raise the hips with knees tucked.",
+      "Lower the hips slowly while keeping the knees bent. Reset for each descent."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "ground-level-bar",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "tuck-dragon-flag-negative",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ]
+}

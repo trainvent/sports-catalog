@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "human-flag-vertical",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "exerciseId": "human-flag",
+  "name": {
+    "en": "Vertical flag"
+  },
+  "execution": "inapplicable",
+  "range": "inapplicable",
+  "grip": "unknown",
+  "unit": "seconds",
+  "countBasis": "per-side",
+  "loadConvention": "inapplicable",
+  "level": "unknown",
+  "instructions": {
+    "en": [
+      "Place one hand high and one low on the pole. Pull with the upper hand and push with the lower hand.",
+      "Hold the legs high and close to the pole with hips above the shoulders."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "vertical-pole",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "vertical-flag",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ]
+}

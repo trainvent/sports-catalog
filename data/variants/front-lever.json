@@ -1,0 +1,41 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "front-lever",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "exerciseId": "front-lever",
+  "name": {
+    "en": "Front lever"
+  },
+  "execution": "inapplicable",
+  "range": "inapplicable",
+  "grip": "unknown",
+  "unit": "seconds",
+  "countBasis": "inapplicable",
+  "loadConvention": "inapplicable",
+  "level": "unknown",
+  "instructions": {
+    "en": [
+      "From a straight-arm hang, lift the hips and bring the torso parallel to the floor, face up.",
+      "Hold both legs straight together in line with the torso, with elbows extended."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "straight-bar",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "setupId": "gymnastic-rings",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "front-lever",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ]
+}

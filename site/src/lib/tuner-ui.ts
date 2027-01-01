@@ -64,7 +64,7 @@ const limbLabels: Record<string, { heading: LocalizedText; options: Record<strin
   'Leg use': LEG_USE,
   'Hands on bar': {
     heading: { en: 'Hands on bar', de: 'Hände an der Stange' },
-    options: { two: { en: 'Both hands', de: 'Beidhändig' } },
+    options: { two: { en: 'Both hands', de: 'Beidhändig' }, one: { en: 'One hand', de: 'Einhändig' } },
   },
   'Hands on load': {
     heading: { en: 'Hands on load', de: 'Hände am Gewicht' },

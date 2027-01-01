@@ -149,9 +149,10 @@ export function initMapPrototype() {
     const open = inspector.querySelector<HTMLAnchorElement>('[data-map-open]')!;
     open.hidden = !node.href;
     const query = search.value.toLowerCase().trim();
-    const matchingMember = query && !node.name.toLowerCase().includes(query)
-      ? node.variants.find(variant => variant.href.includes('/exercises/') && variant.name.toLowerCase().includes(query))
-      : undefined;
+    const candidates = node.variants.filter(variant => variant.href.includes('/exercises/'));
+    const matchingMember = candidates.find(variant => variant.name.toLowerCase() === query)
+      ?? (query && !node.name.toLowerCase().includes(query)
+        ? candidates.find(variant => variant.name.toLowerCase().includes(query)) : undefined);
     if (node.href) open.href = matchingMember?.href ?? node.href;
     else open.removeAttribute('href');
     open.textContent = ui.open;

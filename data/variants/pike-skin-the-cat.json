@@ -1,0 +1,41 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "pike-skin-the-cat",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "exerciseId": "skin-the-cat",
+  "name": {
+    "en": "Pike skin the cat"
+  },
+  "execution": "controlled",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "reps",
+  "countBasis": "bilateral",
+  "loadConvention": "inapplicable",
+  "level": "unknown",
+  "instructions": {
+    "en": [
+      "Fold at the hips and lift the legs between the arms into an inverted pike.",
+      "Rotate backwards into a controlled German hang, then reverse the rotation to the pike."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "gymnastic-rings",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "setupId": "straight-bar",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "pike-skin-the-cat",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "pull-up-one-arm",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "exerciseId": "pull-up",
+  "name": {
+    "en": "One-arm pull-up"
+  },
+  "execution": "strict",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "reps",
+  "countBasis": "per-side",
+  "loadConvention": "inapplicable",
+  "level": "unknown",
+  "instructions": {
+    "en": [
+      "Hang from one hand with an overhand grip. Keep the free hand clear of the bar and working arm.",
+      "Pull until the chin clears the bar and lower to a full hang."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "straight-bar",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "one-arm-pull-up",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ]
+}

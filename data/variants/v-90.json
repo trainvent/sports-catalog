@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "v-90",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "exerciseId": "l-sit",
+  "name": {
+    "en": "90° V-sit"
+  },
+  "execution": "inapplicable",
+  "range": "inapplicable",
+  "grip": "unknown",
+  "unit": "seconds",
+  "countBasis": "inapplicable",
+  "loadConvention": "inapplicable",
+  "level": "unknown",
+  "instructions": {
+    "en": [
+      "Press the palms into the floor beside the hips and lift the seat with straight elbows.",
+      "Draw the thighs close to the chest and point the feet upwards."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "no-equipment",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "90-v-sit",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ]
+}

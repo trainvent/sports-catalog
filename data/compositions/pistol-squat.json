@@ -100,6 +100,12 @@
       "revision": "9d35625e4b132bd378c2228bb8687b9d31e1bfde",
       "path": "templates/exercise-references.json",
       "note": "Grouped per user decision 2026-12-03."
+    },
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "skill-tree",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
     }
   ],
   "tuners": [
@@ -276,6 +282,34 @@
           "equipmentIds": [
             "box"
           ]
+        },
+        {
+          "id": "elevated-partial",
+          "name": {
+            "en": "Bottom range on a box"
+          },
+          "equipmentIds": [
+            "box"
+          ],
+          "requires": [
+            {
+              "tunerId": "support",
+              "values": [
+                "none"
+              ]
+            },
+            {
+              "tunerId": "resistance",
+              "values": [
+                "none"
+              ]
+            }
+          ],
+          "facets": {
+            "range": [
+              "composition:pistol-squat/range/elevated-partial"
+            ]
+          }
         }
       ],
       "toggleDefault": true
@@ -434,6 +468,17 @@
         "resistance": "counterweight",
         "range": "box",
         "execution": "controlled"
+      }
+    },
+    {
+      "variantId": "pistol-squat-elevated-partial",
+      "setupId": "box",
+      "selections": {
+        "support": "none",
+        "resistance": "none",
+        "execution": "controlled",
+        "range": "elevated-partial",
+        "laterality": "unilateral"
       }
     }
   ]

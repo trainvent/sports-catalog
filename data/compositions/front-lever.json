@@ -1,0 +1,106 @@
+{
+  "$schema": "../../schemas/composition.schema.json",
+  "id": "front-lever",
+  "reviewStatus": "unreviewed",
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "skill-tree",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ],
+  "tuners": [
+    {
+      "id": "equipment",
+      "category": "equipment",
+      "name": {
+        "en": "Equipment"
+      },
+      "type": "choice",
+      "default": "bar",
+      "options": [
+        {
+          "id": "bar",
+          "name": {
+            "en": "Bar"
+          },
+          "equipmentIds": [
+            "straight-bar"
+          ]
+        },
+        {
+          "id": "rings",
+          "name": {
+            "en": "Rings"
+          },
+          "equipmentIds": [
+            "gymnastic-rings"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stage",
+      "category": "execution",
+      "name": {
+        "en": "Progression"
+      },
+      "type": "choice",
+      "default": "tuck",
+      "options": [
+        {
+          "id": "tuck",
+          "name": {
+            "en": "Tuck"
+          },
+          "facets": {
+            "execution": [
+              "composition:calisthenics/execution/tuck"
+            ]
+          }
+        },
+        {
+          "id": "full",
+          "name": {
+            "en": "Full"
+          }
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "variantId": "tuck-front-lever",
+      "setupId": "straight-bar",
+      "selections": {
+        "equipment": "bar",
+        "stage": "tuck"
+      }
+    },
+    {
+      "variantId": "tuck-front-lever",
+      "setupId": "gymnastic-rings",
+      "selections": {
+        "equipment": "rings",
+        "stage": "tuck"
+      }
+    },
+    {
+      "variantId": "front-lever",
+      "setupId": "straight-bar",
+      "selections": {
+        "equipment": "bar",
+        "stage": "full"
+      }
+    },
+    {
+      "variantId": "front-lever",
+      "setupId": "gymnastic-rings",
+      "selections": {
+        "equipment": "rings",
+        "stage": "full"
+      }
+    }
+  ]
+}

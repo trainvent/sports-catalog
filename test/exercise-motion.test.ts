@@ -11,16 +11,20 @@ import { squats } from '../site/src/scripts/athlete/squats.js';
 const root = new URL('../site/public/models/athlete/', import.meta.url);
 const file = async (path: string) => gunzipSync(await readFile(new URL(path, root)));
 const motions = new Map<string, string>();
-const { compositions } = await loadCatalog();
+const { compositions, variants } = await loadCatalog();
+const pendingClips = new Set(variants.filter(v => v.sources.some(source => source.source === 'kinestet-skill-tree')).map(v => v.id));
+const newTuners = new Set(['ab-rollout', 'fedb-plank']);
 
-it('maps every default and every stored setup, including partial presets, independently of tempo', () => {
+it('preserves every existing clip, including partial presets, and never shows a substitute for new skills', () => {
   for (const definition of compositions) {
     for (const preset of [undefined, ...definition.presets]) {
       const input = preset ? presetSelections(definition, preset) : defaultSelections(definition);
       const label = [definition.id, preset?.variantId, preset?.setupId].join('/');
       const clip = configurationMotion(definition, resolveConfiguration(definition, input));
-      expect(clip, label).toBeTruthy();
-      motions.set(label, clip!);
+      const pending = newTuners.has(definition.id) || pendingClips.has(preset?.variantId ?? definition.presets[0]!.variantId);
+      if (pending) expect(clip, label).toBeUndefined();
+      else expect(clip, label).toBeTruthy();
+      if (clip) motions.set(label, clip);
       for (const field of definition.tuners) if (field.type === 'seconds') input[field.id] = 2.5;
       expect(configurationMotion(definition, resolveConfiguration(definition, input)), label).toBe(clip);
     }
@@ -41,7 +45,8 @@ it('loads the shared athlete without clips and binds each selected movement sepa
   const selected = new Set<string>();
   for (const d of compositions)
     for (const preset of d.presets) {
-      const id = configurationMotion(d, resolveConfiguration(d, presetSelections(d, preset)))!;
+      const id = configurationMotion(d, resolveConfiguration(d, presetSelections(d, preset)));
+      if (!id) continue;
       selected.add(squats.clips.find((c) => c.id === id)?.motion ?? id);
     }
   for (const name of selected) {

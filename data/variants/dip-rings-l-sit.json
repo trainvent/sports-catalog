@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "dip-rings-l-sit",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "exerciseId": "dip",
+  "name": {
+    "en": "Ring L-sit dip"
+  },
+  "execution": "controlled",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "reps",
+  "countBasis": "bilateral",
+  "loadConvention": "inapplicable",
+  "level": "unknown",
+  "instructions": {
+    "en": [
+      "Support yourself on the rings with the straight legs lifted in front.",
+      "Keep the rings steady and the legs horizontal while dipping and pressing back up."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "gymnastic-rings",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "ring-l-sit-dip",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ]
+}

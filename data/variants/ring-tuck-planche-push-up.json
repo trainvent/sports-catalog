@@ -1,0 +1,38 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "ring-tuck-planche-push-up",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "exerciseId": "planche",
+  "name": {
+    "en": "Ring tuck planche push-up"
+  },
+  "execution": "controlled",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "reps",
+  "countBasis": "bilateral",
+  "loadConvention": "inapplicable",
+  "level": "unknown",
+  "instructions": {
+    "en": [
+      "Press down into the rings and keep them close to the body.",
+      "Lift both feet and draw the knees towards the chest with the hips at shoulder height.",
+      "Bend the elbows to lower the torso and press back to straight arms without changing the leg position."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "gymnastic-rings",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "ring-tuck-planche-push-ups",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ]
+}

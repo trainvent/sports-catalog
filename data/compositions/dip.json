@@ -54,6 +54,12 @@
       "sourceId": "Ring_Dips",
       "relation": "exact",
       "note": "Drafted 2026-12-04: the same variant on setup gymnastic-rings; the setup pairing awaits the user's review."
+    },
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "skill-tree",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
     }
   ],
   "tuners": [
@@ -260,6 +266,85 @@
       ]
     },
     {
+      "id": "leg-position",
+      "category": "execution",
+      "name": {
+        "en": "Leg position"
+      },
+      "type": "choice",
+      "default": "standard",
+      "options": [
+        {
+          "id": "standard",
+          "name": {
+            "en": "Standard"
+          }
+        },
+        {
+          "id": "l-sit",
+          "name": {
+            "en": "L-sit"
+          },
+          "requires": [
+            {
+              "tunerId": "equipment",
+              "values": [
+                "rings",
+                "parallel-bars"
+              ]
+            },
+            {
+              "tunerId": "torso",
+              "values": [
+                "upright"
+              ]
+            }
+          ],
+          "facets": {
+            "execution": [
+              "composition:calisthenics/execution/l-sit"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ring-turn",
+      "category": "grip",
+      "name": {
+        "en": "Ring rotation"
+      },
+      "type": "choice",
+      "default": "standard",
+      "options": [
+        {
+          "id": "standard",
+          "name": {
+            "en": "Standard"
+          }
+        },
+        {
+          "id": "out-90",
+          "name": {
+            "en": "90° turn-out"
+          },
+          "facets": {
+            "grip": [
+              "composition:dip/ring-turn/out-90"
+            ]
+          }
+        }
+      ],
+      "when": [
+        {
+          "tunerId": "equipment",
+          "values": [
+            "rings"
+          ]
+        }
+      ]
+    },
+    {
       "id": "tempo-concentric",
       "category": "tempo",
       "name": {
@@ -287,7 +372,8 @@
         "laterality": "bilateral",
         "resistance": "none",
         "torso": "leaning",
-        "range": "chest-stretch"
+        "range": "chest-stretch",
+        "leg-position": "standard"
       }
     },
     {
@@ -298,7 +384,8 @@
         "laterality": "bilateral",
         "resistance": "none",
         "torso": "leaning",
-        "range": "elbows-right-angle"
+        "range": "elbows-right-angle",
+        "leg-position": "standard"
       }
     },
     {
@@ -309,7 +396,8 @@
         "laterality": "bilateral",
         "resistance": "none",
         "torso": "upright",
-        "range": "elbows-right-angle"
+        "range": "elbows-right-angle",
+        "leg-position": "standard"
       }
     },
     {
@@ -318,7 +406,9 @@
       "selections": {
         "equipment": "rings",
         "laterality": "bilateral",
-        "resistance": "none"
+        "resistance": "none",
+        "leg-position": "standard",
+        "ring-turn": "standard"
       }
     },
     {
@@ -329,7 +419,46 @@
         "laterality": "bilateral",
         "resistance": "dip-belt",
         "torso": "upright",
-        "range": "elbows-right-angle"
+        "range": "elbows-right-angle",
+        "leg-position": "standard"
+      }
+    },
+    {
+      "variantId": "dip-l-sit",
+      "setupId": "parallel-bars",
+      "selections": {
+        "equipment": "parallel-bars",
+        "torso": "upright",
+        "range": "elbows-right-angle",
+        "resistance": "none",
+        "laterality": "bilateral",
+        "leg-position": "l-sit"
+      }
+    },
+    {
+      "variantId": "dip-rings-l-sit",
+      "setupId": "gymnastic-rings",
+      "selections": {
+        "equipment": "rings",
+        "torso": "upright",
+        "range": "elbows-right-angle",
+        "resistance": "none",
+        "laterality": "bilateral",
+        "leg-position": "l-sit",
+        "ring-turn": "standard"
+      }
+    },
+    {
+      "variantId": "dip-rings-turned-out",
+      "setupId": "gymnastic-rings",
+      "selections": {
+        "equipment": "rings",
+        "torso": "upright",
+        "range": "elbows-right-angle",
+        "resistance": "none",
+        "laterality": "bilateral",
+        "leg-position": "standard",
+        "ring-turn": "out-90"
       }
     }
   ]

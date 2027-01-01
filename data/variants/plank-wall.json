@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "plank-wall",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "exerciseId": "fedb-plank",
+  "name": {
+    "en": "Wall plank"
+  },
+  "execution": "inapplicable",
+  "range": "inapplicable",
+  "grip": "unknown",
+  "unit": "seconds",
+  "countBasis": "inapplicable",
+  "loadConvention": "inapplicable",
+  "level": "unknown",
+  "instructions": {
+    "en": [
+      "Start on straight arms, with the hands on the floor and feet supported on the wall.",
+      "Keep the shoulders over the hands and hold the hips in line with the trunk."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "wall",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "wall-plank",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ]
+}

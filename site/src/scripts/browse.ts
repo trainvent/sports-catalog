@@ -1,9 +1,9 @@
 import { emptyDiscovery, readDiscovery, writeDiscovery, type DiscoveryState } from '../../../lib/model/discovery.ts';
 import { bindFilterSidebar, updateDiscoveryLinks } from './filter-sidebar.ts';
-import { matchingSquats, SISSY_SQUAT, SQUAT, squatQuery, squatSearchQuery, squatSummary } from '../lib/squat-family.ts';
+import { matchingSquats, SQUAT, squatQuery, squatSummary } from '../lib/squat-family.ts';
 import type { Locale } from '../lib/i18n.ts';
 import { nameMode } from './names.ts';
-import { availableExerciseDiscovery, matchesExerciseDiscovery, mergeDiscoveryScopes, type ExerciseDiscovery } from '../lib/discovery-results.ts';
+import { availableExerciseDiscovery, matchingPresetQuery, matchesExerciseDiscovery, mergeDiscoveryScopes, type ExerciseDiscovery } from '../lib/discovery-results.ts';
 
 const words = (value: string | null | undefined) => value ? value.split(' ') : [];
 
@@ -49,15 +49,15 @@ export function initBrowse() {
     const target = matches[0];
     if (target) {
       const link = family.closest('a')!;
-      link.dataset.configuration = squatQuery(target.id, squatSearchQuery(discovery[target.id]!, state));
+      link.dataset.configuration = squatQuery(target.id, matchingPresetQuery(discovery[target.id]!, state));
     }
     const secondary = new Map(ordered.map((card) => [card, state.facets.muscle?.length ? secondaryOnly(card, state) : []]));
     const ranked = ordered.slice().sort((a, b) => Number(secondary.get(a)!.length > 0) - Number(secondary.get(b)!.length > 0));
     list.append(...ranked);
     for (const card of ranked) {
       const id = card.dataset.exercise!;
-      if (id === SISSY_SQUAT) {
-        card.querySelector('a')!.dataset.configuration = squatSearchQuery(discovery[id]!, state);
+      if (id !== SQUAT && 'composition' in discovery[id]!) {
+        card.querySelector('a')!.dataset.configuration = matchingPresetQuery(discovery[id]!, state);
       }
       const show = id === SQUAT ? matches.length > 0 : matchesExerciseDiscovery(discovery[id]!, state);
       card.hidden = !show || visible >= limit;

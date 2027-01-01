@@ -1,0 +1,41 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "one-leg-back-lever",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "exerciseId": "back-lever",
+  "name": {
+    "en": "One-leg back lever"
+  },
+  "execution": "inapplicable",
+  "range": "inapplicable",
+  "grip": "unknown",
+  "unit": "seconds",
+  "countBasis": "per-side",
+  "loadConvention": "inapplicable",
+  "level": "unknown",
+  "instructions": {
+    "en": [
+      "From an inverted hang, lower the hips behind the arms until the torso faces the floor.",
+      "Keep one knee tucked and extend the opposite leg in line with the torso. Hold on each side."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "straight-bar",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "setupId": "gymnastic-rings",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "one-leg-back-lever",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ]
+}

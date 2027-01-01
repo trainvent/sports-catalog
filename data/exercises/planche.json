@@ -1,0 +1,36 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "planche",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Planche"
+  },
+  "description": {
+    "en": "Support the body on the hands with the shoulders ahead of the wrists. In the lean the toes stay down. In the other stages both feet are lifted."
+  },
+  "balance": null,
+  "static": true,
+  "primaryMuscles": [
+    "shoulders",
+    "chest"
+  ],
+  "secondaryMuscles": [
+    "triceps",
+    "biceps",
+    "abdominals",
+    "forearms"
+  ],
+  "tags": [
+    "calisthenics"
+  ],
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "skill-tree",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ]
+}

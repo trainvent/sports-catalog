@@ -1,0 +1,76 @@
+{
+  "$schema": "../../schemas/composition.schema.json",
+  "id": "dragon-flag",
+  "reviewStatus": "unreviewed",
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "skill-tree",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ],
+  "tuners": [
+    {
+      "id": "equipment",
+      "category": "equipment",
+      "name": {
+        "en": "Equipment"
+      },
+      "type": "choice",
+      "default": "anchor",
+      "options": [
+        {
+          "id": "anchor",
+          "name": {
+            "en": "Low bar"
+          },
+          "equipmentIds": [
+            "ground-level-bar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stage",
+      "category": "execution",
+      "name": {
+        "en": "Progression"
+      },
+      "type": "choice",
+      "default": "negative",
+      "options": [
+        {
+          "id": "negative",
+          "name": {
+            "en": "Tuck negative"
+          }
+        },
+        {
+          "id": "full",
+          "name": {
+            "en": "Full"
+          }
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "variantId": "dragon-flag-tuck-negative",
+      "setupId": "ground-level-bar",
+      "selections": {
+        "equipment": "anchor",
+        "stage": "negative"
+      }
+    },
+    {
+      "variantId": "dragon-flag",
+      "setupId": "ground-level-bar",
+      "selections": {
+        "equipment": "anchor",
+        "stage": "full"
+      }
+    }
+  ]
+}

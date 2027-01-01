@@ -1,0 +1,35 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "bar-pullover",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Bar pullover"
+  },
+  "description": {
+    "en": "Roll backwards around a fixed bar from a hang into straight-arm support."
+  },
+  "balance": null,
+  "static": false,
+  "primaryMuscles": [
+    "lats",
+    "abdominals"
+  ],
+  "secondaryMuscles": [
+    "biceps",
+    "shoulders",
+    "triceps"
+  ],
+  "tags": [
+    "calisthenics"
+  ],
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "skill-tree",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ]
+}

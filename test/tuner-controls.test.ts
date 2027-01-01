@@ -139,7 +139,7 @@ it('can deselect a default wall support without turning required movement choice
   const pistol=data.catalog.compositions.find(entry=>entry.id==='pistol-squat')!;
   const range=pistol.tuners.find(t=>t.id==='range')!;
   if(range.type!=='choice')throw new Error('Expected choice');
-  expect(visibleTunerOptions(range).map(o=>o.id)).toEqual(['full-depth','box']);
+  expect(visibleTunerOptions(range).map(o=>o.id)).toEqual(['full-depth','box','elevated-partial']);
   expect(selectedTunerOption(range,'full-depth','full-depth')).toBe('full-depth');
 });
 

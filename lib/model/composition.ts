@@ -193,11 +193,17 @@ function expandMuscleUpGrip(definition: CompositionDefinition, input: Selections
   return input;
 }
 
+// Older links and workbook keys predate the optional L-sit and ring turn.
+function isStandardPosition(id: string) {
+  return id === 'leg-position' || id === 'ring-turn';
+}
+
 export function readSelections(definition: CompositionDefinition, query: URLSearchParams): Selections {
   const supplied = definition.tuners.some((tuner) => query.has(tuner.id));
   if (!supplied) return defaultSelections(definition);
   const selections = Object.fromEntries(definition.tuners.map((tuner) => {
     const raw = query.get(tuner.id);
+    if (raw === null && isStandardPosition(tuner.id)) return [tuner.id, tuner.default];
     if (raw === null || raw.trim() === '') return [tuner.id, null];
     return [tuner.id, tuner.type !== 'choice' ? Number(raw) : raw];
   }));
@@ -224,7 +230,9 @@ function resolveActiveSelections(definition: CompositionDefinition, supplied: Se
     return enabled;
   };
   const activeTuners = definition.tuners.filter(isActive);
-  for (const tuner of activeTuners) selections[tuner.id] = input[tuner.id] ?? null;
+  for (const tuner of activeTuners) {
+    selections[tuner.id] = input[tuner.id] === undefined && isStandardPosition(tuner.id) ? tuner.default : input[tuner.id] ?? null;
+  }
   return { selections, activeTuners };
 }
 
@@ -258,6 +266,9 @@ export function resolveConfiguration(definition: CompositionDefinition, input: S
   ));
   const query = new URLSearchParams();
   const masses = new Set(activeTuners.filter(tuner => tuner.type === 'kilograms').map(tuner => tuner.id));
-  for (const id of Object.keys(selections).sort()) if (selections[id] !== null && !masses.has(id)) query.set(id, String(selections[id]));
+  for (const id of Object.keys(selections).sort()) {
+    if (isStandardPosition(id) && selections[id] === 'standard') continue;
+    if (selections[id] !== null && !masses.has(id)) query.set(id, String(selections[id]));
+  }
   return { selections, activeTuners, problems, complete, permitted, evidence, key: `${definition.id}?${query}` };
 }

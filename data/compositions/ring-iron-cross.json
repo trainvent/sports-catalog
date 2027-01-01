@@ -1,0 +1,44 @@
+{
+  "$schema": "../../schemas/composition.schema.json",
+  "id": "ring-iron-cross",
+  "reviewStatus": "unreviewed",
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "skill-tree",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ],
+  "tuners": [
+    {
+      "id": "equipment",
+      "category": "equipment",
+      "name": {
+        "en": "Equipment"
+      },
+      "type": "choice",
+      "default": "rings",
+      "options": [
+        {
+          "id": "rings",
+          "name": {
+            "en": "Rings"
+          },
+          "equipmentIds": [
+            "gymnastic-rings"
+          ]
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "variantId": "ring-iron-cross",
+      "setupId": "gymnastic-rings",
+      "selections": {
+        "equipment": "rings"
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "$schema": "../../schemas/composition.schema.json",
+  "id": "bar-pullover",
+  "reviewStatus": "unreviewed",
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "skill-tree",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ],
+  "tuners": [
+    {
+      "id": "equipment",
+      "category": "equipment",
+      "name": {
+        "en": "Equipment"
+      },
+      "type": "choice",
+      "default": "bar",
+      "options": [
+        {
+          "id": "bar",
+          "name": {
+            "en": "Bar"
+          },
+          "equipmentIds": [
+            "straight-bar"
+          ]
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "variantId": "bar-pullover",
+      "setupId": "straight-bar",
+      "selections": {
+        "equipment": "bar"
+      }
+    }
+  ]
+}

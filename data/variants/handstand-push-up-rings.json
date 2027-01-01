@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "handstand-push-up-rings",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "exerciseId": "handstand-push-up",
+  "name": {
+    "en": "Ring handstand push-up"
+  },
+  "execution": "controlled",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "reps",
+  "countBasis": "bilateral",
+  "loadConvention": "inapplicable",
+  "level": "unknown",
+  "instructions": {
+    "en": [
+      "Begin in a balanced handstand on the rings.",
+      "Lower the head between the rings, then press vertically back to straight arms."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "gymnastic-rings",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "ring-hand-stand-push-ups",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ]
+}

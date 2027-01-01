@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "handstand-one-arm-straight",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "exerciseId": "wall-handstand",
+  "name": {
+    "en": "Straight one-arm handstand"
+  },
+  "execution": "inapplicable",
+  "range": "inapplicable",
+  "grip": "unknown",
+  "unit": "seconds",
+  "countBasis": "per-side",
+  "loadConvention": "inapplicable",
+  "level": "unknown",
+  "instructions": {
+    "en": [
+      "Balance on one hand with the shoulder above the palm.",
+      "Bring the legs together over the working arm and hold the straight line."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "no-equipment",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "straight-one-arm-handstand",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ]
+}

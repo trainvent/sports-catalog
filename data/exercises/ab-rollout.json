@@ -8,9 +8,19 @@
     "en": "Ab rollout"
   },
   "description": {
-    "en": "Rolling a wheel or barbell forward until the body is stretched out and pulling it back with the abdominal muscles."
+    "en": "Reach forward on an ab wheel, barbell or rings, then draw the arms back while keeping the trunk braced."
   },
   "balance": null,
   "static": false,
-  "sources": []
+  "sources": [],
+  "tags": [
+    "calisthenics"
+  ],
+  "primaryMuscles": [
+    "abdominals"
+  ],
+  "secondaryMuscles": [
+    "shoulders",
+    "lats"
+  ]
 }

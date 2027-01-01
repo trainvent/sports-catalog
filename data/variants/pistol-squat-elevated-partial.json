@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "pistol-squat-elevated-partial",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "exerciseId": "pistol-squat",
+  "name": {
+    "en": "Elevated fraction pistol squat"
+  },
+  "execution": "controlled",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "reps",
+  "countBasis": "per-side",
+  "loadConvention": "inapplicable",
+  "level": "unknown",
+  "instructions": {
+    "en": [
+      "Stand on one foot at the edge of a box. Let the free leg reach forward below the level of the standing foot.",
+      "Bend the working leg and repeat the lower part of the squat without sitting on the box."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "box",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "elevated-fraction-pistol-squat",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ]
+}

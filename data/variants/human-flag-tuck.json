@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "human-flag-tuck",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "exerciseId": "human-flag",
+  "name": {
+    "en": "Tuck human flag"
+  },
+  "execution": "inapplicable",
+  "range": "inapplicable",
+  "grip": "unknown",
+  "unit": "seconds",
+  "countBasis": "per-side",
+  "loadConvention": "inapplicable",
+  "level": "unknown",
+  "instructions": {
+    "en": [
+      "Place one hand high and one low on the pole. Pull with the upper hand and push with the lower hand.",
+      "Tuck the knees towards the chest and hold the torso sideways at shoulder height."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "vertical-pole",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "tuck-human-flag",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ]
+}

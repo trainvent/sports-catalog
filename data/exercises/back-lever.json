@@ -1,0 +1,35 @@
+{
+  "$schema": "../../schemas/exercise.schema.json",
+  "id": "back-lever",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "familyStatus": "resolved",
+  "name": {
+    "en": "Back lever"
+  },
+  "description": {
+    "en": "Hang horizontally with straight arms and the chest facing down, with the arms behind the torso."
+  },
+  "balance": null,
+  "static": true,
+  "primaryMuscles": [
+    "shoulders",
+    "lats"
+  ],
+  "secondaryMuscles": [
+    "abdominals",
+    "biceps",
+    "chest"
+  ],
+  "tags": [
+    "calisthenics"
+  ],
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "skill-tree",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ]
+}

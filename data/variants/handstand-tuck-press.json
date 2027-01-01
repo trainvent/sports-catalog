@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "handstand-tuck-press",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "exerciseId": "wall-handstand",
+  "name": {
+    "en": "Tuck handstand press"
+  },
+  "execution": "controlled",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "reps",
+  "countBasis": "bilateral",
+  "loadConvention": "inapplicable",
+  "level": "unknown",
+  "instructions": {
+    "en": [
+      "Start with the palms planted and knees close to the chest. Shift the shoulders over the hands.",
+      "Lift the hips into a handstand from the tuck without jumping, then lower to the tuck."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "no-equipment",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": [
+    {
+      "source": "kinestet-skill-tree",
+      "sourceId": "tuck-handstand",
+      "relation": "related",
+      "revision": "retrieved-2026-12-31"
+    }
+  ]
+}
