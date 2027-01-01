@@ -8,6 +8,7 @@ import type { WorkbookCatalog } from '../lib/audit/workbook-coverage.ts';
 import { siteData } from '../site/src/lib/catalog.ts';
 import { exerciseDiscovery } from '../site/src/lib/exercise-discovery.ts';
 import { matchingPresetQuery } from '../site/src/lib/discovery-results.ts';
+import { tunerData } from '../site/src/lib/tuner-data.ts';
 import { mapPrototype } from '../site/src/lib/map-prototype.ts';
 import { isSquat, readSquat } from '../site/src/lib/squat-family.ts';
 
@@ -94,5 +95,30 @@ it('keeps holds separate from presses and rejects unsupported combinations', () 
   ] as const) {
     const d = definition(id);
     expect(resolveConfiguration(d, { ...defaultSelections(d), ...input }).permitted, id).toBe(false);
+  }
+});
+
+it('keeps parallel bars as a Planche setup and exports the selected movement and equipment', () => {
+  const d = definition('planche');
+  const display = tunerData(data, d, 'de').definition;
+  const equipment = display.tuners.find(t => t.id === 'equipment')!;
+  expect(equipment.type === 'choice' && equipment.options.find(o => o.id === 'parallel-bars')?.name.de).toBe('Barren');
+  for (const action of ['hold', 'push-up']) {
+    for (const stage of ['lean', 'tuck', 'tuck-straddle', 'straddle', 'full']) {
+      const selections = { equipment: 'parallel-bars', action, stage };
+      const result = resolveConfiguration(d, selections);
+      if (stage === 'lean' || (stage === 'tuck-straddle' && action === 'hold')) {
+        expect(result.permitted).toBe(false);
+        continue;
+      }
+      expect(result.evidence).toHaveLength(1);
+      const book = prepareWorkbook(catalog, { version: 1, catalogRelease: DATA_RELEASE, language: 'de',
+        exercises: [{ key: 'bars', exerciseId: d.id, selections }] });
+      expect(book.ok).toBe(true);
+      expect(book.exercises[0]).toMatchObject({
+        variantId: result.evidence[0]!.variantId, setupId: 'parallel-bars', equipmentIds: ['parallel-bars'],
+        source: { metadata: { force: { static: action === 'hold' } } },
+      });
+    }
   }
 });

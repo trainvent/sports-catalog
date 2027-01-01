@@ -259,6 +259,7 @@ English for that entry. Keep `{placeholders}` in interface text as they are.
 | planche/equipment | Equipment |  |
 | planche/equipment/floor | Floor |  |
 | planche/equipment/rings | Rings |  |
+| planche/equipment/parallel-bars | Parallel bars |  |
 | planche/action | Movement |  |
 | planche/action/hold | Hold |  |
 | planche/action/push-up | Push-up |  |

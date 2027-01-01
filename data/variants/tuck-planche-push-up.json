@@ -16,7 +16,7 @@
   "level": "unknown",
   "instructions": {
     "en": [
-      "Press into the floor and shift the shoulders forward over the hands.",
+      "Press down through both hands and shift your shoulders forward past your wrists.",
       "Lift both feet and draw the knees towards the chest with the hips at shoulder height.",
       "Bend the elbows to lower the torso and press back to straight arms without changing the leg position."
     ]
@@ -24,6 +24,10 @@
   "setups": [
     {
       "setupId": "no-equipment",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "setupId": "parallel-bars",
       "reviewStatus": "unreviewed"
     }
   ],

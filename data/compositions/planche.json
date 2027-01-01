@@ -35,6 +35,15 @@
           "equipmentIds": [
             "gymnastic-rings"
           ]
+        },
+        {
+          "id": "parallel-bars",
+          "name": {
+            "en": "Parallel bars"
+          },
+          "equipmentIds": [
+            "parallel-bars"
+          ]
         }
       ]
     },
@@ -115,7 +124,8 @@
             {
               "tunerId": "equipment",
               "values": [
-                "rings"
+                "rings",
+                "parallel-bars"
               ]
             },
             {
@@ -301,6 +311,69 @@
         "equipment": "rings",
         "action": "push-up",
         "stage": "full"
+      }
+    },
+    {
+      "variantId": "tuck-planche",
+      "setupId": "parallel-bars",
+      "selections": {
+        "equipment": "parallel-bars",
+        "action": "hold",
+        "stage": "tuck"
+      }
+    },
+    {
+      "variantId": "straddle-planche",
+      "setupId": "parallel-bars",
+      "selections": {
+        "equipment": "parallel-bars",
+        "action": "hold",
+        "stage": "straddle"
+      }
+    },
+    {
+      "variantId": "planche",
+      "setupId": "parallel-bars",
+      "selections": {
+        "equipment": "parallel-bars",
+        "action": "hold",
+        "stage": "full"
+      }
+    },
+    {
+      "variantId": "tuck-planche-push-up",
+      "setupId": "parallel-bars",
+      "selections": {
+        "equipment": "parallel-bars",
+        "action": "push-up",
+        "stage": "tuck"
+      }
+    },
+    {
+      "variantId": "straddle-planche-push-up",
+      "setupId": "parallel-bars",
+      "selections": {
+        "equipment": "parallel-bars",
+        "action": "push-up",
+        "stage": "straddle"
+      }
+    },
+    {
+      "variantId": "planche-push-up",
+      "setupId": "parallel-bars",
+      "selections": {
+        "equipment": "parallel-bars",
+        "action": "push-up",
+        "stage": "full"
+      }
+    },
+    {
+      "variantId": "tuck-straddle-planche-push-up",
+      "setupId": "parallel-bars",
+      "selections": {
+        "equipment": "parallel-bars",
+        "action": "push-up",
+        "stage": "tuck-straddle"
       }
     }
   ]

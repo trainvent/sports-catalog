@@ -45,7 +45,7 @@ export interface TunerPayload {
 }
 
 function displayDefinition(data: SiteData, definition: CompositionDefinition): CompositionDefinition {
-  if (definition.id !== SPLIT_SQUAT && definition.id !== SISSY_SQUAT) return definition;
+  if (definition.id !== SPLIT_SQUAT && definition.id !== SISSY_SQUAT && definition.id !== 'planche') return definition;
   const display = structuredClone(definition);
   for (const tuner of display.tuners) {
     if (tuner.type !== 'choice') continue;
@@ -54,6 +54,10 @@ function displayDefinition(data: SiteData, definition: CompositionDefinition): C
       tuner.toggleDefault = true;
     }
     for (const option of tuner.options) {
+      if (tuner.id === 'equipment' && option.equipmentIds?.length === 1 && !option.name.de) {
+        const name = data.equipment.get(option.equipmentIds[0]!)?.name;
+        if (name?.en === option.name.en) option.name = name;
+      }
       if (tuner.id === 'rear-foot') option.name.de = SPLIT_FOOT_POSITION.options[option.id];
       if (tuner.id === 'execution') option.name = data.terms.get(option.id)?.name ?? option.name;
       if (tuner.id === 'load-device') option.name = option.id === 'none'

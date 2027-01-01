@@ -16,7 +16,7 @@
   "level": "unknown",
   "instructions": {
     "en": [
-      "Press into the floor and shift the shoulders forward over the hands.",
+      "Press down through both hands and shift your shoulders forward past your wrists.",
       "Extend both legs together behind you, keeping the body horizontal.",
       "Hold the position with straight arms and the feet clear."
     ]
@@ -24,6 +24,10 @@
   "setups": [
     {
       "setupId": "no-equipment",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "setupId": "parallel-bars",
       "reviewStatus": "unreviewed"
     }
   ],

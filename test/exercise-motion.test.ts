@@ -13,6 +13,7 @@ const file = async (path: string) => gunzipSync(await readFile(new URL(path, roo
 const motions = new Map<string, string>();
 const { compositions, variants } = await loadCatalog();
 const pendingClips = new Set(variants.filter(v => v.sources.some(source => source.source === 'kinestet-skill-tree')).map(v => v.id));
+pendingClips.add('tuck-straddle-planche-push-up');
 const newTuners = new Set(['ab-rollout', 'fedb-plank']);
 
 it('preserves every existing clip, including partial presets, and never shows a substitute for new skills', () => {

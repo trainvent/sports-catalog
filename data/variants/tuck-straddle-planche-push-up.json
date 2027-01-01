@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schemas/variant.schema.json",
+  "id": "tuck-straddle-planche-push-up",
+  "status": "active",
+  "reviewStatus": "unreviewed",
+  "exerciseId": "planche",
+  "name": {
+    "en": "Tuck-straddle planche push-up"
+  },
+  "execution": "controlled",
+  "range": "unknown",
+  "grip": "unknown",
+  "unit": "reps",
+  "countBasis": "bilateral",
+  "loadConvention": "inapplicable",
+  "level": "unknown",
+  "instructions": {
+    "en": [
+      "Grip one bar in each hand and lean forward until your shoulders are past your wrists.",
+      "Open the bent knees out to the sides with the hips at shoulder height.",
+      "Bend the elbows to lower the torso and press back to straight arms without changing the leg position."
+    ]
+  },
+  "setups": [
+    {
+      "setupId": "parallel-bars",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "sources": []
+}
