@@ -2594,6 +2594,22 @@
           "de": "Ohne"
         }
       ]
+    },
+    {
+      "id": "shared-horizontal-bar-2027-01-01",
+      "kind": "entries",
+      "status": "approved",
+      "requestedOn": "2027-01-01",
+      "approvedOn": "2027-01-01",
+      "approval": "Codex chat, correction to 21. The user clarified “Reck” and confirmed “Wenn, wenn, wenn Rec überall zutrifft, wo du bar verwendest, dann ja.” All four standalone Bar options use the fixed horizontal bar for hanging movements.",
+      "entries": [
+        {
+          "target": "composition:shared/bar",
+          "field": "name",
+          "en": "Bar",
+          "de": "Reck"
+        }
+      ]
     }
   ]
 }

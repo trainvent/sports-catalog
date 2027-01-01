@@ -20,6 +20,11 @@ it('shares common terms across exercises while preserving contextual labels and 
     expect(matches.length).toBeGreaterThan(1);
     expect(matches.every(name => name.de === de), en).toBe(true);
   }
+  for (const id of ['back-lever', 'bar-pullover', 'front-lever', 'skin-the-cat']) {
+    expect(labels.get(id + '/equipment/bar')).toEqual({ en: 'Bar', de: 'Reck' });
+  }
+  expect(labels.get('pull-up/equipment/bar')?.de).toBe('Gerade Stange');
+  expect(labels.get('squat/load-device/barbell')?.de).toBe('Langhantel');
   expect(labels.get('muscle-up/equipment/bar')?.de).toBe('Stange');
   expect(labels.get('dip/equipment/rings')?.de).toBe('Turnringe');
   expect(labels.get('split-squat/rear-foot/floor')?.de).not.toBe('Boden');
