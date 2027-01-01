@@ -13,12 +13,15 @@ const selected = defaultSelections(definition);
 const choice = (id: string) => definition.tuners.find((tuner) => tuner.id === id && tuner.type === 'choice')! as Extract<(typeof definition.tuners)[number], { type: 'choice' }>;
 
 it('labels limb controls by their actual role and keeps the original one-arm preset', () => {
-  for (const [id, label] of [['push-up', 'Arme'], ['dip', 'Arme'], ['pistol-squat', 'Beine'], ['squat', 'Hände am Gewicht'], ['pull-up', 'Hände an der Stange']]) {
+  for (const [id, label] of [['push-up', 'Armeinsatz'], ['dip', 'Armeinsatz'], ['pistol-squat', 'Beine'], ['squat', 'Hände am Gewicht'], ['pull-up', 'Hände an der Stange']]) {
     const exercise = data.catalog.compositions.find(entry => entry.id === id)!;
     expect(tunerData(data, exercise, 'de').categories.laterality.de).toBe(label);
   }
   const labels = tunerLabels(choice('laterality'))!;
-  expect(labels.options.bilateral?.de).toBe('Beidarmig');
+  expect(labels.options.bilateral).toEqual({ en: 'Both arms', de: 'Beidseitig' });
+  const rollout = data.catalog.compositions.find(entry => entry.id === 'ab-rollout')!;
+  const arms = tunerLabels(rollout.tuners.find(t => t.id === 'laterality')!)!;
+  expect(arms.options.bilateral?.de).toBe('Beidarmig');
   expect(labels.options.unilateral?.de).toBe('Einarmig');
   const oneArm = resolveConfiguration(definition, { ...selected, laterality: 'unilateral' });
   expect(oneArm.evidence.map(preset => preset.variantId)).toEqual(['push-up-one-arm']);

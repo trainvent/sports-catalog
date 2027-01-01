@@ -2374,6 +2374,76 @@
           "de": "Fußkontakt"
         }
       ]
+    },
+    {
+      "id": "shared-arms-hands-2027-01-01",
+      "kind": "entries",
+      "status": "approved",
+      "requestedOn": "2027-01-01",
+      "approvedOn": "2027-01-01",
+      "approval": "User approved round 1 in Codex chat, specifying “auf jeden Fall beidseitig” for 5 and “Arm Einsatz” for 1, then “Ja, ansonsten passt das.”",
+      "entries": [
+        {
+          "target": "composition:shared/arm-use",
+          "field": "name",
+          "en": "Arm use",
+          "de": "Armeinsatz"
+        },
+        {
+          "target": "composition:shared/arms",
+          "field": "name",
+          "en": "Arms",
+          "de": "Arme"
+        },
+        {
+          "target": "composition:shared/both-arms",
+          "field": "name",
+          "en": "Both arms",
+          "de": "Beidarmig"
+        },
+        {
+          "target": "composition:shared/one-arm",
+          "field": "name",
+          "en": "One arm",
+          "de": "Einarmig"
+        },
+        {
+          "target": "composition:shared/bilateral",
+          "field": "name",
+          "en": "Bilateral",
+          "de": "Beidseitig"
+        },
+        {
+          "target": "composition:shared/both-hands",
+          "field": "name",
+          "en": "Both hands",
+          "de": "Beidhändig"
+        },
+        {
+          "target": "composition:shared/one-hand",
+          "field": "name",
+          "en": "One hand",
+          "de": "Einhändig"
+        },
+        {
+          "target": "composition:shared/straight-arms",
+          "field": "name",
+          "en": "Straight arms",
+          "de": "Gestreckte Arme"
+        },
+        {
+          "target": "composition:shared/hand-direction",
+          "field": "name",
+          "en": "Hand direction",
+          "de": "Handausrichtung"
+        },
+        {
+          "target": "composition:shared/hand-spacing",
+          "field": "name",
+          "en": "Hand spacing",
+          "de": "Handabstand"
+        }
+      ]
     }
   ]
 }

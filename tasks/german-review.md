@@ -50,33 +50,23 @@ Rows starting with `shared/` apply to all matching exercise controls.
 | ID | English | Deutsch |
 |---|---|---|
 | shared/archer | Archer | Archer |
-| shared/arm-use | Arm use | Arme |
-| shared/arms | Arms | Arme |
 | shared/back-to-wall | Back to wall | Rücken zur Wand |
 | shared/band-assistance | Band assistance | Mit Bandunterstützung |
 | shared/bar | Bar | Stange |
 | shared/bench | Bench | Bank |
-| shared/bilateral | Bilateral | Beidarmig |
 | shared/body-angle | Body angle | Körperwinkel |
 | shared/bodyweight | Bodyweight | Körpergewicht |
-| shared/both-arms | Both arms | Beidarmig |
-| shared/both-hands | Both hands | Beidhändig |
 | shared/chest-to-wall | Chest to wall | Brust zur Wand |
-| shared/hand-direction | Hand direction | Handausrichtung |
-| shared/hand-spacing | Hand spacing | Handabstand |
 | shared/below-hands | Head below hands | Kopf unter Handhöhe |
 | shared/l-sit | L-sit | L-Sit |
 | shared/leg-position | Leg position | Beinposition |
 | shared/load-device | Load device | Widerstandsmittel |
 | shared/narrow | Narrow | Eng |
 | shared/no-resistance | None | Ohne |
-| shared/one-arm | One arm | Einarmig |
-| shared/one-hand | One hand | Einhändig |
 | shared/raised-blocks | Raised blocks | Stützblöcke |
 | shared/resistance | Resistance | Widerstand |
 | shared/shoulder-width | Shoulder width | Schulterbreit |
 | shared/standard | Standard | Standard |
-| shared/straight-arms | Straight arms | Gestreckte Arme |
 | shared/tuck | Tuck | Tuck |
 | shared/wide | Wide | Breit |
 | ab-rollout/start | Start position |  |
