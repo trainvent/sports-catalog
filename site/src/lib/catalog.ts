@@ -1,4 +1,5 @@
 import { indexEntry, type IndexEntry } from '../../../lib/export/build.ts';
+import { resolveTunerNames } from '../../../lib/model/tuner-dictionary.ts';
 import { loadCatalog } from '../../../lib/model/load.ts';
 import { resolveAssumptions, type ResolvedAssumption } from '../../../lib/model/resolve.ts';
 import type { Catalog, Composite, Equipment, Exercise, Setup, Term, Variant } from '../../../lib/model/types.ts';
@@ -42,6 +43,7 @@ function group<T>(items: [string, T][]): Map<string, T[]> {
 
 async function build(): Promise<SiteData> {
   const catalog = await loadCatalog();
+  catalog.compositions = resolveTunerNames(catalog).compositions;
   const byId = <T extends { id: string }>(list: T[]) => new Map(list.map((x) => [x.id, x]));
   const exercises = byId(catalog.exercises);
   const variants = byId(catalog.variants);

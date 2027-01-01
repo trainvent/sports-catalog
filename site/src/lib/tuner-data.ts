@@ -44,8 +44,8 @@ export interface TunerPayload {
   presets: PresetChoice[];
 }
 
-function displayDefinition(data: SiteData, definition: CompositionDefinition): CompositionDefinition {
-  if (definition.id !== SPLIT_SQUAT && definition.id !== SISSY_SQUAT && definition.id !== 'planche') return definition;
+function displayDefinition(definition: CompositionDefinition): CompositionDefinition {
+  if (definition.id !== SPLIT_SQUAT && definition.id !== SISSY_SQUAT) return definition;
   const display = structuredClone(definition);
   for (const tuner of display.tuners) {
     if (tuner.type !== 'choice') continue;
@@ -54,21 +54,15 @@ function displayDefinition(data: SiteData, definition: CompositionDefinition): C
       tuner.toggleDefault = true;
     }
     for (const option of tuner.options) {
-      if (tuner.id === 'equipment' && option.equipmentIds?.length === 1 && !option.name.de) {
-        const name = data.equipment.get(option.equipmentIds[0]!)?.name;
-        if (name?.en === option.name.en) option.name = name;
-      }
-      if (tuner.id === 'rear-foot') option.name.de = SPLIT_FOOT_POSITION.options[option.id];
-      if (tuner.id === 'execution') option.name = data.terms.get(option.id)?.name ?? option.name;
-      if (tuner.id === 'load-device') option.name = option.id === 'none'
-        ? TUNER_UI.bodyweight : data.equipment.get(option.equipmentIds?.[0] ?? '')?.name ?? option.name;
+      if (tuner.id === 'rear-foot') option.name.de ??= SPLIT_FOOT_POSITION.options[option.id];
+      if (tuner.id === 'load-device' && option.id === 'none' && !option.name.de) option.name = TUNER_UI.bodyweight;
     }
   }
   return display;
 }
 
 export function tunerData(data: SiteData, source: CompositionDefinition, locale: Locale): TunerPayload {
-  const definition = displayDefinition(data, source);
+  const definition = displayDefinition(source);
   const facts: Record<string, TunerFacts> = {};
   const exercise = data.exercises.get(definition.id)!;
   const limb = definition.tuners.find(tuner => tuner.category === 'laterality');

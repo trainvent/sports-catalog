@@ -1,4 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest';
+import { siteData } from '../site/src/lib/catalog.ts';
 import { loadCatalog } from '../lib/model/load.ts';
 import { configurationQuery, defaultSelections, matchesCompositionFilters, optionMatchesFilters, presetMatchesFilters, presetSelections, readCompositionFilters, readSelections, resolveConfiguration, type CompositionDefinition, type Selections } from '../lib/model/composition.ts';
 import { validateCatalog } from '../lib/model/validate.ts';
@@ -156,9 +157,10 @@ describe('composition integration', () => {
   it('validates actual definitions and includes them in offline and per-exercise exports', async () => {
     expect(await validateCatalog(catalog)).toEqual([]);
     const output = buildExport(catalog, '0.3.0');
-    expect(JSON.parse(output.catalog).compositions).toEqual(catalog.compositions);
-    expect(JSON.parse(output.files.get('compositions.json')!).compositions).toEqual(catalog.compositions);
-    expect(JSON.parse(output.files.get('exercises/muscle-up.json')!).composition).toEqual(muscleUp);
+    const published = (await siteData()).catalog.compositions;
+    expect(JSON.parse(output.catalog).compositions).toEqual(published);
+    expect(JSON.parse(output.files.get('compositions.json')!).compositions).toEqual(published);
+    expect(JSON.parse(output.files.get('exercises/muscle-up.json')!).composition).toEqual(published.find(d => d.id === muscleUp.id));
     expect(JSON.parse(output.files.get('exercises/push-up.json')!).equipment).toContainEqual(expect.objectContaining({ id: 'push-up-handles' }));
     expect(JSON.parse(output.files.get('exercises.json')!).exercises.find((exercise: { id: string }) => exercise.id === 'push-up').facets.equipment).toContain('push-up-handles');
   });

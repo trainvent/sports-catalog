@@ -2290,6 +2290,90 @@
       "approval": "User approved both requested updates for 0.4.1 in chat on 2026-12-24: „Mach die beiden Updates noch.“",
       "uiDictionarySha256": "66791e5fadf1253bcf356092fd56b28a691491abc18845ed6d253e3ce88f27b2",
       "entries": []
+    },
+    {
+      "id": "shared-tuner-names-2027-01-01",
+      "kind": "entries",
+      "status": "approved",
+      "requestedOn": "2027-01-01",
+      "approvedOn": "2027-01-01",
+      "approval": "User in Codex chat, “Floor, Boden.” and “Okay, dann lassen wir Stufe.” for Progression, followed by the request for a shared dictionary.",
+      "entries": [
+        {
+          "target": "composition:shared/floor",
+          "field": "name",
+          "en": "Floor",
+          "de": "Boden"
+        },
+        {
+          "target": "composition:shared/progression",
+          "field": "name",
+          "en": "Progression",
+          "de": "Stufe"
+        }
+      ]
+    },
+    {
+      "id": "shared-movement-2027-01-01",
+      "kind": "entries",
+      "status": "approved",
+      "requestedOn": "2027-01-01",
+      "approvedOn": "2027-01-01",
+      "approval": "User in Codex chat on the proposed translations, “Nur Handsupport, Handauflage hört sich komisch an.” Both support headings are reserved for the separate wording discussion.",
+      "entries": [
+        {
+          "target": "composition:shared/movement",
+          "field": "name",
+          "en": "Movement",
+          "de": "Bewegung"
+        },
+        {
+          "target": "composition:shared/hold",
+          "field": "name",
+          "en": "Hold",
+          "de": "Halten"
+        },
+        {
+          "target": "composition:shared/push-up",
+          "field": "name",
+          "en": "Push-up",
+          "de": "Liegestütz"
+        },
+        {
+          "target": "composition:shared/full",
+          "field": "name",
+          "en": "Full",
+          "de": "Vollständig"
+        },
+        {
+          "target": "composition:shared/surface",
+          "field": "name",
+          "en": "Surface",
+          "de": "Untergrund"
+        }
+      ]
+    },
+    {
+      "id": "shared-contact-2027-01-01",
+      "kind": "entries",
+      "status": "approved",
+      "requestedOn": "2027-01-01",
+      "approvedOn": "2027-01-01",
+      "approval": "User selected “Handkontakt / Fußkontakt – neutral, auch bei Ringen” in Codex chat for Hand support and Foot support headings.",
+      "entries": [
+        {
+          "target": "composition:shared/hand-support",
+          "field": "name",
+          "en": "Hand support",
+          "de": "Handkontakt"
+        },
+        {
+          "target": "composition:shared/foot-support",
+          "field": "name",
+          "en": "Foot support",
+          "de": "Fußkontakt"
+        }
+      ]
     }
   ]
 }

@@ -67,3 +67,22 @@ it has the hCaptcha test keys and leaves GitHub delivery off.
   `/api/admin` answers 403 locally, never 404.
 - Without GitHub settings, local submissions stay pending ("delivery-failed"), which is expected.
 - The hCaptcha test sitekey shows a "for testing only" note in the widget.
+
+## Shared exercise labels
+
+Use [the tuner dictionary](../../lib/model/tuner-dictionary.ts) for labels that
+mean the same thing across exercises. Match a stable field or option path and
+the English wording together. For example, `equipment/floor` and
+`foot-support/floor` share “Floor”, while `rear-foot/floor` means “Front split”.
+Give distinct meanings separate keys. Keep instructions and explanations local.
+
+Run `node scripts/german-sheet.ts export` after adding terms. Each pending term
+appears once as `shared/<key>`. Import the sheet only after the maintainer has
+reviewed it. Shared approvals live in `data/translations/review.json` under
+`composition:shared/<key>`. The importer leaves individual exercise files alone
+for these rows. Existing reviewed labels can also serve as explicit sources.
+
+The website and API resolve the same labels on a copy of the native records.
+An exercise's own wording wins. Exact equipment and vocabulary matches use
+reviewed names, followed by scoped dictionary entries. Unmatched text falls
+back to English. IDs, selections and previously released files stay unchanged.

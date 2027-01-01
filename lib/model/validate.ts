@@ -2,6 +2,7 @@ import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { Ajv2020 } from 'ajv/dist/2020.js';
 import addFormatsModule from 'ajv-formats';
+import { sharedEnglish, SHARED_PREFIX, SHARED_TARGET } from './tuner-dictionary.ts';
 import { LOCALES } from '../config.ts';
 import type { Catalog, LocalizedText, ReviewEntry, Variant } from './types.ts';
 import { compositionTexts, defaultSelections, resolveConfiguration, type Condition } from './composition.ts';
@@ -311,6 +312,9 @@ function checkTranslations(catalog: Catalog): ValidationIssue[] {
   const issues: ValidationIssue[] = [];
   const approved = new Map<string, ReviewEntry>();
   const targets = new Set<string>();
+  if (catalog.compositions.some(c => c.id + '/' === SHARED_PREFIX)) {
+    issues.push({ where: 'compositions', message: 'shared is reserved for common tuner labels' });
+  }
   for (const batch of catalog.review.batches) {
     const batchTargets = new Set(batch.entries.map((e) => e.target));
     if (batch.kind === 'entries' && batchTargets.size > 10) {
@@ -321,6 +325,13 @@ function checkTranslations(catalog: Catalog): ValidationIssue[] {
     }
     for (const entry of batch.entries) {
       if (batch.status === 'approved') approved.set(`${entry.target}#${entry.field}`, entry);
+    }
+  }
+  for (const entry of approved.values()) {
+    if (!entry.target.startsWith(SHARED_TARGET)) continue;
+    const id = entry.target.slice('composition:'.length);
+    if (entry.field !== 'name' || entry.en !== sharedEnglish(id) || !entry.de.trim()) {
+      issues.push({ where: entry.target, message: 'unknown or outdated shared tuner translation' });
     }
   }
   const kinds = {

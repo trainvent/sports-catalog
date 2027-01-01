@@ -1,5 +1,6 @@
 import { movementProfile } from "../model/movement.ts";
 import { API_BASE, API_VERSION, SCHEMA_VERSION } from '../config.ts';
+import { resolveTunerNames } from '../model/tuner-dictionary.ts';
 import { sha256 } from '../model/load.ts';
 import { forceFrom, resolveAssumptions, resolveInstructions, resolveMetadata } from '../model/resolve.ts';
 import type { Catalog, Exercise, Grip, Resistance, Setup, Variant } from '../model/types.ts';
@@ -155,6 +156,7 @@ export interface Export {
 }
 
 export function buildExport(catalog: Catalog, release: string): Export {
+  const { compositions: definitions } = resolveTunerNames(catalog);
   const head = { schemaVersion: SCHEMA_VERSION, apiVersion: API_VERSION, release };
   const setups = new Map(catalog.setups.map((s) => [s.id, s]));
   const equipment = new Map(catalog.equipment.map((e) => [e.id, e]));
@@ -181,7 +183,7 @@ export function buildExport(catalog: Catalog, release: string): Export {
     setups: catalog.setups,
     equipment: catalog.equipment,
     composites: catalog.composites,
-    compositions: catalog.compositions,
+    compositions: definitions,
     sportsAssumptions,
     sourceMappings: catalog.provenance.importMappings,
   };
@@ -193,7 +195,7 @@ export function buildExport(catalog: Catalog, release: string): Export {
   for (const position of catalog.positions) {
     files.set(`positions/${position.id}.json`, serialize({ ...head, position }));
   }
-  const compositions = new Map(catalog.compositions.map((definition) => [definition.id, definition]));
+  const compositions = new Map(definitions.map((definition) => [definition.id, definition]));
   files.set('exercises.json', serialize({ ...head, exercises: catalog.exercises.map((e) => indexEntry(e, variantsByExercise.get(e.id) ?? [], setups, compositions.get(e.id))) }));
   for (const exercise of catalog.exercises) {
     const own = variants.filter((v) => v.exerciseId === exercise.id);
@@ -211,7 +213,7 @@ export function buildExport(catalog: Catalog, release: string): Export {
   files.set('variants.json', serialize({ ...head, variants }));
   files.set('setups.json', serialize({ ...head, setups: catalog.setups }));
   files.set('composites.json', serialize({ ...head, composites: catalog.composites }));
-  files.set('compositions.json', serialize({ ...head, compositions: catalog.compositions }));
+  files.set('compositions.json', serialize({ ...head, compositions: definitions }));
   files.set('sports-assumptions.json', serialize({ ...head, sportsAssumptions }));
   return { catalog: serialize(combined), files };
 }
