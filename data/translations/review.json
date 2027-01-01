@@ -2542,6 +2542,58 @@
           "de": "L-Sitz"
         }
       ]
+    },
+    {
+      "id": "shared-resistance-2027-01-01",
+      "kind": "entries",
+      "status": "approved",
+      "requestedOn": "2027-01-01",
+      "approvedOn": "2027-01-01",
+      "approval": "Codex chat, round 3. Asked whether 21–28 fit as proposed, the user replied “Ja, wobei, wobei warum hast du bei 27 das mit dazugenommen?” Only 21–26 and 28 are included here.",
+      "entries": [
+        {
+          "target": "composition:shared/bar",
+          "field": "name",
+          "en": "Bar",
+          "de": "Stange"
+        },
+        {
+          "target": "composition:shared/bench",
+          "field": "name",
+          "en": "Bench",
+          "de": "Bank"
+        },
+        {
+          "target": "composition:shared/raised-blocks",
+          "field": "name",
+          "en": "Raised blocks",
+          "de": "Stützblöcke"
+        },
+        {
+          "target": "composition:shared/bodyweight",
+          "field": "name",
+          "en": "Bodyweight",
+          "de": "Körpergewicht"
+        },
+        {
+          "target": "composition:shared/resistance",
+          "field": "name",
+          "en": "Resistance",
+          "de": "Widerstand"
+        },
+        {
+          "target": "composition:shared/load-device",
+          "field": "name",
+          "en": "Load device",
+          "de": "Widerstandsmittel"
+        },
+        {
+          "target": "composition:shared/no-resistance",
+          "field": "name",
+          "en": "None",
+          "de": "Ohne"
+        }
+      ]
     }
   ]
 }

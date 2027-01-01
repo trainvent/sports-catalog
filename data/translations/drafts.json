@@ -193,12 +193,5 @@
   "equipment:wrist-roller#description": "Ein Griff mit Schnur und Gewicht, das auf- und abgerollt wird.",
   "equipment:yoke#description": "Ein Gestell, das über den Schultern getragen wird.",
   "composite:cal-intervals#description": "Ein Zirkel mit vier Stationen: 30 Sekunden Arbeit und 20 Sekunden Pause je Station. Die Zahl der Runden wird pro Einheit festgelegt.",
-  "composition:shared/band-assistance": "Mit Bandunterstützung",
-  "composition:shared/bar": "Stange",
-  "composition:shared/bench": "Bank",
-  "composition:shared/bodyweight": "Körpergewicht",
-  "composition:shared/load-device": "Widerstandsmittel",
-  "composition:shared/no-resistance": "Ohne",
-  "composition:shared/raised-blocks": "Stützblöcke",
-  "composition:shared/resistance": "Widerstand"
+  "composition:shared/band-assistance": "Mit Bandunterstützung"
 }

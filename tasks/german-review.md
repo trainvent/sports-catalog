@@ -50,13 +50,6 @@ Rows starting with `shared/` apply to all matching exercise controls.
 | ID | English | Deutsch |
 |---|---|---|
 | shared/band-assistance | Band assistance | Mit Bandunterstützung |
-| shared/bar | Bar | Stange |
-| shared/bench | Bench | Bank |
-| shared/bodyweight | Bodyweight | Körpergewicht |
-| shared/load-device | Load device | Widerstandsmittel |
-| shared/no-resistance | None | Ohne |
-| shared/raised-blocks | Raised blocks | Stützblöcke |
-| shared/resistance | Resistance | Widerstand |
 | ab-rollout/start | Start position |  |
 | ab-rollout/start/knees | Kneeling |  |
 | ab-rollout/start/standing | Standing |  |
